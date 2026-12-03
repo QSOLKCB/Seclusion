@@ -28,6 +28,7 @@ jobs:
       - run: python scripts/underworld_smoke.py
       - run: python scripts/signal_smoke.py
       - run: python scripts/music_smoke.py
+      - run: python scripts/foundry_smoke.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
