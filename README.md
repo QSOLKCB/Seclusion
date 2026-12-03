@@ -111,10 +111,10 @@ The named commercial games are design inspirations only. Seclusion is not a rema
 | v0.6.0 | SEC-006 — SIGNAL LOST | Narrative, cyberdeck, terminals and mission chain | Merged; post-merge CI passed |
 | v0.7.0 | SEC-007 — MACHINE MUSIC | Original deterministic soundtrack, sound effects and audio controls | Merged |
 | v0.8.0 | SEC-008 — CITY FOUNDRY | Validated local district and mission authoring | Merged |
-| v0.9.0 | SEC-009 — THE CONTAINMENT LAB | Adversarial testing, replay/save migration, performance and endurance | Candidate; gates pending |
-| v1.0.0 | SEC-010 — SECLUSION | Complete playable original campaign, offline operation and owner acceptance | Planned |
+| v0.9.0 | SEC-009 — THE CONTAINMENT LAB | Adversarial testing, replay/save migration, performance and endurance | Merged; post-merge CI passed |
+| v1.0.0 | SEC-010 — SECLUSION | Complete playable original campaign, universal controls, offline operation and owner acceptance | Planned |
 
-See [ROADMAP.md](ROADMAP.md) for detailed mission acceptance gates. Versions and scope are proposed, not release commitments. An integrated vertical slice takes priority over world size or feature count.
+See [ROADMAP.md](ROADMAP.md) for detailed v1.0.0 mission acceptance gates and [ROADMAP-V2.md](ROADMAP-V2.md) for proposed post-release quality, OPT v1.6.0, asset, campaign and creator-tool expansions leading to v2.0.0. Versions and scope are proposed, not release commitments. An integrated vertical slice takes priority over world size or feature count.
 
 ## Engineering and verification
 

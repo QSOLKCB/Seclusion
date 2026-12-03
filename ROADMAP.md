@@ -2,7 +2,7 @@
 
 > Three domains. One world. No escape.
 
-This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is merged with successful post-merge CI; SEC-007 is merged; SEC-008 is merged; SEC-009 is a candidate under review. No tag or owner playthrough acceptance is implied.
+This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is merged with successful post-merge CI; SEC-007 is merged; SEC-008 is merged; SEC-009 is merged with successful post-merge CI (run 47055864472); scanner findings and independent/native/owner acceptance remain separate dispositions. No tag or owner playthrough acceptance is implied.
 
 ## Release map
 
@@ -16,7 +16,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 | v0.6.0 | SEC-006 — SIGNAL LOST | SEC-005 | Merged; post-merge CI passed |
 | v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Merged |
 | v0.8.0 | SEC-008 — CITY FOUNDRY | SEC-007 | Merged |
-| v0.9.0 | SEC-009 — THE CONTAINMENT LAB | SEC-008 | Candidate; gates pending |
+| v0.9.0 | SEC-009 — THE CONTAINMENT LAB | SEC-008 | Merged; post-merge CI passed |
 | v1.0.0 | SEC-010 — SECLUSION | SEC-009 | Planned |
 
 ## SEC-001 — FOUNDATION
@@ -83,7 +83,35 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 - Scope: complete original campaign with coherent ground/street/air progression, packaged offline runtime, instructions, recovery, accessibility and final provenance.
 - Gate: documented clean local run, complete owner playthrough, independently verified replay and save/migration, required CI green and exact-head review, no unresolved release-blocking findings, explicit owner release/tag authorization.
+- [INV-001 — NEGATIVE-SPACE PROGRAMMING](#inv-001--negative-space-programming): mandatory executable-contract work package within SEC-010, with the acceptance gates below.
+- INPUT-001 — UNIVERSAL CONTROL: keyboard/mouse and pointer-lock, standard gamepad profiles (Xbox/PlayStation/generic), configurable local bindings/deadzones/sensitivity, contextual touch controls with multitouch, safe cancellation/hotplug/focus/mode transitions and accessible navigation across campaign, economy, cyberdeck and menus. All devices project to one authoritative command contract; equivalence and cancellation regressions plus owner device tests are release gates. Unsupported hardware/mapping is explicit.
 - No multiplayer, seamless city scale, no cloud services , post-release polish & content expansions only.
+
+## INV-001 — NEGATIVE-SPACE PROGRAMMING
+
+**Status:** Planned for SEC-010 (v1.0.0); permanent development discipline thereafter. This is a cross-cutting work package, not a separate release or dependency.
+
+Define the admissible state space, reject its complement and expose impossible internal states before committing them. Prefer constructive validity, pure predicates, explicit ownership and transactional boundaries over silent defaults or speculative defensive fallbacks. Use a minimal original native JavaScript invariant helper with stable diagnostic IDs; Node strict assertions remain available for tests. No npm package, transpiler or production build step required.
+
+| Contract family | Required implementation and negative tests |
+| --- | --- |
+| INV-TIME | Fixed authoritative ticks, bounded finite elapsed time and catch-up, explicit pause/resume; test invalid elapsed values, long frame gaps and identical accepted commands under different frame cadences. |
+| INV-MATH | Finite coordinates/transforms and valid unit quaternions or required unit directions/normals, using declared tolerances and zero-vector handling; test drift, inverse transforms and independent reference fixtures. |
+| INV-SPACE | Legal active poses, conservative world bounds after transforms, no missed required collision candidates; test boundary contacts, rotations and district seams. |
+| INV-STATE | One authoritative simulation, unique actor ownership, stable IDs, conserved credits/items/ammunition, valid phase transitions and idempotent rewards; test rejected transitions without corrupt publication. |
+| INV-LIFE | No destroyed actor in subsequent active update/collision passes, no stale input or asynchronous result crossing generations, no prematurely released or leaked owned GPU/audio/listener resource; test cancellation, fault paths and repeated teardown. |
+| INV-DATA | Strict bounded input admission into owned records, valid references and compatible save/replay identity; test malformed imports, alias mutation and recovery preserving originals. |
+| INV-OPT | Reuse or skip work only under named, justified semantic invariants; challenge collisions, changed generations and fallback cases. OPT-INV-001/002 qualification and measured comparisons belong to the v2 optimisation programme. |
+
+**Failure policy:** expected gameplay rejection and untrusted input errors are ordinary recoverable outcomes. Internal invariant failure stops the affected authoritative run before corrupt state is published, cancels dependent work and preserves the last valid snapshot and bounded diagnostics. Required integrity checks remain enabled in production; optional expensive whole-world audits may run in the lab with documented equivalent boundary checks and measured justification.
+
+**Acceptance gate:** maintain a register of invariant IDs, predicates, enforcement/commit points, violation dispositions and negative regression fixtures for new or changed SEC-010 boundaries. Demonstrate rejection without corrupt publication, replay equivalence where semantics are preserved, explicit recovery, and at least 1,000 applicable bounded lifecycle/transition cycles. Independent exact-head review and existing SEC-009 evidence requirements remain in force. Historical replay kernels are preserved unless separately qualified. Do not equate assertions with formal proof or claim cross-device bitwise determinism without evidence.
+
+**References:** [AGENTS.md — executable contracts](AGENTS.md#5a-inv-001--negative-space-programming-and-executable-contracts), [ROADMAP-V2.md — reference register and extended invariant audit](ROADMAP-V2.md#2b-inv-001--negative-space-programming). The five supplied external references are design inputs only; no third-party assertion library is imported.
+
+## Post-release development — v2.0.0
+
+See [ROADMAP-V2.md](ROADMAP-V2.md) for the proposed v1.0.x–v2.0.0 quality, optimization, content, longer campaign and authoring-tool sequence. Essential SEC-010 requirements remain v1.0.0 gates; reconcile remaining deferred scope against the actual released tree before expanding.
 
 ## Promotion rules
 
