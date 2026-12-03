@@ -18,7 +18,7 @@ const digital=(n,d)=>Math.abs(n)>d?Math.sign(n):0;
 const analog=(n,d)=>Math.abs(n)>d?Math.sign(n)*(Math.abs(n)-d)/(1-d):0;
 const actions=new Map([...Array.from({length:7},(_,i)=>['Digit'+(i+1),i+1]),['KeyH',8],['Digit8',9],['Digit9',10],['Digit0',11],['KeyT',12],['KeyB',13],['KeyN',14]]);
 export class Input{
- #camera=[0,0];#p;#keys=new Set();#held=new Set();#touch=new Map();#blockedPointers=new Set();#sticks=new Map();#edges=new Set();#action=0;#selection=1;#mouse=[0,0];#pad=null;#buttons=[];#axes=[0,0,0,0];#armed=false;
+ #mouseFire=false;#camera=[0,0];#p;#keys=new Set();#held=new Set();#touch=new Map();#blockedPointers=new Set();#sticks=new Map();#edges=new Set();#action=0;#selection=1;#mouse=[0,0];#pad=null;#buttons=[];#axes=[0,0,0,0];#armed=false;
  constructor(p=DEFAULT){this.#p=admitProfile(p);}
  get camera(){return this.#camera;}
  get precision(){return [...this.#touch.values()].includes('precision');}
@@ -53,11 +53,24 @@ export class Input{
   if(name==='use'||name==='reload')this.#edges.add(name);
   if(name==='action')this.#action=this.#selection;
  }
+ // Mouse down/up are individual button edges, unlike chorded pointerdown/up.
+ // A short click survives until one admitted tick. Holding still repeats normally.
+ mouseButton(button,down){
+  if(button!==0&&button!==2)return;
+  const id=button===0?-1:-2;
+  if(!down){this.release(id);return;}
+  if(this.#touch.has(id))return;
+  // A fresh physical down edge establishes that the previous hold has ended.
+  this.#blockedPointers.delete(id);
+  this.touch(id,button===0?'fire':'precision',true);
+  if(button===0)this.#mouseFire=true;
+ }
+ cancelMouse(){this.release(-1);this.release(-2);this.#mouseFire=false;}
  stick(id,name,x,y){if(this.#blockedPointers.has(id))return;if(!['move','look'].includes(name))return;this.#sticks.set(id,{name,x:axis(x),y:axis(y)});}
  release(id){this.#sticks.delete(id);this.#touch.delete(id);this.#blockedPointers.delete(id);}
  select(n){if(Number.isInteger(n)&&n>=1&&n<=14)this.#selection=n;}
  queueAction(n){if(Number.isInteger(n)&&n>=1&&n<=14)this.#action=n;}
- reset({keepHeld=false}={}){if(!keepHeld){this.#held.clear();this.#blockedPointers.clear();}else for(const id of [...this.#sticks.keys(),...this.#touch.keys()])this.#blockedPointers.add(id);this.#keys.clear();this.#touch.clear();this.#sticks.clear();this.#edges.clear();this.#action=0;this.#mouse=[0,0];this.#camera=[0,0];this.#armed=false;this.#axes=[0,0,0,0];}
+ reset({keepHeld=false}={}){if(!keepHeld){this.#held.clear();this.#blockedPointers.clear();}else for(const id of [...this.#sticks.keys(),...this.#touch.keys()])this.#blockedPointers.add(id);this.#keys.clear();this.#touch.clear();this.#sticks.clear();this.#edges.clear();this.#action=0;this.#mouseFire=false;this.#mouse=[0,0];this.#camera=[0,0];this.#armed=false;this.#axes=[0,0,0,0];}
  poll(pads){
   const list=Array.from(pads??[]).filter(p=>p&&p.connected!==false&&p.mapping==='standard'&&p.axes?.length>=4&&p.buttons?.length>=17);
   const p=this.#pad?list.find(q=>q.index===this.#pad.index&&q.id===this.#pad.id):list[0];
@@ -83,7 +96,7 @@ export class Input{
   const turn=this.#consume(0,stickTurn+(free?0:keyTurn)),pitch=this.#consume(1,stickPitch+(free?0:keyPitch));
   if(free)this.#camera=[clamp(this.#camera[0]+turn*.004,-1.6,1.6),clamp(this.#camera[1]+pitch*.004,-1.2,1.2)];
   const throttle=mode==='ground'?y:clamp(y+Number(this.#armed&&Boolean(this.#buttons[p.buttons.fire]))-Number(this.#armed&&Boolean(this.#buttons[p.buttons.reverse])),-1,1);
-  const c=[x,throttle,free?keyTurn:turn,free?keyPitch:pitch,Number(this.#edges.has('use')),Number(down('brake')),Number(mode==='ground'&&down('fire')),Number(this.#edges.has('reload')),difference('up','down'),this.#action];
-  this.#edges.clear();this.#action=0;return c.map(n=>n===0?0:n);
+  const c=[x,throttle,free?keyTurn:turn,free?keyPitch:pitch,Number(this.#edges.has('use')),Number(down('brake')),Number(mode==='ground'&&(down('fire')||this.#mouseFire)),Number(this.#edges.has('reload')),difference('up','down'),this.#action];
+  this.#edges.clear();this.#action=0;this.#mouseFire=false;return c.map(n=>n===0?0:n);
  }
 }

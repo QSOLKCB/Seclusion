@@ -10,7 +10,7 @@ export function trackFor(s){
 export function planTick(before,after){
  const track=trackFor(after),effects=[];
  if(after.weapon.shots>before.weapon.shots)effects.push('shot');
- if(after.annex.guardHP<before.annex.guardHP)effects.push('hit');
+ if(after.annex.guardHP<before.annex.guardHP||after.patrols?.some((p,i)=>p.hp<before.patrols?.[i]?.hp))effects.push('hit');
  if(after.health<before.health)effects.push('hurt');
  if(after.weapon.mag>before.weapon.mag&&after.weapon.reserve<before.weapon.reserve)effects.push('reload');
  if(after.annex.doorOpen&&!before.annex.doorOpen)effects.push('door');

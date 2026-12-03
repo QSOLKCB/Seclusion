@@ -6,6 +6,7 @@ import {world,GARAGE,DROP,DOOR,GUARD,PAD,SURVEY,HUB} from './scene.js';
 import {DistrictSurfaces} from './surfaces.js';
 import {RigidMesh} from './rigid-mesh.js';
 import {courierModel,shuttleModel} from './vehicles.js';
+import {PATROLS,patrolCenter} from './patrols.js';
 export class StreetView {
  constructor(canvas,{retain=false,profile='enhanced'}={}){
   this.renderer=new Renderer(canvas);
@@ -29,10 +30,22 @@ export class StreetView {
    const guard=[];boxVertices([GUARD[0],1.13,GUARD[1]],[.57,.72,.46],[.49,.31,.23],guard);boxVertices([GUARD[0],1.59,GUARD[1]+.41],[.6,.15,.04],[1,.65,.2],guard);for(const x of [-.26,.26]){boxVertices([GUARD[0]+x,.37,GUARD[1]+.06],[.23,.62,.35],[.19,.26,.28],guard);boxVertices([GUARD[0]+x,1.16,GUARD[1]+.16],[.25,.52,.38],[.51,.42,.30],guard);}
    boxVertices([GUARD[0],1.69,GUARD[1]+.28],[.57,.33,.31],[.23,.31,.32],guard);boxVertices([GUARD[0],1.68,GUARD[1]+.45],[.41,.08,.03],[1,.58,.20],guard);for(const x of [-.34,.34]){boxVertices([GUARD[0]+x,1.41,GUARD[1]+.02],[.22,.28,.37],[.39,.48,.46],guard);boxVertices([GUARD[0]+x,.92,GUARD[1]+.2],[.16,.37,.20],[.25,.28,.29],guard);}
    for(let j=0;j<3;j++)boxVertices([GUARD[0],1.20-j*.105,GUARD[1]+.25],[.43,.046,.06],[.74,.64,.42],guard);this.guard=this.renderer.mesh(guard);
+   // Five bounded render slots, created lazily only for the new edition.
+   this.patrolMeshes=null;
    this.loot=this.renderer.mesh(boxVertices([GUARD[0],.24,GUARD[1]],[.5,.48,.5],[.14,.9,.7]));
    this.craft=new RigidMesh(this.renderer,shuttleModel(),{retain});
    const ring=[];for(let i=0;i<16;i++){const angle=i*Math.PI/8;boxVertices([SURVEY[0]+2.6*Math.cos(angle),SURVEY[1]+2.6*Math.sin(angle),SURVEY[2]],[.42,.42,.42],[.2,.95,.78],ring);}this.ring=this.renderer.mesh(ring);
   }catch(error){this.dispose();throw error;}
+ }
+ #patrolMeshes(){
+  if(this.patrolMeshes)return this.patrolMeshes;
+  const data=[],box=(p,s,c)=>boxVertices(p,s,c,data);
+  box([0,0,0],[.68,.45,.54],[.30,.37,.40]);
+  box([0,.23,0],[.38,.14,.42],[.68,.34,.19]);
+  for(const x of [-.34,.34])box([x,-.04,0],[.18,.42,.62],[.35,.49,.53]);
+  for(const z of [-.29,.29])box([0,.05,z],[.42,.14,.06],[1,.21,.09]);
+  box([0,-.27,0],[.37,.12,.34],[.82,.36,.13]);
+  this.patrolMeshes=PATROLS.map(()=>new RigidMesh(this.renderer,data,{retain:true}));return this.patrolMeshes;
  }
  draw(s,{camera=[0,0],precision=false}={}){
   const r=this.renderer,v=s.vehicle,street=s.mode==='street',air=s.mode==='air',a=s.aircraft;
@@ -42,6 +55,7 @@ export class StreetView {
   if(!air)this.craft.draw(a.position[0],a.altitude,a.position[1],a.yaw);
   if(!s.annex.doorOpen)r.draw(this.door);if(s.annex.guardHP>0)r.draw(this.guard);else if(s.annex.status==='breach')r.draw(this.loot);
   if(!street)this.car.draw(v.position[0],0,v.position[1],v.yaw);
+  if(s.patrols){const meshes=this.#patrolMeshes();for(const [i,p] of s.patrols.entries())if(p.hp)meshes[i].draw(...patrolCenter(i,s.tick),0);}
  }
  dispose(){this.surfaces?.dispose();this.renderer.dispose();}
 }

@@ -13,7 +13,7 @@ export function bindWorkbench({campaign,transact,enter,leave,replay,download}){
   const w=canvas.width,h=canvas.height;ctx.fillStyle='#14232c';ctx.fillRect(0,0,w,h);
   ctx.strokeStyle='#233b42';ctx.lineWidth=1;for(let x=0;x<w;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
   for(let y=0;y<h;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
-  ctx.save();ctx.translate(w*.51,h*.49);ctx.scale(h*.57,h*.57);instrument(ctx,{...appearance(current),yaw:Number($('model-rotation').value)*Math.PI/180});ctx.restore();
+  ctx.save();ctx.translate(w*.5,(h-32)*.5);instrument(ctx,{...appearance(current),yaw:Number($('model-rotation').value)*Math.PI/180,fit:[w-40,h-54]});ctx.restore();
   ctx.fillStyle='#b7d7cd';ctx.font='bold 15px monospace';ctx.fillText(label(current.frame),12,h-14);
  }
  function compare(){
