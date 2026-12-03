@@ -30,3 +30,10 @@ The repository heads below were resolved for the initial inventory on 2026-12-03
 | Spooky | `0c13684a03e301e59ba5dd04c67167874ab04766` | SEC-006 |
 
 Before admission, record exact paths, upstream license and notices, asset provenance, dependencies, scope, modifications and boundary tests as required by AGENTS.md. Prefer a small adapter or original implementation when reuse is not justified.
+
+## SEC-002 — Street donor assessment
+
+- **Circuit-Overdrive** `5e569e7c66dfccf96039d83df70ea580d32e7f5d`: inspected README, Apache-2.0 LICENSE, `src/driver-command.js`, `src/contact.js` and `src/garage-transactions.js`. The driver command layer has mode-specific action dispatch; contact uses racing chassis orientation, track and pairwise vehicle sweeps; garage transactions have revisioned catalogue/ownership rules. Seclusion needs a single planar vehicle and a shared foot/vehicle pose, not a race or shop. Classification: **defer code reuse**, retain these as design references for later contact and economy work. No source/assets copied; path-level rights and dependency closure not admitted.
+- **Outruin** `c9a0839fa1f8329f3eee4c7fd8637ae78cbad8c7`: inspected README, Apache-2.0 LICENSE, NOTICE, `js/driving.js` and `js/sim.js`. Driving uses road-local longitudinal millimetres and normalized lateral coordinates; foot mode uses a separate pixel space. Its vendor revisions differ from the existing engine pair. Classification: **defer code reuse**, use original shared-world arcade handling in Seclusion. No donor source/assets copied; full path-level rights audit not necessary until admission.
+
+SEC-002 does not modify either upstream, introduce another engine instance or claim physical parity. The street controller, collision geometry, vehicle mesh, cargo and contract are original Seclusion code. Existing vendor lock remains unchanged.

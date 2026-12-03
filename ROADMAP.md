@@ -2,14 +2,14 @@
 
 > Three domains. One world. No escape.
 
-This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 implementation is under review; no tag or acceptance is implied.
+This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is a candidate under review. No tag or owner playthrough acceptance is implied.
 
 ## Release map
 
 | Candidate | Mission | Depends on | Status |
 | --- | --- | --- | --- |
-| v0.1.0 | SEC-001 — FOUNDATION | SEC-000 | Candidate; gates pending |
-| v0.2.0 | SEC-002 — THE STREETS | SEC-001 | Planned |
+| v0.1.0 | SEC-001 — FOUNDATION | SEC-000 | Merged; post-merge CI passed |
+| v0.2.0 | SEC-002 — THE STREETS | SEC-001 | Candidate; gates pending |
 | v0.3.0 | SEC-003 — BOOTS ON THE GROUND | SEC-002 | Planned |
 | v0.4.0 | SEC-004 — ABOVE THE WALL | SEC-003 | Planned |
 | v0.5.0 | SEC-005 — THE UNDERWORLD | SEC-004 | Planned |
@@ -29,6 +29,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 - Scope: one connected driveable industrial district, garage, one controllable road vehicle, steering/braking, collision/damage and one courier contract. Audit Circuit-Overdrive and Outruin.
 - Gate: enter/exit only from legal poses; one controller owns the player; cargo, health, credits and mission ledger persist. Reject blocked exit and duplicate reward. Demonstrate 1,000 bounded enter/exit cycles and one complete courier route.
+- Candidate contract and evidence: [SEC-002](docs/SEC-002.md). Original SEC-001 replay format and browser regression are retained.
 - Defer broad traffic simulation and complex economy.
 
 ## SEC-003 — BOOTS ON THE GROUND

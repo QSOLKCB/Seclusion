@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as tmp:
                         external.append(r.request.url)
                         r.abort()
                 page.route("**/*", route)
-                page.goto(origin + "/Seclusion/")
+                page.goto(origin + "/Seclusion/foundation/")
                 page.locator("#play").wait_for()
                 page.wait_for_function("!document.querySelector('#play').disabled")
                 page.locator("#play").click()
