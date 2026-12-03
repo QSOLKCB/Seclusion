@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_containment_commands.py
       - run: python scripts/verify_vendor.py
       - run: node --test tests/*.test.js
       - run: node scripts/music_receipt.mjs
@@ -34,5 +35,30 @@ jobs:
         with:
           name: seclusion-verification-${{ github.sha }}
           path: .evidence/
+          include-hidden-files: true
+          if-no-files-found: warn
+  containment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m unittest discover -s tests -p test_containment_commands.py
+      - run: python scripts/containment_lab.py --backend swiftshader --out .evidence/containment-swiftshader --expected-head "${{ github.event.pull_request.head.sha || github.sha }}"
+      - run: python scripts/containment_lab.py --verify --out .evidence/containment-swiftshader
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: containment-exact-head-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .evidence/containment-swiftshader/
           include-hidden-files: true
           if-no-files-found: warn

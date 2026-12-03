@@ -15,7 +15,7 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-008 — CITY FOUNDRY candidate. Local district/road/building and mission authoring, validated JSON packs and isolated FPSJS playtest/replay are added without altering the main campaign. CI, independent review and owner acceptance remain gates.
+> **Development status:** SEC-009 — THE CONTAINMENT LAB candidate. Exact-head verification, cross-domain endurance, persistence fault injection and a bounded rendering observatory are added. Existing gameplay, audio, Foundry and saves remain unchanged. CI, independent review, native measurements and owner acceptance remain gates.
 
 ## The city is your prison.
 
@@ -110,8 +110,8 @@ The named commercial games are design inspirations only. Seclusion is not a rema
 | v0.5.0 | SEC-005 — THE UNDERWORLD | Economy, salvage, factions, repairs and progression | Merged |
 | v0.6.0 | SEC-006 — SIGNAL LOST | Narrative, cyberdeck, terminals and mission chain | Merged; post-merge CI passed |
 | v0.7.0 | SEC-007 — MACHINE MUSIC | Original deterministic soundtrack, sound effects and audio controls | Merged |
-| v0.8.0 | SEC-008 — CITY FOUNDRY | Validated local district and mission authoring | Candidate; gates pending |
-| v0.9.0 | SEC-009 — THE CONTAINMENT LAB | Adversarial testing, replay/save migration, performance and endurance | Planned |
+| v0.8.0 | SEC-008 — CITY FOUNDRY | Validated local district and mission authoring | Merged |
+| v0.9.0 | SEC-009 — THE CONTAINMENT LAB | Adversarial testing, replay/save migration, performance and endurance | Candidate; gates pending |
 | v1.0.0 | SEC-010 — SECLUSION | Complete playable original campaign, offline operation and owner acceptance | Planned |
 
 See [ROADMAP.md](ROADMAP.md) for detailed mission acceptance gates. Versions and scope are proposed, not release commitments. An integrated vertical slice takes priority over world size or feature count.
@@ -130,7 +130,7 @@ Read [AGENTS.md](AGENTS.md) before contributing. It defines development constrai
 
 ## Build and play
 
-The SEC-008 candidate adds City Foundry to the existing campaign and adaptive soundtrack. From a checkout, run:
+The SEC-009 candidate adds [Containment Lab](lab/) to the existing campaign and City Foundry. See [SEC-009](docs/SEC-009.md) for exact-head verification, performance and evidence commands. From a checkout, run:
 
 ```sh
 uv run --no-project python -m http.server 8000 --bind 127.0.0.1

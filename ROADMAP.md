@@ -2,7 +2,7 @@
 
 > Three domains. One world. No escape.
 
-This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is merged with successful post-merge CI; SEC-007 is merged; SEC-008 is a candidate under review. No tag or owner playthrough acceptance is implied.
+This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is merged with successful post-merge CI; SEC-007 is merged; SEC-008 is merged; SEC-009 is a candidate under review. No tag or owner playthrough acceptance is implied.
 
 ## Release map
 
@@ -15,8 +15,8 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 | v0.5.0 | SEC-005 — THE UNDERWORLD | SEC-004 | Merged |
 | v0.6.0 | SEC-006 — SIGNAL LOST | SEC-005 | Merged; post-merge CI passed |
 | v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Merged |
-| v0.8.0 | SEC-008 — CITY FOUNDRY | SEC-007 | Candidate; gates pending |
-| v0.9.0 | SEC-009 — THE CONTAINMENT LAB | SEC-008 | Planned |
+| v0.8.0 | SEC-008 — CITY FOUNDRY | SEC-007 | Merged |
+| v0.9.0 | SEC-009 — THE CONTAINMENT LAB | SEC-008 | Candidate; gates pending |
 | v1.0.0 | SEC-010 — SECLUSION | SEC-009 | Planned |
 
 ## SEC-001 — FOUNDATION
@@ -77,6 +77,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 - Scope: independent adversarial review, migration and recovery faults, transition/replay endurance, browser and GPU performance distributions, memory/allocation observation.
 - Gate: fixed workload and seeds, 1,000 or more applicable repeated cycles, no unresolved blocking invariant defects, exact-head CI and sealed evidence. Report native and software GPU measurements separately; 60 FPS remains an owner-defined target, not an assumed result. Optimise only with controlled A/B evidence.
+- Candidate contract: [SEC-009](docs/SEC-009.md). Exact-head lab, fixed-seed endurance, storage fault matrix, separate browser timings and GC trace, evidence manifest and independent review brief.
 
 ## SEC-010 — SECLUSION
 
