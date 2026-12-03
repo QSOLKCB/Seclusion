@@ -81,6 +81,9 @@ jobs:
       - run: python scripts/city_smoke.py
         env:
           SECLUSION_PACKAGE_ROOT: .evidence/offline-city
+      - run: python scripts/patrol_fault_smoke.py
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/offline-city
       - run: python scripts/combat_feedback_smoke.py
         env:
           SECLUSION_PACKAGE_ROOT: .evidence/offline-city

@@ -31,27 +31,53 @@ with campaign_browser(viewport={"width": 1200, "height": 900}, accept_downloads=
     finally:
         page.keyboard.up("a")
     page.wait_for_function(f"Number({s}.health)<100")
-    # Controlled relative movement supplies a repeatable fixture aim;
-    # the actual mouse button below is a trusted browser input.
+    # Aim follows the moving fixture patrol. Headless Chromium can emit mouse
+    # movement on CDP button presses under pointer lock, so isolate fixture aim.
+    # The button events still reach the game as trusted, chorded input.
     page.evaluate("""async () => {
-        const {patrolCenter}=await import('./src/city/patrols.js');
-        const s=document.querySelector('#state').dataset;
-        const p=patrolCenter(0,Number(s.tick)+8);
-        const target=Math.atan2(Number(s.x)-p[0],Number(s.z)-p[2]);
-        const delta=Math.atan2(Math.sin(target-Number(s.yaw)),Math.cos(target-Number(s.yaw)));
-        window.targetYaw=target;
-        document.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:Math.round(-delta/.004)}));
+        const {patrolCenter} = await import('./src/city/patrols.js');
+        const s = document.querySelector('#state').dataset;
+        const controller = new AbortController();
+        const options = {capture: true, signal: controller.signal};
+        window.addEventListener('mousemove', e => {
+            if (e.isTrusted) e.stopImmediatePropagation();
+        }, options);
+        window.chordedFire = false;
+        window.addEventListener('mousedown', e => {
+            if (e.isTrusted && e.button === 0 && (e.buttons & 3) === 3) window.chordedFire = true;
+        }, options);
+        let frame, lastTick;
+        const deltaUnits = radians => Math.max(-127, Math.min(127, Math.round(radians / .004)));
+        function aim() {
+            const tick = Number(s.tick);
+            if (tick !== lastTick) {
+                lastTick = tick;
+                const [x,,z] = patrolCenter(0, tick + 1);
+                const target = Math.atan2(Number(s.x) - x, Number(s.z) - z);
+                const delta = Math.atan2(Math.sin(target - Number(s.yaw)), Math.cos(target - Number(s.yaw)));
+                window.patrolAimReady = Math.abs(delta) < .025 && Math.abs(Number(s.pitch)) < .01;
+                document.dispatchEvent(new MouseEvent('mousemove', {bubbles: true,
+                    movementX: deltaUnits(-delta), movementY: deltaUnits(Number(s.pitch))}));
+            }
+            frame = requestAnimationFrame(aim);
+        }
+        window.stopPatrolAim = () => { controller.abort(); cancelAnimationFrame(frame); };
+        aim();
     }""")
-    page.wait_for_function(f"Math.abs(Math.atan2(Math.sin(Number({s}.yaw)-targetYaw),Math.cos(Number({s}.yaw)-targetYaw)))<.025")
-    page.mouse.down(button="right")
+    page.wait_for_function("window.patrolAimReady")
     try:
-        page.mouse.down(button="left")
+        page.mouse.down(button="right")
         try:
-            page.wait_for_function(f"Number({s}.patrols)===4")
+            page.mouse.down(button="left")
+            try:
+                page.wait_for_function(f"Number({s}.patrols)===4")
+                assert page.evaluate("window.chordedFire")
+            finally:
+                page.mouse.up(button="left")
         finally:
-            page.mouse.up(button="left")
+            page.mouse.up(button="right")
     finally:
-        page.mouse.up(button="right")
+        page.evaluate("stopPatrolAim()")
     page.locator(".viewport").screenshot(path=OUT / "city-patrol-defeated.png")
     page.keyboard.press("Escape")
     page.wait_for_function("!document.pointerLockElement")

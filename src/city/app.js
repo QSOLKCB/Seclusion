@@ -115,7 +115,9 @@ function toggle(){
 }
 $('play').onclick=e=>{const starting=!active;toggle();if(starting&&active&&e.detail>0&&e.pointerType!=='touch'&&!controls.input.profile.touch)controls.acquire();};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('game').requestFullscreen();}catch(e){report('Fullscreen unavailable: '+e.message);}};
-$('reset').onclick=()=>{pause();importId++;if(range)leaveRange();run=newCampaign();instruments.reset();faulted=false;clock.reset();report('');render();hud();};
+$('reset').onclick=()=>storageAction(()=>{
+ const candidate=newCampaign();if(range)leaveRange();run=candidate;instruments.reset();faulted=false;clock.reset();report('');render();hud();
+});
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([run.exportRun()],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='seclusion-city-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('import').onchange=async e=>{const token=++importId,f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>MAX_BYTES)throw RangeError('Replay byte limit');const text=await f.text();if(token!==importId)return;const identity=JSON.parse(text)?.rules;const s=identity==='seclusion.foundation.v1'?verifyFoundation(text):identity==='seclusion.streets.v1'?verifyStreets(text):identity==='seclusion.boots.v1'?verifyBoots(text):identity==='seclusion.air.v1'?verifyAir(text):identity==='seclusion.underworld.v1'?verifyUnderworld(text):identity==='seclusion.signal.v1'?verifySignal(text):verifyCity(text);report('Verified '+s.tick+' ticks · '+(s.mission?.status??s.phase));}catch(error){if(token===importId)report(error.message);}};
 controls=bindInput({canvas,active:()=>active,pause,toggle,report,mode:()=>range?'ground':run.state.mode});
