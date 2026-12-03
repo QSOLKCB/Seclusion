@@ -17,7 +17,7 @@ const now=()=>performance.now(),frame=()=>new Promise(requestAnimationFrame);
 const hex=data=>crypto.subtle.digest('SHA-256',data).then(b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''));
 const digest=text=>hex(new TextEncoder().encode(text));
 async function trial({work,width,retain,method,profile='low'}){
- if(!['ground','combat','street','air','foundry','exchange'].includes(work)||![960,1920].includes(width)||!['submit','sync'].includes(method))throw Error('Invalid trial');
+ if(!['ground','combat','street','air','foundry','exchange'].includes(work)||![960,1920].includes(width)||!['submit','sync'].includes(method)||!['low','enhanced'].includes(profile)||typeof retain!=='boolean')throw Error('Invalid trial');
  const size=sizeTrialCanvas(canvas,width);
  const foundry=work==='foundry',run=foundry?new FoundryRun(pack):restoreRun(records[work]),input=new Input();
  let start=now();

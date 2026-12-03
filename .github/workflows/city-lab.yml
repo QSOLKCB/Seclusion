@@ -34,7 +34,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/checkout@v4
         with:
-          ref: 77ddad4c37488037f70fa2ddc6ed43c2896fccc4
+          ref: 4f20015b53dd550f10ae34aa41c8590d6c18b517
           path: .evidence/visual-base
       - uses: actions/setup-python@v5
         with:

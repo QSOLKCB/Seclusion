@@ -90,6 +90,17 @@ export function architecture(add){
    sign(x,4.45,z+(z===35?4.08:-4.08),8,2.1,side<0?12:13);
   }
  }
+ // The existing flanking buildings and north wall form the Exchange hall.
+ // Connect their upper faces across the road; leave the whole central floor passable.
+ beam(0,4.55,55.5,12,.30,7.6,4,[.66,.66,.58]);
+ for(const z of [52.3,55.5,58.5]){beam(0,4.28,z,11.8,.25,.36,0);beam(0,4.10,z,5.8,.08,.22,6,light);}
+ sign(2.6,2.62,59.38,4.5,1.45,TILES.exchange);
+ for(const side of [-1,1]){
+  // A covered pedestrian passage connects the two works facades on each square.
+  const x=side*30,tone=side<0?light:[.98,.56,.78];
+  beam(x,4.15,44.6,9,.24,10.5,2);beam(x,3.97,44.6,.34,.17,10.45,6,tone);
+  for(const z of [40.1,44.6,49.1]){beam(x,3.85,z,9,.25,.28,0);}
+ }
  // Distant stepped cooling stacks and window bands belong to the skyline silhouette.
  for(let k=0;k<16;k++){
   const x=-70+k*9,z=-80-(k%3)*4,h=14+(k*17%23);
