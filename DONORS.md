@@ -1,0 +1,32 @@
+# Donor register — SEC-001
+
+## Engine pair
+
+FPSJS v1.0.0 at `f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7` documents VANILLAJS v3.5.0 at `9d95d74b355ec17add32db0b55f0f71130f9c004`. The selected public SDK import closure is copied without editing into vendor/fpsjs, with the five required VANILLAJS modules at the original relative vendor path. Both Apache-2.0 licenses and notices are retained. The retrieved VANILLAJS file contents and upstream blob IDs matched the corresponding files in FPSJS's vendor manifest. The lock records exact source and local blob IDs for all 23 copied files; scripts/verify_vendor.py checks both Git object hashes and the selected VANILLAJS files against the upstream manifest's SHA-256. Runtime/browser compatibility requires the candidate tests; retrieval alone is not execution.
+
+FPSJS's original full VANILLAJS manifest is retained as UPSTREAM-MANIFEST.json for reference; only the SDK closure is included. The omitted modules are not advertised as present.
+
+## Gameplay candidates
+
+The repository heads below were resolved for the initial inventory on 2026-12-03. No gameplay donor code or assets were imported. Every row remains **deferred / not admitted**: path-level licensing, asset rights, dependency, behaviour and compatibility audits are outstanding. Suggested mission indicates when to investigate, not a commitment to reuse.
+
+| QSOLKCB candidate | Observed HEAD | Suggested investigation |
+| --- | --- | --- |
+| Circuit-Overdrive | `5e569e7c66dfccf96039d83df70ea580d32e7f5d` | SEC-002 |
+| Outruin | `c9a0839fa1f8329f3eee4c7fd8637ae78cbad8c7` | SEC-002 |
+| Bullet-Time | `03d4af42107124b581e3404b2396f53cdca52016` | SEC-003 |
+| Boomer-Shooter | `a47610d01e36d999af5a7af6b0ed4cdfead66015` | SEC-003 |
+| Games2/strikepixel | `d14e1510f932ac481d14dce8ed1e7f0d5be3b41c` | SEC-003 |
+| BLOAT-OPS | `b92ecf10036f371ea68929cb5eb7cacbb7aa4a71` | SEC-003 |
+| QUICKSCOPER | `8da5569b1ee7565d9ae5fb0588847d262c896648` | SEC-003 |
+| Ski-Shooter | `cb384f8e2e806604fde93140d7a4c41563d6165b` | SEC-003 |
+| CorpoWars3d | `5701949e4ef7047b715db808b777450c3bf49d53` | SEC-003 |
+| CorpoWars | `289ba406e56fbc983b27613005bc12fedfeb6752` | SEC-003 |
+| QwakeTF | `3852d20c9744350b883e38560f492a5683f2e492` | SEC-003 |
+| AFTER-ZERO | `406a45927b819f7383f71649d261be675552ca9c` | SEC-003 |
+| PULL | `c97a5035acaf7119c08956e7b1aed15f1d2a223e` | SEC-003 |
+| Vehicular-Warfare | `1c1085ba2edae2e78cb77f67794c1e110da3e08c` | SEC-004 |
+| OFFLINE-GAMES | `2ccc87108316327ff19b622d62952114d555aee7` | SEC-004 |
+| Spooky | `0c13684a03e301e59ba5dd04c67167874ab04766` | SEC-006 |
+
+Before admission, record exact paths, upstream license and notices, asset provenance, dependencies, scope, modifications and boundary tests as required by AGENTS.md. Prefer a small adapter or original implementation when reuse is not justified.

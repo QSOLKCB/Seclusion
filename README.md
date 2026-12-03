@@ -10,10 +10,12 @@
   <a href="https://github.com/QSOLKCB/FPSJS">FPSJS</a> ·
   <a href="https://github.com/QSOLKCB/VANILLAJS">VANILLAJS</a> ·
   <a href="AGENTS.md">Development Charter</a> ·
+  <a href="ROADMAP.md">Roadmap</a> ·
+  <a href="DONORS.md">Donors</a> ·
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** Foundation / pre-implementation. The development charter is established; gameplay, engine integration, offline execution and releases are not yet implemented or verified. This README describes the proposed game and roadmap.
+> **Development status:** SEC-001 foundation candidate. Garage 09, the pinned engine closure and verification harness are implemented in the candidate; release acceptance and CI results must be checked separately. The wider game remains planned.
 
 ## The city is your prison.
 
@@ -53,7 +55,7 @@ A contract might start at the garage, take the player through a hostile district
 | [FPSJS](https://github.com/QSOLKCB/FPSJS) | First-person SDK, scene representation, interaction and Foundry capabilities |
 | [VANILLAJS](https://github.com/QSOLKCB/VANILLAJS) | Core simulation, physics, rendering, input and audio capabilities |
 
-The engine compatibility pair and immutable revisions will be selected and verified during SEC-001. The target is a static, offline-capable web game using native HTML, CSS, ES modules and browser APIs, without a required backend, account, CDN or runtime package manager.
+SEC-001 selects FPSJS v1.0.0 and its documented VANILLAJS v3.5.0 dependency. See [DONORS.md](DONORS.md) and [vendor/LOCK.json](vendor/LOCK.json) for immutable provenance. The target is a static, offline-capable web game using native HTML, CSS, ES modules and browser APIs, without a required backend, account, CDN or runtime package manager.
 
 ```text
                       SECLUSION
@@ -72,7 +74,7 @@ The engine compatibility pair and immutable revisions will be selected and verif
                    FPSJS + VANILLAJS
 ```
 
-This is the proposed architecture, not an implemented module graph. Gameplay transitions will be explicit and validated; rendering and audio must not independently mutate authoritative simulation state.
+This is the proposed full-game architecture; SEC-001 implements only the bounded ground domain and authoritative state. Gameplay transitions will be explicit and validated; rendering and audio must not independently mutate authoritative simulation state.
 
 ## Donor programme
 
@@ -85,7 +87,7 @@ Seclusion is intended to integrate bounded, verified capabilities from existing 
 | Air | [Vehicular-Warfare](https://github.com/QSOLKCB/Vehicular-Warfare), [OFFLINE-GAMES](https://github.com/QSOLKCB/OFFLINE-GAMES) |
 | Atmosphere / additional systems | [Spooky](https://github.com/QSOLKCB/Spooky) |
 
-A donor listing does not imply that any capability has been audited, imported or integrated. Record exact source revisions, paths, licenses, modifications, attribution and verification before admitting donor material.
+The gameplay donor inventory is recorded in [DONORS.md](DONORS.md); no gameplay donor code has been imported. Record exact source revisions, paths, licenses, modifications, attribution and verification before admitting donor material.
 
 ## Visual and musical identity
 
@@ -101,7 +103,7 @@ The named commercial games are design inspirations only. Seclusion is not a rema
 
 | Candidate | Mission | Deliverable | Status |
 | --- | --- | --- | --- |
-| v0.1.0 | SEC-001 — FOUNDATION | Donor/engine audit, pinned engines, static shell, authoritative state, small playable test scene, deterministic harness and CI | Planned |
+| v0.1.0 | SEC-001 — FOUNDATION | Donor/engine audit, pinned engines, static shell, authoritative state, small playable test scene, deterministic harness and CI | Candidate; gates pending |
 | v0.2.0 | SEC-002 — THE STREETS | Driveable district, garage, vehicle entry/exit and basic contracts | Planned |
 | v0.3.0 | SEC-003 — BOOTS ON THE GROUND | First-person exploration, interactions and a bounded combat encounter | Planned |
 | v0.4.0 | SEC-004 — ABOVE THE WALL | Flight-capable craft and shared-state aircraft transitions | Planned |
@@ -112,7 +114,7 @@ The named commercial games are design inspirations only. Seclusion is not a rema
 | v0.9.0 | SEC-009 — THE CONTAINMENT LAB | Adversarial testing, replay/save migration, performance and endurance | Planned |
 | v1.0.0 | SEC-010 — SECLUSION | Complete playable original campaign, offline operation and owner acceptance | Planned |
 
-Versions and scope are proposed, not release commitments. An integrated vertical slice takes priority over world size or feature count.
+See [ROADMAP.md](ROADMAP.md) for detailed mission acceptance gates. Versions and scope are proposed, not release commitments. An integrated vertical slice takes priority over world size or feature count.
 
 ## Engineering and verification
 
@@ -128,7 +130,13 @@ Read [AGENTS.md](AGENTS.md) before contributing. It defines development constrai
 
 ## Build and play
 
-There is no playable build, local launch command or live demo at this foundation stage. SEC-001 will establish a documented local entrypoint, pinned dependencies and reproducible test commands. No installation instructions or gameplay links are advertised before they are verified.
+The SEC-001 candidate contains a local Garage 09 test scene. From a checkout, run:
+
+```sh
+uv run --no-project python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8000/ and start the mission. See [SEC-001](docs/SEC-001.md) for controls and verification commands. CI and owner playthrough remain acceptance gates; no deployed demo or release is claimed.
 
 ## License
 
