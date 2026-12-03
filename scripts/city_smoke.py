@@ -200,7 +200,18 @@ with tempfile.TemporaryDirectory() as tmp:
                 use()
                 wait("s.phase === 'complete' && s.finale === 'resolved'")
                 assert "WARDEN-09" in page.locator("#finale").inner_text()
-                page.locator("#view").screenshot(path=str(OUT / "city-finale.png"))
+                # Capture the full composed viewport after the terminal tick. Its box is
+                # CSS-owned so changes to either canvas backing store cannot resize it.
+                rect = page.locator(".viewport").evaluate("""async el => {
+                    el.scrollIntoView({block:'center',behavior:'instant'});
+                    const box=()=>{const r=el.getBoundingClientRect();return [r.left,r.top,r.width,r.height];};
+                    await new Promise(requestAnimationFrame);const a=box();
+                    await new Promise(requestAnimationFrame);const b=box();
+                    if(a.some((n,i)=>n!==b[i])||!b.every(Number.isFinite))throw Error('Unstable game viewport');
+                    return {x:b[0]+scrollX,y:b[1]+scrollY,width:b[2],height:b[3]};
+                }""")
+                assert rect["width"] > 100 and rect["height"] > 100
+                page.screenshot(path=str(OUT / "city-finale.png"), clip=rect)
                 tick = state.get_attribute("data-tick")
                 page.wait_for_timeout(200)
                 assert state.get_attribute("data-tick") == tick
