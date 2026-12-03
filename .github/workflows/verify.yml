@@ -62,3 +62,29 @@ jobs:
           path: .evidence/containment-swiftshader/
           include-hidden-files: true
           if-no-files-found: warn
+  release-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/package_offline.py --out .evidence/seclusion-1.0.0.zip --extract .evidence/offline-city
+      - run: python scripts/city_smoke.py
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/offline-city
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seclusion-release-candidate-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            .evidence/seclusion-1.0.0.zip
+            .evidence/city-*.json
+            .evidence/city-*.png
+          include-hidden-files: true
+          if-no-files-found: warn

@@ -17,7 +17,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 | v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Merged |
 | v0.8.0 | SEC-008 — CITY FOUNDRY | SEC-007 | Merged |
 | v0.9.0 | SEC-009 — THE CONTAINMENT LAB | SEC-008 | Merged; post-merge CI passed |
-| v1.0.0 | SEC-010 — SECLUSION | SEC-009 | Planned |
+| v1.0.0 | SEC-010 — SECLUSION | SEC-009 | Candidate; gates pending |
 
 ## SEC-001 — FOUNDATION
 
@@ -82,6 +82,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 ## SEC-010 — SECLUSION
 
 - Scope: complete original campaign with coherent ground/street/air progression, packaged offline runtime, instructions, recovery, accessibility and final provenance.
+- Candidate contract: [SEC-010](docs/SEC-010.md). Four physically connected districts, northern Exchange finale, v3 campaign vault, universal control and production invariant boundary. Bounded city scope and outstanding native/device/independent acceptance are explicitly documented; no release claim.
 - Gate: documented clean local run, complete owner playthrough, independently verified replay and save/migration, required CI green and exact-head review, no unresolved release-blocking findings, explicit owner release/tag authorization.
 - [INV-001 — NEGATIVE-SPACE PROGRAMMING](#inv-001--negative-space-programming): mandatory executable-contract work package within SEC-010, with the acceptance gates below.
 - INPUT-001 — UNIVERSAL CONTROL: keyboard/mouse and pointer-lock, standard gamepad profiles (Xbox/PlayStation/generic), configurable local bindings/deadzones/sensitivity, contextual touch controls with multitouch, safe cancellation/hotplug/focus/mode transitions and accessible navigation across campaign, economy, cyberdeck and menus. All devices project to one authoritative command contract; equivalence and cancellation regressions plus owner device tests are release gates. Unsupported hardware/mapping is explicit.
