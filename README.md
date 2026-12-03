@@ -15,7 +15,7 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-201 · Standard Issue, candidate v1.0.1. Desktop start and resume, bounded mouse aim, cockpit free look and contextual controls. [Implementation and acceptance](docs/SEC-201.md).
+> **Development status:** SEC-202 · The optimization discipline, candidate v1.1.0. Six city and Foundry workloads, independent live frame intervals, two resolutions, AB/BA render qualification and partial evidence. [Implementation and acceptance](docs/SEC-202.md).
 
 ## The city is your prison.
 
