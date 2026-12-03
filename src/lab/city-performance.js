@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {StreetView} from '../city/view.js';
-import {restoreRun} from '../city/state.js';
+import {Seclusion,restoreRun} from '../city/state.js';
 import {Input} from '../city/input.js';
 import {encodeSave,decodeSave} from '../city/save.js';
 import {FoundryRun,verifyFoundry} from '../foundry/run.js';
@@ -19,7 +19,7 @@ const digest=text=>hex(new TextEncoder().encode(text));
 async function trial({work,width,retain,method,profile='low'}){
  if(!['ground','combat','street','air','foundry','exchange'].includes(work)||![960,1920].includes(width)||!['submit','sync'].includes(method)||!['low','enhanced'].includes(profile)||typeof retain!=='boolean')throw Error('Invalid trial');
  const size=sizeTrialCanvas(canvas,width);
- const foundry=work==='foundry',run=foundry?new FoundryRun(pack):restoreRun(records[work]),input=new Input();
+ const foundry=work==='foundry',run=foundry?new FoundryRun(pack):Seclusion.continueLegacy(restoreRun(records[work])),input=new Input();
  let start=now();
  const view=foundry?new HybridView(canvas,scene):new StreetView(canvas,{retain,profile});
  const r=view.renderer,gl=r.gl;

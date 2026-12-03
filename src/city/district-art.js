@@ -108,7 +108,7 @@ export function architecture(add){
   if(k%3===0){beam(x,h+4,z,.16,7,.16,0);beam(x,h+7.5,z,.3,.3,.3,6,light);}
  }
 }
-export function cityGeometry(base){
+export function cityGeometry(base,includeCity=true){
  const data=base.slice(),uv=[];
  function map(part,tile){
   for(let i=0;i<part.length;i+=216){
@@ -130,6 +130,6 @@ export function cityGeometry(base){
   const tile=top<.1?3:bottom>3&&top-bottom<.6?2:z<-26&&Math.abs(xs[0])<7?4:top-bottom>7?7:i%432?0:1;
   map(part,tile);
  }
- architecture((c,size,col,tile)=>{const part=boxVertices(c,size,col);data.push(...part);map(part,tile);});
+ if(includeCity)architecture((c,size,col,tile)=>{const part=boxVertices(c,size,col);data.push(...part);map(part,tile);});
  return {data,uv};
 }

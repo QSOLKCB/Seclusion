@@ -15,7 +15,7 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-203 · Neon Reconstruction, candidate v1.2.0. Textured districts, original lighting and signage, an event-driven first-person instrument and vehicle/air displays. [Implementation and acceptance](docs/SEC-203.md).
+> **Development status:** SEC-204 · The Armoury, candidate v1.3.0. Four fictional frames, a modification laboratory, isolated seeded practice, replayed service transactions and a v4 campaign vault. [Implementation and acceptance](docs/SEC-204.md).
 
 ## The city is your prison.
 

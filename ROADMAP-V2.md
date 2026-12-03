@@ -1,7 +1,7 @@
 # SECLUSION — THE CITY EXPANDS
 ## Post-release development roadmap: v1.0.1 to v2.0.0
 
-Status: proposed future work, recorded before SEC-010. No release date, completed feature, compatibility guarantee or speedup implied. The v1.0.0 baseline will be pinned after owner acceptance and release. Current planning baseline: `fd835fff6eb301aa9288a1d36af6a6332bedaee6` (SEC-009 merged). Preserve the original [ROADMAP.md](ROADMAP.md) release objective.
+Released foundation: v1.0.0 at `dd80b7f305f0187c24d6c12cdf81fe9d3ff14c1d`. The four second-generation candidates build on the Pages and animation-clock corrections at `e6e40d8ec492f7958c01e3380bc7c79cd58797e2`. Later milestones remain proposed. The candidate entries link to their executable contracts. The [original roadmap](ROADMAP.md) preserves the first release sequence.
 
 > One city. Many ways to survive. Your equipment, your contracts, your rules.
 
@@ -10,6 +10,8 @@ Status: proposed future work, recorded before SEC-010. No release date, complete
 **SEC-202 · v1.1.0 candidate.** Six city and Foundry workloads, independent live frame intervals, two resolutions, AB/BA render qualification and partial evidence. [Contract and evidence](docs/SEC-202.md).
 
 **SEC-203 · v1.2.0 candidate.** Textured districts, original lighting and signage, an event-driven first-person instrument and vehicle/air displays. [Contract and evidence](docs/SEC-203.md).
+
+**SEC-204 · v1.3.0 candidate.** Four fictional frames, a modification laboratory, isolated seeded practice, replayed service transactions and a v4 campaign vault. [Contract and evidence](docs/SEC-204.md).
 
 ## 1. Product boundary
 
