@@ -17,7 +17,7 @@ const now=()=>performance.now(),frame=()=>new Promise(requestAnimationFrame);
 const hex=data=>crypto.subtle.digest('SHA-256',data).then(b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''));
 const digest=text=>hex(new TextEncoder().encode(text));
 async function trial({work,width,retain,method,profile='low'}){
- if(!['ground','combat','street','air','foundry','exchange'].includes(work)||![960,1920].includes(width)||!['submit','sync'].includes(method))throw Error('Invalid trial');
+ if(!['ground','combat','street','air','foundry','exchange'].includes(work)||![960,1920].includes(width)||!['submit','sync'].includes(method)||!['low','enhanced'].includes(profile)||typeof retain!=='boolean')throw Error('Invalid trial');
  const size=sizeTrialCanvas(canvas,width);
  const foundry=work==='foundry',run=foundry?new FoundryRun(pack):restoreRun(records[work]),input=new Input();
  let start=now();
@@ -31,7 +31,7 @@ async function trial({work,width,retain,method,profile='low'}){
   r.draw=m=>{draw(m);counts.calls++;counts.vertices+=m.count;if(m===roadMesh){counts.roadDraws++;counts.roadVertices+=m.count;}};
   r.update=(m,v)=>{update(m,v);counts.uploads++;};
   const ext=gl.getExtension('WEBGL_debug_renderer_info');
-  row={work,width,height:size.height,dpr:size.dpr,cssWidth:size.cssWidth,cssHeight:size.cssHeight,profile,retain,method,assetMs,renderer:ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),samples:[],resources:r.meshes.size,roadMeshOwned:roadMesh!==null&&r.meshes.has(roadMesh)};
+  row={work,width,height:size.height,dpr:size.dpr,cssWidth:size.cssWidth,cssHeight:size.cssHeight,profile,retain,method,assetMs,renderer:ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),samples:[],resources:r.meshes.size,roadMeshOwned:roadMesh!==null&&r.meshes.has(roadMesh),staticMaterialBytes:view.surfaces?.byteBudget??0};
   if(foundry&&!row.roadMeshOwned)throw Error('Foundry road mesh not owned');
   let last=null;
   for(let j=0;j<16;j++){

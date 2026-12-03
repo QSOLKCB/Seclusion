@@ -26,3 +26,12 @@ body:has(.city)>header{display:none}
 .city summary{cursor:pointer;padding:5px;color:#c2ded8;font-weight:600}.city .market-panel{margin:6px 0}
 #game:fullscreen{width:100%;height:100%;overflow:auto}#game:fullscreen .viewport{height:calc(100% - 150px)}#game:fullscreen #view{height:100%}
 @media(max-width:680px){.city .mast{align-items:flex-start}.city .hud{font-size:11px;gap:6px}.city #prices,.city #economy{display:none}.city .stick{width:64px;height:64px}.city .touch-actions{flex:1}.city .touch-actions button{padding:5px}.city .gamebar{flex-wrap:wrap}.city #hint{min-width:60%}}
+
+.city #instruments{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;aspect-ratio:auto}
+.city #weapon,.city #cockpit{display:none}.city .reticle{font-size:16px;color:#e3efe2;text-shadow:0 1px 3px #08131b}
+.city .mast h1{color:#e7bc90;text-shadow:2px 2px #673f35}.city .mast{border-top:3px solid #bd8257}
+.city #map{width:clamp(42px,7vw,86px);height:auto;opacity:.88}
+
+.city .viewport{aspect-ratio:16/9}
+.city #view{width:100%;height:100%;position:absolute;inset:0}
+#game:fullscreen .viewport{aspect-ratio:auto}

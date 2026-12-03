@@ -74,7 +74,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
-      - run: python scripts/package_offline.py --out .evidence/seclusion-1.1.0.zip --extract .evidence/offline-city
+      - run: python scripts/package_offline.py --out .evidence/seclusion-1.2.0.zip --extract .evidence/offline-city
       - run: python scripts/input_smoke.py
         env:
           SECLUSION_PACKAGE_ROOT: .evidence/offline-city
@@ -86,7 +86,7 @@ jobs:
         with:
           name: seclusion-release-candidate-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
-            .evidence/seclusion-1.1.0.zip
+            .evidence/seclusion-1.2.0.zip
             .evidence/city-*.json
             .evidence/city-*.png
           include-hidden-files: true

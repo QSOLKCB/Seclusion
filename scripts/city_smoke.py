@@ -84,12 +84,17 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
                 page.locator("#reset").click()
                 play.press("Enter")
-                def wait(expr):
-                    page.wait_for_function("() => { const s = document.querySelector('#state').dataset; return " + expr + "; }")
-                def move(key, expr):
+                def wait(expr, timeout=30000):
+                    try:
+                        page.wait_for_function("() => { const s = document.querySelector('#state').dataset; return " + expr + "; }", timeout=timeout)
+                    except Exception:
+                        diagnostic = page.evaluate("({...document.querySelector('#state').dataset, focused:document.activeElement.id, status:document.querySelector('#status').textContent})")
+                        (OUT / "city-route-failure.json").write_text(json.dumps({"predicate":expr,"observation":diagnostic}, indent=2))
+                        raise
+                def move(key, expr, timeout=30000):
                     page.keyboard.down(key)
                     try:
-                        wait(expr)
+                        wait(expr, timeout)
                     finally:
                         page.keyboard.up(key)
                 def use():
@@ -185,14 +190,16 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.wait_for_function("document.querySelector('#status').textContent.includes('Signal Lost concluded')")
                 assert state.get_attribute("data-credits") == "336"
                 page.locator(".signal-panel").screenshot(path=str(OUT / "city-journal.png"))
-                # Screenshot scroll must not change simulation focus; resume if needed.
+                # Reading the journal scrolls the live game off screen. Return the
+                # player to the actual viewport before driving the 75 m reverse leg.
+                page.locator("#view").evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
                 if state.inner_text().startswith("Paused"):
                     play.press("Enter")
                 move("s", "Number(s.z) >= Number(s.carZ) - 0.4")
                 use()
                 wait("s.mode === 'street'")
                 assert state.get_attribute("data-credits") == "336"
-                move("s", "Number(s.z) >= 52")
+                move("s", "Number(s.z) >= 52", timeout=90000)
                 move("Space", "Number(s.speed) === 0")
                 wait("s.district === 'district-11-central'")
                 use()
@@ -200,7 +207,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 use()
                 wait("s.phase === 'complete' && s.finale === 'resolved'")
                 assert "WARDEN-09" in page.locator("#finale").inner_text()
-                page.locator("#view").screenshot(path=str(OUT / "city-finale.png"))
+                page.locator(".viewport").screenshot(path=str(OUT / "city-finale.png"))
                 tick = state.get_attribute("data-tick")
                 page.wait_for_timeout(200)
                 assert state.get_attribute("data-tick") == tick
