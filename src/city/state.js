@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 import {clamp} from '../../vendor/fpsjs/vendor/vanillajs/modules/math/index.js';
 import {scene,world,GARAGE,PARK,DROP,DOOR,GUARD,DOOR_BOX,PAD,PAD_EXIT,HUB,CITY_BOUNDS,districtAt} from './scene.js';
-import {shotHits,guardSees} from './combat.js';
+import {shotHits,guardSees,guardHitDistance} from './combat.js';
 import {initialAircraft,flightStep,canLaunch,canLand,landAircraft,AIR_RADIUS,airClear} from './flight.js';
 import {initialEconomy,transact,advanceProgress,CAPACITY} from '../underworld/economy.js';
 import {initialStory,discover,storyAction,leaveTerminal} from '../signal/story.js';
 import {invariant,assertState} from './invariants.js';
 import {initialGear,trade,identity,stats,weaponTick,aimAngles,fields} from '../armoury/equipment.js';
-export const ARMOURY_RULES='seclusion.city-armoury.v1';
+import {initialPatrols,advancePatrols,assertPatrols,validatePatrolLanes} from './patrols.js';
+export const ARMOURY_RULES='seclusion.city-armoury.v1',PATROL_RULES='seclusion.city-patrol.v1';
 export const RULES='seclusion.city-campaign.v1', CONTENT='northern-city.v1', ENGINE='fpsjs-1.0.0/vanillajs-3.5.0';
 export const MAX_TICKS=36000, MAX_BYTES=2*1024*1024, REWARD=150;
 export const CAR_RADIUS=2, FOOT_RADIUS=.3;
@@ -51,20 +52,25 @@ function exitPose(v,doorOpen,guardAlive){
 export class Seclusion {
  #state;#commands=[];#seed;#fault=null;#edition;#anchor=null;#transactions=0;
  constructor(seed=2096,edition=RULES){
-  if(![RULES,ARMOURY_RULES].includes(edition))throw Error('Unknown city edition');this.#edition=edition;
+  if(![RULES,ARMOURY_RULES,PATROL_RULES].includes(edition))throw Error('Unknown city edition');this.#edition=edition;
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw RangeError('Invalid seed');
-  this.#seed=seed;const rng=(Math.imul(seed,1664525)+1013904223)>>>0;
-  this.#state=freeze({tick:0,mode:'ground',district:'district-09',player:'courier-01',position:scene.spawn,yaw:0,pitch:0,health:100,credits:0,inventory:[],rng,vehicle:{id:'courier-car-01',position:PARK,yaw:0,speed:0,hull:100,driver:null},mission:{id:'dispatch-09',status:'available',reward:0},annex:{doorOpen:false,guardHP:3,guardCooldown:0,status:'locked'},weapon:{mag:6,reserve:12,cooldown:0,shots:0},aircraft:initialAircraft(),economy:initialEconomy(),story:initialStory(),finale:'pending',phase:'running',notice:'garage',...(edition===ARMOURY_RULES?{gear:initialGear()}:{})});
+  if(edition===PATROL_RULES)validatePatrolLanes();this.#seed=seed;const rng=(Math.imul(seed,1664525)+1013904223)>>>0;
+  this.#state=freeze({tick:0,mode:'ground',district:'district-09',player:'courier-01',position:scene.spawn,yaw:0,pitch:0,health:100,credits:0,inventory:[],rng,vehicle:{id:'courier-car-01',position:PARK,yaw:0,speed:0,hull:100,driver:null},mission:{id:'dispatch-09',status:'available',reward:0},annex:{doorOpen:false,guardHP:3,guardCooldown:0,status:'locked'},weapon:{mag:6,reserve:12,cooldown:0,shots:0},aircraft:initialAircraft(),economy:initialEconomy(),story:initialStory(),finale:'pending',phase:'running',notice:'garage',...(edition!==RULES?{gear:initialGear()}:{}),...(edition===PATROL_RULES?{patrols:initialPatrols()}: {})});
  }
  static continueLegacy(legacy){
   if(!(legacy instanceof Seclusion)||legacy.#edition!==RULES||legacy.fault)throw Error('Expected verified legacy city');
   const run=new Seclusion(legacy.#seed,ARMOURY_RULES);
   run.#anchor=legacy.exportRun();run.#state=freeze({...legacy.state,gear:initialGear()});return run;
  }
+ static continuePatrol(legacy){
+  if(!(legacy instanceof Seclusion)||legacy.#edition!==ARMOURY_RULES||legacy.fault)throw Error('Expected verified Armoury campaign');
+  const run=new Seclusion(legacy.#seed,PATROL_RULES);
+  run.#anchor=legacy.exportRun();run.#state=freeze({...legacy.state,patrols:initialPatrols()});return run;
+ }
  get edition(){return this.#edition;}
  equipment(op,raw){
   if(this.#fault)throw this.#fault;
-  if(this.#edition!==ARMOURY_RULES)throw Error('Historical city rules');
+  if(this.#edition===RULES)throw Error('Historical city rules');
   const s=this.#state;
   if(this.#transactions>=1024)return {ok:false,reason:'Equipment transaction budget reached.'};
   const near=reach(s.position,GARAGE,2,s.annex.doorOpen)||reach(s.position,PAD_EXIT,2,s.annex.doorOpen);
@@ -83,7 +89,7 @@ export class Seclusion {
   const s=this.#state;if(this.#fault)throw this.#fault;if(s.phase!=='running')throw Error('Run ended');
   const c=admitCityCommand(input),[side,forward,turn,look,use,brake,fire,reload,lift,action]=c;
   let {mode,position,yaw,pitch,vehicle,inventory,mission,credits,health,annex,weapon,aircraft,economy,story,finale}=s,notice='none';
-  let gear=s.gear;
+  let gear=s.gear,patrols=s.patrols,patrolShot=null;
   annex={...annex,guardCooldown:Math.max(0,annex.guardCooldown-1)};
   weapon={...weapon,cooldown:Math.max(0,weapon.cooldown-1)};
   // Interaction is resolved before movement and consumes the tick on a handoff.
@@ -150,13 +156,20 @@ export class Seclusion {
    const result=weaponTick({...weapon,cooldown:s.weapon.cooldown},gear,{fire:enabled&&fire,reload:enabled&&reload},spec);
    gear=result.gear;weapon=result.weapon;
    if(result.notice!=='none'&&notice==='none')notice=result.notice;
-   if(result.notice==='shot'&&annex.guardHP>0){
+   if(result.notice==='shot'){
     const [y,p]=aimAngles(yaw,pitch,this.#seed,weapon.shots,spec.spread);
-    if(shotHits(position,y,p,annex.doorOpen,vehicle.position)){annex.guardHP=Math.max(0,annex.guardHP-spec.damage);notice=annex.guardHP?'guard-hit':'guard-down';}
+    if(patrols)patrolShot={yaw:y,pitch:p,damage:spec.damage,guardDistance:annex.guardHP>0?guardHitDistance(position,y,p,annex.doorOpen,vehicle.position):Infinity};
+    else if(annex.guardHP>0&&shotHits(position,y,p,annex.doorOpen,vehicle.position)){annex.guardHP=Math.max(0,annex.guardHP-spec.damage);notice=annex.guardHP?'guard-hit':'guard-down';}
    }
   }else if(!action&&!use&&mode==='ground'){
    if(reload){const amount=Math.min(6-weapon.mag,weapon.reserve);weapon.mag+=amount;weapon.reserve-=amount;if(amount)notice='reloaded';}
    else if(fire&&weapon.cooldown===0){if(weapon.mag===0)notice='empty';else{weapon.mag--;weapon.shots++;weapon.cooldown=12;notice='shot';if(annex.guardHP>0&&shotHits(position,yaw,pitch,annex.doorOpen,vehicle.position)){annex.guardHP--;notice=annex.guardHP?'guard-hit':'guard-down';}}}
+  }
+  if(patrols){
+   const result=advancePatrols(patrols,{tick:s.tick+1,mode,position,door:annex.doorOpen,car:vehicle.position,complete:finale==='resolved',...patrolShot});
+   patrols=result.patrols;health=Math.max(0,health-result.hurt);
+   if(patrolShot&&result.hit<0&&patrolShot.guardDistance!==Infinity){annex.guardHP=Math.max(0,annex.guardHP-patrolShot.damage);notice=annex.guardHP?'guard-hit':'guard-down';}
+   else if(result.notice!=='none'&&(notice==='none'||notice==='shot'))notice=result.notice;
   }
   if(mode==='ground'&&annex.guardHP>0&&annex.doorOpen&&position[1]<-27.4&&annex.guardCooldown===0&&guardSees(position,vehicle.position)){
    health=Math.max(0,health-8);annex.guardCooldown=90;if(notice==='none')notice='guard-attack';
@@ -166,9 +179,9 @@ export class Seclusion {
   if(mode!=='ground'||!terminalReach(position,vehicle,annex.doorOpen,annex.guardHP>0))story=leaveTerminal(story);
 
   const tick=s.tick+1,phase=health===0?'dead':aircraft.hull===0?'crashed':finale==='resolved'?'complete':tick===MAX_TICKS?'timeout':'running';
-  const next=freeze({...s,tick,mode,district:districtAt(position),position,yaw,pitch,vehicle,inventory,mission,credits,health,annex,weapon,aircraft,economy,story,finale,notice,phase,...(gear?{gear}:{})});
+  const next=freeze({...s,tick,mode,district:districtAt(position),position,yaw,pitch,vehicle,inventory,mission,credits,health,annex,weapon,aircraft,economy,story,finale,notice,phase,...(gear?{gear}:{}),...(patrols?{patrols}:{})});
   try{
-   assertState(s,next);
+   assertState(s,next);if(patrols)assertPatrols(s.patrols,patrols);
    if(gear)invariant(Number.isInteger(gear.heat)&&gear.heat>=0&&gear.heat<=100&&Number.isInteger(gear.reloadLeft)&&gear.reloadLeft>=0&&gear.reloadLeft<=32,'INV-TIME-204','Equipment timer');
    invariant(clear(vehicle.position,vehicle.position,CAR_RADIUS,null,annex.doorOpen,annex.guardHP>0,true),'INV-SPACE-001','Car pose');
    if(mode==='ground')invariant(clear(position,position,FOOT_RADIUS,vehicle.position,annex.doorOpen,annex.guardHP>0,true),'INV-SPACE-002','Courier pose');
@@ -176,15 +189,16 @@ export class Seclusion {
   }catch(error){this.#fault=error;throw error;}
   this.#commands.push(c);this.#state=next;return next;
  }
- exportRun(){if(this.#edition===ARMOURY_RULES)return JSON.stringify({rules:ARMOURY_RULES,engine:ENGINE,content:CONTENT,seed:this.#seed,anchor:this.#anchor?JSON.parse(this.#anchor):null,commands:this.#commands,result:this.#state});return JSON.stringify({rules:RULES,engine:ENGINE,content:CONTENT,seed:this.#seed,commands:this.#commands,result:this.#state});}
+ exportRun(){if(this.#edition!==RULES)return JSON.stringify({rules:this.#edition,engine:ENGINE,content:CONTENT,seed:this.#seed,anchor:this.#anchor?JSON.parse(this.#anchor):null,commands:this.#commands,result:this.#state});return JSON.stringify({rules:RULES,engine:ENGINE,content:CONTENT,seed:this.#seed,commands:this.#commands,result:this.#state});}
 }
 export function restoreRun(text){
  if(typeof text!=='string'||text.length>MAX_BYTES||new TextEncoder().encode(text).length>MAX_BYTES)throw RangeError('Replay byte limit');
  const r=JSON.parse(text);
- if(r?.rules===ARMOURY_RULES){
+ if([ARMOURY_RULES,PATROL_RULES].includes(r?.rules)){
   if(!fields(r,['rules','engine','content','seed','anchor','commands','result'])||r.engine!==ENGINE||r.content!==CONTENT||!Array.isArray(r.commands)||r.commands.length>MAX_TICKS+1024||!Number.isInteger(r.seed)||r.seed<0||r.seed>0xffffffff)throw Error('Invalid armoury replay');
-  if(r.anchor!==null&&(r.anchor?.rules!==RULES||r.anchor.seed!==r.seed))throw Error('Invalid historical anchor');
-  const run=r.anchor?Seclusion.continueLegacy(restoreRun(JSON.stringify(r.anchor))):new Seclusion(r.seed,ARMOURY_RULES);
+  const prior=r.rules===PATROL_RULES?ARMOURY_RULES:RULES;
+  if(r.anchor!==null&&(r.anchor?.rules!==prior||r.anchor.seed!==r.seed))throw Error('Invalid historical anchor');
+  const run=r.anchor?(r.rules===PATROL_RULES?Seclusion.continuePatrol(restoreRun(JSON.stringify(r.anchor))):Seclusion.continueLegacy(restoreRun(JSON.stringify(r.anchor)))):new Seclusion(r.seed,r.rules);
   for(const c of r.commands){if(Array.isArray(c))run.step(c);else if(!fields(c,['op','loadout'])||!run.equipment(c.op,c.loadout).ok)throw Error('Rejected equipment history');}
   if(JSON.stringify(run.state)!==JSON.stringify(r.result))throw Error('Armoury replay state mismatch');return run;
  }

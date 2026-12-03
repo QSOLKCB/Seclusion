@@ -38,15 +38,19 @@ export function bindInput({canvas,active,pause,toggle,report,mode}){
   }else if(locked){locked=false;canvas.dataset.captured='false';if(active())pause();}
  });
  on(document,'pointerlockerror',()=>{const current=request?.epoch===epoch;request=null;if(current)report('Mouse look denied. Click the view to retry.');});
- on(document,'mousemove',e=>{if(active()&&locked)input.mouse(e.movementX,e.movementY);});
+ on(document,'mousemove',e=>{if(active()&&locked&&document.pointerLockElement===canvas)input.mouse(e.movementX,e.movementY);});
  on(canvas,'contextmenu',e=>e.preventDefault());
- on(canvas,'pointerdown',e=>{
-  if(e.pointerType!=='mouse'||!active())return;
-  if(!locked){if(e.button===0&&!input.profile.touch)acquire();return;}
-  if(e.button===0||e.button===2){input.touch(e.button===0?-1:-2,e.button===0?'fire':'precision',true);e.preventDefault();}
- });
- on(window,'pointerup',e=>{if(e.button===0)input.release(-1);if(e.button===2)input.release(-2);});
- on(window,'pointercancel',e=>{input.release(e.pointerId);if(e.pointerType==='mouse'){input.release(-1);input.release(-2);}});
+ // Listen for each real mouse button, even when another button is held.
+ // The first click on an uncaptured view acquires lock but never fires.
+ on(window,'mousedown',e=>{
+  if(!active()||e.sourceCapabilities?.firesTouchEvents)return;
+  if(!locked||document.pointerLockElement!==canvas){
+   if(e.target===canvas&&e.button===0&&!input.profile.touch)acquire();return;
+  }
+  if(e.button===0||e.button===2){input.mouseButton(e.button,true);e.preventDefault();}
+ },{capture:true});
+ on(window,'mouseup',e=>input.mouseButton(e.button,false),{capture:true});
+ on(window,'pointercancel',e=>{input.release(e.pointerId);if(e.pointerType==='mouse')input.cancelMouse();});
  for(const el of document.querySelectorAll('[data-stick],[data-touch]')){
   const update=e=>{const r=el.getBoundingClientRect();input.stick(e.pointerId,el.dataset.stick,(e.clientX-r.left-r.width/2)/(r.width/2),(e.clientY-r.top-r.height/2)/(r.height/2));};
   on(el,'pointerdown',e=>{if(!active())return;e.preventDefault();el.setPointerCapture(e.pointerId);pointers.set(e.pointerId,el);if(el.dataset.stick)update(e);else input.touch(e.pointerId,el.dataset.touch,true);});

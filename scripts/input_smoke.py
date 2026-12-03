@@ -23,8 +23,24 @@ with campaign_browser(viewport={"width": 1050, "height": 800}) as (page, url):
     page.wait_for_function(f"Number({live}.tick)>{since + 14}")
     assert page.locator("#state").get_attribute("data-shots") == shots
     page.mouse.up()
+    # A quick click must survive down/up within the same simulation interval.
+    before = int(page.locator("#state").get_attribute("data-shots"))
+    tick = int(page.locator("#state").get_attribute("data-tick"))
+    page.wait_for_function(f"Number({live}.tick)>{tick+15}")
+    page.mouse.click(135, 80)
+    page.wait_for_function(f"Number({live}.shots)>{before}")
+    before = int(page.locator("#state").get_attribute("data-shots"))
+    tick = int(page.locator("#state").get_attribute("data-tick"))
+    page.wait_for_function(f"Number({live}.tick)>{tick+15}")
     page.mouse.down(button="right")
-    page.mouse.up(button="right")
+    try:
+        page.mouse.down(button="left")
+        try:
+            page.wait_for_function(f"Number({live}.shots)>{before}")
+        finally:
+            page.mouse.up(button="left")
+    finally:
+        page.mouse.up(button="right")
     page.keyboard.press("Escape")
     page.wait_for_function("!document.pointerLockElement && document.querySelector('#state').textContent.startsWith('Paused')")
     page.click("#play")
@@ -54,5 +70,5 @@ with campaign_browser(viewport={"width": 1050, "height": 800}) as (page, url):
     page.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
     page.locator("#game").screenshot(path=OUT / "city-controls.png")
     (OUT / "city-input.json").write_text(json.dumps({"browser": page.context.browser.version,
-        "native": ["acquire", "movement", "fire", "escape", "resume", "release"],
+        "native": ["acquire", "movement", "fire", "quick click", "chorded fire", "escape", "resume", "release"],
         "injected": ["relative delta through locked canvas", "pointercancel", "denied", "late completion after resume", "blur"]}, indent=2))

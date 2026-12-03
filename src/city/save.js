@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
-import {Seclusion,restoreRun,MAX_BYTES,ARMOURY_RULES} from './state.js';
+import {Seclusion,restoreRun,MAX_BYTES,ARMOURY_RULES,PATROL_RULES} from './state.js';
 import {importCampaign as importSignal,SLOT as LEGACY_SLOT,BACKUP as LEGACY_BACKUP} from '../signal/save.js';
 import {SignalLost,restoreRun as restoreSignal} from '../signal/state.js';
 export {LEGACY_SLOT,LEGACY_BACKUP};
 export const SAVE_FORMAT='seclusion.campaign', SAVE_VERSION=3, SAVE_LIMIT=MAX_BYTES+256;
 export const SLOT='seclusion.campaign.v3', BACKUP=SLOT+'.backup', QUARANTINE=SLOT+'.damaged';
-export const ARMOURY_SLOT='seclusion.campaign.v4';
+export const ARMOURY_SLOT='seclusion.campaign.v4',PATROL_SLOT='seclusion.campaign.v5';
 const bounded=(text,limit)=>{if(typeof text!=='string'||text.length>limit||new TextEncoder().encode(text).length>limit)throw RangeError('Save byte limit');return JSON.parse(text);};
-export function encodeSave(run){const text=JSON.stringify({format:SAVE_FORMAT,version:run.edition===ARMOURY_RULES?4:SAVE_VERSION,replay:JSON.parse(run.exportRun())});if(new TextEncoder().encode(text).length>SAVE_LIMIT)throw RangeError('Save byte limit');return text;}
+export function encodeSave(run){const text=JSON.stringify({format:SAVE_FORMAT,version:run.edition===PATROL_RULES?5:run.edition===ARMOURY_RULES?4:SAVE_VERSION,replay:JSON.parse(run.exportRun())});if(new TextEncoder().encode(text).length>SAVE_LIMIT)throw RangeError('Save byte limit');return text;}
 export function decodeSave(text){
  const s=bounded(text,SAVE_LIMIT);
- if(!s||Object.getPrototypeOf(s)!==Object.prototype||Object.keys(s).length!==3||s.format!==SAVE_FORMAT||![SAVE_VERSION,4].includes(s.version)||!Object.hasOwn(s,'replay'))throw Error('Unsupported campaign save');
- if((s.version===4)!==(s.replay?.rules===ARMOURY_RULES))throw Error('Save/rules mismatch');
+ if(!s||Object.getPrototypeOf(s)!==Object.prototype||Object.keys(s).length!==3||s.format!==SAVE_FORMAT||![SAVE_VERSION,4,5].includes(s.version)||!Object.hasOwn(s,'replay'))throw Error('Unsupported campaign save');
+ if((s.version===4)!==(s.replay?.rules===ARMOURY_RULES)||(s.version===5)!==(s.replay?.rules===PATROL_RULES))throw Error('Save/rules mismatch');
  return restoreRun(JSON.stringify(s.replay));
 }
 // Old saves remain in their own slots. Migration is explicit and exact-projection gated.
@@ -28,8 +28,8 @@ function migrateRun(legacy){
 }
 export function importCampaign(text){
  const value=bounded(text,SAVE_LIMIT);
- if(value?.format===SAVE_FORMAT&&[3,4].includes(value.version))return decodeSave(text);
- if([ARMOURY_RULES,'seclusion.city-campaign.v1'].includes(value?.rules))return restoreRun(text);
+ if(value?.format===SAVE_FORMAT&&[3,4,5].includes(value.version))return decodeSave(text);
+ if([PATROL_RULES,ARMOURY_RULES,'seclusion.city-campaign.v1'].includes(value?.rules))return restoreRun(text);
  if(value?.rules==='seclusion.signal.v1')return migrateRun(restoreSignal(text));
  return migrateRun(importSignal(text));
 }
@@ -48,7 +48,7 @@ function archiveDamaged(storage,raw,key){
 }
 export function saveLocal(storage,run,{recover=false}={}){
  if(run.fault)throw Error('Faulted campaign: restore or restart before writing storage');
- const primary=run.edition===ARMOURY_RULES?ARMOURY_SLOT:SLOT,backupKey=primary+'.backup';
+ const primary=run.edition===PATROL_RULES?PATROL_SLOT:run.edition===ARMOURY_RULES?ARMOURY_SLOT:SLOT,backupKey=primary+'.backup';
  const next=encodeSave(run);decodeSave(next);
  const previous=storage.getItem(primary);
  if(previous!==null){

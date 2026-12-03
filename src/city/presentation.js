@@ -6,7 +6,7 @@ function polygon(g,points,fill,edge){
  g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();
  if(edge){g.strokeStyle=edge;g.lineWidth=.008;g.stroke();}
 }
-export function instrument(g,{kind='service',housing='stock',optic='open',power='standard',yaw=0,reload=0,flash=0}={}){
+export function instrumentGeometry({kind='service',housing='stock',optic='open',power='standard',yaw=0,reload=0}={}){
  const [metal,energy]=chassis[kind]||chassis.service,color=housing==='oxide'?'#9a6250':housing==='ivory'?'#ccd0be':metal;
  const cs=Math.cos(yaw),sn=Math.sin(yaw),faces=[];
  const project=([x,y,z])=>{const a=x*cs+z*sn,b=z*cs-x*sn;return [a-.55*b,-y-.37*b,b-.25*a-.18*y];};
@@ -18,21 +18,85 @@ export function instrument(g,{kind='service',housing='stock',optic='open',power=
   facet(ends[0],.66);facet(ends[1],.85);
   for(let i=0;i<8;i++){const j=(i+1)%8;facet([ends[0][i],ends[0][j],ends[1][j],ends[1][i]],[.46,.65,.79,1.08,1.16,1.02,.84,.62][i]);}
  }
- const length=kind==='signal'?1.6:kind==='pulse'?.65:1.06,w=kind==='heavy'?.84:.64;
- casing(0,-.12,-1.19,w*.82,.44,.8,'#323f49');
- casing(0,0,-.35,w,.48,1.45,color);casing(0,.24,-.27,w*.84,.09,1.33,'#a9b0a2');
- casing(0,-.34,-.06,.37,.55,.44,'#344951');casing(0,-.45-reload*.8,.21,.42,.48,.55,energy);
- casing(0,.03,.74,w*.70,.31,length,'#42565f');casing(0,.04,1.03+length*.36,w*.72,.28,.19,color);
- casing(0,.03,1.16+length*.36,.28,.16,.13,'#15242b');
- for(let i=0;i<5;i++)casing(0,.05,.35+i*.15,w*.77,.35,.045,metal);
- for(let i=0;i<(power==='boost'?5:3);i++)casing(w*.5,.055,-.67+i*.16,.026,.085,.088,energy);
- if(optic==='lens'||kind==='signal'){casing(0,.38,-.13,.25,.25,.76,'#35454b');casing(0,.38,-.54,.19,.17,.035,energy);}
- else{for(const x of [-.10,.10])casing(x,.34,-.66,.06,.17,.12,'#303f48');casing(0,.30,.94,.055,.19,.09,energy);}
+ // Four distinct original fictional frames. Model-space dimensions are visual only.
+ let muzzle;
+ if(kind==='pulse'){
+  // Compact twin-emitter array, rounded power pod and short grip.
+  casing(0,0,-.32,.88,.52,.92,color,.32);
+  casing(0,-.34,-.28,.34,.58,.45,'#283946');
+  casing(0,-.13,-.95,.54,.37,.27,'#293b48',.3);
+  for(const x of [-.32,.32]){
+   casing(x,.02,.44,.38,.38,.87,'#334b58',.37);
+   casing(x,.02,.89,.40,.40,.16,energy,.40);
+   casing(x,.02,.99,.20,.20,.08,'#162c33',.38);
+   for(let i=0;i<3;i++)casing(x,.02,.15+i*.21,.43,.42,.055,color,.38);
+  }
+  casing(0,-.43-reload*.66,.06,.59,.38,.46,energy,.35);
+  casing(0,.28,-.24,.53,.12,.53,'#94b0b1');
+  muzzle=[0,.03,1.06];
+ }else if(kind==='heavy'){
+  // Broad rectangular disruptor, four visible capacitor banks and a deep foreguard.
+  casing(0,.01,-.48,1.03,.66,1.22,color,.12);
+  casing(0,-.06,-1.31,.78,.54,.62,'#2c373e');
+  casing(0,-.43,-.58,.45,.68,.5,'#34434a');
+  casing(0,-.55-reload*.72,.21,.83,.46,.7,energy,.1);
+  casing(0,.02,.66,1.18,.61,.97,'#3b4b53',.1);
+  for(const x of [-.47,.47]){
+   casing(x,.14,.19,.34,.42,.76,color,.26);
+   casing(x,-.18,.19,.34,.28,.76,energy,.23);
+  }
+  casing(0,.03,1.24,1.23,.62,.21,'#786a64',.10);
+  for(const x of [-.31,.31])casing(x,.03,1.38,.35,.32,.12,'#15252d',.26);
+  casing(0,.4,-.42,.64,.13,.6,'#a8aaa0');
+  muzzle=[0,.04,1.51];
+ }else if(kind==='signal'){
+  // Long narrow signal rifle, separated upper rails and a distinctive tall scope.
+  casing(0,-.07,-1.43,.45,.32,1.04,'#2e403d');
+  casing(0,-.13,-1.89,.48,.58,.17,color,.1);
+  casing(0,.09,-.49,.48,.42,1.12,color,.12);
+  casing(0,-.31,-.56,.29,.57,.36,'#354943');
+  casing(0,-.33-reload*.75,.13,.27,.43,.49,energy);
+  casing(0,.04,.98,.29,.27,1.82,'#334a46',.12);
+  for(const x of [-.19,.19])casing(x,.16,.96,.09,.12,1.82,energy,.1);
+  casing(0,.04,2.01,.43,.35,.26,color,.14);
+  casing(0,.04,2.19,.18,.18,.13,'#14272a');
+  casing(0,.38,-.45,.15,.19,.5,'#34434a');
+  casing(0,.51,-.35,.35,.35,.96,'#3b5051',.4);
+  casing(0,.51,.17,.44,.43,.18,energy,.4);
+  muzzle=[0,.04,2.32];
+ }else{
+  // Conventional angular service chassis with a single barrel and long magazine.
+  casing(0,-.12,-1.19,.53,.44,.8,'#323f49');
+  casing(0,0,-.35,.64,.48,1.45,color);casing(0,.24,-.27,.54,.09,1.33,'#a9b0a2');
+  casing(0,-.34,-.06,.37,.55,.44,'#344951');casing(0,-.45-reload*.8,.21,.42,.56,.55,energy);
+  casing(0,.03,.74,.45,.31,1.06,'#42565f');casing(0,.04,1.41,.46,.28,.19,color);
+  casing(0,.03,1.54,.28,.16,.13,'#15242b');
+  for(let i=0;i<5;i++)casing(0,.05,.35+i*.15,.49,.35,.045,metal);
+  muzzle=[0,.04,1.76];
+ }
+ if(kind!=='signal'){
+  const w=kind==='heavy'?1.03:kind==='pulse'?.88:.64,top=kind==='heavy'?.48:.33;
+  for(let i=0;i<(power==='boost'?5:3);i++)casing(w*.5,.055,-.67+i*.16,.026,.085,.088,energy);
+  if(optic==='lens'){casing(0,top+.11,-.18,.25,.25,.67,'#35454b');casing(0,top+.11,-.54,.19,.17,.035,energy);}
+  else for(const x of [-.10,.10])casing(x,top,-.64,.06,.15,.12,'#303f48');
+ }else if(optic==='lens')casing(0,.51,.27,.39,.39,.09,'#a0dca7',.35);
  casing(.13,-.43,-.78,.47,.47,.71,'#393f43');for(let i=0;i<3;i++)casing(.28,-.24-i*.09,-.52,.25,.09,.34,'#505457');
- for(const face of faces.sort((a,b)=>b.depth-a.depth))polygon(g,face.pts,face.fill,'#263138');
- if(flash>0){const [x,y]=project([0,.04,1.38+length*.36]);g.save();g.translate(x,y);g.scale(flash,flash);
-  polygon(g,[[-.10,0],[-.33,-.27],[-.16,-.18],[-.58,-.46],[-.13,-.32],[-.1,-.49],[.05,-.12],[.12,0]],'#ffe6aa');g.restore();}
+ return {faces:faces.sort((a,b)=>b.depth-a.depth),muzzle:project(muzzle)};
 }
+export function instrument(g,{flash=0,fit=null,...options}={}){
+ const {faces,muzzle}=instrumentGeometry(options);
+ g.save();
+ if(fit){
+  const pts=faces.flatMap(f=>f.pts),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const scale=Math.min(fit[0]/(x1-x0),fit[1]/(y1-y0));g.scale(scale,scale);g.translate(-(x0+x1)/2,-(y0+y1)/2);
+ }
+ for(const face of faces)polygon(g,face.pts,face.fill,'#263138');
+ if(flash>0){const [x,y]=muzzle;g.save();g.translate(x,y);g.scale(flash,flash);
+  polygon(g,[[-.10,0],[-.33,-.27],[-.16,-.18],[-.58,-.46],[-.13,-.32],[-.1,-.49],[.05,-.12],[.12,0]],'#ffe6aa');g.restore();}
+ g.restore();
+}
+
 function cockpit(g,w,h,s){
  const air=s.mode==='air',t=air?'#80e1cc':'#f0bd7f';
  g.save();g.scale(w/1000,h/560);

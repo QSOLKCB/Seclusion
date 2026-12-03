@@ -17,6 +17,8 @@
 
 > **Development status:** SEC-204 · The Armoury, candidate v1.3.0. Four fictional frames, a modification laboratory, isolated seeded practice, replayed service transactions and a v4 campaign vault. [Implementation and acceptance](docs/SEC-204.md).
 
+**v1.3.1 combat-feedback candidate:** distinctive original weapon frames, quick/chorded mouse fire and five optional hostile security patrols in new city campaigns. See [SEC-204](docs/SEC-204.md#v131--combat-feedback-correction).
+
 ## The city is your prison.
 
 In the proposed setting of 2096, an automated containment system has sealed a futuristic metropolis from the outside world. Its infrastructure still operates, but corporate remnants, autonomous machines, mercenaries and independent settlements compete for control.
