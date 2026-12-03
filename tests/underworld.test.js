@@ -94,3 +94,36 @@ test('damaged backup is not silently overwritten',()=>{
  assert.throws(()=>saveLocal(storage,r));assert.equal(data.get(SLOT),previous);assert.equal(data.get(BACKUP),'bad-backup');
  saveLocal(storage,r,{recover:true});assert.equal(data.get(QUARANTINE),'bad-backup');assert.equal(data.get(BACKUP),previous);
 });
+
+test('damaged primary recovery retries after archive succeeds and primary write fails',()=>{
+ const run=new Underworld(),backup=encodeSave(run),damaged='broken-primary';
+ const data=new Map([[SLOT,damaged],[BACKUP,backup]]);let fail=true,archiveWrites=0;
+ const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>{if(k===SLOT&&fail)throw Error('quota');if(k===QUARANTINE)archiveWrites++;data.set(k,v);}};
+ run.step(use);
+ assert.throws(()=>saveLocal(storage,run,{recover:true}),/quota/);
+ assert.equal(data.get(QUARANTINE),damaged);assert.equal(data.get(SLOT),damaged);assert.equal(data.get(BACKUP),backup);
+ fail=false;
+ assert.throws(()=>saveLocal(storage,run),/Damaged primary/);
+ saveLocal(storage,run,{recover:true});
+ assert.equal(loadLocal(storage).exportRun(),run.exportRun());assert.equal(data.get(BACKUP),backup);assert.equal(data.get(QUARANTINE),damaged);assert.equal(archiveWrites,1);
+});
+test('damaged backup recovery retries after archive succeeds and backup write fails',()=>{
+ const run=new Underworld(),primary=encodeSave(run),damaged='broken-backup';
+ const data=new Map([[SLOT,primary],[BACKUP,damaged]]);let fail=true,archiveWrites=0;
+ const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>{if(k===BACKUP&&fail)throw Error('quota');if(k===QUARANTINE)archiveWrites++;data.set(k,v);}};
+ run.step(use);
+ assert.throws(()=>saveLocal(storage,run,{recover:true}),/quota/);
+ assert.equal(data.get(QUARANTINE),damaged);assert.equal(data.get(SLOT),primary);assert.equal(data.get(BACKUP),damaged);
+ fail=false;
+ assert.throws(()=>saveLocal(storage,run),/Damaged backup/);
+ saveLocal(storage,run,{recover:true});
+ assert.equal(loadLocal(storage).exportRun(),run.exportRun());assert.equal(data.get(BACKUP),primary);assert.equal(data.get(QUARANTINE),damaged);assert.equal(archiveWrites,1);
+});
+test('unrelated archived bytes block both recovery paths without any writes',()=>{
+ const run=new Underworld(),valid=encodeSave(run);
+ for(const [primary,backup] of [['bad-primary',valid],[valid,'bad-backup']]){
+  const data=new Map([[SLOT,primary],[BACKUP,backup],[QUARANTINE,'unrelated']]);const before=[...data];let writes=0;
+  const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>{writes++;data.set(k,v);}};
+  assert.throws(()=>saveLocal(storage,run,{recover:true}),/different data/);assert.equal(writes,0);assert.deepEqual([...data],before);
+ }
+});

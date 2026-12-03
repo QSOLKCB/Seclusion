@@ -18,6 +18,14 @@ export function migrateAir(text){
  if(JSON.stringify(projected)!==JSON.stringify(old))throw Error('Migration changed historical state');
  return run;
 }
+// A completed archive write is durable evidence for a retry, even when
+// replacing the damaged slot subsequently failed. Never overwrite other bytes.
+function archiveDamaged(storage,raw){
+ const archived=storage.getItem(QUARANTINE);
+ if(archived===raw)return;
+ if(archived!==null)throw Error('Damaged-slot archive contains different data; preserve it before replacing storage.');
+ storage.setItem(QUARANTINE,raw);
+}
 export function saveLocal(storage,run,{recover=false}={}){
  const next=encodeSave(run);decodeSave(next);
  const previous=storage.getItem(SLOT);
@@ -29,16 +37,14 @@ export function saveLocal(storage,run,{recover=false}={}){
     let backupValid=true;try{decodeSave(backup);}catch{backupValid=false;}
     if(!backupValid){
      if(!recover)throw Error('Damaged backup retained. Export it and explicitly archive before saving.');
-     if(storage.getItem(QUARANTINE)!==null)throw Error('Damaged-slot archive exists; export stored slots before replacing storage.');
-     storage.setItem(QUARANTINE,backup);
+     archiveDamaged(storage,backup);
     }
    }
    storage.setItem(BACKUP,previous);
   }
   else{
    if(!recover)throw Error('Damaged primary retained. Load backup or import a save; explicitly replace damaged slot.');
-   if(storage.getItem(QUARANTINE)!==null)throw Error('Damaged-slot archive exists; export it before replacing storage.');
-   storage.setItem(QUARANTINE,previous);
+   archiveDamaged(storage,previous);
   }
  }
  storage.setItem(SLOT,next);
