@@ -15,7 +15,7 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-005 — THE UNDERWORLD candidate. The three-domain campaign adds salvage, faction trading, repairs, character progression and a local replay-backed campaign vault. Earlier reference missions remain available. CI, independent review and owner playthrough remain gates.
+> **Development status:** SEC-006 — SIGNAL LOST candidate. The three-domain campaign adds intercepted records, cyberdeck decoding, faction narrative choices and versioned campaign migration. Earlier reference missions remain available. CI, independent review and owner playthrough remain gates.
 
 ## The city is your prison.
 
@@ -107,8 +107,8 @@ The named commercial games are design inspirations only. Seclusion is not a rema
 | v0.2.0 | SEC-002 — THE STREETS | Driveable district, garage, vehicle entry/exit and basic contracts | Merged; post-merge CI passed |
 | v0.3.0 | SEC-003 — BOOTS ON THE GROUND | First-person exploration, interactions and a bounded combat encounter | Merged |
 | v0.4.0 | SEC-004 — ABOVE THE WALL | Flight-capable craft and shared-state aircraft transitions | Merged |
-| v0.5.0 | SEC-005 — THE UNDERWORLD | Economy, salvage, factions, repairs and progression | Candidate; gates pending |
-| v0.6.0 | SEC-006 — SIGNAL LOST | Narrative, cyberdeck, terminals and mission chain | Planned |
+| v0.5.0 | SEC-005 — THE UNDERWORLD | Economy, salvage, factions, repairs and progression | Merged |
+| v0.6.0 | SEC-006 — SIGNAL LOST | Narrative, cyberdeck, terminals and mission chain | Candidate; gates pending |
 | v0.7.0 | SEC-007 — MACHINE MUSIC | Original deterministic soundtrack, sound effects and audio controls | Planned |
 | v0.8.0 | SEC-008 — CITY FOUNDRY | Validated local district and mission authoring | Planned |
 | v0.9.0 | SEC-009 — THE CONTAINMENT LAB | Adversarial testing, replay/save migration, performance and endurance | Planned |
@@ -130,13 +130,13 @@ Read [AGENTS.md](AGENTS.md) before contributing. It defines development constrai
 
 ## Build and play
 
-The SEC-005 candidate extends Containment District 09 with trading, salvage and persistent campaigns. From a checkout, run:
+The SEC-006 candidate extends Containment District 09 with a containment mystery and cyberdeck. From a checkout, run:
 
 ```sh
 uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/ and start the mission. Complete the three-domain route, trade at the VTOL pad market (keys 1–3), repair and resupply (4–7), and explicitly save or export your campaign. See [SEC-005](docs/SEC-005.md). Historical references: [SEC-001](foundation/), [SEC-002](streets/), [SEC-003](boots/), [SEC-004](air/). All five replay formats remain verifiable at the root. No multiplayer or cloud services; the full seamless city is the v1.0.0 target.
+Open http://127.0.0.1:8000/ and complete the three-domain route. Read the journal, connect at the pad terminal with H, decode using 8/9/0 and choose a faction with B/N. See [SEC-006](docs/SEC-006.md). Historical references: [SEC-001](foundation/), [SEC-002](streets/), [SEC-003](boots/), [SEC-004](air/), [SEC-005](underworld/). All six replay formats remain verifiable at the root. Explicit v1 save migration preserves old slots. No multiplayer or cloud services; full seamless city is the v1.0.0 target.
 
 ## License
 
