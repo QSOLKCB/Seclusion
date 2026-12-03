@@ -1,6 +1,6 @@
 # SEC-205 — Free City implementation plan
 
-**PROPOSED — architecture inspection only. No SEC-205 gameplay is implemented or verified by this document.** BUN-001 remains the prerequisite. Its official setup-action qualification is blocked by the enterprise action policy at this planning boundary; see the mission recovery record for current evidence and authorization status. This plan does not authorize bypassing that gate.
+**PROPOSED — architecture inspection only. No SEC-205 gameplay is implemented or verified by this document.** BUN-001 remains the prerequisite. The owner resolved the exact official setup-action policy exception under SEC-AUTH-001; successful CI execution remains required. See the mission recovery record for current evidence and authorization status. This plan does not authorize bypassing that gate.
 
 Inspection baseline: `4518ddb69209004ec83a8e7d210a4874b1c1e7fa`, tree `671fa1bb5fea400176971ae7aebadc9411c73b27`. Reconcile against the actual implementation branch before coding. Existing source facts below were inspected; proposed APIs, limits, locations and acceptance fixtures have not been executed.
 

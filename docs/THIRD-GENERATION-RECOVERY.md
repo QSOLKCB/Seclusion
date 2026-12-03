@@ -78,20 +78,28 @@ initial sandbox socket denial and insufficient Node-worker report are retained
 as failed/insufficient execution attempts. Approved execution outside that
 sandbox supplied the actual browser and named baseline evidence.
 
-## CI blocker and authority
+## SEC-AUTH-001 — resolved; CI execution required
 
 Verification runs **47119942338** (push) and **47120055680** (PR) failed at
 startup before any job ran. The exact annotation states:
 
 > The action oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 is not allowed in QSOLKCB/Seclusion because all actions must be from a repository owned by your enterprise or created by GitHub.
 
-Owner/admin action: allow that exact official action revision under the applicable
-Actions policy. The mission requires the official Bun setup integration and
-does not authorize changes to repository protections. No policy was weakened,
-workflow disabled, installation workaround substituted or failure hidden.
-The owner has been asked; the exception remains outstanding at this boundary.
-Once allowed, rerun the failed verification for the actual candidate SHA, inspect
-all jobs, and qualify the prerequisite before starting gameplay implementation.
+The owner confirmed that the QSOL enterprise policy now allows that exact
+revision and that propagation to QSOLKCB is complete (SEC-AUTH-001). All other
+Actions settings remain unchanged. No further administrative changes are
+authorized. This resolves the permission exception, not the CI acceptance gate.
+
+On resumption, local and remote PR #23 HEAD both remained
+`b2fad383a4dc52540443513632f51307ec59c012`, tree
+`c30fb8e17469ff7a8d8e52425f2c291be88b044c`, with a clean worktree. Main remained
+the base recorded above. Its PR Pages run 47122014949 and Observatory run
+47122014801 had both succeeded. Verification run 47122017355 had failed at
+startup. An authorized `gh run rerun 47122017355 -R QSOLKCB/Seclusion` attempt
+reported that this startup-failed run cannot be rerun. This documentation
+commit therefore triggers fresh unchanged verification jobs against a new
+exact candidate. Observe action admission and all job results before declaring
+BUN-001 CI qualification complete or introducing gameplay changes.
 
 The local OAuth push initially lacked `workflow` scope. The connected GitHub
 integration published the exact already-uploaded commit successfully; PR #23
@@ -106,7 +114,7 @@ points to the verified implementation. No force push, main write, merge or tag.
    corrected to explicit `./` paths and rejected empty inventories. Baseline
    hash/identity admission added to the qualification wrapper. Both corrections
    passed exact-head review and local verification.
-3. Unblock official Bun CI and verify the actual final HEAD. External GitHub
+3. Execute official Bun CI after resolved SEC-AUTH-001 and verify actual HEAD. External GitHub
    exact-head review remains outstanding; delegated review is recorded above.
 4. Implement and qualify SEC-205, then dependent SEC-206, SEC-207 and SEC-208
    on separate branches/PRs with their cumulative acceptance gates.
