@@ -11,7 +11,7 @@ import {encodeSave as legacySave} from '../src/underworld/save.js';
 import {planTick} from '../src/music/events.js';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const out=process.env.SECLUSION_LAB_OUT||'.evidence/containment';mkdirSync(out,{recursive:true});
-const report={format:'seclusion.containment.endurance.v1',workload:WORKLOAD,seed:SEED,node:process.version,platform:process.platform,architecture:process.arch,status:'running',cases:[]};
+const report={format:'seclusion.containment.endurance.v2',workload:WORKLOAD,seed:SEED,runtime:{name:'Bun',version:Bun.version,revision:Bun.revision,engine:'JavaScriptCore'},platform:process.platform,architecture:process.arch,status:'running',cases:[]};
 function persist(){writeFileSync(out+'/endurance.json',JSON.stringify(report,null,2)+'\n');}
 function test(name,fn){const start=performance.now();try{const details=fn();report.cases.push({name,status:'pass',elapsedMs:performance.now()-start,...details});}catch(e){report.cases.push({name,status:'fail',elapsedMs:performance.now()-start,error:String(e.stack||e)});report.status='fail';persist();throw e;}persist();}
 let tape,normal;

@@ -1,0 +1,453 @@
+{
+  "format": "seclusion.bun-migration-inventory.v1",
+  "repository": "QSOLKCB/Seclusion",
+  "baseline": {
+    "commit": "4518ddb69209004ec83a8e7d210a4874b1c1e7fa",
+    "tree": "671fa1bb5fea400176971ae7aebadc9411c73b27",
+    "packageVersion": "1.3.1"
+  },
+  "status": "INSPECTED; baseline and migrated execution results are separate evidence",
+  "sourceContract": "Tracked tests/*.test.js at the baseline commit; UTF-8 file bytes. Body hashes remove only the exact initial runner import and retain all other bytes, including strict assertions, fixtures and negative regressions.",
+  "removedRunnerImport": "import test from 'node:test';\n",
+  "assertionApi": "node:assert/strict",
+  "assertionCounting": "Static assert.method(...) call sites, including helpers and loop bodies; not dynamic invocation counts.",
+  "testFileCount": 15,
+  "testCount": 81,
+  "staticAssertionCallCount": 705,
+  "assertionMethods": {
+    "deepEqual": 119,
+    "equal": 449,
+    "notDeepEqual": 4,
+    "notEqual": 2,
+    "ok": 62,
+    "throws": 69
+  },
+  "runnerFeatures": {
+    "synchronousTests": 79,
+    "asyncTests": 2,
+    "hooks": [],
+    "skips": [],
+    "todos": [],
+    "only": [],
+    "expectedFailures": [],
+    "subtests": [],
+    "runnerMocks": [],
+    "snapshots": [],
+    "negativeRegressionContract": "Expected exception checks are normal assertions that must pass; there are 69 static assert.throws call sites. Rejected operations are also checked by state, replay and return-value assertions."
+  },
+  "fixtures": "Inline fixtures/helpers and the recorded module imports; no external test fixture files. Preserve complete file bodies to retain all values, fault injections, imported interfaces and lifecycle loops.",
+  "files": [
+    {
+      "path": "tests/air.test.js",
+      "sourceSha256": "52f8075dbb88f63a40e1bc030170466b3ab541fd366376a6d8acbf07f69b77c0",
+      "bodyWithoutRunnerImportSha256": "799c753ae4768f368b762431e103bd0e588982cf20bcff867c92eb00690861ce",
+      "testCount": 6,
+      "testNames": [
+        "ground, street, annex, flight beyond wall, landing and reboarding share state and replay",
+        "1000 board and land cycles preserve ownership, both assets, cargo and reward",
+        "altitude, speed and location gate landings without pose or ownership mutation",
+        "swept volume blocks roofs and walls, admits overflight, and checks bounds",
+        "flight ceiling, floor, yaw and no ground gun action while flying",
+        "invalid input and replay tampering reject; new aircraft cannot launch before annex return"
+      ],
+      "staticAssertionCallCount": 67,
+      "assertionMethods": {
+        "deepEqual": 15,
+        "equal": 44,
+        "ok": 5,
+        "throws": 3
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {AboveWall,verifyAir} from '../src/air/state.js';",
+        "import {PAD,PAD_EXIT,SURVEY} from '../src/air/scene.js';",
+        "import {airClear,canLaunch,canLand,initialAircraft,flightStep,PAD_HEIGHT,AIR_CEILING} from '../src/air/flight.js';"
+      ]
+    },
+    {
+      "path": "tests/armoury.test.js",
+      "sourceSha256": "2759e956ed613bc9225eef091ab1c54b4340a1bfbbb1d6f66739939b04ac1d8c",
+      "bodyWithoutRunnerImportSha256": "bf5dd3b8bdf0adcf55685c0550e62b02635403e49b0e747b13bb4a5fa8dde566",
+      "testCount": 6,
+      "testNames": [
+        "invalid records, unowned equip, poverty and duplicate operations leave the whole journal untouched",
+        "purchases publish one journal event, preserve legacy anchor, conserve credits and ammo into v4 slots",
+        "both seeded practice layouts clear using the public aim and combat boundary",
+        "1000 isolated resets, purchases, ownership checks, firing and neutral lifecycles",
+        "1000 funded equipment sessions independently conserve ownership and credits after duplicate purchases",
+        "duplicate JSON fields, including escaped field names, fail import before selection"
+      ],
+      "staticAssertionCallCount": 50,
+      "assertionMethods": {
+        "deepEqual": 4,
+        "equal": 35,
+        "ok": 4,
+        "throws": 7
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {Seclusion,ARMOURY_RULES,restoreRun} from '../src/city/state.js';",
+        "import {encodeSave,decodeSave,saveLocal,loadLocal,SLOT,ARMOURY_SLOT} from '../src/city/save.js';",
+        "import {cityFixtures} from '../src/lab/city-fixtures.js';",
+        "import {C} from '../src/lab/fixture.js';",
+        "import {standard,loadout,stats,readLoadout,identity} from '../src/armoury/equipment.js';",
+        "import {RangeRun,verifyRange,targetCenter} from '../src/armoury/range.js';"
+      ]
+    },
+    {
+      "path": "tests/boots.test.js",
+      "sourceSha256": "413514167a26e736f8dc0dfa529adbbd27968827ca4e72595f054930ee990710",
+      "bodyWithoutRunnerImportSha256": "448718ff7b5214aa81b88ac4e2ccdec112eec36a914777a6af1957725183d79c",
+      "testCount": 6,
+      "testNames": [
+        "full drive, disembark, combat, loot, return and deterministic replay",
+        "closed door stops movement and shots; no premature loot",
+        "finite 3D line of sight: door, wall, vertical miss and range",
+        "magazine, cooldown, reload conservation, vehicle cannot fire",
+        "enemy damage bounded; death terminal; replay and invalid input atomic",
+        "1000 street handoffs preserve combat and contract state"
+      ],
+      "staticAssertionCallCount": 53,
+      "assertionMethods": {
+        "deepEqual": 9,
+        "equal": 38,
+        "ok": 3,
+        "throws": 3
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {Boots,verifyBoots,MAX_TICKS} from '../src/boots/state.js';",
+        "import {shotHits,hitDistance} from '../src/boots/combat.js';"
+      ]
+    },
+    {
+      "path": "tests/city-workload.test.js",
+      "sourceSha256": "ad434937be5e08108d35e9a12fa9d6f9efd30f02310ad5c1d4c841f0096248ab",
+      "bodyWithoutRunnerImportSha256": "a5221bff5a52a3e79fb2501c7c30f44cfd7e9080aeb1c475907cfee35b3f9c91",
+      "testCount": 2,
+      "testNames": [
+        "Foundry roads retain original world-space box bounds and draw order",
+        "trial sizing matches pinned renderer floor for fractional and capped DPR"
+      ],
+      "staticAssertionCallCount": 16,
+      "assertionMethods": {
+        "deepEqual": 4,
+        "equal": 8,
+        "throws": 4
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {starterPack,CELL} from '../src/foundry/pack.js';",
+        "import {roadVertices,createRoadMesh,drawFoundry} from '../src/foundry/render.js';",
+        "import {trialSize,sizeTrialCanvas} from '../src/lab/trial-size.js';"
+      ]
+    },
+    {
+      "path": "tests/city.test.js",
+      "sourceSha256": "b649c75ebb2c0e43158b6e517ee8fff11644d0bc0d9f59573124cb11808f10be",
+      "bodyWithoutRunnerImportSha256": "72966b1ab38c40af8e04da8ecbbb69bbcab97edae73b7f30f9957c9f35238f54",
+      "testCount": 10,
+      "testNames": [
+        "complete prior three-domain route, then drive through north gate and resolve the story",
+        "north city roads connect all four ground districts and retain world geometry",
+        "1000 real road and air handoff cycles through the new kernel with equal legacy projection",
+        "v2 migration preserves original slot and v3 interrupted recovery is retryable",
+        "named invariant faults reject invalid ownership, pose, rewards and tick",
+        "keyboard, gamepad and touch project equivalent commands; edges, cancellation and disconnect",
+        "profiles remap safely, reject conflicts and clamp mouse input",
+        "Black Circuit finale retains its exclusive choice and original rewards",
+        "a legacy route that touches the removed northern wall is not silently migrated",
+        "controller readiness requires neutral sample after reset and one fresh interaction edge"
+      ],
+      "staticAssertionCallCount": 75,
+      "assertionMethods": {
+        "deepEqual": 20,
+        "equal": 41,
+        "ok": 7,
+        "throws": 7
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {Seclusion,verifyCity} from '../src/city/state.js';",
+        "import {SignalLost} from '../src/signal/state.js';",
+        "import {HUB,districtAt,world} from '../src/city/scene.js';",
+        "import {encodeSave,decodeSave,importCampaign,saveLocal,loadLegacy,SLOT,LEGACY_SLOT,QUARANTINE} from '../src/city/save.js';",
+        "import {encodeSave as oldSave} from '../src/signal/save.js';",
+        "import {route,C} from '../src/lab/fixture.js';",
+        "import {Input,DEFAULT,parseProfile} from '../src/city/input.js';",
+        "import {assertState,unitQuaternion,InvariantError} from '../src/city/invariants.js';",
+        "import {orientation} from '../vendor/fpsjs/modules/sdk/index.js';"
+      ]
+    },
+    {
+      "path": "tests/combat-feedback.test.js",
+      "sourceSha256": "4706c1ad8a5ae624abfbc330d14c21e70348fa7d39bbf12b5dd79c5512679d55",
+      "bodyWithoutRunnerImportSha256": "de094238fc8c8496808d5104db87d2b8af039ac29b211414be9e37a85de008dc",
+      "testCount": 5,
+      "testNames": [
+        "individual mouse edges survive sub-tick clicks and a held aim button without sticky fire",
+        "four original frames have distinct geometry independent of housing color and inspection angle",
+        "patrols are admitted in clear lanes, attack, take real shots and remain defeated after save and replay",
+        "v4 history remains unchanged; explicitly anchored patrol upgrade writes separate v5 slot",
+        "historical public campaign route still completes with no patrol kill requirement"
+      ],
+      "staticAssertionCallCount": 40,
+      "assertionMethods": {
+        "deepEqual": 1,
+        "equal": 31,
+        "notDeepEqual": 2,
+        "ok": 5,
+        "throws": 1
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {Input} from '../src/city/input.js';",
+        "import {instrumentGeometry} from '../src/city/presentation.js';",
+        "import {FRAMES} from '../src/armoury/equipment.js';",
+        "import {Seclusion,restoreRun,ARMOURY_RULES,PATROL_RULES} from '../src/city/state.js';",
+        "import {encodeSave,decodeSave,saveLocal,ARMOURY_SLOT,PATROL_SLOT} from '../src/city/save.js';",
+        "import {PATROLS,patrolCenter,patrolHit,validatePatrolLanes,initialPatrols} from '../src/city/patrols.js';",
+        "import {C,route} from '../src/lab/fixture.js';"
+      ]
+    },
+    {
+      "path": "tests/containment.test.js",
+      "sourceSha256": "b64b5e5d601b93c1dce63132fa00d4141d684b680ed8d68b61963e8d266498e0",
+      "bodyWithoutRunnerImportSha256": "67ddcf2efebdc7fdae5d5320b16984f582cbd1a0599df60b1d6a25a7b04b9fea",
+      "testCount": 1,
+      "testNames": [
+        "SEC-009 airborne survey observatory faces city without mutating the accepted route"
+      ],
+      "staticAssertionCallCount": 16,
+      "assertionMethods": {
+        "deepEqual": 1,
+        "equal": 11,
+        "ok": 3,
+        "throws": 1
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {route,WORKLOAD} from '../src/lab/fixture.js';",
+        "import {RENDER_WORKLOAD,renderPose,cameraRecord} from '../src/lab/profiles.js';"
+      ]
+    },
+    {
+      "path": "tests/controls.test.js",
+      "sourceSha256": "ebdad5e733d3eb3ae2b12caa7a72ae5ac029c49f06550f9042fef8e93e77ebcc",
+      "bodyWithoutRunnerImportSha256": "0077d65eaa32033e6b837561d4639c1f4422921b1629fa248e0b2051bad1270e",
+      "testCount": 2,
+      "testNames": [
+        "mouse backlog and fractional remainder drain once, reset cancels every source",
+        "free look cannot steer a vehicle, and rendered forward intersects the authoritative target"
+      ],
+      "staticAssertionCallCount": 9,
+      "assertionMethods": {
+        "deepEqual": 3,
+        "equal": 4,
+        "notEqual": 1,
+        "ok": 1
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {Input} from '../src/city/input.js';",
+        "import {orientation} from '../vendor/fpsjs/modules/sdk/index.js';",
+        "import {rotate} from '../vendor/fpsjs/vendor/vanillajs/modules/math/index.js';",
+        "import {shotHits} from '../src/city/combat.js';"
+      ]
+    },
+    {
+      "path": "tests/foundry.test.js",
+      "sourceSha256": "c70cf19a36b7c547f679cfa252ae66d6cfef0d9ddd42dc963b6286c7e09e3965",
+      "bodyWithoutRunnerImportSha256": "29e3d8829c93926dc7895a58331a2124561cdd1a0f910e1c863490f2bbede681",
+      "testCount": 6,
+      "testNames": [
+        "starter packs canonicalize, compile and preserve references across district seams",
+        "author a district building and mission, compile, play across the seam and verify replay",
+        "invalid drafts retain exact accepted object and live run; reject topology and references",
+        "admission rejects accessor fields, sparse arrays, entity quotas and executable payloads",
+        "command rejection is atomic, collision bounded and ended runs cannot advance",
+        "1000 bounded independent authored playtests and replay checks"
+      ],
+      "staticAssertionCallCount": 43,
+      "assertionMethods": {
+        "deepEqual": 7,
+        "equal": 17,
+        "notEqual": 1,
+        "ok": 7,
+        "throws": 11
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {starterPack,admitPack,parsePack,serializePack,compilePack,FoundryDraft,PACK_BYTES,LIMITS} from '../src/foundry/pack.js';",
+        "import {FoundryRun,verifyFoundry,MAX_TICKS,RUN_BYTES} from '../src/foundry/run.js';"
+      ]
+    },
+    {
+      "path": "tests/music.test.js",
+      "sourceSha256": "5f74c06d474a5343ac767b1f79a6ccd45b12e62ea454645b3f1c42b73b6817e9",
+      "bodyWithoutRunnerImportSha256": "18ad6bdd81e9279d81bb422b57d2b9587ed8f487f21cd52a649e41ecd5cdb81c",
+      "testCount": 6,
+      "testNames": [
+        "five original four-phrase scores: four lanes, sample/tick identity, nonzero stereo and WAV structure",
+        "synthesized effects and vehicle buffers have bounded repeatable content",
+        "adaptive track precedence and state-delta events, not repeated notices",
+        "1000 accepted command observations are deterministic and preserve exact gameplay replay",
+        "audio opt-in, bounded voices, mode switch, pause, mute and disposal",
+        "failed initialization, failed playback and stale async resume never block gameplay"
+      ],
+      "staticAssertionCallCount": 68,
+      "assertionMethods": {
+        "deepEqual": 10,
+        "equal": 46,
+        "notDeepEqual": 2,
+        "ok": 10
+      },
+      "asyncTests": [
+        "audio opt-in, bounded voices, mode switch, pause, mute and disposal",
+        "failed initialization, failed playback and stale async resume never block gameplay"
+      ],
+      "fixtureImports": [
+        "import {TRACKS,PHRASES,RATE,SAMPLES_PER_TICK,phrase,renderTrack,trackWav,effect,EFFECTS,enginePCM} from '../src/music/score.js';",
+        "import {planTick,trackFor} from '../src/music/events.js';",
+        "import {MachineAudio,MAX_EFFECT_VOICES} from '../src/music/player.js';",
+        "import {SignalLost,verifySignal} from '../src/signal/state.js';"
+      ]
+    },
+    {
+      "path": "tests/rigid-mesh.test.js",
+      "sourceSha256": "ce63a2ab7bee58e63e8696ed57058b41a3fc6823255ede20a01728086d5fb099",
+      "bodyWithoutRunnerImportSha256": "51c9ab0b11bdce6e543d45bcca27a0df591061191b5749f5ea401e34615ab8ec",
+      "testCount": 1,
+      "testNames": [
+        "retention uses complete pose, retries failed upload and preserves immutable geometry"
+      ],
+      "staticAssertionCallCount": 4,
+      "assertionMethods": {
+        "deepEqual": 2,
+        "equal": 1,
+        "throws": 1
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {RigidMesh} from '../src/city/rigid-mesh.js';"
+      ]
+    },
+    {
+      "path": "tests/signal.test.js",
+      "sourceSha256": "4f5448ca2a7b3404f0dcc06043752222878fd73e1d462aa36344794c779d4148",
+      "bodyWithoutRunnerImportSha256": "fa51c060ae764cf2ebcd18a607388d27d94c7181dd228b829d28070d024e97c4",
+      "testCount": 7,
+      "testNames": [
+        "all three domains yield ordered evidence; wrong carrier retries; Guild conclusion once",
+        "alternative faction reward is exclusive; no loss of craft, health or core",
+        "story actions reject outside terminal, before evidence and in vehicles; bad inputs atomic",
+        "disconnect and walking away reset unfinished sequence, decoded archive survives reconnect",
+        "mid-puzzle save round trip and deterministic continuation; tampered narrative rejects",
+        "SEC-005 replay and save migration preserve full historical state and derive evidence",
+        "v2 recovery can retry identical archived bytes; v1 slots remain untouched"
+      ],
+      "staticAssertionCallCount": 80,
+      "assertionMethods": {
+        "deepEqual": 15,
+        "equal": 58,
+        "ok": 2,
+        "throws": 5
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {SignalLost,verifySignal} from '../src/signal/state.js';",
+        "import {PAD,PAD_EXIT,SURVEY} from '../src/air/scene.js';",
+        "import {airClear,canLaunch,canLand,initialAircraft,flightStep,PAD_HEIGHT,AIR_CEILING} from '../src/air/flight.js';",
+        "import {STORY_ACTION as A,SEQUENCE,storyAction,initialStory} from '../src/signal/story.js';",
+        "import {encodeSave,decodeSave,importCampaign,loadLegacy,saveLocal,loadLocal,SLOT,BACKUP,QUARANTINE,LEGACY_SLOT,LEGACY_BACKUP} from '../src/signal/save.js';",
+        "import {Underworld} from '../src/underworld/state.js';",
+        "import {encodeSave as legacySave} from '../src/underworld/save.js';"
+      ]
+    },
+    {
+      "path": "tests/state.test.js",
+      "sourceSha256": "690be12600aff632bc42f38165693998cff12992f000e5cdbfc1d7cb2a4a73d7",
+      "bodyWithoutRunnerImportSha256": "e73350536caf79384e9d28e3ab2da8b40a7eee7c26e2e4b80167055832ddf3ac",
+      "testCount": 6,
+      "testNames": [
+        "original connected route completes and replay reconstructs all state",
+        "reject malformed inputs and unavailable modes without mutation",
+        "token cannot be collected remotely or duplicated",
+        "tamper, incompatible rules, invalid seeds and oversize input rejected",
+        "boundary collision and timeout",
+        "1000 independent deterministic replay cycles"
+      ],
+      "staticAssertionCallCount": 28,
+      "assertionMethods": {
+        "deepEqual": 4,
+        "equal": 11,
+        "ok": 4,
+        "throws": 9
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {Foundation,verifyRun,MAX_TICKS} from '../src/state.js';"
+      ]
+    },
+    {
+      "path": "tests/streets.test.js",
+      "sourceSha256": "4af94d839a46260071b4058baead59190346881e5d892b637874a37be5efa97c",
+      "bodyWithoutRunnerImportSha256": "46728f3fe7179274584f2beaa4037338cf7ab625b64ce2662e864d170305f7c2",
+      "testCount": 6,
+      "testNames": [
+        "courier route: ground, car, delivery, exit, re-entry; replay and ownership",
+        "1000 repeated handoff cycles preserve identity, cargo, parked pose, health and credits",
+        "moving exit and gate exit reject without changing ownership, cargo or position",
+        "collision stops without tunnelling and damage stays bounded; steering and reverse",
+        "parked car blocks foot penetration and remote interaction cannot mint credits",
+        "invalid input is atomic; replay tamper and version rejection; bounded timeout"
+      ],
+      "staticAssertionCallCount": 50,
+      "assertionMethods": {
+        "deepEqual": 12,
+        "equal": 26,
+        "ok": 8,
+        "throws": 4
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {Streets,verifyStreets,REWARD,MAX_TICKS} from '../src/streets/state.js';"
+      ]
+    },
+    {
+      "path": "tests/underworld.test.js",
+      "sourceSha256": "47a7a1a08327c7a1566fb31f4805b18d5d13a5e152c004f1782ebdd55b6d4788",
+      "bodyWithoutRunnerImportSha256": "4866d5bbd7407cdcce5035e615442948c6769ad4ee282445fbc752251b747273",
+      "testCount": 11,
+      "testNames": [
+        "three-domain campaign, two salvage caches, competing buyers and single reward",
+        "repair is a bounded transaction, exact cost, no remote repair or double charge",
+        "capacity, location, occupied asset, ammo and rejected action invariants",
+        "save restores full command history, resumes identically, rejects tampering and unknown version",
+        "verified SEC-004 replay migrates with projection equality and progression derived",
+        "local vault preserves backup and corrupt primary; explicit recovery archives original",
+        "real flight damage can be repaired at the pad and replay retains the expenditure",
+        "damaged backup is not silently overwritten",
+        "damaged primary recovery retries after archive succeeds and primary write fails",
+        "damaged backup recovery retries after archive succeeds and backup write fails",
+        "unrelated archived bytes block both recovery paths without any writes"
+      ],
+      "staticAssertionCallCount": 106,
+      "assertionMethods": {
+        "deepEqual": 12,
+        "equal": 78,
+        "ok": 3,
+        "throws": 13
+      },
+      "asyncTests": [],
+      "fixtureImports": [
+        "import {Underworld,verifyUnderworld} from '../src/underworld/state.js';",
+        "import {PAD,PAD_EXIT,SURVEY} from '../src/air/scene.js';",
+        "import {airClear,canLaunch,canLand,initialAircraft,flightStep,PAD_HEIGHT,AIR_CEILING} from '../src/air/flight.js';",
+        "import {ACTION,CAPACITY,rank,initialEconomy,transact,repairPrice} from '../src/underworld/economy.js';",
+        "import {encodeSave,decodeSave,migrateAir,saveLocal,loadLocal,SLOT,BACKUP,QUARANTINE} from '../src/underworld/save.js';",
+        "import {AboveWall} from '../src/air/state.js';"
+      ]
+    }
+  ]
+}

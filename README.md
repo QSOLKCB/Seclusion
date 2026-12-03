@@ -130,6 +130,21 @@ See [ROADMAP.md](ROADMAP.md) for detailed v1.0.0 mission acceptance gates and [R
 
 Read [AGENTS.md](AGENTS.md) before contributing. It defines development constraints, architecture invariants, licensing gates, testing expectations and release authority.
 
+## Development verification — BUN-001
+
+Bun **1.4.5** is the selected JavaScript test and utility runtime. The migration is in implementation; full baseline parity, browser acceptance, CI and independent review are separate gates. The [original inventory](docs/BUN-001-inventory.json) records 81 tests in 15 files. Historical evidence keeps its original runtime attribution.
+
+```sh
+bun --version
+bun test ./tests
+bun run scripts/music_receipt.mjs
+bun run scripts/containment_endurance.mjs
+uv run --no-project python -m unittest discover -s tests
+uv run --no-project python scripts/verify_vendor.py
+```
+
+There are no JavaScript package dependencies to install. The music utility writes `.evidence/machine-score.json`; endurance writes `.evidence/containment/` unless `SECLUSION_LAB_OUT` selects a separate evidence directory. Preserve earlier evidence before rerunning. Python Playwright and real Chromium still verify the native browser application; see [SEC-009](docs/SEC-009.md) and the applicable milestone browser commands. Bun's JavaScriptCore results do not establish Chromium/V8 or native GPU performance. The permanent tooling rule is in [AGENTS.md](AGENTS.md#3a-bun-001--permanent-javascript-tooling-contract).
+
 ## Build and play
 
 The SEC-010 candidate adds a connected northern city and original campaign conclusion. See [SEC-010](docs/SEC-010.md) and [offline play](OFFLINE.md). The historical [Containment Lab](lab/) and City Foundry remain available. See [SEC-009](docs/SEC-009.md) for exact-head verification, performance and evidence commands. From a checkout, run:

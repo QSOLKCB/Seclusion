@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Seclusion,verifyCity} from '../src/city/state.js';
 import {SignalLost} from '../src/signal/state.js';

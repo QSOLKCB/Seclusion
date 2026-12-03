@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Foundation,verifyRun,MAX_TICKS} from '../src/state.js';
 const walk=[0,1,0,0,0],use=[0,0,0,0,1],idle=[0,0,0,0,0];

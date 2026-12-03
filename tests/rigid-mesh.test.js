@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {RigidMesh} from '../src/city/rigid-mesh.js';
 test('retention uses complete pose, retries failed upload and preserves immutable geometry',()=>{

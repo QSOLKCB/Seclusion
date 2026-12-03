@@ -22,11 +22,14 @@ def run_step(name, backend, out, log, row):
         raise ValueError("Unsupported backend")
     if name == "vendor":
         arguments, timeout, is_python = ["scripts/verify_vendor.py"], 30, True
-    elif name == "node-tests":
-        arguments = ["--test", *[str(p.relative_to(ROOT)) for p in sorted((ROOT / "tests").glob("*.test.js"))]]
+    elif name == "bun-tests":
+        files = sorted((ROOT / "tests").glob("*.test.js"))
+        if not files:
+            raise ValueError("No admitted regression files")
+        arguments = ["test", *["./" + p.relative_to(ROOT).as_posix() for p in files]]
         timeout, is_python = 240, False
     elif name == "endurance":
-        arguments, timeout, is_python = ["scripts/containment_endurance.mjs"], 120, False
+        arguments, timeout, is_python = ["run", "scripts/containment_endurance.mjs"], 120, False
     elif name == "render":
         arguments = ["scripts/containment_render.py", "--backend", backend, "--out", str(Path(out).resolve())]
         timeout, is_python = 240, True
@@ -38,7 +41,7 @@ def run_step(name, backend, out, log, row):
         # Preserve venv/uv interpreter identity even when ambient PATH differs.
         env["PATH"] = str(parent) + os.pathsep + env.get("PATH", os.defpath)
     else:
-        program = "node"
+        program = "bun"
     row.update(argv=[program, *arguments], timeoutSeconds=timeout)
     if program == "python":
         return subprocess.run(["python", *arguments], cwd=ROOT, env=env, stdout=log,
@@ -46,5 +49,5 @@ def run_step(name, backend, out, log, row):
     if program == "python3":
         return subprocess.run(["python3", *arguments], cwd=ROOT, env=env, stdout=log,
                               stderr=subprocess.STDOUT, timeout=timeout, shell=False)
-    return subprocess.run(["node", *arguments], cwd=ROOT, env=env, stdout=log,
+    return subprocess.run(["bun", *arguments], cwd=ROOT, env=env, stdout=log,
                           stderr=subprocess.STDOUT, timeout=timeout, shell=False)

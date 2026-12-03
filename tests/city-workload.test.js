@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {starterPack,CELL} from '../src/foundry/pack.js';
 import {roadVertices,createRoadMesh,drawFoundry} from '../src/foundry/render.js';

@@ -7,5 +7,5 @@ const raw=p=>Buffer.from(p.buffer,p.byteOffset,p.byteLength);
 const tracks=Object.keys(TRACKS).map(id=>{const wav=trackWav(id);return {id,title:TRACKS[id].title,ticks:TRACKS[id].loopTicks,bytes:wav.length,sha256:sha(wav),phrases:Array.from({length:PHRASES},(_,i)=>phrase(id,i).eventSummary())};});
 const effects=EFFECTS.map(id=>({id,sha256:sha(effect(id).wav())}));
 const engines=['street','air'].map(id=>({id,sha256NativeFloat32:sha(raw(enginePCM(id)))}));
-mkdirSync('.evidence',{recursive:true});writeFileSync('.evidence/machine-score.json',JSON.stringify({format:'seclusion.music-evidence.v1',node:process.version,architecture:process.arch,tracks,effects,engines},null,2)+'\n');
+mkdirSync('.evidence',{recursive:true});writeFileSync('.evidence/machine-score.json',JSON.stringify({format:'seclusion.music-evidence.v2',runtime:{name:'Bun',version:Bun.version,revision:Bun.revision,engine:'JavaScriptCore'},architecture:process.arch,tracks,effects,engines},null,2)+'\n');
 console.log('Generated machine-score.json: '+tracks.length+' original tracks, '+effects.length+' effects, '+engines.length+' engine loops.');

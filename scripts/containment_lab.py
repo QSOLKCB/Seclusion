@@ -78,7 +78,7 @@ def execute(name):
         row["elapsedSeconds"] = time.monotonic() - start
 try:
     execute("vendor")
-    execute("node-tests")
+    execute("bun-tests")
     execute("endurance")
     execute("render")
     for filename in ("endurance.json", "render.json"):

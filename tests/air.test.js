@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {AboveWall,verifyAir} from '../src/air/state.js';
 import {PAD,PAD_EXIT,SURVEY} from '../src/air/scene.js';

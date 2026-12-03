@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Boots,verifyBoots,MAX_TICKS} from '../src/boots/state.js';
 import {shotHits,hitDistance} from '../src/boots/combat.js';
