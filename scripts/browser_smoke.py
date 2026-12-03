@@ -57,9 +57,29 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.locator("#import").set_input_files(OUT / "run.json")
                 page.wait_for_function("document.querySelector('#status').textContent.startsWith('Verified ')")
                 page.locator("#reset").click()
-                page.locator("#play").click()
+                play = page.locator("#play")
+                play.click()
+                page.wait_for_function("document.activeElement === document.querySelector('#view') && document.querySelector('#state').textContent.startsWith('Live')")
                 page.keyboard.down("w")
-                page.wait_for_function("document.querySelector('#state').textContent.includes('Live')")
+                page.wait_for_function("Number(document.querySelector('#state').textContent.split(' · ')[1].split(' ')[1]) > 0")
+                # Real pointer click: native focus transfer used to pause then resume.
+                play.click()
+                page.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
+                assert play.inner_text() == "Resume"
+                paused = page.locator("#state").inner_text()
+                objective = page.locator("#objective").inner_text()
+                page.wait_for_timeout(200)
+                assert page.locator("#state").inner_text() == paused
+                assert page.locator("#objective").inner_text() == objective
+                page.keyboard.up("w")
+                play.click()
+                page.wait_for_function("document.activeElement === document.querySelector('#view') && document.querySelector('#state').textContent.startsWith('Live')")
+                # Keyboard focus transfer still pauses; keyboard activation resumes.
+                play.focus()
+                page.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
+                play.press("Enter")
+                page.wait_for_function("document.activeElement === document.querySelector('#view') && document.querySelector('#state').textContent.startsWith('Live')")
+                page.keyboard.down("w")
                 page.locator("#view").evaluate("(c) => c.blur()")
                 page.keyboard.up("w")
                 page.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
@@ -67,7 +87,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.wait_for_timeout(200)
                 assert page.locator("#state").inner_text() == state
                 assert not errors and not external and not bad, (errors, external, bad)
-                result = {"browser": browser.version, "requested_backend": "SwiftShader", "playthrough": "complete", "replay": "verified", "focus_pause": True, "outbound_requests": external, "page_errors": errors, "failed_responses": bad}
+                result = {"browser": browser.version, "requested_backend": "SwiftShader", "playthrough": "complete", "replay": "verified", "focus_pause": True, "pause_button": True, "keyboard_resume": True, "outbound_requests": external, "page_errors": errors, "failed_responses": bad}
                 (OUT / "browser.json").write_text(json.dumps(result, indent=2) + "\n")
                 print(json.dumps(result))
                 browser.close()

@@ -19,6 +19,10 @@ function render(){try{draw();}catch(e){fail(e);}}
 function tick(){if(ended())return;const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b));run.step([axis('KeyD','KeyA'),axis('KeyW','KeyS'),8*axis('ArrowLeft','ArrowRight'),6*axis('KeyI','KeyK'),use]);use=0;}
 function loop(now){if(!active)return;try{clock.advance(Math.max(0,(now-previous)/1000),tick);previous=now;draw();hud();if(ended()){pause();report(run.state.phase==='complete'?'Foundation route complete. Export your replay.':'Tick budget exhausted.');}else frame=requestAnimationFrame(loop);}catch(e){fail(e);}}
 function graphics(){try{view=new HybridView(canvas,scene);draw();hud();}catch(e){view?.dispose();view=null;fail(e);}}
+// Keep the running canvas focused through primary pointer activation of Pause.
+// Otherwise the native focus transfer pauses on blur before click can toggle.
+// Keyboard focus changes and all unrelated canvas/window blurs still pause.
+$('play').addEventListener('pointerdown',e=>{if(active&&e.button===0&&e.isPrimary)e.preventDefault();});
 $('play').onclick=()=>{if(active){pause();return;}if(!view||ended())return;active=true;clock.setPaused(false);previous=performance.now();canvas.focus();hud();frame=requestAnimationFrame(loop);};
 $('reset').onclick=()=>{pause();importId++;run=new Foundation();clock.reset();report('');render();hud();};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([run.exportRun()],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='seclusion-foundation-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
