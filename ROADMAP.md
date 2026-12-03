@@ -2,15 +2,15 @@
 
 > Three domains. One world. No escape.
 
-This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is a candidate under review. No tag or owner playthrough acceptance is implied.
+This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is a candidate under review. No tag or owner playthrough acceptance is implied.
 
 ## Release map
 
 | Candidate | Mission | Depends on | Status |
 | --- | --- | --- | --- |
 | v0.1.0 | SEC-001 — FOUNDATION | SEC-000 | Merged; post-merge CI passed |
-| v0.2.0 | SEC-002 — THE STREETS | SEC-001 | Candidate; gates pending |
-| v0.3.0 | SEC-003 — BOOTS ON THE GROUND | SEC-002 | Planned |
+| v0.2.0 | SEC-002 — THE STREETS | SEC-001 | Merged; post-merge CI passed |
+| v0.3.0 | SEC-003 — BOOTS ON THE GROUND | SEC-002 | Candidate; gates pending |
 | v0.4.0 | SEC-004 — ABOVE THE WALL | SEC-003 | Planned |
 | v0.5.0 | SEC-005 — THE UNDERWORLD | SEC-004 | Planned |
 | v0.6.0 | SEC-006 — SIGNAL LOST | SEC-005 | Planned |
@@ -36,6 +36,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 - Scope: one connected facility, FPSJS combat and interaction, one original enemy encounter, doors, ammunition, damage and basic loot. Audit ground candidates before importing.
 - Gate: drive to facility, leave vehicle, resolve encounter and return with the same inventory/vehicle state. Validate ammo conservation, collision, line-of-sight, health bounds and focus-loss handling. Record exact replay and owner playthrough.
+- Candidate contract: [SEC-003](docs/SEC-003.md). Earlier reference missions and replay formats remain intact.
 - Defer extensive weapon catalogues and multiplayer.
 
 ## SEC-004 — ABOVE THE WALL

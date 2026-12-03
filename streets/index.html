@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seclusion · The Streets</title><link rel="stylesheet" href="../style.css"></head>
+<body><header><img src="../assets/seclusion-banner.svg" alt="Seclusion — Three domains. One world. No escape."></header>
+<main><h1>SEC-002 / THE STREETS</h1><p class="sub">Garage 09 · Containment District · Accept the dispatch, take the car and deliver at the checkpoint.</p>
+<section class="viewport"><canvas id="view" width="960" height="540" tabindex="0" aria-label="First-person street and vehicle view"></canvas><span class="reticle" aria-hidden="true">+</span><div id="cockpit" hidden aria-hidden="true">COURIER // 09</div><canvas id="map" width="120" height="208" aria-label="District map: amber garage, cyan checkpoint"></canvas></section>
+<div class="hud"><output id="state">Initializing</output><output id="objective">Accept dispatch.</output><output id="vehicle"></output></div>
+<div class="controls"><button id="play" disabled>Start</button><button id="reset">Restart</button><button id="export">Export replay</button><label>Verify replay <input id="import" type="file" accept=".json,application/json"></label></div>
+<p><strong>On foot:</strong> WASD move · arrows turn · I/K look. <strong>In car:</strong> W/S throttle/reverse · A/D or arrows steer · Space brake. E accepts, enters, delivers or exits when stopped. Escape pauses. Release and press controls again after a mode change.</p>
+<p id="status" role="status" aria-live="polite"></p><p><a href="../foundation/">SEC-001 reference mission</a> · <a href="../README.md">Project overview</a> · <a href="../">Boots on the Ground</a> · <a href="../ROADMAP.md">Roadmap</a></p></main><script type="module" src="../src/streets/app.js"></script></body></html>

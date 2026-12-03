@@ -22,6 +22,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/browser_smoke.py
       - run: python scripts/streets_smoke.py
+      - run: python scripts/boots_smoke.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -37,3 +37,23 @@ Before admission, record exact paths, upstream license and notices, asset proven
 - **Outruin** `c9a0839fa1f8329f3eee4c7fd8637ae78cbad8c7`: inspected README, Apache-2.0 LICENSE, NOTICE, `js/driving.js` and `js/sim.js`. Driving uses road-local longitudinal millimetres and normalized lateral coordinates; foot mode uses a separate pixel space. Its vendor revisions differ from the existing engine pair. Classification: **defer code reuse**, use original shared-world arcade handling in Seclusion. No donor source/assets copied; full path-level rights audit not necessary until admission.
 
 SEC-002 does not modify either upstream, introduce another engine instance or claim physical parity. The street controller, collision geometry, vehicle mesh, cargo and contract are original Seclusion code. Existing vendor lock remains unchanged.
+
+## SEC-003 — Ground donor screening
+
+At the recorded revisions above, read README.md (Games2: strikepixel/README.md). This is capability screening, not source-level reuse qualification. No ground donor code/assets imported. Classification: **deferred / not admitted** for every candidate, pending path-level licence, dependencies and asset rights audit before any reuse.
+
+| Candidate | Documented capability / disposition |
+| --- | --- |
+| Bullet-Time | Projectile simulation and time manipulation; defer time-scale systems. |
+| Boomer-Shooter | Arena AI and combat; defer multi-agent combat; FPSJS already documents an opt-in geometry adapter. |
+| Games2/strikepixel | Small arena, multiple weapons; defer weapon catalogue. |
+| BLOAT-OPS | Industrial campaign, encounters and abilities; defer multi-sector systems. |
+| QUICKSCOPER | Precision aim and body-region hits; defer advanced targeting. |
+| Ski-Shooter | Aerial momentum and projectiles; defer to relevant later research; third-party LibreQuake assets not imported. |
+| CorpoWars3d | Squad FPS and tactical map; defer multiple agents. |
+| CorpoWars | Squad tactics, capture and reserve economy; defer faction/economy work. |
+| QwakeTF | Class-based team combat and LibreQuake assets; defer team systems and asset audit. |
+| AFTER-ZERO | Cyberpunk combat and relay interactions; defer campaign/network features; FPSJS documents an optional geometry adapter. |
+| PULL | Trigger cadence/reload and target tracking; defer specialized weapon systems. |
+
+SEC-003 instead extends the original SEC-002 simulation with an original fixed-tick combat adapter and original procedural annex. No engine pin change, donor source or artwork import, nor claim of donor feature parity.
