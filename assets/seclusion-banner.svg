@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="480" viewBox="0 0 1440 480" role="img" aria-labelledby="title desc">
+  <title id="title">SECLUSION — Three domains. One world. No escape.</title>
+  <desc id="desc">A retro cyberpunk skyline behind a containment wall, a low-poly combat vehicle and an aircraft, in dark graphite, cyan and amber.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#080d18"/><stop offset=".58" stop-color="#172935"/><stop offset="1" stop-color="#513a31"/>
+    </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#1c3039"/><stop offset="1" stop-color="#070b13"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#080c15" stop-opacity=".98"/><stop offset=".48" stop-color="#080c15" stop-opacity=".88"/><stop offset="1" stop-color="#080c15" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#f1f6f1"/><stop offset=".52" stop-color="#a2c6c9"/><stop offset="1" stop-color="#659398"/>
+    </linearGradient>
+    <pattern id="windows" width="19" height="23" patternUnits="userSpaceOnUse">
+      <rect x="4" y="5" width="8" height="3" fill="#77c8c5" opacity=".55"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3H4" stroke="#060910" stroke-opacity=".20"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1440" height="480" rx="8"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#sky)" d="M0 0H1440V480H0z"/>
+    <circle cx="1150" cy="136" r="88" fill="#b35f39" opacity=".17"/>
+    <circle cx="1150" cy="136" r="66" fill="#d98a51" opacity=".15"/>
+    <path d="M0 299L95 264 163 275 240 218 309 265 407 212 471 243 565 195 650 257 747 210 820 250 901 179 988 218 1064 160 1156 222 1232 183 1320 223 1440 177V355H0Z" fill="#263942"/>
+    <g fill="#111e29" stroke="#43565d" stroke-width="1">
+      <path d="M573 333V188H646V333Z M650 333V116H704V333Z M712 333V167H775V333Z M788 333V88H852V333Z M862 333V146H919V333Z M932 333V57H1009V333Z M1020 333V190H1075V333Z M1088 333V105H1165V333Z M1177 333V163H1245V333Z M1258 333V65H1322V333Z M1336 333V126H1415V333Z"/>
+    </g>
+    <path d="M583 198H636V323H583Z M660 126H694V323H660Z M722 177H765V323H722Z M798 98H842V323H798Z M872 156H909V323H872Z M942 67H999V323H942Z M1030 200H1065V323H1030Z M1098 115H1155V323H1098Z M1187 173H1235V323H1187Z M1268 75H1312V323H1268Z M1346 136H1405V323H1346Z" fill="url(#windows)"/>
+    <g stroke="#76d2ce" stroke-width="2" opacity=".65"><path d="M820 88V34M972 57V17M1290 65V23"/><path d="M788 88H852M932 57H1009M1258 65H1322"/></g>
+    <g fill="#ee9453"><circle cx="820" cy="34" r="3"/><circle cx="972" cy="17" r="3"/><circle cx="1290" cy="23" r="3"/></g>
+    <!-- Containment barrier and elevated road -->
+    <path d="M0 314L1440 270V348L0 386Z" fill="#131e26" stroke="#50616a" stroke-width="2"/>
+    <path d="M0 320L1440 276" stroke="#d58b55" stroke-width="3" opacity=".65"/>
+    <path d="M690 300L690 365M770 297V363M850 295V360M930 292V358M1010 290V355M1090 288V353M1170 285V351M1250 283V348M1330 280V346M1410 278V344" stroke="#35454f" stroke-width="5"/>
+    <path d="M915 348L1133 326 1440 407V480H530Z" fill="url(#road)" stroke="#4b6a71" stroke-width="2"/>
+    <g stroke="#78c0bf" opacity=".45" fill="none"><path d="M915 348L530 480M1133 326L1440 407M984 342L804 480M1057 335L1093 480"/></g>
+    <path d="M1022 338L952 480" stroke="#edb477" stroke-width="3" stroke-dasharray="15 20" opacity=".7"/>
+    <!-- Aircraft silhouette -->
+    <g transform="translate(1090 107)">
+      <path d="M0 35L70 20 106 0 120 4 113 19 190 26 217 38 188 43 112 39 95 56 78 55 80 40 15 46Z" fill="#101923" stroke="#779da7" stroke-width="1.5"/>
+      <path d="M70 20L113 19 190 26 171 30 88 30Z" fill="#425963"/>
+      <path d="M17 43L5 46M22 46L9 50" stroke="#eaa367" stroke-width="3"/>
+      <path d="M112 22L139 25 151 30 115 29Z" fill="#80e2dc"/>
+    </g>
+    <!-- Ground vehicle -->
+    <g transform="translate(1092 352)">
+      <path d="M-20 76L12 30 73 4 150 7 193 29 216 70 191 93 9 93Z" fill="#0c111a" stroke="#759096" stroke-width="2"/>
+      <path d="M12 30L73 4 150 7 193 29 129 25 68 25Z" fill="#465c64"/>
+      <path d="M68 25L82 9 143 11 167 27Z" fill="#213c46" stroke="#619a9f"/>
+      <path d="M12 30L68 25 129 25 193 29 209 62 128 57 43 62Z" fill="#30454d"/>
+      <path d="M43 62L128 57 209 62 191 80 16 80Z" fill="#1a2932"/>
+      <path d="M22 65L64 63 59 72 19 74Z M159 63L200 65 194 74 157 72Z" fill="#8de6df"/>
+      <path d="M78 69H140" stroke="#b77946" stroke-width="3"/>
+      <path d="M8 81H43V97H8Z M170 81H199V97H170Z" fill="#070b12"/>
+    </g>
+    <path fill="url(#shade)" d="M0 0H1150V480H0Z"/>
+    <path fill="url(#scan)" d="M0 0H1440V480H0Z"/>
+    <!-- Typography and interface framing -->
+    <g font-family="monospace">
+      <text x="65" y="66" font-size="17" letter-spacing="4" fill="#7dc9c7">QSOL-IMC / ORIGINAL GAME PROJECT</text>
+      <path d="M65 86H590" stroke="#549293" stroke-width="2"/>
+      <text x="59" y="213" font-family="sans-serif" font-size="113" font-weight="900" letter-spacing="6" fill="url(#metal)">SECLUSION</text>
+      <path d="M65 232H782" stroke="#75d9d0" stroke-width="3"/>
+      <path d="M65 232H195" stroke="#e5a365" stroke-width="5"/>
+      <text x="65" y="278" font-size="24" letter-spacing="2" fill="#f0b982">THREE DOMAINS. ONE WORLD. NO ESCAPE.</text>
+      <text x="65" y="322" font-size="16" letter-spacing="2" fill="#b0c5cb">GROUND / STREET / AIR</text>
+      <text x="65" y="369" font-size="16" letter-spacing="2" fill="#86cfcb">POWERED BY FPSJS + VANILLAJS</text>
+      <text x="65" y="424" font-size="13" letter-spacing="2" fill="#859ba4">CONTAINMENT PROTOCOL // DEVELOPMENT FOUNDATION</text>
+      <text x="1371" y="44" text-anchor="end" font-size="13" letter-spacing="2" fill="#91b6ba">SEC // 2096</text>
+    </g>
+    <g fill="none" stroke="#6caaa9" stroke-width="2" opacity=".8">
+      <path d="M20 88V20H88M1352 20H1420V88M20 392V460H88M1352 460H1420V392"/>
+      <path d="M104 460H455M985 460H1336" stroke-opacity=".35"/>
+    </g>
+    <rect x="1" y="1" width="1438" height="478" rx="8" fill="none" stroke="#3b535e" stroke-width="2"/>
+  </g>
+</svg>
