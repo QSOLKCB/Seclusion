@@ -3,3 +3,5 @@
 #map{position:absolute;right:12px;top:12px;width:120px;height:208px;aspect-ratio:auto;border:1px solid #47666c;background:#101920;pointer-events:none}#cockpit{position:absolute;bottom:0;left:20%;right:20%;padding:12px 8px 6px;text-align:center;background:linear-gradient(180deg,#3e5f64,#14242d);border:2px solid #76999b;border-bottom:0;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);font:700 12px monospace;letter-spacing:.16em;color:#e4c48f;pointer-events:none}#cockpit[hidden]{display:none}@media(max-width:600px){#map{width:60px;height:104px;right:5px;top:5px}}
 
 #weapon{position:absolute;bottom:0;left:54%;width:10%;height:21%;background:linear-gradient(90deg,#111a20,#47606a 38%,#27363c 70%,#0d161d);clip-path:polygon(28% 0,68% 0,72% 36%,100% 100%,0 100%,22% 36%);pointer-events:none}#weapon span{display:block;width:24%;height:13%;margin:3px auto;background:#edb06b}#weapon[hidden]{display:none}
+
+.market-panel{border:1px solid #45656a;padding:12px;background:#101d25;margin-top:16px}.market-panel h2{font:700 1rem monospace;color:#89d8cd}.market-panel select{font:inherit}#economy,#prices{width:100%;font-size:.9rem}
