@@ -2,12 +2,12 @@
 import argparse
 import hashlib
 import json
-import os
 import platform
 import subprocess
 import sys
 import time
 from pathlib import Path
+from containment_commands import run_step
 
 ROOT = Path(__file__).resolve().parents[1]
 def git(*args):
@@ -57,14 +57,13 @@ report = {"format": "seclusion.containment.manifest.v1", "identity": source,
           "python": sys.version, "status": "running", "steps": [],
           "independentReview": "not run by harness", "ownerAcceptance": "not run by harness",
           "nativePerformanceTarget": "not a pass/fail gate"}
-env = dict(os.environ, SECLUSION_LAB_OUT=str(out))
-def execute(name, argv, timeout):
+def execute(name):
     start = time.monotonic()
-    row = {"name": name, "argv": argv, "status": "running"}
+    row = {"name": name, "status": "running"}
     report["steps"].append(row)
     try:
         with (out / (name + ".log")).open("wb") as log:
-            result = subprocess.run(argv, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
+            result = run_step(name, args.backend, out, log, row)
         row.update(exitCode=result.returncode, status="pass" if result.returncode == 0 else "fail")
         if result.returncode:
             # Retain the full log in the artifact and expose its tail in Actions.
@@ -78,10 +77,10 @@ def execute(name, argv, timeout):
     finally:
         row["elapsedSeconds"] = time.monotonic() - start
 try:
-    execute("vendor", [sys.executable, "scripts/verify_vendor.py"], 30)
-    execute("node-tests", ["node", "--test", *[str(p.relative_to(ROOT)) for p in sorted((ROOT / "tests").glob("*.test.js"))]], 240)
-    execute("endurance", ["node", "scripts/containment_endurance.mjs"], 120)
-    execute("render", [sys.executable, "scripts/containment_render.py", "--backend", args.backend, "--out", str(out)], 240)
+    execute("vendor")
+    execute("node-tests")
+    execute("endurance")
+    execute("render")
     for filename in ("endurance.json", "render.json"):
         if json.loads((out / filename).read_text())["status"] != "pass":
             raise RuntimeError(filename + " did not report pass")
