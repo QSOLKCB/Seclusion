@@ -2,7 +2,7 @@
 
 > Three domains. One world. No escape.
 
-This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is a candidate under review. No tag or owner playthrough acceptance is implied.
+This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is a candidate under review. No tag or owner playthrough acceptance is implied.
 
 ## Release map
 
@@ -10,8 +10,8 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 | --- | --- | --- | --- |
 | v0.1.0 | SEC-001 — FOUNDATION | SEC-000 | Merged; post-merge CI passed |
 | v0.2.0 | SEC-002 — THE STREETS | SEC-001 | Merged; post-merge CI passed |
-| v0.3.0 | SEC-003 — BOOTS ON THE GROUND | SEC-002 | Candidate; gates pending |
-| v0.4.0 | SEC-004 — ABOVE THE WALL | SEC-003 | Planned |
+| v0.3.0 | SEC-003 — BOOTS ON THE GROUND | SEC-002 | Merged |
+| v0.4.0 | SEC-004 — ABOVE THE WALL | SEC-003 | Candidate; gates pending |
 | v0.5.0 | SEC-005 — THE UNDERWORLD | SEC-004 | Planned |
 | v0.6.0 | SEC-006 — SIGNAL LOST | SEC-005 | Planned |
 | v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Planned |
@@ -43,6 +43,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 - Scope: one flight-capable craft, bounded airspace, takeoff/landing or explicit safe handoff, one airborne objective. Audit Vehicular-Warfare and OFFLINE-GAMES.
 - Gate: ground/street/air journey preserves identity, assets, inventory and objectives; invalid landings or occupancy reject without partial mutation. Demonstrate all supported transitions and 1,000 bounded cycles.
+- Candidate contract: [SEC-004](docs/SEC-004.md). The continuous shared XYZ scene and bounded airspace are a step toward the owner-defined seamless city target in SEC-010.
 - Defer orbital, naval and large-scale combined arms.
 
 ## SEC-005 — THE UNDERWORLD
