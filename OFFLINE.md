@@ -12,3 +12,9 @@ Open http://127.0.0.1:8000/ in a WebGL-capable browser. No installation, Node ru
 Campaign v3 saves, v2 historical saves and profile settings use browser-local storage scoped to the origin (including port). Explicitly export portable saves before clearing data, changing browser/origin or updating. Old campaigns remain at /music/. Import verifies old rules before migration; incompatible paths reject without deleting originals. Foundry remains isolated. The manifest records package file bytes; hashes are integrity evidence, not authenticity.
 
 Offline package contains original project assets and pinned vendor licenses/notices. No online authentication, analytics or service worker. The hosted Pages site needs an initial network load; the extracted package is the supported offline distribution.
+
+## Hosted GitHub Pages deployment
+
+The [Pages workflow](.github/workflows/pages.yml) builds the same verified static package into an isolated directory, runs the packaged browser campaign smoke at the /Seclusion/ project-relative path, and uploads only that directory as the Pages artifact. Pull requests validate without publishing. Pushes to main and manual runs on main deploy only after the package/browser checks pass. The existing Seclusion verification workflow remains unchanged.
+
+Repository maintainer: open Settings → Pages → Build and deployment → Source, select **GitHub Actions**. Configure the github-pages environment to allow deployments from main only. After merging the workflow, use Actions → Deploy Seclusion to GitHub Pages → Run workflow (main) if an initial deployment is needed. The intended site is https://qsolkcb.github.io/Seclusion/. This hosted deployment does not replace the offline ZIP; network access is needed for a first visit. Hosted origin and loopback saves remain separate; export/import portable saves to transfer them.
