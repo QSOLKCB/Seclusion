@@ -15,7 +15,7 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-202 · The optimization discipline, candidate v1.1.0. Six city and Foundry workloads, independent live frame intervals, two resolutions, AB/BA render qualification and partial evidence. [Implementation and acceptance](docs/SEC-202.md).
+> **Development status:** SEC-203 · Neon Reconstruction, candidate v1.2.0. Textured districts, original lighting and signage, an event-driven first-person instrument and vehicle/air displays. [Implementation and acceptance](docs/SEC-203.md).
 
 ## The city is your prison.
 

@@ -25,7 +25,7 @@ async function trial({work,width,retain,method,profile='low'}){
  r.draw=m=>{draw(m);counts.calls++;counts.vertices+=m.count;};
  r.update=(m,v)=>{update(m,v);counts.uploads++;};
  const ext=gl.getExtension('WEBGL_debug_renderer_info');
- const row={work,width,profile,retain,method,assetMs,renderer:ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),samples:[],resources:r.meshes.size};
+ const row={work,width,profile,retain,method,assetMs,renderer:ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),samples:[],resources:r.meshes.size,staticMaterialBytes:view.surfaces?.byteBudget??0};
  try{
   let last=null;
   for(let j=0;j<16;j++){
