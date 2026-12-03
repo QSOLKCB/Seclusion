@@ -32,10 +32,10 @@ export class StreetView {
    const ring=[];for(let i=0;i<16;i++){const angle=i*Math.PI/8;boxVertices([SURVEY[0]+2.6*Math.cos(angle),SURVEY[1]+2.6*Math.sin(angle),SURVEY[2]],[.42,.42,.42],[.2,.95,.78],ring);}this.ring=this.renderer.mesh(ring);
   }catch(error){this.dispose();throw error;}
  }
- draw(s){
+ draw(s,{camera=[0,0],precision=false}={}){
   const r=this.renderer,v=s.vehicle,street=s.mode==='street',air=s.mode==='air',a=s.aircraft;
-  const q=orientation(s.yaw,s.pitch);invariant(unitQuaternion(q),'INV-MATH-001','Camera orientation');
-  r.begin([s.position[0],air?a.altitude+.2:street?1.38:1.59,s.position[1]],q,{fog:.012,fov:1.12});
+  const q=orientation(s.yaw+camera[0],s.pitch+camera[1]);invariant(unitQuaternion(q),'INV-MATH-001','Camera orientation');
+  r.begin([s.position[0],air?a.altitude+.2:street?1.38:1.59,s.position[1]],q,{fog:.012,fov:precision&&!street&&!air?.76:1.12});
   r.draw(this.static);if(a.mission==='ready')r.draw(this.ring);
   if(!air){const c=Math.cos(a.yaw),sn=Math.sin(a.yaw);for(let i=0;i<this.airLocal.length;i+=6){const x=this.airLocal[i],z=this.airLocal[i+2];this.airData[i]=a.position[0]+x*c+z*sn;this.airData[i+1]=a.altitude+this.airLocal[i+1];this.airData[i+2]=a.position[1]-x*sn+z*c;}r.update(this.airMesh,this.airData);r.draw(this.airMesh);}if(!s.annex.doorOpen)r.draw(this.door);if(s.annex.guardHP>0)r.draw(this.guard);else if(s.annex.status==='breach')r.draw(this.loot);
   if(!street){const c=Math.cos(v.yaw),sn=Math.sin(v.yaw);for(let i=0;i<this.local.length;i+=6){const x=this.local[i],z=this.local[i+2];this.transformed[i]=v.position[0]+x*c+z*sn;this.transformed[i+2]=v.position[1]-x*sn+z*c;}r.update(this.car,this.transformed);r.draw(this.car);}

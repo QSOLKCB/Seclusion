@@ -15,7 +15,7 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-010 — SECLUSION v1.0.0 candidate. Four connected districts, final authorization mission, universal input, executable invariants and offline packaging. CI, independent review, native/device measurements and owner acceptance remain gates.
+> **Development status:** SEC-201 · Standard Issue, candidate v1.0.1. Desktop start and resume, bounded mouse aim, cockpit free look and contextual controls. [Implementation and acceptance](docs/SEC-201.md).
 
 ## The city is your prison.
 

@@ -5,6 +5,8 @@ Status: proposed future work, recorded before SEC-010. No release date, complete
 
 > One city. Many ways to survive. Your equipment, your contracts, your rules.
 
+**SEC-201 · v1.0.1 candidate.** Desktop start and resume, bounded mouse aim, cockpit free look and contextual controls. [Contract and evidence](docs/SEC-201.md).
+
 ## 1. Product boundary
 
 Seclusion is an original offline single-player cyberpunk action RPG. Keep the complete v1.0.0 campaign, continuous ground/street/air world, native keyboard/mouse, controller and touch input, and local campaign vault as release prerequisites. Post-release work improves quality, expands content and develops local authoring tools within that architecture. No multiplayer, accounts, cloud services, online market, battle pass, pay-to-win progression, mandatory network or commercial game assets. No requirement for a particular real-world weapons catalogue. Fictional equipment and abstract game statistics only.
