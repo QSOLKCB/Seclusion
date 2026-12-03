@@ -34,8 +34,8 @@ export function bindInput({canvas,active,pause,toggle,report,mode}){
   const now=document.pointerLockElement===canvas;
   if(now){
    if(!active()||request?.epoch!==epoch){request=null;document.exitPointerLock();return;}
-   request=null;locked=true;
-  }else if(locked){locked=false;if(active())pause();}
+   request=null;locked=true;canvas.dataset.captured='true';
+  }else if(locked){locked=false;canvas.dataset.captured='false';if(active())pause();}
  });
  on(document,'pointerlockerror',()=>{const current=request?.epoch===epoch;request=null;if(current)report('Mouse look denied. Click the view to retry.');});
  on(document,'mousemove',e=>{if(active()&&locked)input.mouse(e.movementX,e.movementY);});
@@ -66,5 +66,5 @@ export function bindInput({canvas,active,pause,toggle,report,mode}){
   frame=requestAnimationFrame(poll);
  }
  frame=requestAnimationFrame(poll);
- return {input,acquire,resetMode(){input.reset({keepHeld:true});showDevice();},reset(){epoch++;locked=false;input.reset({keepHeld:true});showDevice();for(const [id,el] of pointers){if(el.hasPointerCapture(id))el.releasePointerCapture(id);}pointers.clear();if(document.pointerLockElement===canvas)document.exitPointerLock?.();},dispose(){epoch++;disposed=true;cancelAnimationFrame(frame);abort.abort();input.reset();}};
+ return {input,acquire,resetMode(){input.reset({keepHeld:true});showDevice();},reset(){epoch++;locked=false;canvas.dataset.captured='false';input.reset({keepHeld:true});showDevice();for(const [id,el] of pointers){if(el.hasPointerCapture(id))el.releasePointerCapture(id);}pointers.clear();if(document.pointerLockElement===canvas)document.exitPointerLock?.();},dispose(){epoch++;disposed=true;cancelAnimationFrame(frame);abort.abort();input.reset();}};
 }

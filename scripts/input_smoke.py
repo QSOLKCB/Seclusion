@@ -6,7 +6,7 @@ from city_browser import OUT, campaign_browser
 with campaign_browser(viewport={"width": 1050, "height": 800}) as (page, url):
     page.goto(url)
     page.click("#play")
-    page.wait_for_function("document.pointerLockElement === document.querySelector('#view')")
+    page.wait_for_function("document.pointerLockElement?.dataset.captured === 'true'")
     live = "document.querySelector('#state').dataset"
     assert page.locator("#state").get_attribute("data-shots") == "0"
     page.evaluate("window.relativeEvents=0; document.addEventListener('mousemove', e=>{if(e.isTrusted&&(e.movementX||e.movementY))relativeEvents++})")
@@ -28,7 +28,7 @@ with campaign_browser(viewport={"width": 1050, "height": 800}) as (page, url):
     page.keyboard.press("Escape")
     page.wait_for_function("!document.pointerLockElement && document.querySelector('#state').textContent.startsWith('Paused')")
     page.click("#play")
-    page.wait_for_function("document.pointerLockElement !== null")
+    page.wait_for_function("document.pointerLockElement?.dataset.captured === 'true'")
     page.evaluate("document.exitPointerLock()")
     page.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
     page.evaluate("""() => { HTMLCanvasElement.prototype.requestPointerLock = () => Promise.reject(Error('denied')); }""")
