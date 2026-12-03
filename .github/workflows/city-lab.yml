@@ -54,3 +54,27 @@ jobs:
             .evidence/city-*.png
             .evidence/city-visuals.json
           include-hidden-files: true
+  armoury:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/package_offline.py --out .evidence/armoury.zip --extract .evidence/site
+      - run: python scripts/armoury_smoke.py
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: city-armoury-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            .evidence/city-*
+            .evidence/range-video/
+          include-hidden-files: true

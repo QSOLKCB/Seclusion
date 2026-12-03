@@ -35,3 +35,6 @@ body:has(.city)>header{display:none}
 .city .viewport{aspect-ratio:16/9}
 .city #view{width:100%;height:100%;position:absolute;inset:0}
 #game:fullscreen .viewport{aspect-ratio:auto}
+.bench{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.bench section{padding:12px 16px;background:#14232c;border-top:2px solid #876b4c}.bench h2{font:700 1rem monospace;color:#e9c594}.bench table{width:100%;border-collapse:collapse;margin:12px 0;font:14px monospace}.bench td,.bench th{padding:5px;text-align:left;border-bottom:1px solid #34484d}.bench label{font-size:.88rem}.bench select,.bench input{max-width:100%}.bench #model-preview{touch-action:none;aspect-ratio:540/260;background:#15252b}.bench #range-seed{width:9em}.bench output{font:13px monospace;color:#99d9c9}
+#gear-message{color:#f0c588}.city [hidden]{display:none!important}
+@media(max-width:700px){.bench{grid-template-columns:1fr}.bench section{padding:8px}}

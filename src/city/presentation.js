@@ -49,10 +49,11 @@ function cockpit(g,w,h,s){
 }
 export class CityInstruments {
  constructor(canvas){this.canvas=canvas;this.g=canvas.getContext('2d');this.reset();}
- reset(){this.shot=-100;this.reload=-100;this.damage=-100;this.ready=0;this.phase=0;this.sway=0;this.focus=0;this.tick=-1;}
+ equip(tick,prior){this.swap=tick;this.prior=prior;}
+ reset(){this.swap=-100;this.prior=null;this.shot=-100;this.reload=-100;this.damage=-100;this.ready=0;this.phase=0;this.sway=0;this.focus=0;this.tick=-1;}
  observe(a,b,precision){
   if(b.weapon.shots>a.weapon.shots)this.shot=b.tick;
-  if(b.notice==='reloaded'||b.notice==='reload-start')this.reload=b.tick;
+  if((!b.gear&&b.notice==='reloaded')||b.notice==='reload-start')this.reload=b.tick;
   if(b.health<a.health)this.damage=b.tick;
   if(a.mode!==b.mode||b.notice==='equipped')this.ready=b.tick;
   this.phase+=Math.min(.25,Math.hypot(b.position[0]-a.position[0],b.position[1]-a.position[1])*2.4);
@@ -69,8 +70,11 @@ export class CityInstruments {
   const duration=s.gear?.reloadDuration||22,progress=(s.tick-this.reload)/duration;
   const reload=progress>=0&&progress<=1?Math.sin(Math.PI*progress):0;
   const ready=Math.max(0,1-(s.tick-this.ready)/14),motion=reduced?0:1;
+  const swapAge=s.tick-this.swap,swapping=swapAge>=0&&swapAge<14;
+  const holster=swapping?Math.sin(Math.PI*swapAge/14):0;
+  if(swapping&&swapAge<7&&this.prior)loadout=this.prior;
   g.save();g.translate(w*(.655-.155*this.focus)+h*(Math.sin(this.phase)*.012+this.sway*.13)*motion,
-   h*(.85+motion*(.10*reload+.075*ready-.032*kick+Math.cos(this.phase*2)*.008+Math.sin(s.tick*.031)*.002)));
+   h*(.85+motion*(.26*holster+.10*reload+.075*ready-.032*kick+Math.cos(this.phase*2)*.008+Math.sin(s.tick*.031)*.002)));
   g.scale(h*.265,h*.265);g.rotate(motion*(reload*.42-kick*.055));instrument(g,{...loadout,yaw:.055+this.focus*.46,reload:reload*motion,flash:age>=0&&age<3&&!reduced?1-age/3:0});g.restore();
   if(s.tick-this.damage<8){g.strokeStyle='rgba(241,122,86,.65)';g.lineWidth=5;g.strokeRect(2,2,w-4,h-4);}
  }

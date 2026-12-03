@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {GroundClock} from '../../vendor/fpsjs/modules/sdk/index.js';
-import {Seclusion,verifyCity,MAX_BYTES} from './state.js';
+import {Seclusion,verifyCity,MAX_BYTES,ARMOURY_RULES} from './state.js';
 import {verifySignal} from '../signal/state.js';
 import {bindInput} from './device.js';
 import {invariant,InvariantError} from './invariants.js';
@@ -8,7 +8,7 @@ import {verifyUnderworld} from '../underworld/state.js';
 import {LOGS,DECODED,ENDINGS} from '../signal/story.js';
 import {verifyAir} from '../air/state.js';
 import {CAPACITY,rank,repairPrice} from '../underworld/economy.js';
-import {encodeSave,importCampaign,loadLegacy,saveLocal,loadLocal,SAVE_LIMIT,SLOT,BACKUP,QUARANTINE} from './save.js';
+import {encodeSave,importCampaign,loadLegacy,saveLocal,loadLocal,SAVE_LIMIT,SLOT,BACKUP,QUARANTINE,ARMOURY_SLOT} from './save.js';
 import {GARAGE,DROP,DOOR,GUARD,PAD,SURVEY,HUB,world} from './scene.js';
 import {CityInstruments} from './presentation.js';
 import {StreetView} from './view.js';
@@ -18,17 +18,36 @@ import {verifyBoots} from '../boots/state.js';
 import {MachineAudio} from '../music/player.js';
 import {TRACKS,trackWav} from '../music/score.js';
 import {trackFor} from '../music/events.js';
+import {RangeRun} from '../armoury/range.js';
+import {RangeView} from '../armoury/range-view.js';
+import {bindWorkbench} from '../armoury/workbench.js';
+import {appearance} from '../armoury/equipment.js';
+const newCampaign=()=>new Seclusion(2096,ARMOURY_RULES);
+let range=null,rangeView=null,rangeFault=false,bench=null;
 const $=id=>document.getElementById(id),canvas=$('view'),map=$('map'),ctx=map.getContext('2d'),clock=new GroundClock();
-let run=new Seclusion(),view=null,active=false,frame=0,previous=null,importId=0,controls=null,faulted=false;
+let run=newCampaign(),view=null,active=false,frame=0,previous=null,importId=0,controls=null,faulted=false;
 const audio=new MachineAudio(),instruments=new CityInstruments($('instruments'));
 let graphicsProfile='enhanced',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{const saved=localStorage.getItem('seclusion.graphics.v1');if(saved==='low')graphicsProfile=saved;
  const motion=localStorage.getItem('seclusion.motion.v1');if(motion!==null)reduced=motion==='reduced';}catch{}
 $('graphics-profile').value=graphicsProfile;$('reduce-motion').checked=reduced;
-const report=s=>{$('status').textContent=s;},ended=()=>run.state.phase!=='running';
+const report=s=>{$('status').textContent=s;},ended=()=>(range??run).state.phase!=='running';
 const messages={'city-complete':'Authorization recovered. Campaign complete.','authorization-locked':'Complete the archive decision before accessing the northern exchange.','terminal-required':'Find the terminal at the VTOL pad market, on foot.','signal-incomplete':'Recover all three intercepted records, return the core and land the survey.','deck-connected':'Cyberdeck connected. Enter the three carriers in recorded order.','deck-required':'Connect with H first.','deck-disconnected':'Cyberdeck disconnected.','carrier-mismatch':'Carrier mismatch. Sequence reset; retry using your journal.','carrier-accepted':'Carrier accepted.','archive-decoded':'Archive decoded. Choose B for Guild or N for Black Circuit.','decode-required':'Decode the archive first.','story-complete':'Signal Lost concluded. See the journal.','salvaged':'Salvage recovered.','sold-guild':'Sold to the Free Haulers Guild.','sold-syndicate':'Sold to the Black Circuit.','no-salvage':'No available salvage.','cargo-full':'Cargo full.','market-required':'Visit the market beside the VTOL pad.','service-required':'Visit Garage 09 or the pad market.','ground-required':'Disembark before trading.','asset-unavailable':'Asset must be parked nearby.','undamaged':'Asset already at full hull.','insufficient':'Insufficient credits.','car-repaired':'Car repaired.','air-repaired':'VTOL repaired.','ammo-full':'Reserve ammunition full.','ammo-bought':'Six reserve rounds purchased.','healthy':'Health already full.','healed':'Medical treatment applied.',launched:'VTOL engaged. Q climbs, Z descends. Survey the cyan ring.','launch-rejected':'Launch path obstructed.','landing-rejected':'Landing rejected: return to pad, stop, descend and clear the exit.',landed:'Landed. Aircraft parked.','survey-complete':'Survey recovered. All three domains complete.',surveyed:'Survey recorded. Return to the pad.','air-impact':'Airframe contact — check hull integrity.','door-open':'Annex unlocked. Neutralise the sentry.','guard-hit':'Sentry hit.','guard-down':'Sentry disabled. Recover the relay core.','guard-attack':'Sentry fire — health reduced.','core-recovered':'Relay core recovered. Return to your car.','annex-complete':'Annex recovered. Vehicle control restored.','reloaded':'Magazine replenished.','empty':'Magazine empty. Press R to reload.','shot':'Discharge.',accepted:'Contract accepted. Board your vehicle.',entered:'Vehicle control engaged.',exited:'On foot. Vehicle remains parked.',delivered:'Dispatch delivered. 150 credits received.',impact:'Impact — check hull integrity.',disabled:'Vehicle disabled. Restart to retry.', 'blocked-exit':'Exit blocked. Move to an open area.', 'stop-first':'Stop the vehicle before interacting.', 'out-of-reach':'Nothing within reach.'};
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function hud(){
+ $('range-return').hidden=!range;$('vault').inert=Boolean(range);
+ if(range){
+  const s=range.state,c=range.scorecard;
+  $('objective').textContent=s.phase==='clear'?'Range clear · Return to Armoury':'Disable the four signal targets';
+  $('state').textContent=(active?'Live':'Paused')+' · Range · '+s.tick;
+  Object.assign($('state').dataset,{range:'true',tick:s.tick,shots:c.shots,hits:c.hits,phase:s.phase,yaw:s.yaw,pitch:s.pitch});
+  $('combat').textContent='AMMO '+s.weapon.mag+'/'+s.weapon.reserve+' · HEAT '+s.gear.heat;
+  $('district').textContent='CALIBRATION GALLERY';$('vehicle').textContent=c.hits+' hits · '+c.accuracy+'% · '+c.score+' points';
+  for(const id of ['economy','prices','flight'])$(id).textContent='';
+  $('play').textContent=active?'Pause':'Resume range';$('play').disabled=!rangeView||ended()||rangeFault;
+  $('hint').textContent='WASD move · Mouse aim · Fire / R reload · Esc pause';$('map').hidden=true;return;
+ }
+ $('map').hidden=false;$('state').dataset.range='false';
  const s=run.state,v=s.vehicle,m=s.mission.status,a=s.aircraft;
  const el=$('state');el.textContent=(ended()?s.phase.toUpperCase():active?'Live':'Paused')+' · tick '+s.tick+' · '+s.mode.toUpperCase();
  Object.assign(el.dataset,{tick:s.tick,mode:s.mode,yaw:s.yaw,pitch:s.pitch,speed:s.mode==='air'?a.speed:v.speed,z:s.position[1],contract:m,credits:s.credits,notice:s.notice,x:s.position[0],carZ:v.position[1],annex:s.annex.status,guard:s.annex.guardHP,health:s.health,mag:s.weapon.mag,reserve:s.weapon.reserve,shots:s.weapon.shots,altitude:a.altitude,airMission:a.mission,airHull:a.hull,airX:a.position[0],airZ:a.position[1],xp:s.economy.xp,rank:rank(s.economy),guild:s.economy.factions.guild,syndicate:s.economy.factions.syndicate,salvageAnnex:s.economy.salvage.annex,salvageSurvey:s.economy.salvage.survey,logs:s.story.logs,connected:s.story.connected,progress:s.story.progress,failures:s.story.failures,decoded:s.story.decoded,ending:s.story.ending??'',district:s.district,finale:s.finale,phase:s.phase});
@@ -70,45 +89,72 @@ function drawMap(){if(!ctx)return;const s=run.state,air=s.mode==='air',scale=air
  ctx.fillStyle='#ecf7f5';ctx.beginPath();ctx.arc(x(s.position[0]),z(s.position[1]),2.5,0,2*Math.PI);ctx.fill();
  ctx.strokeStyle='#ecf7f5';ctx.beginPath();ctx.moveTo(x(s.position[0]),z(s.position[1]));ctx.lineTo(x(s.position[0])-Math.sin(s.yaw)*8,z(s.position[1])-Math.cos(s.yaw)*8);ctx.stroke();
 }
-function draw(){view?.draw(run.state,{camera:controls?.input.camera,precision:controls?.input.precision});instruments.draw(run.state,{reduced});drawMap();}
+function draw(){
+ if(range){rangeView?.draw(range,controls?.input.precision);instruments.draw(range.state,{reduced,loadout:appearance(range.state.gear.equipped)});return;}
+ view?.draw(run.state,{camera:controls?.input.camera,precision:controls?.input.precision});
+ instruments.draw(run.state,{reduced,loadout:run.state.gear?appearance(run.state.gear.equipped):{}});drawMap();
+}
 function pause(){audio.pause();active=false;cancelAnimationFrame(frame);clock.setPaused(true);controls?.reset();hud();}
-function fail(e){if(e instanceof InvariantError||run.fault){faulted=true;importId++;}pause();report(String(e.message||e));}
+function fail(e){if(e instanceof InvariantError||run.fault){if(range)rangeFault=true;else faulted=true;importId++;}pause();report(String(e.message||e));}
 function render(){try{draw();}catch(e){fail(e);}}
-function tick(){if(ended())return;const before=run.state;let s;try{s=run.step(controls.input.command(before.mode));}catch(e){faulted=true;importId++;throw e;}
+function tick(){if(ended())return;
+ if(range){const before=range.state,s=range.step(controls.input.command('ground'));instruments.observe(before,s,controls.input.precision);return;}
+ const before=run.state;let s;try{s=run.step(controls.input.command(before.mode));}catch(e){faulted=true;importId++;throw e;}
  instruments.observe(before,s,controls.input.precision);if(s.mode!==before.mode)controls.resetMode();audio.observe(before,s);if(messages[s.notice])report(messages[s.notice]);}
 // The first animation frame after each resume establishes the time baseline.
-function loop(now){if(!active)return;try{const elapsed=(now-(previous??now))/1000;invariant(Number.isFinite(elapsed)&&elapsed>=0,'INV-TIME-002','Frame elapsed');clock.advance(Math.min(elapsed,.1),tick);previous=now;draw();hud();if(ended()){pause();report(run.state.phase==='complete'?'Campaign complete. Export your verified run or save.':run.state.phase==='dead'?'Courier down. Export or restart.':run.state.phase==='crashed'?'Aircraft disabled. Export or restart.':'Tick budget exhausted. Export or restart.');}else frame=requestAnimationFrame(loop);}catch(e){fail(e);}}
+function loop(now){if(!active)return;try{const elapsed=(now-(previous??now))/1000;invariant(Number.isFinite(elapsed)&&elapsed>=0,'INV-TIME-002','Frame elapsed');clock.advance(Math.min(elapsed,.1),tick);previous=now;draw();hud();if(ended()){pause();report(range?'Practice finished. Return to the Armoury to compare scorecards.':run.state.phase==='complete'?'Campaign complete. Export your verified run or save.':run.state.phase==='dead'?'Courier down. Export or restart.':run.state.phase==='crashed'?'Aircraft disabled. Export or restart.':'Tick budget exhausted. Export or restart.');}else frame=requestAnimationFrame(loop);}catch(e){fail(e);}}
 function graphics(){try{view=new StreetView(canvas,{profile:graphicsProfile});draw();hud();}catch(e){view?.dispose();view=null;fail(e);}}
 $('play').addEventListener('pointerdown',e=>{if(active&&e.button===0&&e.isPrimary)e.preventDefault();});
-function toggle(){if(active){pause();return;}if(!view||ended()||faulted)return;importId++;controls?.reset();active=true;clock.setPaused(false);previous=null;canvas.focus();hud();frame=requestAnimationFrame(loop);}
+function toggle(){if(active){pause();return;}if((range?!rangeView||rangeFault:!view||faulted)||ended())return;importId++;controls?.reset();active=true;clock.setPaused(false);previous=null;canvas.focus();hud();frame=requestAnimationFrame(loop);}
 $('play').onclick=e=>{const starting=!active;toggle();if(starting&&active&&e.detail>0&&e.pointerType!=='touch'&&!controls.input.profile.touch)controls.acquire();};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('game').requestFullscreen();}catch(e){report('Fullscreen unavailable: '+e.message);}};
-$('reset').onclick=()=>{pause();importId++;run=new Seclusion();instruments.reset();faulted=false;clock.reset();report('');render();hud();};
+$('reset').onclick=()=>{pause();importId++;if(range)leaveRange();run=newCampaign();instruments.reset();faulted=false;clock.reset();report('');render();hud();};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([run.exportRun()],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='seclusion-city-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('import').onchange=async e=>{const token=++importId,f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>MAX_BYTES)throw RangeError('Replay byte limit');const text=await f.text();if(token!==importId)return;const identity=JSON.parse(text)?.rules;const s=identity==='seclusion.foundation.v1'?verifyFoundation(text):identity==='seclusion.streets.v1'?verifyStreets(text):identity==='seclusion.boots.v1'?verifyBoots(text):identity==='seclusion.air.v1'?verifyAir(text):identity==='seclusion.underworld.v1'?verifyUnderworld(text):identity==='seclusion.signal.v1'?verifySignal(text):verifyCity(text);report('Verified '+s.tick+' ticks · '+(s.mission?.status??s.phase));}catch(error){if(token===importId)report(error.message);}};
-controls=bindInput({canvas,active:()=>active,pause,toggle,report,mode:()=>run.state.mode});
+controls=bindInput({canvas,active:()=>active,pause,toggle,report,mode:()=>range?'ground':run.state.mode});
 window.addEventListener('blur',pause);canvas.addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();view?.dispose();view=null;hud();report('Graphics lost. Simulation paused.');});
-canvas.addEventListener('webglcontextrestored',()=>{graphics();if(view)report('Graphics restored. Resume when ready.');});
-$('graphics-profile').onchange=()=>{pause();graphicsProfile=$('graphics-profile').value;view?.dispose();view=null;graphics();try{localStorage.setItem('seclusion.graphics.v1',graphicsProfile);}catch(e){report(e.message);}};
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();rangeView?.dispose();rangeView=null;view?.dispose();view=null;hud();report('Graphics lost. Simulation paused.');});
+canvas.addEventListener('webglcontextrestored',()=>{if(range)rangeView=new RangeView(canvas,graphicsProfile);graphics();if(view)report('Graphics restored. Resume when ready.');});
+$('graphics-profile').onchange=()=>{pause();graphicsProfile=$('graphics-profile').value;view?.dispose();view=null;if(range){rangeView?.dispose();rangeView=new RangeView(canvas,graphicsProfile);}graphics();try{localStorage.setItem('seclusion.graphics.v1',graphicsProfile);}catch(e){report(e.message);}};
 $('reduce-motion').onchange=()=>{reduced=$('reduce-motion').checked;render();try{localStorage.setItem('seclusion.motion.v1',reduced?'reduced':'full');}catch(e){report(e.message);}};
 const observer=new ResizeObserver(render);observer.observe(canvas);
-window.addEventListener('pagehide',e=>{pause();if(!e.persisted){controls.dispose();audio.dispose();importId++;observer.disconnect();view?.dispose();view=null;}});
+window.addEventListener('pagehide',e=>{pause();if(!e.persisted){controls.dispose();audio.dispose();importId++;observer.disconnect();rangeView?.dispose();rangeView=null;view?.dispose();view=null;}});
 function download(name,text){const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function install(candidate){pause();importId++;run=candidate;instruments.reset();faulted=false;clock.reset();render();hud();report('Campaign restored · tick '+run.state.tick);}
+function install(candidate){pause();importId++;if(range)leaveRange();run=candidate.edition===ARMOURY_RULES?candidate:Seclusion.continueLegacy(candidate);instruments.reset();faulted=false;clock.reset();render();hud();bench?.compare();report('Campaign restored · tick '+run.state.tick+(candidate.edition!==ARMOURY_RULES?' · verified historical checkpoint':''));}
 function storageAction(fn){pause();importId++;try{fn();}catch(error){report(error.message);}}
 $('save-local').onclick=()=>storageAction(()=>{if(faulted)throw Error('Faulted run: export last valid replay or restore a save before writing.');saveLocal(localStorage,run);report('Campaign saved locally. Previous valid slot retained.');});
-$('load-local').onclick=()=>storageAction(()=>install(loadLocal(localStorage)));
-$('load-backup').onclick=()=>storageAction(()=>install(loadLocal(localStorage,true)));
+$('load-local').onclick=()=>storageAction(()=>install(loadLocal(localStorage,false,ARMOURY_SLOT)));
+$('load-backup').onclick=()=>storageAction(()=>install(loadLocal(localStorage,true,ARMOURY_SLOT)));
+$('migrate-v3').onclick=()=>storageAction(()=>install(loadLocal(localStorage)));
+$('migrate-v3backup').onclick=()=>storageAction(()=>install(loadLocal(localStorage,true)));
 $('migrate-local').onclick=()=>storageAction(()=>install(loadLegacy(localStorage)));
 $('migrate-backup').onclick=()=>storageAction(()=>install(loadLegacy(localStorage,true)));
 $('replace-damaged').onclick=()=>storageAction(()=>{if(faulted)throw Error('Faulted run: restore or restart before writing.');if(!confirm('Archive a damaged stored slot and save the current campaign?'))return;saveLocal(localStorage,run,{recover:true});report('Campaign saved. Any damaged slot was archived.');});
 $('export-save').onclick=()=>storageAction(()=>download('seclusion-campaign.json',encodeSave(run)));
-$('export-stored').onclick=()=>storageAction(()=>{const key=$('stored-slot').value;if(![SLOT,BACKUP,QUARANTINE].includes(key))throw Error('Invalid slot');const raw=localStorage.getItem(key);if(raw===null)throw Error('Slot empty');download('seclusion-stored-slot.json',raw);});
+$('export-stored').onclick=()=>storageAction(()=>{const key=$('stored-slot').value;if(![SLOT,BACKUP,QUARANTINE,ARMOURY_SLOT,ARMOURY_SLOT+'.backup',ARMOURY_SLOT+'.damaged'].includes(key))throw Error('Invalid slot');const raw=localStorage.getItem(key);if(raw===null)throw Error('Slot empty');download('seclusion-stored-slot.json',raw);});
 $('load-save').onchange=async e=>{pause();const token=++importId,f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>SAVE_LIMIT)throw RangeError('Save byte limit');const raw=await f.text();if(token!==importId)return;install(importCampaign(raw));}catch(error){if(token===importId)report(error.message);}};
 $('audio-enable').onclick=async()=>{await audio.enable();audioHUD();};
 $('audio-disable').onclick=()=>{audio.disable();audioHUD();};
 function levels(){audio.setLevels(Number($('music-volume').value)/100,Number($('effects-volume').value)/100,$('mute').checked);audioHUD();}
 for(const id of ['music-volume','effects-volume','mute'])$(id).addEventListener('input',levels);
 $('export-track').onclick=()=>{pause();try{const id=$('track-select').value,bytes=trackWav(id),url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));const link=document.createElement('a');link.href=url;link.download='seclusion-'+id+'.wav';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);report('Original score exported.');}catch(error){report(error.message);}};
+function leaveRange(){
+ if(!range)return;pause();bench.remember(range);rangeView?.dispose();rangeView=null;range=null;rangeFault=false;
+ clock.reset();instruments.reset();render();hud();bench.compare();$('armoury').open=true;$('range-enter').focus();
+}
+function enterRange(config,seed,layout,event){
+ if(range)leaveRange();pause();
+ const candidate=new RangeRun(config,seed,layout),display=new RangeView(canvas,graphicsProfile);
+ range=candidate;rangeView=display;rangeFault=false;clock.reset();instruments.reset();render();hud();
+ canvas.scrollIntoView({block:'center'});toggle();
+ if(event.detail>0&&event.pointerType!=='touch'&&!controls.input.profile.touch)controls.acquire();
+}
+bench=bindWorkbench({campaign:()=>run.state,transact:(op,config)=>{
+ if(range)return {ok:false,reason:'Return from the range first.'};
+ pause();const previous=run.state.gear.equipped;
+ try{const result=run.equipment(op,config);
+  if(result.ok&&op==='equip')instruments.equip(run.state.tick,appearance(previous));render();hud();return result;
+ }catch(e){if(run.fault)fail(e);throw e;}
+},enter:enterRange,leave:leaveRange,replay:()=>range?.exportRun(),download});
+$('armoury-link').onclick=()=>{pause();$('armoury').open=true;bench.compare();};
 graphics();
