@@ -2,7 +2,7 @@
 
 > Three domains. One world. No escape.
 
-This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is a candidate under review. No tag or owner playthrough acceptance is implied.
+This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is a candidate under review. No tag or owner playthrough acceptance is implied.
 
 ## Release map
 
@@ -12,8 +12,8 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 | v0.2.0 | SEC-002 — THE STREETS | SEC-001 | Merged; post-merge CI passed |
 | v0.3.0 | SEC-003 — BOOTS ON THE GROUND | SEC-002 | Merged |
 | v0.4.0 | SEC-004 — ABOVE THE WALL | SEC-003 | Merged |
-| v0.5.0 | SEC-005 — THE UNDERWORLD | SEC-004 | Candidate; gates pending |
-| v0.6.0 | SEC-006 — SIGNAL LOST | SEC-005 | Planned |
+| v0.5.0 | SEC-005 — THE UNDERWORLD | SEC-004 | Merged |
+| v0.6.0 | SEC-006 — SIGNAL LOST | SEC-005 | Candidate; gates pending |
 | v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Planned |
 | v0.8.0 | SEC-008 — CITY FOUNDRY | SEC-007 | Planned |
 | v0.9.0 | SEC-009 — THE CONTAINMENT LAB | SEC-008 | Planned |
@@ -57,6 +57,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 - Scope: original containment mystery, cyberdeck, terminals, dialogue/logs and an integrated mission chain. Investigate atmospheric donor candidates.
 - Gate: progression reachability, valid mission state transitions, no duplicate rewards, fail/recovery paths and coherent narrative handoffs between domains. Owner completes a narrative vertical slice.
+- Candidate contract: [SEC-006](docs/SEC-006.md). Three milestone-bound intercepted records, local cyberdeck, exclusive faction conclusion and v2 save migration.
 - Defer campaign breadth until SEC-010.
 
 ## SEC-007 — MACHINE MUSIC
