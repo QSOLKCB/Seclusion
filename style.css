@@ -7,3 +7,5 @@
 .market-panel{border:1px solid #45656a;padding:12px;background:#101d25;margin-top:16px}.market-panel h2{font:700 1rem monospace;color:#89d8cd}.market-panel select{font:inherit}#economy,#prices{width:100%;font-size:.9rem}
 
 .signal-panel{border-color:#568b87}.signal-panel li{padding:.4rem 0;line-height:1.5}.signal-panel strong,#journal-state{color:#9fe2d5}#archive{color:#e9c08a}#ending{color:#9fe2d5}
+
+.audio-panel{border-color:#568b87}.audio-panel input[type=range]{width:100px;accent-color:#76cbbf}.audio-panel output{font-family:monospace;color:#9fe2d5}

@@ -148,6 +148,24 @@
       "sourcePath": "vendor/vanillajs/modules/time/index.js",
       "sourceBlob": "38fdf764dd07b5c4aa56d737b50a7d92bbcdde7e3f2c6a4b5f09649f2f8b46d0",
       "localBlob": "60c1532aaaac36beceb3e81f1a935c59478976b2"
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/chip-audio/index.js",
+      "sourcePath": "modules/chip-audio/index.js",
+      "sourceRepository": "QSOLKCB/VANILLAJS",
+      "sourceCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+      "sourceBlob": "4b7f219deaf273fa7178558a3bb214bb003d8b6d",
+      "localBlob": "4b7f219deaf273fa7178558a3bb214bb003d8b6d",
+      "sha256": "7602c958dc91953e043cf11dd52c7b6e0274abba8e01841e6a30947be5ed6385"
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/vehicle-audio/index.js",
+      "sourcePath": "modules/vehicle-audio/index.js",
+      "sourceRepository": "QSOLKCB/VANILLAJS",
+      "sourceCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+      "sourceBlob": "dbed558a9a85e6cd6a21a09417e1535b47ad61cd",
+      "localBlob": "dbed558a9a85e6cd6a21a09417e1535b47ad61cd",
+      "sha256": "fae1d9d8a9c68cffc02deb5233baf66e8ce94085d813c6e71111f8c456e0b283"
     }
   ]
 }

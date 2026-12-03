@@ -21,7 +21,13 @@ for row in lock["files"]:
     assert not p.is_symlink() and all(not parent.is_symlink() for parent in p.parents if parent != ROOT)
     data = p.read_bytes()
     assert blob(data, "sha1") == row["localBlob"], row["path"]
-    assert blob(data, "sha256") == row["sourceBlob"], row["path"]
+    if row.get("sourceRepository") == "QSOLKCB/VANILLAJS":
+        assert row["sourceCommit"] == lock["vanillajs"]["commit"]
+        assert row["path"] == "vendor/fpsjs/vendor/vanillajs/" + row["sourcePath"]
+        assert blob(data, "sha1") == row["sourceBlob"], row["path"]
+        assert hashlib.sha256(data).hexdigest() == row["sha256"], row["path"]
+    else:
+        assert blob(data, "sha256") == row["sourceBlob"], row["path"]
 v = VENDOR / "fpsjs/vendor/vanillajs"
 manifest = json.loads((v / "UPSTREAM-MANIFEST.json").read_text(encoding="utf-8"))
 assert manifest["commit"] == lock["vanillajs"]["commit"]
@@ -29,7 +35,12 @@ rows = {row["path"]: row for row in manifest["files"]}
 for p in v.rglob("*"):
     if not p.is_file() or p.name == "UPSTREAM-MANIFEST.json":
         continue
-    row = rows[p.relative_to(v).as_posix()]
+    name = p.relative_to(v).as_posix()
+    direct = [r for r in lock["files"] if r.get("sourceRepository") == "QSOLKCB/VANILLAJS" and r["sourcePath"] == name]
+    if direct:
+        assert name in {"modules/chip-audio/index.js", "modules/vehicle-audio/index.js"} and len(direct) == 1
+        continue  # checked directly against the pinned VANILLAJS source above
+    row = rows[name]
     data = p.read_bytes()
     assert blob(data, "sha1") == row["upstreamBlob"], str(p)
     assert hashlib.sha256(data).hexdigest() == row["sha256"], str(p)

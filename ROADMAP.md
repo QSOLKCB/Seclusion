@@ -2,7 +2,7 @@
 
 > Three domains. One world. No escape.
 
-This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is a candidate under review. No tag or owner playthrough acceptance is implied.
+This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is merged with successful post-merge CI; SEC-007 is a candidate under review. No tag or owner playthrough acceptance is implied.
 
 ## Release map
 
@@ -13,8 +13,8 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 | v0.3.0 | SEC-003 — BOOTS ON THE GROUND | SEC-002 | Merged |
 | v0.4.0 | SEC-004 — ABOVE THE WALL | SEC-003 | Merged |
 | v0.5.0 | SEC-005 — THE UNDERWORLD | SEC-004 | Merged |
-| v0.6.0 | SEC-006 — SIGNAL LOST | SEC-005 | Candidate; gates pending |
-| v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Planned |
+| v0.6.0 | SEC-006 — SIGNAL LOST | SEC-005 | Merged; post-merge CI passed |
+| v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Candidate; gates pending |
 | v0.8.0 | SEC-008 — CITY FOUNDRY | SEC-007 | Planned |
 | v0.9.0 | SEC-009 — THE CONTAINMENT LAB | SEC-008 | Planned |
 | v1.0.0 | SEC-010 — SECLUSION | SEC-009 | Planned |
@@ -64,6 +64,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 - Scope: original demoscene-inspired tracks, synthesised SFX, domain/mission transitions, volume and mute controls; qualify compatible VANILLAJS audio modules.
 - Gate: deterministic event and score sequences, bounded voices, reliable activation and teardown, no audio-driven authoritative changes. Separate event determinism from device sample output and measured latency. Document rights and attribution.
+- Candidate contract: [SEC-007](docs/SEC-007.md). Five original stereo chip arrangements, synthesized cues and vehicle loops; WAV export and presentation-only audio adapter.
 
 ## SEC-008 — CITY FOUNDRY
 

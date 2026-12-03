@@ -15,7 +15,7 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-006 — SIGNAL LOST candidate. The three-domain campaign adds intercepted records, cyberdeck decoding, faction narrative choices and versioned campaign migration. Earlier reference missions remain available. CI, independent review and owner playthrough remain gates.
+> **Development status:** SEC-007 — MACHINE MUSIC candidate. The Signal Lost campaign gains five original four-channel demoscene arrangements, adaptive synthesized effects, audio controls and stereo WAV export. Simulation and campaign vault rules remain unchanged. CI, independent review and owner listening/playthrough remain gates.
 
 ## The city is your prison.
 
@@ -108,8 +108,8 @@ The named commercial games are design inspirations only. Seclusion is not a rema
 | v0.3.0 | SEC-003 — BOOTS ON THE GROUND | First-person exploration, interactions and a bounded combat encounter | Merged |
 | v0.4.0 | SEC-004 — ABOVE THE WALL | Flight-capable craft and shared-state aircraft transitions | Merged |
 | v0.5.0 | SEC-005 — THE UNDERWORLD | Economy, salvage, factions, repairs and progression | Merged |
-| v0.6.0 | SEC-006 — SIGNAL LOST | Narrative, cyberdeck, terminals and mission chain | Candidate; gates pending |
-| v0.7.0 | SEC-007 — MACHINE MUSIC | Original deterministic soundtrack, sound effects and audio controls | Planned |
+| v0.6.0 | SEC-006 — SIGNAL LOST | Narrative, cyberdeck, terminals and mission chain | Merged; post-merge CI passed |
+| v0.7.0 | SEC-007 — MACHINE MUSIC | Original deterministic soundtrack, sound effects and audio controls | Candidate; gates pending |
 | v0.8.0 | SEC-008 — CITY FOUNDRY | Validated local district and mission authoring | Planned |
 | v0.9.0 | SEC-009 — THE CONTAINMENT LAB | Adversarial testing, replay/save migration, performance and endurance | Planned |
 | v1.0.0 | SEC-010 — SECLUSION | Complete playable original campaign, offline operation and owner acceptance | Planned |
@@ -130,13 +130,13 @@ Read [AGENTS.md](AGENTS.md) before contributing. It defines development constrai
 
 ## Build and play
 
-The SEC-006 candidate extends Containment District 09 with a containment mystery and cyberdeck. From a checkout, run:
+The SEC-007 candidate adds an original adaptive soundtrack and synthesized effects to Containment District 09. From a checkout, run:
 
 ```sh
 uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/ and complete the three-domain route. Read the journal, connect at the pad terminal with H, decode using 8/9/0 and choose a faction with B/N. See [SEC-006](docs/SEC-006.md). Historical references: [SEC-001](foundation/), [SEC-002](streets/), [SEC-003](boots/), [SEC-004](air/), [SEC-005](underworld/). All six replay formats remain verifiable at the root. Explicit v1 save migration preserves old slots. No multiplayer or cloud services; full seamless city is the v1.0.0 target.
+Open http://127.0.0.1:8000/. Enable audio and start the campaign; adjust music and effects independently, mute or export original tracks to stereo WAV. See [SEC-007](docs/SEC-007.md). Historical references: [SEC-001](foundation/), [SEC-002](streets/), [SEC-003](boots/), [SEC-004](air/), [SEC-005](underworld/), [SEC-006](signal/). All six replay formats and v2 saves remain compatible. No multiplayer or cloud services; full seamless city is the v1.0.0 target.
 
 ## License
 
