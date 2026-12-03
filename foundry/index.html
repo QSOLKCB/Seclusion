@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seclusion · City Foundry</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./foundry.css"></head>
+<body><header><img src="../assets/seclusion-banner.svg" alt="Seclusion"></header><main>
+<h1>SEC-008 / CITY FOUNDRY</h1><p class="sub">Local district and mission workshop · two-metre tiles · no campaign modifications.</p>
+<p><a href="../">Return to campaign</a> · <a href="../docs/SEC-008.md">Format and field manual</a></p>
+<section class="foundry-grid">
+ <div class="market-panel"><h2>Accepted city map</h2><p id="accepted"></p><canvas id="map" width="512" height="512" aria-label="Accepted city map. Click to select placement coordinates."></canvas><p>Roads: grey · buildings: steel/amber/cyan · mission: labelled markers · cyan dot: player. District seams are dashed. Coordinates below can also be entered with the keyboard.</p>
+ <fieldset><legend>Draft placement / replacement</legend>
+ <label>Kind <select id="kind"><option value="buildings">Building</option><option value="roads">Road</option><option value="markers">Marker</option><option value="districts">District</option></select></label>
+ <label>Entity ID <input id="entity-id" value="new-block" maxlength="40"></label><label>District ID <input id="district" value="south" maxlength="40"></label>
+ <div class="fields"><label>X <input id="x" type="number" min="0" max="63" value="1"></label><label>Z <input id="z" type="number" min="0" max="63" value="13"></label><label>Width <input id="w" type="number" min="1" max="64" value="2"></label><label>Depth <input id="h" type="number" min="1" max="64" value="2"></label><label>Height m <input id="height" type="number" min="2" max="40" value="8"></label><label>Material <select id="material"><option>steel</option><option>concrete</option><option>amber</option><option>cyan</option></select></label></div>
+ <label>District name <input id="district-name" value="New District" maxlength="80"></label>
+ <button id="put">Add / replace in draft</button> <button id="remove">Remove from draft</button></fieldset>
+ <fieldset><legend>Mission authoring</legend><label>Title <input id="mission-title" value="Recover the signal" maxlength="80"></label><label>Spawn ID <input id="spawn" value="start"></label><label>Relay IDs, comma-separated <input id="relays" value="relay-a, relay-b"></label><label>Exit ID <input id="exit" value="exit"></label><button id="mission">Set draft mission</button></fieldset></div>
+ <div class="market-panel"><h2>Draft JSON</h2><p>Edit any field, including city size and district partition. Changes remain draft until admitted.</p>
+ <textarea id="draft" rows="30" spellcheck="false" aria-label="City pack JSON"></textarea>
+ <div class="controls"><button id="apply">Validate &amp; apply</button><button id="revert">Revert draft</button><button id="starter">Starter into draft</button><button id="export-pack">Export accepted pack</button><label>Import pack into draft <input id="import-pack" type="file" accept=".json,application/json"></label></div><p id="edit-status" role="status"></p></div>
+</section>
+<section class="market-panel"><h2>First-person playtest</h2><section class="viewport"><canvas id="view" width="960" height="540" tabindex="0" aria-label="First person authored city playtest"></canvas><span class="reticle" aria-hidden="true">+</span></section>
+<div class="hud"><output id="state"></output><output id="objective"></output></div><div class="controls"><button id="play" disabled>Start</button><button id="reset">Restart playtest</button><button id="export-run">Export playtest replay</button><label>Verify playtest replay <input id="import-run" type="file" accept=".json,application/json"></label></div>
+<p>WASD move · arrows turn · I/K look · E activates a nearby relay or extracts after all relays · Escape pauses. Playtest is isolated from campaign economy, saves and audio.</p><p id="status" role="status"></p></section>
+</main><script type="module" src="../src/foundry/app.js"></script></body></html>

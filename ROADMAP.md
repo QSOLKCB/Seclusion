@@ -2,7 +2,7 @@
 
 > Three domains. One world. No escape.
 
-This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is merged with successful post-merge CI; SEC-007 is a candidate under review. No tag or owner playthrough acceptance is implied.
+This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is merged with successful post-merge CI; SEC-007 is merged; SEC-008 is a candidate under review. No tag or owner playthrough acceptance is implied.
 
 ## Release map
 
@@ -14,8 +14,8 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 | v0.4.0 | SEC-004 — ABOVE THE WALL | SEC-003 | Merged |
 | v0.5.0 | SEC-005 — THE UNDERWORLD | SEC-004 | Merged |
 | v0.6.0 | SEC-006 — SIGNAL LOST | SEC-005 | Merged; post-merge CI passed |
-| v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Candidate; gates pending |
-| v0.8.0 | SEC-008 — CITY FOUNDRY | SEC-007 | Planned |
+| v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Merged |
+| v0.8.0 | SEC-008 — CITY FOUNDRY | SEC-007 | Candidate; gates pending |
 | v0.9.0 | SEC-009 — THE CONTAINMENT LAB | SEC-008 | Planned |
 | v1.0.0 | SEC-010 — SECLUSION | SEC-009 | Planned |
 
@@ -70,6 +70,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 - Scope: bounded local district/mission editor, versioned inert content, validation, import/export, preview and playtest.
 - Gate: accepted content round trip, original scene compilation, referential integrity, reachability, byte/entity quotas, invalid edits preserve last accepted state, no executable imported content. Demonstrate authored district to game and replay.
+- Candidate contract: [SEC-008](docs/SEC-008.md). Bounded contiguous multi-district grid, road network, building/marker authoring, inert pack validation and isolated first-person mission playtest/replay.
 - Defer public hosting and arbitrary scripting.
 
 ## SEC-009 — THE CONTAINMENT LAB

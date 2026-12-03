@@ -1,0 +1,6 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+.foundry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.foundry-grid .market-panel{min-width:0}#map{position:static;width:100%;height:auto;max-width:512px;aspect-ratio:1;pointer-events:auto;display:block;cursor:crosshair}
+#draft{box-sizing:border-box;width:100%;min-height:320px;resize:vertical;background:#0a151d;color:#b7e0da;font:13px monospace;padding:10px;border:1px solid #496368}
+fieldset{border:1px solid #45656a;margin:12px 0;padding:10px;min-width:0}fieldset label{display:block;margin:6px 0}fieldset input,fieldset select{box-sizing:border-box;width:100%;background:#152630;color:#d3e5df;border:1px solid #52676d;padding:5px;font:inherit}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.foundry-grid button{margin-top:5px}#edit-status{overflow-wrap:anywhere;color:#edb675}
+@media(max-width:800px){.foundry-grid{grid-template-columns:1fr}}
