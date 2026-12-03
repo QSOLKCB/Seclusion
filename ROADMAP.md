@@ -83,6 +83,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 - Scope: complete original campaign with coherent ground/street/air progression, packaged offline runtime, instructions, recovery, accessibility and final provenance.
 - Gate: documented clean local run, complete owner playthrough, independently verified replay and save/migration, required CI green and exact-head review, no unresolved release-blocking findings, explicit owner release/tag authorization.
+- INV-001 — Negative-space programming: apply the executable-contract discipline in AGENTS.md to new SEC-010 code. Validate external inputs, preserve valid snapshots on internal failures, assert ownership/conservation/time/finite-pose/lifecycle boundaries and add targeted negative regressions. Required production integrity checks stay enabled; preserve historical replay kernels. See ROADMAP-V2.md for the extended audit.
 - INPUT-001 — UNIVERSAL CONTROL: keyboard/mouse and pointer-lock, standard gamepad profiles (Xbox/PlayStation/generic), configurable local bindings/deadzones/sensitivity, contextual touch controls with multitouch, safe cancellation/hotplug/focus/mode transitions and accessible navigation across campaign, economy, cyberdeck and menus. All devices project to one authoritative command contract; equivalence and cancellation regressions plus owner device tests are release gates. Unsupported hardware/mapping is explicit.
 - No multiplayer, seamless city scale, no cloud services , post-release polish & content expansions only.
 

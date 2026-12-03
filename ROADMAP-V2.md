@@ -43,6 +43,38 @@ Owner-supplied references, screened 3 December 2026. This is a design/research w
 
 These experiments are optional hypotheses: accept only results with independent correctness evidence and measured utility. Any proposed external code reuse requires exact source pin, licence/NOTICE and path-level dependency audit. Keep the reference implementation independent of the production kernel wherever practical. No new runtime framework, remote asset loading, copied example content or engine rewrite. Contribute reusable general-purpose improvements upstream to FPSJS/VANILLAJS only through separately reviewed PRs; pin a newly qualified release before integration.
 
+## 2B. INV-001 — Negative-space programming
+
+Cross-cutting correctness programme, not an additional release or dependency. Adopt the executable-contract discipline in [AGENTS.md](AGENTS.md#5a-inv-001--negative-space-programming-and-executable-contracts) beginning in SEC-010; expand the audit in SEC-201, SEC-202, ENGINE-LAB-001, Foundry II and SEC-210. The existing simulation and lab already check ownership and conservation; audit their exact coverage rather than claim a new formal guarantee.
+
+### Reference register
+
+All five owner-supplied references screened on 3 December 2026. Design references only; no external code or packages imported.
+
+| Reference | Use |
+| --- | --- |
+| [alexreardon/tiny-invariant](https://github.com/alexreardon/tiny-invariant), README at `b5587cf4ba45e257bce49053c3345b6614324252` | Minimal assertion interface, lazy failure messages and type narrowing where applicable. Its documented production build removes detailed messages, not the assertion itself. Use an original local helper rather than npm or build tooling. |
+| [Strict Mode — Invariant, a helpful JavaScript pattern](https://www.strictmode.io/articles/invariant) | Early exits and clear normal-path logic; distinguish assertions from expected invalid input. |
+| [MSK Institute — Defensive Programming & Invariants](https://www.mskinstitute.in/tutorials/javascript-for-advanced/defensive-programming-and-invariants) | Preconditions, postconditions and representation invariants as explicit contracts. |
+| [Class invariant](https://en.wikipedia.org/wiki/Class_invariant) | Establish at construction and preserve at observable method boundaries; private temporary states need not satisfy every postcondition. General overview, not formal proof. |
+| [Nick — Guards using invariant in JS](https://dev.to/fromaline/guards-using-invariant-in-js-24kk) | Guard readability and centralised failure reporting; do not conflate user-data rejection with internal defects. |
+
+### Invariant inventory and acceptance
+
+| Family | Prohibited state / evidence |
+| --- | --- |
+| TIME | Nonfinite/negative elapsed input, unbounded catch-up, updates while paused, skipped or duplicated admitted ticks. Exercise monitor cadence, tab suspension and bounded debt policy; identical admitted commands must retain replay results. |
+| MATH | Nonfinite poses, invalid unit quaternion or required unit normal, singular/invalid transform inputs. Specify tolerances and zero-vector policy, test repeated composition, inverse/round-trip and independently computed oracle cases. |
+| SPACE | Illegal active positions, stale transformed bounds, missed required collision candidates, inconsistent coordinate convention. Test rotations, scaling, seams, contact/tangency and conservative culling. |
+| STATE | Multiple controllers for one actor, missing stable IDs, invalid phase edges, duplicate reward or negative balances, renderer-driven physics. Check before commit and test rejected transactions against exact prior replay/snapshot. |
+| LIFE | Destroyed actors in later active queries, stale input after mode change, late async completion overwriting current state, leaked/double-released or prematurely disposed shared resources. Test generation tokens, ownership, 1,000 bounded cycles and teardown including fault paths. |
+| DATA | Invalid imported schemas, out-of-quota data, mutable aliases, dangling references, incompatible save/replay identity. Parse into owned validated values, reject atomically, preserve originals. |
+| OPT | Reuse on display-label equality, skipping required work on an insufficient discriminator, timing results without valid completion. Require named implications, semantic equality, reference comparison, retained failures and rollback. |
+
+Proposed implementation: one tiny native helper, typed error or stable diagnostic identifier, pure boundary predicates, bounded evidence at the outer error boundary. Prefer constructive validity (private ownership and validated constructors) over repeatedly checking already established facts. Keep necessary production checks; profile optional deep audit checks separately. Never remove a check to obtain an attractive benchmark, or add a silent default to hide an impossible state. Expected recoverable failures remain normal explicit outcomes; a violated internal contract pauses the affected run and preserves valid state.
+
+Deliverables: invariant register mapped to actual files/rules; negative fixtures for each new predicate; mutation/fault tests confirming the checker detects deliberately invalid states; independent oracle and deterministic replay comparison; retained failure receipts. Link the named predicates to OPT v1.6.0 only when their actual mathematical/semantic conditions justify the proposed reuse or work elimination. No theorem, speedup, resource-leak freedom or device-wide determinism is claimed by this roadmap.
+
 ## 3. Release map
 
 Names, ordering and content budgets are proposed, not frozen release commitments. Each candidate has its own PR and exact-head gates. Fixes may ship in patch versions without waiting for a feature milestone.
