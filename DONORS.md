@@ -57,3 +57,10 @@ At the recorded revisions above, read README.md (Games2: strikepixel/README.md).
 | PULL | Trigger cadence/reload and target tracking; defer specialized weapon systems. |
 
 SEC-003 instead extends the original SEC-002 simulation with an original fixed-tick combat adapter and original procedural annex. No engine pin change, donor source or artwork import, nor claim of donor feature parity.
+
+## SEC-004 — Air donor assessment
+
+- **Vehicular-Warfare**, `1c1085ba2edae2e78cb77f67794c1e110da3e08c`: reviewed README, Apache-2.0 LICENSE, `sim/world.js`, `sim/combined-vehicles.js` and `sim/combined-world.js`. Terrain-dependent helicopter and mixed-vehicle rules use their own terrain, clock, mission and actor contracts. The shared-theatre pattern is relevant, but importing these systems would duplicate state and require additional dependencies. Classification: defer code reuse; retain as a design reference.
+- **OFFLINE-GAMES**, `2ccc87108316327ff19b622d62952114d555aee7`: reviewed README, Apache-2.0 LICENSE, NOTICE, `VAGRANT_STARS/js/sim/world.js` and `VAGRANT_STARS/js/sim/player.js`. Spaceflight depends on additional VANILLAJS modules and a different star-system/cargo/docking contract. Classification: defer code reuse; retain as a design reference for later flight and economy research.
+
+Original local flight adapter, procedural craft, skyline and survey geometry; no donor source or assets imported, no engine pin changes. Full path-level licence/dependency/asset admission remains required before later reuse.

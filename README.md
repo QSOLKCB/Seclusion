@@ -15,7 +15,7 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-003 — BOOTS ON THE GROUND candidate. Drive to the checkpoint, enter Relay Annex, disable the sentry, recover the core and return to the same vehicle. Earlier reference missions remain available. Candidate CI, independent review and owner playthrough remain gates.
+> **Development status:** SEC-004 — ABOVE THE WALL candidate. Complete dispatch and Relay Annex recovery, then fly a VTOL over the containment wall, survey and land in the same world. Prior reference missions remain available. Candidate CI, independent review and owner playthrough remain gates.
 
 ## The city is your prison.
 
@@ -74,7 +74,7 @@ SEC-001 selects FPSJS v1.0.0 and its documented VANILLAJS v3.5.0 dependency. See
                    FPSJS + VANILLAJS
 ```
 
-This is the proposed full-game architecture; SEC-003 implements bounded ground and street domains plus a connected combat facility with authoritative shared state. Gameplay transitions will be explicit and validated; rendering and audio must not independently mutate authoritative simulation state.
+This is the proposed full-game architecture; SEC-004 implements bounded ground, street and air domains in one continuous XYZ world with authoritative shared state. Gameplay transitions will be explicit and validated; rendering and audio must not independently mutate authoritative simulation state.
 
 ## Donor programme
 
@@ -105,8 +105,8 @@ The named commercial games are design inspirations only. Seclusion is not a rema
 | --- | --- | --- | --- |
 | v0.1.0 | SEC-001 — FOUNDATION | Donor/engine audit, pinned engines, static shell, authoritative state, small playable test scene, deterministic harness and CI | Merged; post-merge CI passed |
 | v0.2.0 | SEC-002 — THE STREETS | Driveable district, garage, vehicle entry/exit and basic contracts | Merged; post-merge CI passed |
-| v0.3.0 | SEC-003 — BOOTS ON THE GROUND | First-person exploration, interactions and a bounded combat encounter | Candidate; gates pending |
-| v0.4.0 | SEC-004 — ABOVE THE WALL | Flight-capable craft and shared-state aircraft transitions | Planned |
+| v0.3.0 | SEC-003 — BOOTS ON THE GROUND | First-person exploration, interactions and a bounded combat encounter | Merged |
+| v0.4.0 | SEC-004 — ABOVE THE WALL | Flight-capable craft and shared-state aircraft transitions | Candidate; gates pending |
 | v0.5.0 | SEC-005 — THE UNDERWORLD | Economy, salvage, factions, repairs and progression | Planned |
 | v0.6.0 | SEC-006 — SIGNAL LOST | Narrative, cyberdeck, terminals and mission chain | Planned |
 | v0.7.0 | SEC-007 — MACHINE MUSIC | Original deterministic soundtrack, sound effects and audio controls | Planned |
@@ -130,13 +130,13 @@ Read [AGENTS.md](AGENTS.md) before contributing. It defines development constrai
 
 ## Build and play
 
-The SEC-003 candidate extends the Containment District 09 courier route with Relay Annex. From a checkout, run:
+The SEC-004 candidate extends Containment District 09 with the VTOL and airborne survey. From a checkout, run:
 
 ```sh
 uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/ and start the mission. Deliver the dispatch, exit the vehicle, open the annex, fire with F and reload with R. Recover the core and return to your car. See [SEC-003](docs/SEC-003.md). The [SEC-001 reference](foundation/) and [SEC-002 reference](streets/) retain their original rules and replay verification. CI and owner playthrough remain acceptance gates; no release or deployed demo is claimed.
+Open http://127.0.0.1:8000/ and start the mission. Deliver the dispatch, recover the relay core and board the VTOL. Q/Z climb/descend, W/S thrust/reverse, Space brakes; E lands at the pad when eligible. See [SEC-004](docs/SEC-004.md). The [SEC-001 reference](foundation/), [SEC-002 reference](streets/) and [SEC-003 reference](boots/) retain their original rules and replay verification. Candidate verification and owner acceptance remain gates. The full seamless city is the v1.0.0 target; no multiplayer or cloud services.
 
 ## License
 
