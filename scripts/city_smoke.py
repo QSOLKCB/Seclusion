@@ -1,4 +1,5 @@
 """Bounded local browser smoke; install pinned Playwright separately."""
+import base64
 import functools
 import http.server
 import json
@@ -38,6 +39,23 @@ with tempfile.TemporaryDirectory() as tmp:
                         external.append(r.request.url)
                         r.abort()
                 page.route("**/*", route)
+                # WebGL's default back buffer is transient. Copy the terminal frame in
+                # the microtask following the actual authoritative draw, before compositing.
+                page.add_init_script("""document.addEventListener('DOMContentLoaded',()=>{
+                  const state=document.getElementById('state');
+                  new MutationObserver((_, observer)=>{
+                    if(state.dataset.phase!=='complete')return;
+                    observer.disconnect();
+                    const view=document.getElementById('view'), copy=document.createElement('canvas');
+                    copy.width=view.width;copy.height=view.height;const g=copy.getContext('2d');
+                    g.drawImage(view,0,0);
+                    const px=g.getImageData(0,0,copy.width,copy.height).data;const colors=new Set();
+                    for(let i=0;i<px.length;i+=4*137)colors.add((px[i]<<16)|(px[i+1]<<8)|px[i+2]);
+                    g.drawImage(document.getElementById('instruments'),0,0,copy.width,copy.height);
+                    window.terminalCapture={png:copy.toDataURL('image/png').split(',')[1],
+                      colors:colors.size,width:copy.width,height:copy.height,tick:Number(state.dataset.tick)};
+                  }).observe(state,{attributes:true,attributeFilter:['data-phase']});
+                })""")
                 page.goto(origin + "/Seclusion/")
                 play = page.locator("#play")
                 state = page.locator("#state")
@@ -200,18 +218,12 @@ with tempfile.TemporaryDirectory() as tmp:
                 use()
                 wait("s.phase === 'complete' && s.finale === 'resolved'")
                 assert "WARDEN-09" in page.locator("#finale").inner_text()
-                # Capture the full composed viewport after the terminal tick. Its box is
-                # CSS-owned so changes to either canvas backing store cannot resize it.
-                rect = page.locator(".viewport").evaluate("""async el => {
-                    el.scrollIntoView({block:'center',behavior:'instant'});
-                    const box=()=>{const r=el.getBoundingClientRect();return [r.left,r.top,r.width,r.height];};
-                    await new Promise(requestAnimationFrame);const a=box();
-                    await new Promise(requestAnimationFrame);const b=box();
-                    if(a.some((n,i)=>n!==b[i])||!b.every(Number.isFinite))throw Error('Unstable game viewport');
-                    return {x:b[0]+scrollX,y:b[1]+scrollY,width:b[2],height:b[3]};
-                }""")
-                assert rect["width"] > 100 and rect["height"] > 100
-                page.screenshot(path=str(OUT / "city-finale.png"), clip=rect)
+                capture = page.evaluate("window.terminalCapture")
+                assert capture and capture["colors"] >= 12 and capture["width"] > 100 and capture["height"] > 100
+                assert capture["tick"] == int(state.get_attribute("data-tick"))
+                final_png = base64.b64decode(capture["png"], validate=True)
+                assert final_png.startswith(bytes.fromhex("89504e470d0a1a0a"))
+                (OUT / "city-finale.png").write_bytes(final_png)
                 tick = state.get_attribute("data-tick")
                 page.wait_for_timeout(200)
                 assert state.get_attribute("data-tick") == tick
