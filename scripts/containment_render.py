@@ -57,14 +57,33 @@ try:
                         cdp = page.context.new_cdp_session(page)
                         cdp.send("Performance.enable")
                         report.update(browser=browser.version, flags=flags, workload=page.evaluate("containmentLab.workload"),
-                                      fixtureTicks=page.evaluate("containmentLab.fixtureTicks"), heapBefore=metrics(cdp))
+                                      fixtureTicks=page.evaluate("containmentLab.fixtureTicks"),
+                                      renderWorkload=page.evaluate("containmentLab.renderWorkload"), heapBefore=metrics(cdp))
                         profiles = page.evaluate("containmentLab.profiles")
-                        signatures = {}
+                        # Regression on the actual survey-complete scene, before the timed trials.
+                        # The previous camera failed the normal blank-sample gate on air/submit.
+                        regression = {"status": "running", "trials": []}
+                        report["airReadbackRegression"] = regression
+                        persist()
+                        for kind in ("submit", "sync"):
+                            trial = page.evaluate("k => containmentLab.measure('air',k,1,3)", kind)
+                            regression["trials"].append(trial)
+                            persist()
+                            if not any(v > 20 for i, v in enumerate(trial["signature"]) if i % 4 != 3):
+                                raise RuntimeError("Airborne regression: blank signature")
+                            if trial["camera"]["pitch"] != -0.55:
+                                raise RuntimeError("Airborne regression: incorrect fixed camera")
+                        if regression["trials"][0]["signature"] != regression["trials"][1]["signature"]:
+                            raise RuntimeError("Airborne regression: submission/readback signatures differ")
+                        regression["status"] = "pass"
+                        persist()
+                        signatures = {"air": regression["trials"][0]["signature"]}
                         # Alternate ordering to reduce systematic first/second-pass bias.
                         for order in (0, 1):
                             for profile in (profiles if order == 0 else list(reversed(profiles))):
                                 for kind in (("submit", "sync") if order == 0 else ("sync", "submit")):
                                     before = metrics(cdp)
+                                    print(f"Measuring {profile}/{kind}, order {order}", flush=True)
                                     trial = page.evaluate("([p,k]) => containmentLab.measure(p,k,20,90)", [profile,kind])
                                     trial.update(order=order, heapBefore=before, heapAfter=metrics(cdp))
                                     report["trials"].append(trial)
@@ -116,6 +135,8 @@ try:
                 thread.join()
 except Exception as error:
     report.update(status="fail", error=repr(error))
+    if report.get("airReadbackRegression", {}).get("status") == "running":
+        report["airReadbackRegression"]["status"] = "fail"
     raise
 finally:
     persist()

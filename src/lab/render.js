@@ -3,17 +3,19 @@ import {route,WORKLOAD,check} from './fixture.js';
 import {StreetView} from '../air/view.js';
 import {HybridView,orientation} from '../../vendor/fpsjs/modules/sdk/index.js';
 import {starterPack,compilePack} from '../foundry/pack.js';
+import {RENDER_WORKLOAD,renderPose,cameraRecord} from './profiles.js';
 const canvas=document.getElementById('view'),status=document.getElementById('status');
 const {poses,run}=route(),pack=starterPack(),scene=compilePack(pack).scene;
 const profiles=['ground','street','annex','air','foundry'];
-let view=null;
+let view=null,camera=null;
 function dispose(){view?.dispose();view=null;}
 function setup(profile){
  dispose();check(profiles.includes(profile),'unknown profile');
  if(profile==='foundry'){
-  view=new HybridView(canvas,scene);return ()=>view.draw([scene.spawn[0],1.59,scene.spawn[1]],orientation(0,0),'mesh');
+  view=new HybridView(canvas,scene);camera={position:[scene.spawn[0],1.59,scene.spawn[1]],yaw:0,pitch:0};return ()=>view.draw(camera.position,orientation(camera.yaw,camera.pitch),'mesh');
  }
- view=new StreetView(canvas);return ()=>view.draw(poses[profile]);
+ const pose=renderPose(profile,poses);camera=cameraRecord(pose);
+ view=new StreetView(canvas);return ()=>view.draw(pose);
 }
 function glInfo(gl){
  const ext=gl.getExtension('WEBGL_debug_renderer_info');
@@ -45,9 +47,9 @@ async function measure(profile,kind,warmup=20,samples=90){
   }
   // Readback after the final draw, separate from submission timing.
   if(signature===null){gl.finish();signature=read(gl);check(gl.getError()===gl.NO_ERROR,'readback error');}
-  check(signature.some((v,i)=>i%4!==3&&v>20),'blank sample');
-  return {profile,kind,warmup,samples,resolution:[gl.drawingBufferWidth,gl.drawingBufferHeight],gpu:info,drawMs:times,rafMs:intervals,draw:summary(times),raf:summary(intervals),signature,meshCount:view.renderer.meshes.size};
+  check(signature.some((v,i)=>i%4!==3&&v>20),'blank sample: '+profile+' / '+kind+' '+JSON.stringify({camera,signature}));
+  return {profile,kind,camera,renderWorkload:RENDER_WORKLOAD,warmup,samples,resolution:[gl.drawingBufferWidth,gl.drawingBufferHeight],gpu:info,drawMs:times,rafMs:intervals,draw:summary(times),raf:summary(intervals),signature,meshCount:view.renderer.meshes.size};
  }finally{dispose();}
 }
-window.containmentLab=Object.freeze({workload:WORKLOAD,profiles,measure,fixtureTicks:run.state.tick,fixtureState:run.state});
+window.containmentLab=Object.freeze({workload:WORKLOAD,renderWorkload:RENDER_WORKLOAD,profiles,measure,fixtureTicks:run.state.tick,fixtureState:run.state});
 status.textContent='Ready — use scripts/containment_render.py for evidence.';

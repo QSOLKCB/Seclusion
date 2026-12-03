@@ -67,6 +67,10 @@ def execute(name, argv, timeout):
             result = subprocess.run(argv, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
         row.update(exitCode=result.returncode, status="pass" if result.returncode == 0 else "fail")
         if result.returncode:
+            # Retain the full log in the artifact and expose its tail in Actions.
+            with (out / (name + ".log")).open("rb") as log:
+                log.seek(max(0, (out / (name + ".log")).stat().st_size - 8192))
+                print(log.read().decode("utf-8", errors="replace"), flush=True)
             raise RuntimeError(name + " failed; see log")
     except Exception as error:
         row.update(status="fail", error=repr(error))
