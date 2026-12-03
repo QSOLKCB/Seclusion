@@ -18,6 +18,7 @@ jobs:
           python-version: '3.12'
       - run: python scripts/verify_vendor.py
       - run: node --test tests/*.test.js
+      - run: node scripts/music_receipt.mjs
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/browser_smoke.py
@@ -26,6 +27,7 @@ jobs:
       - run: python scripts/air_smoke.py
       - run: python scripts/underworld_smoke.py
       - run: python scripts/signal_smoke.py
+      - run: python scripts/music_smoke.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

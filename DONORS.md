@@ -68,3 +68,7 @@ Original local flight adapter, procedural craft, skyline and survey geometry; no
 ## SEC-006 — Atmospheric donor screening
 
 Spooky at `0c13684a03e301e59ba5dd04c67167874ab04766`: inspected README, Apache-2.0 LICENSE and source inventory. It is a night-defence game with rotating stations, persistent upgrades and wave progression, not a narrative/cyberdeck engine. Classification: defer code reuse; atmospheric design reference only. No source or assets imported. All dialogue, logs and puzzle rules in this slice are original. Full path-level admission required before later reuse.
+
+## SEC-007 — Audio closure
+
+Reviewed VANILLAJS v3.5.0 at `9d95d74b355ec17add32db0b55f0f71130f9c004`, LICENSE/NOTICE, docs/CHIP_AUDIO_API.md, modules/chip-audio, modules/vehicle-audio, modules/audio2d, modules/soundtrack and api/audio. Direct pinned reuse: chip-audio and vehicle-audio, both self-contained Apache-2.0 source files, unchanged under the existing vendor path. Exact source git blobs and raw SHA-256 in vendor/LOCK.json; original FPSJS manifest preserved. Other audio APIs deferred because stereo chip playback uses a bounded local adapter. Original Seclusion compositions, effects and vehicle profiles; no donor music, samples or recordings. See docs/SEC-007.md for verification and limits.
