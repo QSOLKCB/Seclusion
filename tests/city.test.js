@@ -60,7 +60,9 @@ test('keyboard, gamepad and touch project equivalent commands; edges, cancellati
  const k=new Input(),g=new Input(),t=new Input();k.key('KeyW',true);g.poll([pad()]);g.poll([pad([0,-1,0,0])]);t.stick(1,'move',0,-1);
  assert.deepEqual(k.command('ground'),g.command('ground'));assert.deepEqual(k.command('ground'),t.command('ground'));
  k.key('KeyE',true);g.poll([pad([0,-1,0,0],[0])]);t.touch(2,'use',true);
- assert.deepEqual(k.command('ground'),g.command('ground'));assert.deepEqual(k.command('ground'),t.command('ground'));assert.equal(k.command('ground')[4],0);
+ const edge=k.command('ground');assert.deepEqual(edge,[0,1,0,0,1,0,0,0,0,0]);
+ assert.deepEqual(g.command('ground'),edge);assert.deepEqual(t.command('ground'),edge);
+ for(const i of [k,g,t])assert.deepEqual(i.command('ground'),[0,1,0,0,0,0,0,0,0,0]);
  for(const i of [k,g,t])i.reset({keepHeld:true});
  t.stick(1,'move',0,-1);g.poll([pad([0,-1,0,0],[0])]);k.key('KeyW',true);
  for(const i of [k,g,t])assert.deepEqual(i.command('ground'),C.idle);
@@ -85,4 +87,14 @@ test('a legacy route that touches the removed northern wall is not silently migr
  const raw=oldSave(old),data=new Map([[LEGACY_SLOT,raw]]);
  assert.throws(()=>loadLegacy({getItem:k=>data.get(k)??null}),/migration changed historical state/);
  assert.equal(data.get(LEGACY_SLOT),raw);assert.equal(data.has(SLOT),false);
+});
+
+test('controller readiness requires neutral sample after reset and one fresh interaction edge',()=>{
+ const i=new Input(),neutral=pad(),held=pad([0,0,0,0],[0]);
+ assert.equal(i.ready,false);i.poll([held]);assert.equal(i.ready,false);assert.deepEqual(i.command('ground'),C.idle);
+ i.poll([neutral]);assert.equal(i.ready,true);i.poll([held]);assert.deepEqual(i.command('ground'),C.use);
+ i.poll([held]);assert.deepEqual(i.command('ground'),C.idle);
+ i.reset();assert.equal(i.ready,false);i.poll([held]);assert.equal(i.ready,false);assert.deepEqual(i.command('ground'),C.idle);
+ i.poll([neutral]);assert.equal(i.ready,true);i.poll([held]);assert.deepEqual(i.command('ground'),C.use);
+ assert.equal(i.poll([]).lost,true);assert.equal(i.ready,false);assert.deepEqual(i.command('ground'),C.idle);
 });

@@ -4,6 +4,7 @@ export function bindInput({canvas,active,pause,toggle,report,mode}){
  const $=id=>document.getElementById(id),input=new Input(),abort=new AbortController(),signal=abort.signal;
  const on=(target,name,fn,options={})=>target.addEventListener(name,fn,{...options,signal});
  let frame=0,disposed=false,locked=false;const pointers=new Map();
+ function showDevice(){const el=$('input-state');el.dataset.ready=String(input.ready);el.textContent=input.device?'Standard controller · '+input.profile.profile+(input.ready?' · Ready':' · Release controls'):'Keyboard / mouse'+(input.profile.touch?' / touch':'');}
  function show(){const p=input.profile;$('touch-controls').hidden=!p.touch;$('profile-json').value=JSON.stringify(p,null,2);$('profile-kind').value=p.profile;$('touch-enabled').checked=p.touch;}
  try{const raw=localStorage.getItem(PROFILE_SLOT);if(raw!==null)input.configure(parseProfile(raw));}catch(e){report('Control profile rejected: '+e.message);}
  show();
@@ -33,11 +34,11 @@ export function bindInput({canvas,active,pause,toggle,report,mode}){
  function poll(){
   if(disposed)return;
   try{const p=input.poll(navigator.getGamepads?.()??[]);if(p.lost&&active()){pause();report('Controller disconnected. Resume when ready.');}else if(p.pause)toggle();
-   $('action-select').value=String(input.selection);$('input-state').textContent=input.device?'Standard controller · '+input.profile.profile:'Keyboard / mouse'+(input.profile.touch?' / touch':'');
+   $('action-select').value=String(input.selection);showDevice();
    $('touch-fire').textContent=mode()==='ground'?'Fire':'Thrust: move stick';$('touch-lift').hidden=mode()!=='air';
-  }catch(e){input.reset();report('Controller unavailable: '+e.message);}
+  }catch(e){input.reset();showDevice();report('Controller unavailable: '+e.message);}
   frame=requestAnimationFrame(poll);
  }
  frame=requestAnimationFrame(poll);
- return {input,reset(){input.reset();for(const [id,el] of pointers){if(el.hasPointerCapture(id))el.releasePointerCapture(id);}pointers.clear();if(document.pointerLockElement===canvas)document.exitPointerLock?.();},dispose(){disposed=true;cancelAnimationFrame(frame);abort.abort();input.reset();}};
+ return {input,resetMode(){input.reset({keepHeld:true});showDevice();},reset(){input.reset();showDevice();for(const [id,el] of pointers){if(el.hasPointerCapture(id))el.releasePointerCapture(id);}pointers.clear();if(document.pointerLockElement===canvas)document.exitPointerLock?.();},dispose(){disposed=true;cancelAnimationFrame(frame);abort.abort();input.reset();}};
 }

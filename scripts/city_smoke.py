@@ -55,10 +55,27 @@ with tempfile.TemporaryDirectory() as tmp:
                     Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[window.fixturePad]});
                 }""")
                 play.click()
-                page.wait_for_function("document.querySelector('#input-state').textContent.includes('Standard controller')")
-                page.wait_for_timeout(100)
-                page.evaluate("fixturePad.buttons[0]={pressed:true,value:1}")
-                page.wait_for_function("document.querySelector('#state').dataset.contract === 'carrying'")
+                # Wait for the actual post-resume neutral admission, not an elapsed delay.
+                try:
+                    page.wait_for_function("""() => document.querySelector('#input-state').dataset.ready === 'true'
+                        && document.querySelector('#state').textContent.startsWith('Live')
+                        && Number(document.querySelector('#state').dataset.tick) > 0""")
+                    page.evaluate("window.fixturePad.buttons[0]={pressed:true,value:1}")
+                    page.wait_for_function("document.querySelector('#state').dataset.contract === 'carrying'")
+                except Exception:
+                    diagnostic = page.evaluate("""() => ({
+                        state: {...document.querySelector('#state').dataset},
+                        stateText: document.querySelector('#state').textContent,
+                        input: document.querySelector('#input-state').textContent,
+                        ready: document.querySelector('#input-state').dataset.ready,
+                        status: document.querySelector('#status').textContent,
+                        focused: document.activeElement?.id,
+                        pad: window.fixturePad
+                    })""")
+                    diagnostic["pageErrors"] = errors
+                    (OUT / "city-input-failure.json").write_text(json.dumps(diagnostic, indent=2) + "\n")
+                    print(json.dumps(diagnostic), flush=True)
+                    raise
                 page.evaluate("Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[]})")
                 page.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
                 page.locator("#reset").click()

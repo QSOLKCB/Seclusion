@@ -18,7 +18,7 @@ const actions=new Map([...Array.from({length:7},(_,i)=>['Digit'+(i+1),i+1]),['Ke
 export class Input{
  #p;#keys=new Set();#held=new Set();#touch=new Map();#blockedPointers=new Set();#sticks=new Map();#edges=new Set();#action=0;#selection=1;#mouse=[0,0];#pad=null;#buttons=[];#axes=[0,0,0,0];#armed=false;
  constructor(p=DEFAULT){this.#p=admitProfile(p);}
- get profile(){return this.#p;}get selection(){return this.#selection;}get device(){return this.#pad?.id??'';}
+ get profile(){return this.#p;}get selection(){return this.#selection;}get device(){return this.#pad?.id??'';}get ready(){return this.#armed;}
  configure(p){const candidate=admitProfile(p);this.reset();this.#p=candidate;}
  key(code,down,repeat=false){
   const name=Object.keys(this.#p.keys).find(k=>this.#p.keys[k]===code);

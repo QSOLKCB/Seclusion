@@ -69,11 +69,11 @@ function pause(){audio.pause();active=false;cancelAnimationFrame(frame);clock.se
 function fail(e){if(e instanceof InvariantError||run.fault){faulted=true;importId++;}pause();report(String(e.message||e));}
 function render(){try{draw();}catch(e){fail(e);}}
 function tick(){if(ended())return;const before=run.state;let s;try{s=run.step(controls.input.command(before.mode));}catch(e){faulted=true;importId++;throw e;}
- if(s.mode!==before.mode)controls.input.reset({keepHeld:true});audio.observe(before,s);if(messages[s.notice])report(messages[s.notice]);}
+ if(s.mode!==before.mode)controls.resetMode();audio.observe(before,s);if(messages[s.notice])report(messages[s.notice]);}
 function loop(now){if(!active)return;try{const elapsed=(now-previous)/1000;invariant(Number.isFinite(elapsed)&&elapsed>=0,'INV-TIME-002','Frame elapsed');clock.advance(Math.min(elapsed,.1),tick);previous=now;draw();hud();if(ended()){pause();report(run.state.phase==='complete'?'Campaign complete. Export your verified run or save.':run.state.phase==='dead'?'Courier down. Export or restart.':run.state.phase==='crashed'?'Aircraft disabled. Export or restart.':'Tick budget exhausted. Export or restart.');}else frame=requestAnimationFrame(loop);}catch(e){fail(e);}}
 function graphics(){try{view=new StreetView(canvas);draw();hud();}catch(e){view?.dispose();view=null;fail(e);}}
 $('play').addEventListener('pointerdown',e=>{if(active&&e.button===0&&e.isPrimary)e.preventDefault();});
-function toggle(){if(active){pause();return;}if(!view||ended()||faulted)return;importId++;controls?.input.reset();active=true;clock.setPaused(false);previous=performance.now();canvas.focus();hud();frame=requestAnimationFrame(loop);}
+function toggle(){if(active){pause();return;}if(!view||ended()||faulted)return;importId++;controls?.reset();active=true;clock.setPaused(false);previous=performance.now();canvas.focus();hud();frame=requestAnimationFrame(loop);}
 $('play').onclick=toggle;
 $('reset').onclick=()=>{pause();importId++;run=new Seclusion();faulted=false;clock.reset();report('');render();hud();};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([run.exportRun()],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='seclusion-city-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
