@@ -76,7 +76,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 - Scope: complete original campaign with coherent ground/street/air progression, packaged offline runtime, instructions, recovery, accessibility and final provenance.
 - Gate: documented clean local run, complete owner playthrough, independently verified replay and save/migration, required CI green and exact-head review, no unresolved release-blocking findings, explicit owner release/tag authorization.
-- Defer multiplayer, seamless city scale, cloud services and post-release expansions unless separately approved.
+- No multiplayer, seamless city scale, no cloud services , post-release polish & content expansions only.
 
 ## Promotion rules
 
