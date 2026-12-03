@@ -15,7 +15,7 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-009 — THE CONTAINMENT LAB candidate. Exact-head verification, cross-domain endurance, persistence fault injection and a bounded rendering observatory are added. Existing gameplay, audio, Foundry and saves remain unchanged. CI, independent review, native measurements and owner acceptance remain gates.
+> **Development status:** SEC-010 — SECLUSION v1.0.0 candidate. Four connected districts, final authorization mission, universal input, executable invariants and offline packaging. CI, independent review, native/device measurements and owner acceptance remain gates.
 
 ## The city is your prison.
 
@@ -112,7 +112,7 @@ The named commercial games are design inspirations only. Seclusion is not a rema
 | v0.7.0 | SEC-007 — MACHINE MUSIC | Original deterministic soundtrack, sound effects and audio controls | Merged |
 | v0.8.0 | SEC-008 — CITY FOUNDRY | Validated local district and mission authoring | Merged |
 | v0.9.0 | SEC-009 — THE CONTAINMENT LAB | Adversarial testing, replay/save migration, performance and endurance | Merged; post-merge CI passed |
-| v1.0.0 | SEC-010 — SECLUSION | Complete playable original campaign, universal controls, offline operation and owner acceptance | Planned |
+| v1.0.0 | SEC-010 — SECLUSION | Complete playable original campaign, universal controls, offline operation and owner acceptance | Candidate; gates pending |
 
 See [ROADMAP.md](ROADMAP.md) for detailed v1.0.0 mission acceptance gates and [ROADMAP-V2.md](ROADMAP-V2.md) for proposed post-release quality, OPT v1.6.0, asset, campaign and creator-tool expansions leading to v2.0.0. Versions and scope are proposed, not release commitments. An integrated vertical slice takes priority over world size or feature count.
 
@@ -130,13 +130,13 @@ Read [AGENTS.md](AGENTS.md) before contributing. It defines development constrai
 
 ## Build and play
 
-The SEC-009 candidate adds [Containment Lab](lab/) to the existing campaign and City Foundry. See [SEC-009](docs/SEC-009.md) for exact-head verification, performance and evidence commands. From a checkout, run:
+The SEC-010 candidate adds a connected northern city and original campaign conclusion. See [SEC-010](docs/SEC-010.md) and [offline play](OFFLINE.md). The historical [Containment Lab](lab/) and City Foundry remain available. See [SEC-009](docs/SEC-009.md) for exact-head verification, performance and evidence commands. From a checkout, run:
 
 ```sh
 uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/. Enable audio and start the campaign; adjust music and effects independently, mute or export original tracks to stereo WAV. See [SEC-007](docs/SEC-007.md). Open [City Foundry](foundry/) to author, validate, export and playtest districts and missions; see [SEC-008](docs/SEC-008.md). Foundry replays and content remain separate from the campaign. Historical references: [SEC-001](foundation/), [SEC-002](streets/), [SEC-003](boots/), [SEC-004](air/), [SEC-005](underworld/), [SEC-006](signal/). All six replay formats and v2 saves remain compatible. No multiplayer or cloud services; full seamless city is the v1.0.0 target.
+Open http://127.0.0.1:8000/. Enable audio and start the campaign; adjust music and effects independently, mute or export original tracks to stereo WAV. See [SEC-007](docs/SEC-007.md). Open [City Foundry](foundry/) to author, validate, export and playtest districts and missions; see [SEC-008](docs/SEC-008.md). Foundry replays and content remain separate from the campaign. Historical references: [SEC-001](foundation/), [SEC-002](streets/), [SEC-003](boots/), [SEC-004](air/), [SEC-005](underworld/), [SEC-006](signal/). The [Machine Music reference](music/) retains v2 saves. The root supports seven campaign replay formats and separate v3 saves, with projection-gated migration. Four connected districts in a bounded city; no multiplayer or cloud services. Larger city/content/tools remain post-release work subject to owner acceptance.
 
 ## License
 
