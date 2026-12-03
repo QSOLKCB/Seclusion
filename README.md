@@ -15,7 +15,7 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-001 foundation candidate. Garage 09, the pinned engine closure and verification harness are implemented in the candidate; release acceptance and CI results must be checked separately. The wider game remains planned.
+> **Development status:** SEC-002 — THE STREETS candidate. Garage 09 and Containment District 09 share one ground/vehicle simulation in the new campaign. The SEC-001 reference mission and replay verifier remain available. Candidate CI, review and owner playthrough remain acceptance gates.
 
 ## The city is your prison.
 
@@ -74,7 +74,7 @@ SEC-001 selects FPSJS v1.0.0 and its documented VANILLAJS v3.5.0 dependency. See
                    FPSJS + VANILLAJS
 ```
 
-This is the proposed full-game architecture; SEC-001 implements only the bounded ground domain and authoritative state. Gameplay transitions will be explicit and validated; rendering and audio must not independently mutate authoritative simulation state.
+This is the proposed full-game architecture; SEC-002 implements bounded ground and street domains with authoritative shared state. Gameplay transitions will be explicit and validated; rendering and audio must not independently mutate authoritative simulation state.
 
 ## Donor programme
 
@@ -103,8 +103,8 @@ The named commercial games are design inspirations only. Seclusion is not a rema
 
 | Candidate | Mission | Deliverable | Status |
 | --- | --- | --- | --- |
-| v0.1.0 | SEC-001 — FOUNDATION | Donor/engine audit, pinned engines, static shell, authoritative state, small playable test scene, deterministic harness and CI | Candidate; gates pending |
-| v0.2.0 | SEC-002 — THE STREETS | Driveable district, garage, vehicle entry/exit and basic contracts | Planned |
+| v0.1.0 | SEC-001 — FOUNDATION | Donor/engine audit, pinned engines, static shell, authoritative state, small playable test scene, deterministic harness and CI | Merged; post-merge CI passed |
+| v0.2.0 | SEC-002 — THE STREETS | Driveable district, garage, vehicle entry/exit and basic contracts | Candidate; gates pending |
 | v0.3.0 | SEC-003 — BOOTS ON THE GROUND | First-person exploration, interactions and a bounded combat encounter | Planned |
 | v0.4.0 | SEC-004 — ABOVE THE WALL | Flight-capable craft and shared-state aircraft transitions | Planned |
 | v0.5.0 | SEC-005 — THE UNDERWORLD | Economy, salvage, factions, repairs and progression | Planned |
@@ -130,13 +130,13 @@ Read [AGENTS.md](AGENTS.md) before contributing. It defines development constrai
 
 ## Build and play
 
-The SEC-001 candidate contains a local Garage 09 test scene. From a checkout, run:
+The SEC-002 candidate contains the Containment District 09 courier route. From a checkout, run:
 
 ```sh
 uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/ and start the mission. See [SEC-001](docs/SEC-001.md) for controls and verification commands. CI and owner playthrough remain acceptance gates; no deployed demo or release is claimed.
+Open http://127.0.0.1:8000/ and start the mission. Accept the contract with E, walk toward your car, enter with E, drive to the cyan checkpoint and brake before delivery. See [SEC-002](docs/SEC-002.md) for controls and verification commands. The original [SEC-001 reference mission](foundation/) remains available at /foundation/; [its contract](docs/SEC-001.md) is retained. CI and owner playthrough remain acceptance gates; no deployed demo or release is claimed.
 
 ## License
 
