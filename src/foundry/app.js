@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-import {HybridView,GroundClock,orientation} from '../../vendor/fpsjs/modules/sdk/index.js';
-import {boxVertices} from '../../vendor/fpsjs/vendor/vanillajs/modules/render-webgl/index.js';
+import {HybridView,GroundClock} from '../../vendor/fpsjs/modules/sdk/index.js';
+import {createRoadMesh,drawFoundry} from './render.js';
 import {FoundryDraft,starterPack,serializePack,boundedJSON,PACK_BYTES,CELL,MATERIALS} from './pack.js';
 import {FoundryRun,verifyFoundry,RUN_BYTES} from './run.js';
 const $=id=>document.getElementById(id),canvas=$('view'),map=$('map'),ctx=map.getContext('2d'),clock=new GroundClock(),keys=new Set();
@@ -30,7 +30,7 @@ function drawMap(){
  }
  const s=run.state;ctx.fillStyle='#a0ffef';ctx.beginPath();ctx.arc(x(s.position[0]/CELL),z(s.position[1]/CELL),3,0,Math.PI*2);ctx.fill();
 }
-function draw(){if(view){const s=run.state;view.setRelays(s.mask);view.draw([s.position[0],1.59,s.position[1]],orientation(s.yaw,s.pitch),'mesh');if(roadMesh)view.renderer.draw(roadMesh);}drawMap();}
+function draw(){if(view){drawFoundry(view,roadMesh,run.state);}drawMap();}
 function pause(){active=false;cancelAnimationFrame(frame);clock.setPaused(true);keys.clear();use=0;hud();}
 function fail(e){pause();report(String(e.message||e));}
 function render(){try{draw();}catch(e){fail(e);}}
@@ -39,8 +39,7 @@ function loop(now){if(!active)return;try{clock.advance(Math.max(0,(now-previous)
 function graphics(){
  if(contextLost)return;
  try{view?.dispose();view=null;roadMesh=null;view=new HybridView(canvas,run.world.scene);
-  const roads=[];for(const r of run.pack.roads)boxVertices([(r.x+r.w/2)*CELL,.005,(r.z+r.h/2)*CELL],[r.w*CELL,.01,r.h*CELL],[.26,.31,.35],roads);
-  roadMesh=view.renderer.mesh(roads);draw();hud();
+  roadMesh=createRoadMesh(view,run.pack);draw();hud();
  }catch(e){try{view?.dispose();}catch{}view=null;roadMesh=null;fail(e);}
 }
 function showAccepted(){const p=editor.accepted;$('accepted').textContent=p.title+' · '+p.grid.width+' × '+p.grid.height+' tiles · '+p.districts.length+' districts · '+p.buildings.length+' buildings';}

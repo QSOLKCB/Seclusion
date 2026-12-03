@@ -11,3 +11,18 @@
 .audio-panel{border-color:#568b87}.audio-panel input[type=range]{width:100px;accent-color:#76cbbf}.audio-panel output{font-family:monospace;color:#9fe2d5}
 
 #profile-json{width:100%;font:13px monospace;background:#0a151d;color:#9ee2d8}.touch-layout{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.stick{display:grid;place-items:center;width:104px;height:104px;border:2px solid #5a9c9c;border-radius:50%;background:#203842;touch-action:none;user-select:none}.touch-actions{display:flex;gap:6px;flex-wrap:wrap;max-width:460px}.touch-actions button{touch-action:none;user-select:none}#touch-controls[hidden],#touch-lift[hidden]{display:none}#touch-controls{padding:8px;background:#14242d}@media(max-width:700px){.touch-layout{gap:8px}.stick{width:90px;height:90px}.touch-actions{max-width:100%}}
+
+body:has(.city){background:#0a1015;color:#d5e0df}
+body:has(.city)>header{display:none}
+.city{max-width:1280px;padding:clamp(10px,2vw,26px);font-family:system-ui,sans-serif}
+.city .mast,.city .gamebar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.city .mast h1{margin:0;color:#edb77e;font:900 clamp(25px,4vw,54px)/1 monospace;letter-spacing:.13em;text-transform:uppercase}
+.city .mast p,.city nav{font:13px monospace;letter-spacing:.08em}.city nav a{color:#a2cfc4}
+.city #game{background:#0d181f;border:1px solid #3a5558}.city .viewport{border:0;overflow:hidden}
+.city .mission{position:absolute;top:0;left:0;max-width:76%;padding:8px 14px;border-left:3px solid #efb26b;background:#0b1825de;color:#f2dcab;font:600 clamp(11px,1.3vw,16px) monospace;pointer-events:none}
+.city .hud,.city .gamebar{margin:0;padding:8px 12px}.city #economy,.city #prices{width:auto;font-size:.72rem}
+.city #hint{flex:1;font:12px monospace;color:#a4bcbf}.city #play{background:#f0bc80;color:#17232b;font-weight:bold;min-width:7em}
+.city #status{margin:0;padding:0 12px;min-height:1.5em}.city .panel{border-bottom:1px solid #456169;padding:10px 4px}
+.city summary{cursor:pointer;padding:5px;color:#c2ded8;font-weight:600}.city .market-panel{margin:6px 0}
+#game:fullscreen{width:100%;height:100%;overflow:auto}#game:fullscreen .viewport{height:calc(100% - 150px)}#game:fullscreen #view{height:100%}
+@media(max-width:680px){.city .mast{align-items:flex-start}.city .hud{font-size:11px;gap:6px}.city #prices,.city #economy{display:none}.city .stick{width:64px;height:64px}.city .touch-actions{flex:1}.city .touch-actions button{padding:5px}.city .gamebar{flex-wrap:wrap}.city #hint{min-width:60%}}

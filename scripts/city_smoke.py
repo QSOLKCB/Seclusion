@@ -43,8 +43,12 @@ with tempfile.TemporaryDirectory() as tmp:
                 state = page.locator("#state")
                 page.wait_for_function("!document.querySelector('#play').disabled")
                 # Touch and standard-gamepad browser adapters, before the full route.
+                def panels():
+                    for panel in ("settings", "log-panel", "vault"):
+                        page.locator("#" + panel).evaluate("(el) => el.open = true")
+                panels()
                 page.locator("#touch-enabled").check()
-                play.click()
+                play.press("Enter")
                 page.locator('[data-touch="use"]').tap()
                 page.wait_for_function("document.querySelector('#state').dataset.contract === 'carrying'")
                 page.locator("#reset").click()
@@ -54,7 +58,7 @@ with tempfile.TemporaryDirectory() as tmp:
                         axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};
                     Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[window.fixturePad]});
                 }""")
-                play.click()
+                play.press("Enter")
                 # Wait for the actual post-resume neutral admission, not an elapsed delay.
                 try:
                     page.wait_for_function("""() => document.querySelector('#input-state').dataset.ready === 'true'
@@ -79,7 +83,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.evaluate("Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[]})")
                 page.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
                 page.locator("#reset").click()
-                play.click()
+                play.press("Enter")
                 def wait(expr):
                     page.wait_for_function("() => { const s = document.querySelector('#state').dataset; return " + expr + "; }")
                 def move(key, expr):
@@ -165,10 +169,11 @@ with tempfile.TemporaryDirectory() as tmp:
                 tick = state.get_attribute("data-tick")
                 page.reload()
                 page.wait_for_function("!document.querySelector('#play').disabled")
+                panels()
                 page.locator("#load-local").click()
                 wait("s.salvageSurvey === 'sold' && Number(s.credits) === 276 && s.connected === 'true' && s.progress === '1'")
                 assert state.get_attribute("data-tick") == tick
-                play.click()
+                play.press("Enter")
                 page.keyboard.press("8")
                 wait("s.progress === '2'")
                 page.keyboard.press("9")
@@ -182,7 +187,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.locator(".signal-panel").screenshot(path=str(OUT / "city-journal.png"))
                 # Screenshot scroll must not change simulation focus; resume if needed.
                 if state.inner_text().startswith("Paused"):
-                    play.click()
+                    play.press("Enter")
                 move("s", "Number(s.z) >= Number(s.carZ) - 0.4")
                 use()
                 wait("s.mode === 'street'")
