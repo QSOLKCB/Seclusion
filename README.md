@@ -1,27 +1,139 @@
-# Seclusion
-Seclusion - A Web Based Game Powered By FPSJS & VANILLAJS
-That incorporates all into one game.
-Car Based Action - Based on https://en.wikipedia.org/wiki/Quarantine_(video_game) - Donor Repos
-https://github.com/QSOLKCB/Circuit-Overdrive
-https://github.com/QSOLKCB/Outruin
+<p align="center">
+  <img src="assets/seclusion-banner.svg" alt="SECLUSION — Three domains. One world. No escape." width="100%">
+</p>
 
-Boots On The Ground Cyberpunk Adventure > https://en.wikipedia.org/wiki/System_Shock
-https://github.com/QSOLKCB/Bullet-Time
-https://github.com/QSOLKCB/Boomer-Shooter
-https://github.com/QSOLKCB/Games2/tree/main/strikepixel
-https://github.com/QSOLKCB/BLOAT-OPS
-https://github.com/QSOLKCB/QUICKSCOPER
-https://github.com/QSOLKCB/Ski-Shooter
-https://github.com/QSOLKCB/CorpoWars3d
-https://github.com/QSOLKCB/CorpoWars
-https://github.com/QSOLKCB/QwakeTF
-https://github.com/QSOLKCB/AFTER-ZERO
-https://github.com/QSOLKCB/PULL
+<h1 align="center">SECLUSION</h1>
 
-Arcade Air Combat like - https://en.wikipedia.org/wiki/Terminal_Velocity_(video_game)
-https://github.com/QSOLKCB/Vehicular-Warfare
-https://github.com/QSOLKCB/OFFLINE-GAMES
+<p align="center"><strong>A retro-futuristic cyberpunk action adventure powered by FPSJS and VANILLAJS.</strong></p>
 
-Other donors - https://github.com/QSOLKCB/Spooky
+<p align="center">
+  <a href="https://github.com/QSOLKCB/FPSJS">FPSJS</a> ·
+  <a href="https://github.com/QSOLKCB/VANILLAJS">VANILLAJS</a> ·
+  <a href="AGENTS.md">Development Charter</a> ·
+  <a href="LICENSE">Apache-2.0</a>
+</p>
 
-Deterministic 90's Demoscene Game Soundtrack , Deterministic SFX.
+> **Development status:** Foundation / pre-implementation. The development charter is established; gameplay, engine integration, offline execution and releases are not yet implemented or verified. This README describes the proposed game and roadmap.
+
+## The city is your prison.
+
+In the proposed setting of 2096, an automated containment system has sealed a futuristic metropolis from the outside world. Its infrastructure still operates, but corporate remnants, autonomous machines, mercenaries and independent settlements compete for control.
+
+You are an independent courier with a battered vehicle, an underground garage and a malfunctioning communications terminal. Take contracts, explore forbidden facilities, trade salvage, acquire equipment, fly above the containment wall and uncover the cause of the lockdown.
+
+Seclusion is envisioned as an original single-player cyberpunk action adventure with RPG elements, combining three gameplay domains in one persistent world. The setting and narrative remain subject to development and owner approval.
+
+## Three domains. One world.
+
+| Domain | Planned gameplay | Design inspiration |
+| --- | --- | --- |
+| **STREET** | Urban driving, vehicular combat, courier contracts, garages and vehicle customization | [Quarantine (1994)](https://en.wikipedia.org/wiki/Quarantine_(video_game)) |
+| **GROUND** | First-person exploration, combat, hacking, equipment and environmental storytelling | [System Shock (1994)](https://en.wikipedia.org/wiki/System_Shock) |
+| **AIR** | Arcade flight, aerial combat, reconnaissance and aircraft-based missions | [Terminal Velocity (1995)](https://en.wikipedia.org/wiki/Terminal_Velocity_(video_game)) |
+
+These are not intended to be separate minigames. Each domain will interact with the same player state, inventory, economy, factions, missions and world clock.
+
+A contract might start at the garage, take the player through a hostile district by road, continue on foot inside a corporate facility and conclude in an aircraft above the city. Progress and consequences should carry across the entire journey.
+
+## Gameplay systems — planned
+
+- **Persistent world:** interconnected districts, traffic, patrols, territorial control and environmental events.
+- **Garage and hangar:** buy, repair, customize and deploy vehicles and aircraft.
+- **Economy:** credits, salvage, trading, equipment, repairs and black-market contracts.
+- **Character progression:** cybernetic upgrades, inventory, reputation and faction relationships.
+- **Cyberdeck:** interact with terminals, security systems, locked facilities and infrastructure.
+- **Narrative:** original mission chains, intercepted communications, hidden locations and a containment mystery.
+- **City Foundry:** bounded local authoring of districts and missions using validated content formats.
+- **Local persistence:** versioned saves, import/export, recovery and replay verification.
+
+## The engine
+
+| Project | Intended responsibility |
+| --- | --- |
+| [FPSJS](https://github.com/QSOLKCB/FPSJS) | First-person SDK, scene representation, interaction and Foundry capabilities |
+| [VANILLAJS](https://github.com/QSOLKCB/VANILLAJS) | Core simulation, physics, rendering, input and audio capabilities |
+
+The engine compatibility pair and immutable revisions will be selected and verified during SEC-001. The target is a static, offline-capable web game using native HTML, CSS, ES modules and browser APIs, without a required backend, account, CDN or runtime package manager.
+
+```text
+                      SECLUSION
+                 Authoritative world state
+                           |
+              +------------+------------+
+              |            |            |
+           GROUND        STREET        AIR
+          FPS / RPG      Vehicles     Aircraft
+              |            |            |
+              +------------+------------+
+                           |
+           Inventory / Economy / Missions / Factions
+            World clock / Persistence / Replays
+                           |
+                   FPSJS + VANILLAJS
+```
+
+This is the proposed architecture, not an implemented module graph. Gameplay transitions will be explicit and validated; rendering and audio must not independently mutate authoritative simulation state.
+
+## Donor programme
+
+Seclusion is intended to integrate bounded, verified capabilities from existing QSOL-IMC projects rather than copy entire games. The following inventory preserves the original project brief; every candidate requires a compatibility, provenance, asset-rights and licensing audit before reuse.
+
+| Domain | Candidate donor repositories |
+| --- | --- |
+| Street | [Circuit-Overdrive](https://github.com/QSOLKCB/Circuit-Overdrive), [Outruin](https://github.com/QSOLKCB/Outruin) |
+| Ground | [Bullet-Time](https://github.com/QSOLKCB/Bullet-Time), [Boomer-Shooter](https://github.com/QSOLKCB/Boomer-Shooter), [Strike Pixel](https://github.com/QSOLKCB/Games2/tree/main/strikepixel), [BLOAT-OPS](https://github.com/QSOLKCB/BLOAT-OPS), [QUICKSCOPER](https://github.com/QSOLKCB/QUICKSCOPER), [Ski-Shooter](https://github.com/QSOLKCB/Ski-Shooter), [CorpoWars3d](https://github.com/QSOLKCB/CorpoWars3d), [CorpoWars](https://github.com/QSOLKCB/CorpoWars), [QwakeTF](https://github.com/QSOLKCB/QwakeTF), [AFTER-ZERO](https://github.com/QSOLKCB/AFTER-ZERO), [PULL](https://github.com/QSOLKCB/PULL) |
+| Air | [Vehicular-Warfare](https://github.com/QSOLKCB/Vehicular-Warfare), [OFFLINE-GAMES](https://github.com/QSOLKCB/OFFLINE-GAMES) |
+| Atmosphere / additional systems | [Spooky](https://github.com/QSOLKCB/Spooky) |
+
+A donor listing does not imply that any capability has been audited, imported or integrated. Record exact source revisions, paths, licenses, modifications, attribution and verification before admitting donor material.
+
+## Visual and musical identity
+
+**The 1996 cyberpunk game that never existed.**
+
+The intended aesthetic combines low-poly geometry, industrial architecture, procedural surfaces, atmospheric fog, functional terminals and restrained cyan/amber interface accents.
+
+Original deterministic 1990s demoscene-inspired music and synthesized sound effects are planned, using compatible VANILLAJS audio capabilities. Ambient, industrial and high-energy combat arrangements should react to gameplay events. Deterministic event sequences and actual device audio output are separate verification domains.
+
+The named commercial games are design inspirations only. Seclusion is not a remake or port and is not intended to reuse their protected art, code, maps, characters, dialogue or music.
+
+## Proposed roadmap
+
+| Candidate | Mission | Deliverable | Status |
+| --- | --- | --- | --- |
+| v0.1.0 | SEC-001 — FOUNDATION | Donor/engine audit, pinned engines, static shell, authoritative state, small playable test scene, deterministic harness and CI | Planned |
+| v0.2.0 | SEC-002 — THE STREETS | Driveable district, garage, vehicle entry/exit and basic contracts | Planned |
+| v0.3.0 | SEC-003 — BOOTS ON THE GROUND | First-person exploration, interactions and a bounded combat encounter | Planned |
+| v0.4.0 | SEC-004 — ABOVE THE WALL | Flight-capable craft and shared-state aircraft transitions | Planned |
+| v0.5.0 | SEC-005 — THE UNDERWORLD | Economy, salvage, factions, repairs and progression | Planned |
+| v0.6.0 | SEC-006 — SIGNAL LOST | Narrative, cyberdeck, terminals and mission chain | Planned |
+| v0.7.0 | SEC-007 — MACHINE MUSIC | Original deterministic soundtrack, sound effects and audio controls | Planned |
+| v0.8.0 | SEC-008 — CITY FOUNDRY | Validated local district and mission authoring | Planned |
+| v0.9.0 | SEC-009 — THE CONTAINMENT LAB | Adversarial testing, replay/save migration, performance and endurance | Planned |
+| v1.0.0 | SEC-010 — SECLUSION | Complete playable original campaign, offline operation and owner acceptance | Planned |
+
+Versions and scope are proposed, not release commitments. An integrated vertical slice takes priority over world size or feature count.
+
+## Engineering and verification
+
+- Offline-first, minimal dependencies and inspectable native web standards.
+- Seeded simulation, explicit update order and versioned shared state.
+- Validated gameplay transitions, saves, scenes and replay inputs.
+- Immutable dependency provenance and reproducible evidence.
+- Bounded endurance testing and evidence-gated optimization.
+- A target of 60 FPS on an owner-defined native baseline; performance remains unmeasured.
+- Independent exact-head review, green applicable CI and owner authorization before merge or release.
+
+Read [AGENTS.md](AGENTS.md) before contributing. It defines development constraints, architecture invariants, licensing gates, testing expectations and release authority.
+
+## Build and play
+
+There is no playable build, local launch command or live demo at this foundation stage. SEC-001 will establish a documented local entrypoint, pinned dependencies and reproducible test commands. No installation instructions or gameplay links are advertised before they are verified.
+
+## License
+
+Seclusion is licensed under the [Apache License 2.0](LICENSE). Imported dependencies and assets must retain applicable licenses, notices and attribution; inclusion in the donor programme is not a grant of additional rights.
+
+---
+
+<p align="center"><strong>SECLUSION</strong><br>Three domains. One world. No escape.<br><sub>QSOL-IMC · Original game project</sub></p>
