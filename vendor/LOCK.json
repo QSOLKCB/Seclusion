@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "fpsjs": {
+    "repository": "QSOLKCB/FPSJS",
+    "release": "1.0.0",
+    "commit": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7"
+  },
+  "vanillajs": {
+    "repository": "QSOLKCB/VANILLAJS",
+    "release": "v3.5.0",
+    "commit": "9d95d74b355ec17add32db0b55f0f71130f9c004"
+  },
+  "files": [
+    {
+      "path": "vendor/fpsjs/LICENSE",
+      "sourcePath": "LICENSE",
+      "sourceBlob": "ed43975fbdc3084195eb94723b5f6df44eeeed1cdda7db0c7121edf5d84569ab",
+      "localBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    {
+      "path": "vendor/fpsjs/NOTICE",
+      "sourcePath": "NOTICE",
+      "sourceBlob": "343cb5057177c7f986f4f404f7b6dd8631a7ad4d80acfbef680e1f37e5a192e0",
+      "localBlob": "07c7567b0b18db2544e66daa457d001d016dbc30"
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/floor.js",
+      "sourcePath": "modules/hybrid/floor.js",
+      "sourceBlob": "ee42949a249b581c835ebe71c4e11af9a2bcd0e230868bb70880cbab066adc86",
+      "localBlob": "1fba49919b5a7dcb5899c27c1f697e4564de6d42"
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/scene.js",
+      "sourcePath": "modules/hybrid/scene.js",
+      "sourceBlob": "13d7f0544ff03ce37c7531b0b83fd382e4a27239b6c7de4edfaccf8a48a0df22",
+      "localBlob": "3ca56137593eae5ac28df4f14104f39649b59b20"
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/station.js",
+      "sourcePath": "modules/hybrid/station.js",
+      "sourceBlob": "6727efcca22ef21c90ee54f4fa19f5c24e21c187ddf97d3701bf7fa868ffb02c",
+      "localBlob": "16eec715addebb34a3ae572ba51a8758e74c3bff"
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/view.js",
+      "sourcePath": "modules/hybrid/view.js",
+      "sourceBlob": "0b6a3a74f1c4ecf87ce8e17a7b93b03d4036669c1ab0608f927c910412ada2cb",
+      "localBlob": "703a31b482ab61543cefba9697ee4b84c8ca5df7"
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/world.js",
+      "sourcePath": "modules/hybrid/world.js",
+      "sourceBlob": "08b8054fbcd0bee30e4dc5d4282591264b1152cb05442f4bc05094e6da0c1fe4",
+      "localBlob": "588e008a59a86f30cf38bcc810d5825d8ca5c97e"
+    },
+    {
+      "path": "vendor/fpsjs/modules/materials/program.js",
+      "sourcePath": "modules/materials/program.js",
+      "sourceBlob": "1e333026e7245e34226bd521d5c20c18575069c78ae36630f5e413d848c08fd4",
+      "localBlob": "ba5b950cc9b91649a9b69db5107f4a900472a295"
+    },
+    {
+      "path": "vendor/fpsjs/modules/proving-ground/clock.js",
+      "sourcePath": "modules/proving-ground/clock.js",
+      "sourceBlob": "dadf8469c3ed66524795587271313c4fb36e658f536b2d66c63263bbe7377f24",
+      "localBlob": "6df15290b85f92acc170cb578fb25b53c5e06589"
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/orbit.js",
+      "sourcePath": "modules/radiance/orbit.js",
+      "sourceBlob": "256f672ba854ae5abe84e4e1eecd179efe95fb7a0c6d4c727936e9e0a82b7a3c",
+      "localBlob": "c5da4e70fd36d5a72535105d497446f53ae5b128"
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/pass.js",
+      "sourcePath": "modules/radiance/pass.js",
+      "sourceBlob": "c6330d8eea784ce72f77eccc18283e3d75b2f737a439ad0d1412acacdb970855",
+      "localBlob": "d03e12a70bcab8059f705929d1bd42c8c576959e"
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/sample.js",
+      "sourcePath": "modules/radiance/sample.js",
+      "sourceBlob": "3dc5b93f8f6b67ac44d4edca3090ccbd074d7981edf6e6ae276e38336319cb21",
+      "localBlob": "df4efe8e515eb99e9ea5bb5e6de18b476c2d8db1"
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/splats.js",
+      "sourcePath": "modules/radiance/splats.js",
+      "sourceBlob": "de92460037a0b35c9110be085f4794d1805b901743515db7c6056b42dd97ee0f",
+      "localBlob": "3454a022ae0814c697ff501ffbc7c673c7455edf"
+    },
+    {
+      "path": "vendor/fpsjs/modules/sdk/index.js",
+      "sourcePath": "modules/sdk/index.js",
+      "sourceBlob": "d9927018f3db07a1478ed2763ac52ceff61f332575d816d5329e67b45b41bd59",
+      "localBlob": "9061bd5c7f96f7ec67b9edc997121e0f0a76a8ff"
+    },
+    {
+      "path": "vendor/fpsjs/modules/sdk/mission.js",
+      "sourcePath": "modules/sdk/mission.js",
+      "sourceBlob": "f523252a9a98c6b4526dae017325c21f5c950fc4ee51496c339849a81ce5dbf5",
+      "localBlob": "aa2beadc14dae21bccfaf317e88b2a74c1b8207c"
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/LICENSE",
+      "sourcePath": "vendor/vanillajs/LICENSE",
+      "sourceBlob": "ed43975fbdc3084195eb94723b5f6df44eeeed1cdda7db0c7121edf5d84569ab",
+      "localBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/NOTICE",
+      "sourcePath": "vendor/vanillajs/NOTICE",
+      "sourceBlob": "662f995577d572ff10c8363bd8e25b5c69882835a5295edf119835b4cc17564f",
+      "localBlob": "ced2dc6add646224f2ba4b353963dc24476aa02a"
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/UPSTREAM-MANIFEST.json",
+      "sourcePath": "vendor/vanillajs/manifest.json",
+      "sourceBlob": "148c0405789194a55ad65b749ce3e4a4e800ba4d95917034fabd9f8b65c9bfb6",
+      "localBlob": "c2654d97b1457947a249f26e3799538bcdc96f82"
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/collision/index.js",
+      "sourcePath": "vendor/vanillajs/modules/collision/index.js",
+      "sourceBlob": "2fe20bb7703c39d878d470305b4a46c63dc001e13cb590d4521ca05f4d35e360",
+      "localBlob": "60975e1e1d5914f0610de2e3ed3cbb241ce7f571"
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/math/index.js",
+      "sourcePath": "vendor/vanillajs/modules/math/index.js",
+      "sourceBlob": "81d0dd201b251681e0724bf75e04b89515ea6c174c961af34343b916a95e2319",
+      "localBlob": "45e5fc4d6c6daa472a89fa59c80e6fd70b2c1455"
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/render-packing/index.js",
+      "sourcePath": "vendor/vanillajs/modules/render-packing/index.js",
+      "sourceBlob": "616f51a0daceadc2a62fb899c65817abed5143ab9e2aa83128f12053b93b0d49",
+      "localBlob": "7d00bf28320632cf9224b24e19e54cc49f12c164"
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/render-webgl/index.js",
+      "sourcePath": "vendor/vanillajs/modules/render-webgl/index.js",
+      "sourceBlob": "a39c80dfce65dc2100d24b157d8c006bfbfad22c2b54be5abf3ba54e32a0d358",
+      "localBlob": "2403972b13838359c1e2ab50a9bce7749eae149c"
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/time/index.js",
+      "sourcePath": "vendor/vanillajs/modules/time/index.js",
+      "sourceBlob": "38fdf764dd07b5c4aa56d737b50a7d92bbcdde7e3f2c6a4b5f09649f2f8b46d0",
+      "localBlob": "60c1532aaaac36beceb3e81f1a935c59478976b2"
+    }
+  ]
+}

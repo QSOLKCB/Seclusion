@@ -1,0 +1,82 @@
+# SECLUSION — ROADMAP
+
+> Three domains. One world. No escape.
+
+This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 implementation is under review; no tag or acceptance is implied.
+
+## Release map
+
+| Candidate | Mission | Depends on | Status |
+| --- | --- | --- | --- |
+| v0.1.0 | SEC-001 — FOUNDATION | SEC-000 | Candidate; gates pending |
+| v0.2.0 | SEC-002 — THE STREETS | SEC-001 | Planned |
+| v0.3.0 | SEC-003 — BOOTS ON THE GROUND | SEC-002 | Planned |
+| v0.4.0 | SEC-004 — ABOVE THE WALL | SEC-003 | Planned |
+| v0.5.0 | SEC-005 — THE UNDERWORLD | SEC-004 | Planned |
+| v0.6.0 | SEC-006 — SIGNAL LOST | SEC-005 | Planned |
+| v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Planned |
+| v0.8.0 | SEC-008 — CITY FOUNDRY | SEC-007 | Planned |
+| v0.9.0 | SEC-009 — THE CONTAINMENT LAB | SEC-008 | Planned |
+| v1.0.0 | SEC-010 — SECLUSION | SEC-009 | Planned |
+
+## SEC-001 — FOUNDATION
+
+- Scope: pinned FPSJS public SDK and compatible VANILLAJS closure, donor register, original Garage 09 scene, authoritative 60 Hz state, keyboard controls, WebGL view and bounded replay export/verification. Ground mode only. Vehicle/air requests reject without mutation.
+- Acceptance: vendor integrity, deterministic command replay, reachable dispatch and checkpoint objectives, collision and input rejection, 1,000 independent replay cycles, browser playthrough with no outbound requests, focus-pause and project-subpath smoke.
+- Evidence: exact-head CI, browser screenshot and replay, independent review, owner playthrough. See [SEC-001 contract](docs/SEC-001.md). No performance, native GPU, deployed Pages or future gameplay claims.
+
+## SEC-002 — THE STREETS
+
+- Scope: one connected driveable industrial district, garage, one controllable road vehicle, steering/braking, collision/damage and one courier contract. Audit Circuit-Overdrive and Outruin.
+- Gate: enter/exit only from legal poses; one controller owns the player; cargo, health, credits and mission ledger persist. Reject blocked exit and duplicate reward. Demonstrate 1,000 bounded enter/exit cycles and one complete courier route.
+- Defer broad traffic simulation and complex economy.
+
+## SEC-003 — BOOTS ON THE GROUND
+
+- Scope: one connected facility, FPSJS combat and interaction, one original enemy encounter, doors, ammunition, damage and basic loot. Audit ground candidates before importing.
+- Gate: drive to facility, leave vehicle, resolve encounter and return with the same inventory/vehicle state. Validate ammo conservation, collision, line-of-sight, health bounds and focus-loss handling. Record exact replay and owner playthrough.
+- Defer extensive weapon catalogues and multiplayer.
+
+## SEC-004 — ABOVE THE WALL
+
+- Scope: one flight-capable craft, bounded airspace, takeoff/landing or explicit safe handoff, one airborne objective. Audit Vehicular-Warfare and OFFLINE-GAMES.
+- Gate: ground/street/air journey preserves identity, assets, inventory and objectives; invalid landings or occupancy reject without partial mutation. Demonstrate all supported transitions and 1,000 bounded cycles.
+- Defer orbital, naval and large-scale combined arms.
+
+## SEC-005 — THE UNDERWORLD
+
+- Scope: deterministic economy, garage repair, salvage, inventory capacity, faction reputation and local save/import/export with versioned schema.
+- Gate: conservation of credits/items, reward idempotency, no negative balances, deterministic transaction order, malformed save rejection, recovery and round trips without data loss. Record migrations and replay equivalence.
+- Defer online markets and account services.
+
+## SEC-006 — SIGNAL LOST
+
+- Scope: original containment mystery, cyberdeck, terminals, dialogue/logs and an integrated mission chain. Investigate atmospheric donor candidates.
+- Gate: progression reachability, valid mission state transitions, no duplicate rewards, fail/recovery paths and coherent narrative handoffs between domains. Owner completes a narrative vertical slice.
+- Defer campaign breadth until SEC-010.
+
+## SEC-007 — MACHINE MUSIC
+
+- Scope: original demoscene-inspired tracks, synthesised SFX, domain/mission transitions, volume and mute controls; qualify compatible VANILLAJS audio modules.
+- Gate: deterministic event and score sequences, bounded voices, reliable activation and teardown, no audio-driven authoritative changes. Separate event determinism from device sample output and measured latency. Document rights and attribution.
+
+## SEC-008 — CITY FOUNDRY
+
+- Scope: bounded local district/mission editor, versioned inert content, validation, import/export, preview and playtest.
+- Gate: accepted content round trip, original scene compilation, referential integrity, reachability, byte/entity quotas, invalid edits preserve last accepted state, no executable imported content. Demonstrate authored district to game and replay.
+- Defer public hosting and arbitrary scripting.
+
+## SEC-009 — THE CONTAINMENT LAB
+
+- Scope: independent adversarial review, migration and recovery faults, transition/replay endurance, browser and GPU performance distributions, memory/allocation observation.
+- Gate: fixed workload and seeds, 1,000 or more applicable repeated cycles, no unresolved blocking invariant defects, exact-head CI and sealed evidence. Report native and software GPU measurements separately; 60 FPS remains an owner-defined target, not an assumed result. Optimise only with controlled A/B evidence.
+
+## SEC-010 — SECLUSION
+
+- Scope: complete original campaign with coherent ground/street/air progression, packaged offline runtime, instructions, recovery, accessibility and final provenance.
+- Gate: documented clean local run, complete owner playthrough, independently verified replay and save/migration, required CI green and exact-head review, no unresolved release-blocking findings, explicit owner release/tag authorization.
+- Defer multiplayer, seamless city scale, cloud services and post-release expansions unless separately approved.
+
+## Promotion rules
+
+Each mission begins by resolving the exact baseline and reading AGENTS.md. Define scope and acceptance before implementation. Preserve evidence and distinguish executed, inferred, failed and not run. A gate failure blocks promotion, not bounded investigation. Never change gates silently. Update README status and this roadmap only with evidence; do not merge or tag without owner authorization.

@@ -1,0 +1,3 @@
+Seclusion — QSOL-IMC
+Licensed under Apache-2.0; see LICENSE.
+This candidate contains an unmodified selected source closure from FPSJS v1.0.0, including selected VANILLAJS v3.5.0 files as originally vendored by FPSJS. Preserve their LICENSE and NOTICE files in vendor/fpsjs and vendor/fpsjs/vendor/vanillajs. See DONORS.md and vendor/LOCK.json. No other donor runtime code or assets are imported.
