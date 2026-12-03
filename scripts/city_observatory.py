@@ -21,9 +21,9 @@ def persist():
     tmp.write_text(json.dumps(report, indent=1))
     tmp.replace(path)
 
-report = {"format": "seclusion.city-observatory.v1", "head": git("rev-parse", "HEAD"),
+report = {"format": "seclusion.city-observatory.v2", "head": git("rev-parse", "HEAD"),
           "tree": git("rev-parse", "HEAD^{tree}"), "platform": platform.platform(),
-          "cleanSource": not git("status", "--porcelain"), "trials": [], "live": [], "status": "running"}
+          "cleanSource": not git("status", "--porcelain"), "trials": [], "live": [], "dprChecks": [], "status": "running"}
 profiles = ["ground", "street", "combat", "air", "exchange", "foundry"]
 try:
     with campaign_browser(viewport={"width": 1200, "height": 900}, device_scale_factor=1) as (page, url):
@@ -44,6 +44,10 @@ try:
                             report["pending"] = dict(order=order, **args)
                             row = page.evaluate("args => cityLab.trial(args)", args)
                             row.update(order=order, heap=heap())
+                            if work == 'foundry':
+                                # Starter pack: two road boxes, one road mesh plus world and marker meshes.
+                                assert row['roadMeshOwned'] and row['resources'] == 3, row
+                                assert all(s['calls'] == 3 and s['roadDraws'] == 1 and s['roadVertices'] == 72 for s in row['samples']), row
                             row["distribution"] = {k: distribution([v[k] for v in row["samples"]])
                                                    for k in row["samples"][0]}
                             report["trials"].append(row)
@@ -97,7 +101,24 @@ try:
                 report["live"].append(dict(work=work, startupObservedMs=startup, **live, distribution=distribution(live["ms"])))
                 persist()
         report.pop("pending", None)
-        report["status"] = "pass"
+    # Exercise the direct interactive path under fractional, Retina and capped DPR.
+    # Keep these separate from the DPR=1 comparative timing matrix.
+    for dpr in (1.25, 2, 3):
+        with campaign_browser(viewport={"width": 1200, "height": 900}, device_scale_factor=dpr) as (page, url):
+            report["pending"] = {"kind": "dpr", "dpr": dpr}
+            page.goto(url + "lab/city.html")
+            page.wait_for_function("window.cityLab !== undefined")
+            page.click("#measure")
+            page.wait_for_function("document.querySelector('#result').textContent.includes('samples')")
+            for width in (960, 1920):
+                row = page.evaluate("args => cityLab.trial(args)", dict(work="foundry", width=width, retain=False, method="sync"))
+                assert row["width"] == width and row["height"] == width*9//16 and row["dpr"] == dpr, row
+                assert row["roadMeshOwned"] and row["resources"] == 3 and row["meshesAfterDispose"] == 0, row
+                assert all(s["calls"] == 3 and s["roadDraws"] == 1 and s["roadVertices"] == 72 for s in row["samples"]), row
+                report["dprChecks"].append(row)
+                persist()
+    report.pop("pending", None)
+    report["status"] = "pass"
 except Exception as exc:
     report.update(status="failed", error=repr(exc))
     raise
