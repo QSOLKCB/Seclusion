@@ -42,7 +42,9 @@ export class GenesisView {
   }
   for(const site of world.sites){
    const [x,z]=site.position,y=site.elevation;
-   if(site.kind==='landing-pad'){
+   if(site.kind==='air-waypoint'){
+    for(let i=0;i<16;i++){const angle=i*Math.PI/8;add([x+5*Math.cos(angle),y+5*Math.sin(angle),z],[.5,.5,.5],[1,.81,.37],'air');}
+   }else if(site.kind==='landing-pad'){
     add([x,.015,z],[20,.03,20],[.21,.40,.43]);
     for(const sx of [-5,5])add([x+sx,.04,z],[.6,.03,11],[.68,.95,.83]);
     add([x,.04,z],[10,.03,.6],[.68,.95,.83]);
@@ -65,7 +67,7 @@ export class GenesisView {
   let visible=0,vertices=0,retained=0,bytes=0,nearby=0;
   for(const g of this.groups.values()){
    const dx=Math.max(g.min[0]-eye[0],0,eye[0]-g.max[0]),dz=Math.max(g.min[2]-eye[2],0,eye[2]-g.max[2]);
-   if(g.layer===layer&&dx*dx+dz*dz<=radius*radius){
+   if((g.layer===layer||layer==='surface'&&g.layer==='air')&&dx*dx+dz*dz<=radius*radius){
     if(!g.mesh)g.mesh=r.mesh(g.data);
     r.draw(g.mesh);visible++;vertices+=g.mesh.count;
    }
