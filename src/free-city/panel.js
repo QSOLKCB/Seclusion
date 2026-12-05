@@ -3,7 +3,8 @@
 import {CITY_ACTION_FORMAT,COMMODITIES,MARKETS,QUANTITY_LIMIT,ACTIVE_CONTRACT_LIMIT,cargoUnits} from './domain.js';
 import {FREE_CITY_SITES} from './world.js';
 import {ENCOUNTERS} from './encounters.js';
-import {CAPACITY,repairPrice} from '../underworld/economy.js';
+import {machineCapacity} from '../machines/domain.js';
+import {repairPrice} from '../underworld/economy.js';
 import {label as equipmentLabel} from '../armoury/equipment.js';
 
 const $=id=>document.getElementById(id);
@@ -151,7 +152,7 @@ export function bindFreeCity({getRun,transact,start,continueRun,pause,report}){
   for(const direction of ['buy','sell']){
    const quote=valid?run.quote(market.value,commodity.value,amount,direction):{ok:false,reason:'Enter a whole quantity from 1 to '+QUANTITY_LIMIT+'.'};
    quotes[direction]=quote;
-   const unavailable=!quote.ok?quote.reason:direction==='buy'&&quote.total>s.credits?'Insufficient credits.':direction==='buy'&&cargoUnits(s)+amount>CAPACITY(s.economy)?'Cargo capacity exceeded.':direction==='sell'&&s.freeCity.goods[commodity.value]<amount?'Not enough carried goods.':null;
+   const unavailable=!quote.ok?quote.reason:direction==='buy'&&quote.total>s.credits?'Insufficient credits.':direction==='buy'&&cargoUnits(s)+amount>machineCapacity(s)?'Cargo capacity exceeded.':direction==='sell'&&s.freeCity.goods[commodity.value]<amount?'Not enough carried goods.':null;
    put($('city-'+direction+'-quote'),quote.ok?(direction==='buy'?'Pay ':'Receive ')+quote.total+' CR total'+(unavailable?' · '+unavailable:''):quote.reason);
    $('city-'+direction).disabled=!running||!atMarket||Boolean(unavailable);
   }
@@ -180,7 +181,7 @@ export function bindFreeCity({getRun,transact,start,continueRun,pause,report}){
   put($('city-story'),campaign?storyObjective(s):'Practice does not change campaign progression.');
   put($('city-story-status'),campaign?'Dispatch: '+s.mission.status+' · Relay Annex: '+s.annex.status+' · Air survey: '+s.aircraft.mission+' · Archive: '+(s.story.ending?faction(s.story.ending):s.story.decoded?'Decoded; choose a faction':'Encrypted'): '');
   if(!active){quotes={};serviceQuotes={};return;}
-  put($('city-wallet'),s.credits+' CR · '+cargoUnits(s)+'/'+CAPACITY(s.economy)+' shared cargo spaces · '+s.economy.xp+' XP');
+  put($('city-wallet'),s.credits+' CR · '+cargoUnits(s)+'/'+machineCapacity(s)+' shared cargo spaces · '+s.economy.xp+' XP');
   put($('city-reputation'),'Free Haulers Guild '+s.economy.factions.guild+' · Black Circuit '+s.economy.factions.syndicate);
   put($('city-equipment'),'Equipped: '+equipmentLabel(s.gear.equipped.frame)+' · '+s.gear.owned.length+' owned configurations · Ammunition '+s.weapon.mag+' loaded / '+s.weapon.reserve+' reserve · Health '+s.health+' · Car hull '+s.vehicle.hull+' · Aircraft hull '+s.aircraft.hull);
   const cargo=[...s.inventory.map(readable),...COMMODITIES.filter(c=>s.freeCity.goods[c.id]).map(c=>c.title+' × '+s.freeCity.goods[c.id]),...s.freeCity.sealedCargo.map(c=>readable(c.kind)+' × '+c.quantity)];

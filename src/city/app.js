@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 import {GroundClock} from '../../vendor/fpsjs/modules/sdk/index.js';
-import {Seclusion,ReplayCapacityError,verifyCity,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,FREE_CITY_MAX_BYTES} from './state.js';
+import {Seclusion,ReplayCapacityError,verifyCity,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES,FREE_CITY_MAX_BYTES} from './state.js';
 import {verifySignal} from '../signal/state.js';
 import {bindInput} from './device.js';
 import {invariant,InvariantError} from './invariants.js';
 import {verifyUnderworld} from '../underworld/state.js';
 import {LOGS,DECODED,ENDINGS} from '../signal/story.js';
 import {verifyAir} from '../air/state.js';
-import {CAPACITY,rank,repairPrice} from '../underworld/economy.js';
-import {encodeSave,decodeSave,importCampaign,loadLegacy,saveLocal,loadLocal,SLOT,ARMOURY_SLOT,PATROL_SLOT,FREE_CITY_SLOT,FREE_CITY_SAVE_LIMIT} from './save.js';
+import {bindMachineWorkshop} from '../machines/workshop.js';
+import {machineCapacity} from '../machines/domain.js';
+import {rank,repairPrice} from '../underworld/economy.js';
+import {encodeSave,decodeSave,importCampaign,loadLegacy,saveLocal,loadLocal,SLOT,ARMOURY_SLOT,PATROL_SLOT,FREE_CITY_SLOT,MACHINE_SLOT,FREE_CITY_SAVE_LIMIT} from './save.js';
 import {GARAGE,DROP,DOOR,GUARD,PAD,SURVEY,HUB} from './scene.js';
 import {CityInstruments} from './presentation.js';
 import {StreetView} from './view.js';
@@ -27,7 +29,7 @@ import {bindFreeCity} from '../free-city/panel.js';
 import {cargoUnits} from '../free-city/domain.js';
 import {FREE_CITY_SITES} from '../free-city/world.js';
 const newCampaign=()=>new Seclusion(2096,PATROL_RULES);
-let range=null,rangeView=null,rangeFault=false,bench=null,cityPanel=null;
+let range=null,rangeView=null,rangeFault=false,bench=null,cityPanel=null,workshop=null;
 const $=id=>document.getElementById(id),canvas=$('view'),map=$('map'),ctx=map.getContext('2d'),clock=new GroundClock();
 let run=newCampaign(),view=null,active=false,frame=0,previous=null,importId=0,controls=null,faulted=false;
 const audio=new MachineAudio(),instruments=new CityInstruments($('instruments'));
@@ -36,10 +38,10 @@ try{const saved=localStorage.getItem('seclusion.graphics.v1');if(saved==='low')g
  const motion=localStorage.getItem('seclusion.motion.v1');if(motion!==null)reduced=motion==='reduced';}catch{}
 $('graphics-profile').value=graphicsProfile;$('reduce-motion').checked=reduced;
 const report=s=>{$('status').textContent=s;},ended=()=>(range??run).state.phase!=='running';
-const messages={'contract-active':'Contract active. Follow its objectives in the city journal.','contract-objective':'Objective recorded. Check the next destination in the city journal.','contract-completed':'Contract completed. Reward credited once.','contract-failed':'Contract failed. See the city journal for the cause.','contract-guard-active':'Hostile guard still active. Secure this objective first.','city-salvaged':'Local salvage recovered. Sell commodities at a market.','encounter-hit':'Hostile unit hit.','encounter-down':'Hostile unit disabled.','encounter-attack':'Hostile fire. Find cover or defend yourself.','patrol-hit':'Security drone hit.','patrol-down':'Hostile patrol disabled.','patrol-attack':'Security drone attack — move out of sight or defend yourself.','city-complete':'Authorization recovered. Campaign complete.','authorization-locked':'Complete the archive decision before accessing the northern exchange.','terminal-required':'Find the terminal at the VTOL pad market, on foot.','signal-incomplete':'Recover all three intercepted records, return the core and land the survey.','deck-connected':'Cyberdeck connected. Enter the three carriers in recorded order.','deck-required':'Connect with H first.','deck-disconnected':'Cyberdeck disconnected.','carrier-mismatch':'Carrier mismatch. Sequence reset; retry using your journal.','carrier-accepted':'Carrier accepted.','archive-decoded':'Archive decoded. Choose B for Guild or N for Black Circuit.','decode-required':'Decode the archive first.','story-complete':'Signal Lost concluded. See the journal.','salvaged':'Salvage recovered.','sold-guild':'Sold to the Free Haulers Guild.','sold-syndicate':'Sold to the Black Circuit.','no-salvage':'No available salvage.','cargo-full':'Cargo full.','market-required':'Visit the market beside the VTOL pad.','service-required':'Visit Garage 09 or the pad market.','ground-required':'Disembark before trading.','asset-unavailable':'Asset must be parked nearby.','undamaged':'Asset already at full hull.','insufficient':'Insufficient credits.','car-repaired':'Car repaired.','air-repaired':'VTOL repaired.','ammo-full':'Reserve ammunition full.','ammo-bought':'Six reserve rounds purchased.','healthy':'Health already full.','healed':'Medical treatment applied.',launched:'VTOL engaged. Q climbs, Z descends. Survey the cyan ring.','launch-rejected':'Launch path obstructed.','landing-rejected':'Landing rejected: return to pad, stop, descend and clear the exit.',landed:'Landed. Aircraft parked.','survey-complete':'Survey recovered. All three domains complete.',surveyed:'Survey recorded. Return to the pad.','air-impact':'Airframe contact — check hull integrity.','door-open':'Annex unlocked. Neutralise the sentry.','guard-hit':'Sentry hit.','guard-down':'Sentry disabled. Recover the relay core.','guard-attack':'Sentry fire — health reduced.','core-recovered':'Relay core recovered. Return to your car.','annex-complete':'Annex recovered. Vehicle control restored.','reloaded':'Magazine replenished.','empty':'Magazine empty. Press R to reload.','shot':'Discharge.',accepted:'Contract accepted. Board your vehicle.',entered:'Vehicle control engaged.',exited:'On foot. Vehicle remains parked.',delivered:'Dispatch delivered. 150 credits received.',impact:'Impact — check hull integrity.',disabled:'Vehicle disabled. Restart to retry.', 'blocked-exit':'Exit blocked. Move to an open area.', 'stop-first':'Stop the vehicle before interacting.', 'out-of-reach':'Nothing within reach.'};
+const messages={'jammer-hit':'Signal drone hit. Hostile transponder active.','jammer-down':'Signal drone disabled.','jammer-return':'Return pulse damaged your hull.','contract-active':'Contract active. Follow its objectives in the city journal.','contract-objective':'Objective recorded. Check the next destination in the city journal.','contract-completed':'Contract completed. Reward credited once.','contract-failed':'Contract failed. See the city journal for the cause.','contract-guard-active':'Hostile guard still active. Secure this objective first.','city-salvaged':'Local salvage recovered. Sell commodities at a market.','encounter-hit':'Hostile unit hit.','encounter-down':'Hostile unit disabled.','encounter-attack':'Hostile fire. Find cover or defend yourself.','patrol-hit':'Security drone hit.','patrol-down':'Hostile patrol disabled.','patrol-attack':'Security drone attack — move out of sight or defend yourself.','city-complete':'Authorization recovered. Campaign complete.','authorization-locked':'Complete the archive decision before accessing the northern exchange.','terminal-required':'Find the terminal at the VTOL pad market, on foot.','signal-incomplete':'Recover all three intercepted records, return the core and land the survey.','deck-connected':'Cyberdeck connected. Enter the three carriers in recorded order.','deck-required':'Connect with H first.','deck-disconnected':'Cyberdeck disconnected.','carrier-mismatch':'Carrier mismatch. Sequence reset; retry using your journal.','carrier-accepted':'Carrier accepted.','archive-decoded':'Archive decoded. Choose B for Guild or N for Black Circuit.','decode-required':'Decode the archive first.','story-complete':'Signal Lost concluded. See the journal.','salvaged':'Salvage recovered.','sold-guild':'Sold to the Free Haulers Guild.','sold-syndicate':'Sold to the Black Circuit.','no-salvage':'No available salvage.','cargo-full':'Cargo full.','market-required':'Visit the market beside the VTOL pad.','service-required':'Visit Garage 09 or the pad market.','ground-required':'Disembark before trading.','asset-unavailable':'Asset must be parked nearby.','undamaged':'Asset already at full hull.','insufficient':'Insufficient credits.','car-repaired':'Car repaired.','air-repaired':'VTOL repaired.','ammo-full':'Reserve ammunition full.','ammo-bought':'Six reserve rounds purchased.','healthy':'Health already full.','healed':'Medical treatment applied.',launched:'VTOL engaged. Q climbs, Z descends. Survey the cyan ring.','launch-rejected':'Launch path obstructed.','landing-rejected':'Landing rejected: return to pad, stop, descend and clear the exit.',landed:'Landed. Aircraft parked.','survey-complete':'Survey recovered. All three domains complete.',surveyed:'Survey recorded. Return to the pad.','air-impact':'Airframe contact — check hull integrity.','door-open':'Annex unlocked. Neutralise the sentry.','guard-hit':'Sentry hit.','guard-down':'Sentry disabled. Recover the relay core.','guard-attack':'Sentry fire — health reduced.','core-recovered':'Relay core recovered. Return to your car.','annex-complete':'Annex recovered. Vehicle control restored.','reloaded':'Magazine replenished.','empty':'Magazine empty. Press R to reload.','shot':'Discharge.',accepted:'Contract accepted. Board your vehicle.',entered:'Vehicle control engaged.',exited:'On foot. Vehicle remains parked.',delivered:'Dispatch delivered. 150 credits received.',impact:'Impact — check hull integrity.',disabled:'Vehicle disabled. Restart to retry.', 'blocked-exit':'Exit blocked. Move to an open area.', 'stop-first':'Stop the vehicle before interacting.', 'out-of-reach':'Nothing within reach.'};
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function hud(){
- cityPanel?.refresh();
+ cityPanel?.refresh();workshop?.refresh();
  $('range-return').hidden=!range;$('vault').inert=Boolean(range);
  if(range){
   const s=range.state,c=range.scorecard;
@@ -64,7 +66,7 @@ function hud(){
  $('finale').textContent=s.finale==='resolved'?(s.story.ending==='guild'?'Mara Vale: WARDEN-09 falsified the closure order to keep its emergency mandate. The record is public. The evacuation corridor is open.':'Black Circuit: WARDEN-09 forged the closure. We hold the authorization record; the evacuation corridor is open under our protection.'):'After choosing a faction, return north to the Exchange (2.6, 52) on foot. Recover the authorization record with Interact.';
  $('vehicle').textContent='HULL '+v.hull+'% · '+Math.round(Math.abs(v.speed)*3.6)+' km/h · '+s.credits+' CR · Cargo '+cargoUnits(s);
  $('flight').textContent=s.mode==='air'?'ALT '+a.altitude.toFixed(1)+' m · '+Math.round(Math.abs(a.speed)*3.6)+' km/h · AIR HULL '+a.hull+'%':'VTOL '+a.mission.toUpperCase();
- const e=s.economy;$('economy').textContent='RANK '+rank(e)+' · XP '+e.xp+' · GUILD '+e.factions.guild+' · BLACK CIRCUIT '+e.factions.syndicate+' · CARGO '+cargoUnits(s)+'/'+CAPACITY(e)+' ['+(s.inventory.join(', ')||'empty')+'] · SALVAGE '+e.salvage.annex+'/'+e.salvage.survey;
+ const e=s.economy;$('economy').textContent='RANK '+rank(e)+' · XP '+e.xp+' · GUILD '+e.factions.guild+' · BLACK CIRCUIT '+e.factions.syndicate+' · CARGO '+cargoUnits(s)+'/'+machineCapacity(s)+' ['+(s.inventory.join(', ')||'empty')+'] · SALVAGE '+e.salvage.annex+'/'+e.salvage.survey;
  $('prices').textContent='Car repair '+repairPrice(e,v.hull)+' CR · VTOL repair '+repairPrice(e,a.hull)+' CR · Ammo 24 CR · Treatment 20 CR';
  updateJournal(s.story);audioHUD(s);
  $('combat').textContent='HP '+s.health+' · AMMO '+s.weapon.mag+'/'+s.weapon.reserve+' · SENTRY '+s.annex.guardHP+'/3'+(s.patrols?' · PATROLS '+s.patrols.filter(p=>p.hp).length+'/'+s.patrols.length:'');$('weapon').hidden=s.mode!=='ground';
@@ -120,6 +122,7 @@ function loop(now){if(!active)return;try{const elapsed=(now-(previous??now))/100
 function graphics(){try{view=new StreetView(canvas,{profile:graphicsProfile,geometry:run.world,freeCity:Boolean(run.state.freeCity)});draw();hud();}catch(e){view?.dispose();view=null;fail(e);}}
 $('play').addEventListener('pointerdown',e=>{if(active&&e.button===0&&e.isPrimary)e.preventDefault();});
 function toggle(){
+ if(workshop?.practiceActive)return;
  if(active){pause();return;}
  if((range?!rangeView||rangeFault:!view||faulted)||ended())return;
  importId++;controls?.reset();active=true;clock.setPaused(false);previous=null;
@@ -128,7 +131,7 @@ function toggle(){
 $('play').onclick=e=>{const starting=!active;toggle();if(starting&&active&&e.detail>0&&e.pointerType!=='touch'&&!controls.input.profile.touch)controls.acquire();};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('game').requestFullscreen();}catch(e){report('Fullscreen unavailable: '+e.message);}};
 $('reset').onclick=()=>storageAction(()=>{
- const candidate=run.edition===FREE_CITY_RULES?new Seclusion(2096,FREE_CITY_RULES):newCampaign();install(candidate);report('New campaign started.');
+ const candidate=[FREE_CITY_RULES,MACHINE_RULES].includes(run.edition)?new Seclusion(2096,run.edition):newCampaign();install(candidate);report('New campaign started.');
 });
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([run.exportRun()],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='seclusion-city-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('import').onchange=async e=>{const token=++importId,f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>FREE_CITY_MAX_BYTES)throw RangeError('Replay byte limit');const text=await f.text();if(token!==importId)return;const identity=JSON.parse(text)?.rules;const s=identity==='seclusion.foundation.v1'?verifyFoundation(text):identity==='seclusion.streets.v1'?verifyStreets(text):identity==='seclusion.boots.v1'?verifyBoots(text):identity==='seclusion.air.v1'?verifyAir(text):identity==='seclusion.underworld.v1'?verifyUnderworld(text):identity==='seclusion.signal.v1'?verifySignal(text):verifyCity(text);report('Verified '+s.tick+' ticks · '+(s.mission?.status??s.phase));}catch(error){if(token===importId)report(error.message);}};
@@ -139,14 +142,14 @@ canvas.addEventListener('webglcontextrestored',()=>{if(range)rangeView=new Range
 $('graphics-profile').onchange=()=>{pause();graphicsProfile=$('graphics-profile').value;view?.dispose();view=null;if(range){rangeView?.dispose();rangeView=new RangeView(canvas,graphicsProfile);}graphics();try{localStorage.setItem('seclusion.graphics.v1',graphicsProfile);}catch(e){report(e.message);}};
 $('reduce-motion').onchange=()=>{reduced=$('reduce-motion').checked;render();try{localStorage.setItem('seclusion.motion.v1',reduced?'reduced':'full');}catch(e){report(e.message);}};
 const observer=new ResizeObserver(render);observer.observe(canvas);
-window.addEventListener('pagehide',e=>{pause();if(!e.persisted){controls.dispose();audio.dispose();cityPanel?.dispose();importId++;observer.disconnect();rangeView?.dispose();rangeView=null;view?.dispose();view=null;}});
+window.addEventListener('pagehide',e=>{pause();if(!e.persisted){controls.dispose();audio.dispose();cityPanel?.dispose();workshop?.dispose();importId++;observer.disconnect();rangeView?.dispose();rangeView=null;view?.dispose();view=null;}});
 function download(name,text){const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function install(candidate){pause();importId++;if(range)leaveRange();run=[FREE_CITY_RULES,PATROL_RULES,ARMOURY_RULES].includes(candidate.edition)?candidate:Seclusion.continueLegacy(candidate);instruments.reset();faulted=false;clock.reset();view?.dispose();view=null;graphics();bench?.compare();report('Campaign restored · tick '+run.state.tick+(candidate.edition!==ARMOURY_RULES&&candidate.edition!==PATROL_RULES&&candidate.edition!==FREE_CITY_RULES?' · verified historical checkpoint':''));}
+function install(candidate){pause();importId++;if(range)leaveRange();run=[MACHINE_RULES,FREE_CITY_RULES,PATROL_RULES,ARMOURY_RULES].includes(candidate.edition)?candidate:Seclusion.continueLegacy(candidate);instruments.reset();faulted=false;clock.reset();view?.dispose();view=null;graphics();bench?.compare();report('Campaign restored · tick '+run.state.tick+(candidate.edition!==run.edition?' · verified historical checkpoint':''));}
 function storageAction(fn){pause();importId++;try{fn();}catch(error){report(error.message);}}
 $('save-local').onclick=()=>storageAction(()=>{if(faulted)throw Error('Faulted run: export last valid replay or restore a save before writing.');saveLocal(localStorage,run);report('Campaign saved locally. Previous valid slot retained.');});
-$('load-local').onclick=()=>storageAction(()=>install(loadLocal(localStorage,false,localStorage.getItem(FREE_CITY_SLOT)!==null?FREE_CITY_SLOT:localStorage.getItem(PATROL_SLOT)!==null?PATROL_SLOT:ARMOURY_SLOT)));
-$('load-backup').onclick=()=>storageAction(()=>install(loadLocal(localStorage,true,localStorage.getItem(FREE_CITY_SLOT+'.backup')!==null?FREE_CITY_SLOT:localStorage.getItem(PATROL_SLOT+'.backup')!==null?PATROL_SLOT:ARMOURY_SLOT)));
-$('enable-patrols').onclick=()=>storageAction(()=>{if(range)throw Error('Leave the range first.');if([PATROL_RULES,FREE_CITY_RULES].includes(run.edition)){report('Patrols already enabled.');return;}if(run.state.phase!=='running')throw Error('A completed or failed campaign cannot be reopened. Restart for a new patrol campaign.');const verified=importCampaign(run.exportRun());install(Seclusion.continuePatrol(verified));report('Patrols enabled from a verified Armoury checkpoint. Original v4 save unchanged.');});
+$('load-local').onclick=()=>storageAction(()=>install(loadLocal(localStorage,false,localStorage.getItem(MACHINE_SLOT)!==null?MACHINE_SLOT:localStorage.getItem(FREE_CITY_SLOT)!==null?FREE_CITY_SLOT:localStorage.getItem(PATROL_SLOT)!==null?PATROL_SLOT:ARMOURY_SLOT)));
+$('load-backup').onclick=()=>storageAction(()=>install(loadLocal(localStorage,true,localStorage.getItem(MACHINE_SLOT+'.backup')!==null?MACHINE_SLOT:localStorage.getItem(FREE_CITY_SLOT+'.backup')!==null?FREE_CITY_SLOT:localStorage.getItem(PATROL_SLOT+'.backup')!==null?PATROL_SLOT:ARMOURY_SLOT)));
+$('enable-patrols').onclick=()=>storageAction(()=>{if(range)throw Error('Leave the range first.');if([PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES].includes(run.edition)){report('Patrols already enabled.');return;}if(run.state.phase!=='running')throw Error('A completed or failed campaign cannot be reopened. Restart for a new patrol campaign.');const verified=importCampaign(run.exportRun());install(Seclusion.continuePatrol(verified));report('Patrols enabled from a verified Armoury checkpoint. Original v4 save unchanged.');});
 $('migrate-v3').onclick=()=>storageAction(()=>install(loadLocal(localStorage)));
 $('migrate-v3backup').onclick=()=>storageAction(()=>install(loadLocal(localStorage,true)));
 $('migrate-local').onclick=()=>storageAction(()=>install(loadLegacy(localStorage)));
@@ -155,7 +158,7 @@ $('replace-damaged').onclick=()=>storageAction(()=>{if(faulted)throw Error('Faul
 $('export-save').onclick=()=>storageAction(()=>download('seclusion-campaign.json',encodeSave(run)));
 function readSelectedSlot(){
  const key=$('stored-slot').value;
- const known=[FREE_CITY_SLOT,PATROL_SLOT,ARMOURY_SLOT,SLOT].some(slot=>
+ const known=[MACHINE_SLOT,FREE_CITY_SLOT,PATROL_SLOT,ARMOURY_SLOT,SLOT].some(slot=>
   key===slot||key===slot+'.backup'||key===slot+'.damaged');
  if(!known)throw Error('Invalid slot');
  const raw=localStorage.getItem(key);
@@ -193,6 +196,22 @@ if(location.hash==='#armoury')$('armoury').open=true;
 cityPanel=bindFreeCity({getRun:()=>run,pause,report,
  transact:record=>{if(range)return {ok:false,reason:'Leave the virtual range first.'};try{const result=run.cityAction(record);render();hud();return result;}catch(error){if(run.fault)fail(error);throw error;}},
  start:()=>{install(new Seclusion(2096,FREE_CITY_RULES));return {ok:true,reason:'Free City started. The original campaign and eight optional jobs share this world.'};},
- continueRun:()=>{if(range)throw Error('Leave the virtual range first.');const candidate=Seclusion.continueFreeCity(importCampaign(run.exportRun()));install(candidate);return {ok:true,reason:'Verified continuation installed. Original saves remain in their own slots.'};}
+ continueRun:()=>{if(range)throw Error('Leave the virtual range first.');const resume=run.edition===MACHINE_RULES?Seclusion.continueMachines:Seclusion.continueFreeCity;const candidate=resume(importCampaign(run.exportRun()));install(candidate);return {ok:true,reason:'Verified continuation installed. Original saves remain in their own slots.'};}
+});
+workshop=bindMachineWorkshop({
+ getRun:()=>range?null:run,
+ pause:()=>{pause();importId++;},report,
+ transact:record=>{
+  if(range||workshop?.practiceActive)return {ok:false,reason:'Return from practice first.'};
+  try{
+   const result=run.machineAction(record);
+   render();hud();return result;
+  }catch(error){if(run.fault)fail(error);throw error;}
+ },
+ continueRun:()=>{
+  if(range||workshop?.practiceActive)throw Error('Return from practice first.');
+  install(Seclusion.continueMachines(importCampaign(run.exportRun())));
+  return {ok:true,reason:'Machine Garage enabled in a verified campaign.'};
+ }
 });
 graphics();

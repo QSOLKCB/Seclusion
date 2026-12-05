@@ -9,6 +9,12 @@ export class RigidMesh {
   this.retain=retain;
   this.last=null;
  }
+ replaceModel(vertices){
+  // Preserve this render slot and its exclusively-owned GPU buffer.
+  this.local=Float32Array.from(vertices);
+  this.output=new Float32Array(this.local);
+  this.last=null;
+ }
  draw(x,y,z,yaw){
   const last=this.last;
   if(!this.retain||!last||last[0]!==x||last[1]!==y||last[2]!==z||last[3]!==yaw){

@@ -19,6 +19,8 @@
 
 **v1.3.1 combat-feedback candidate:** distinctive original weapon frames, quick/chorded mouse fire and five optional hostile security patrols in new city campaigns. See [SEC-204](docs/SEC-204.md#v131--combat-feedback-correction).
 
+**v1.5.0 · Machine Garage candidate.** Continue a verified campaign at the Machine Garage panel to buy, refit, test and deploy original road vehicles and aircraft. The workshop shares the campaign's credits, cargo and equipment. [Machines, courses and v7 saves](docs/SEC-206.md)
+
 **v1.4.0 · THE FREE CITY candidate:** eight playable optional contracts, accessible faction/Works interiors, finite commodity trading, services, mission encounters and a separate v6 campaign vault. Start or explicitly continue a verified campaign using the **Free City** controls at the game root. BUN-001 is locally and CI qualified; SEC-205 cumulative candidate gates remain in progress. [Player guide, limits and evidence](docs/SEC-205.md).
 
 ## The city is your prison.

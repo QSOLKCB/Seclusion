@@ -13,10 +13,11 @@ export const RULES='seclusion.city-campaign.v1', CONTENT='northern-city.v1', ENG
 export const MAX_TICKS=36000, MAX_BYTES=2*1024*1024, REWARD=150;
 import {historicalSpatial,createSpatial,CAR_RADIUS,FOOT_RADIUS} from './spatial.js';
 export {CAR_RADIUS,FOOT_RADIUS};
+import {initialSorties,advanceSortie} from '../machines/sorties.js';
 import {stepRoad} from './road.js';
 import {initialMachines,machineStats,machineCapacity,reduceMachineAction,assertMachines,MACHINE_ACTION_FORMAT} from '../machines/domain.js';
 export const MACHINE_RULES='seclusion.machine-garage.v1';
-const MACHINE_CONTENT='free-city.machine-garage.v1';
+const MACHINE_CONTENT='free-city.machine-garage.sorties.v1';
 const cityEdition=edition=>edition===FREE_CITY_RULES||edition===MACHINE_RULES;
 const contentFor=edition=>edition===MACHINE_RULES?MACHINE_CONTENT:FREE_CITY_CONTENT;
 function fittedProfile(s,kind){
@@ -45,7 +46,7 @@ export class Seclusion {
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw RangeError('Invalid seed');
   if(cityEdition(edition)){this.#world=FREE_CITY_WORLD;this.#space=freeSpatial;}
   if((edition===PATROL_RULES||cityEdition(edition)))validatePatrolLanes(this.#world);this.#seed=seed;const rng=(Math.imul(seed,1664525)+1013904223)>>>0;
-  this.#state=freeze({tick:0,mode:'ground',district:'district-09',player:'courier-01',position:scene.spawn,yaw:0,pitch:0,health:100,credits:0,inventory:[],rng,vehicle:{id:'courier-car-01',position:PARK,yaw:0,speed:0,hull:100,driver:null},mission:{id:'dispatch-09',status:'available',reward:0},annex:{doorOpen:false,guardHP:3,guardCooldown:0,status:'locked'},weapon:{mag:6,reserve:12,cooldown:0,shots:0},aircraft:initialAircraft(),economy:initialEconomy(),story:initialStory(),finale:'pending',phase:'running',notice:'garage',...(edition!==RULES?{gear:initialGear()}:{}),...((edition===PATROL_RULES||cityEdition(edition))?{patrols:initialPatrols()}: {}),...(cityEdition(edition)?{freeCity:initialFreeCity(seed),encounters:initialEncounters()}: {}),...(edition===MACHINE_RULES?{machines:initialMachines()}:{})});
+  this.#state=freeze({tick:0,mode:'ground',district:'district-09',player:'courier-01',position:scene.spawn,yaw:0,pitch:0,health:100,credits:0,inventory:[],rng,vehicle:{id:'courier-car-01',position:PARK,yaw:0,speed:0,hull:100,driver:null},mission:{id:'dispatch-09',status:'available',reward:0},annex:{doorOpen:false,guardHP:3,guardCooldown:0,status:'locked'},weapon:{mag:6,reserve:12,cooldown:0,shots:0},aircraft:initialAircraft(),economy:initialEconomy(),story:initialStory(),finale:'pending',phase:'running',notice:'garage',...(edition!==RULES?{gear:initialGear()}:{}),...((edition===PATROL_RULES||cityEdition(edition))?{patrols:initialPatrols()}: {}),...(cityEdition(edition)?{freeCity:initialFreeCity(seed),encounters:initialEncounters()}: {}),...(edition===MACHINE_RULES?{machines:initialMachines(),sorties:initialSorties()}:{})});
  }
  static continueLegacy(legacy){
   if(!(legacy instanceof Seclusion)||legacy.#edition!==RULES||legacy.fault)throw Error('Expected verified legacy city');
@@ -68,7 +69,7 @@ export class Seclusion {
   const run=new Seclusion(previous.#seed,edition),s=previous.state;
   run.#segment=cityEdition(previous.#edition)?previous.#segment+1:0;
   run.#segmentStart=s.tick;run.#anchor=previous.exportRun();run.#anchorBytes=bytes(run.#anchor);
-  run.#state=freeze({...s,gear:s.gear??initialGear(),patrols:s.patrols??initialPatrols(),freeCity:s.freeCity??initialFreeCity(previous.#seed),encounters:s.encounters??initialEncounters(),phase:'running',notice:'city-continued',...(edition===MACHINE_RULES?{machines:s.machines??initialMachines()}:{})});
+  run.#state=freeze({...s,gear:s.gear??initialGear(),patrols:s.patrols??initialPatrols(),freeCity:s.freeCity??initialFreeCity(previous.#seed),encounters:s.encounters??initialEncounters(),phase:'running',notice:'city-continued',...(edition===MACHINE_RULES?{machines:s.machines??initialMachines(),sorties:s.sorties??initialSorties()}:{})});
   const {clear}=run.#space,a=s.aircraft;
   if(!clear(s.vehicle.position,s.vehicle.position,CAR_RADIUS,null,s.annex.doorOpen,s.annex.guardHP>0,true)||
    s.mode==='ground'&&!clear(s.position,s.position,FOOT_RADIUS,s.vehicle.position,s.annex.doorOpen,s.annex.guardHP>0,true)||
@@ -150,6 +151,7 @@ export class Seclusion {
   const {clear,reach,footMove,exitPose}=this.#space,math=s.freeCity?FREE_CITY_MATH:null,wrap=math?math.wrap:yawWrap;
   const c=admitCityCommand(input),[side,forward,turn,look,use,brake,fire,reload,lift,action]=c;
   let {mode,position,yaw,pitch,vehicle,inventory,mission,credits,health,annex,weapon,aircraft,economy,story,finale}=s,notice='none';
+  let sortieShot=null,sorties=s.sorties;
   let gear=s.gear,patrols=s.patrols,patrolShot=null,encounters=s.encounters,encounterHit=-1,encounterDamage=0,interactedSite=null;
   annex={...annex,guardCooldown:Math.max(0,annex.guardCooldown-1)};
   weapon={...weapon,cooldown:Math.max(0,weapon.cooldown-1)};
@@ -207,21 +209,33 @@ export class Seclusion {
   }
   if(math)pitch=math.angle(pitch);
   if(s.freeCity&&use&&['out-of-reach','landing-rejected'].includes(notice))interactedSite=resolveCityInteraction(s,this.cityContext);
-  // Ground-only combat; interaction consumes the tick before weapon actions.
+  // Interaction consumes the tick before weapon actions. Mounted combat is versioned in v7.
   if(gear){
-   const enabled=!action&&!use&&mode==='ground',spec=stats(gear.equipped);
+   const enabled=!action&&!use&&(mode==='ground'||Boolean(sorties)),spec=stats(gear.equipped);
    // Service transactions can add reserve during this tick; weaponTick owns the cooldown decrement.
    const result=weaponTick({...weapon,cooldown:s.weapon.cooldown},gear,{fire:enabled&&fire,reload:enabled&&reload},spec);
    gear=result.gear;weapon=result.weapon;
    if(result.notice!=='none'&&notice==='none')notice=result.notice;
    if(result.notice==='shot'){
     const [y,p]=aimAngles(yaw,pitch,this.#seed,weapon.shots,spec.spread);
-    if(patrols)patrolShot={yaw:y,pitch:p,damage:spec.damage,guardDistance:annex.guardHP>0?guardHitDistance(position,y,p,annex.doorOpen,vehicle.position,this.#world):Infinity};
+    if(mode!=='ground')sortieShot={yaw:y,pitch:p,damage:spec.damage};
+    else if(patrols)patrolShot={yaw:y,pitch:p,damage:spec.damage,guardDistance:annex.guardHP>0?guardHitDistance(position,y,p,annex.doorOpen,vehicle.position,this.#world):Infinity};
     else if(annex.guardHP>0&&shotHits(position,y,p,annex.doorOpen,vehicle.position,this.#world)){annex.guardHP=Math.max(0,annex.guardHP-spec.damage);notice=annex.guardHP?'guard-hit':'guard-down';}
    }
   }else if(!action&&!use&&mode==='ground'){
    if(reload){const amount=Math.min(6-weapon.mag,weapon.reserve);weapon.mag+=amount;weapon.reserve-=amount;if(amount)notice='reloaded';}
    else if(fire&&weapon.cooldown===0){if(weapon.mag===0)notice='empty';else{weapon.mag--;weapon.shots++;weapon.cooldown=12;notice='shot';if(annex.guardHP>0&&shotHits(position,yaw,pitch,annex.doorOpen,vehicle.position,this.#world)){annex.guardHP--;notice=annex.guardHP?'guard-hit':'guard-down';}}}
+  }
+  if(sorties&&mode!=='ground'){
+   const air=mode==='air',kind=air?'air':'road';
+   const origin=[position[0],air?aircraft.altitude:1.59,position[1]];
+   const result=advanceSortie(sorties,kind,origin,sortieShot,this.#world);
+   sorties=result.sorties;
+   if(result.damage){
+    const hull=Math.max(0,(air?aircraft:vehicle).hull-Math.ceil(result.damage*fittedProfile(s,kind).impactScale));
+    if(air)aircraft={...aircraft,hull};else vehicle={...vehicle,hull,speed:hull?vehicle.speed:0};
+   }
+   if(result.notice!=='none')notice=result.notice;
   }
   if(encounters&&patrolShot){
    const oldTarget=patrolTarget(patrols,s.tick+1,position,patrolShot.yaw,patrolShot.pitch,annex.doorOpen,vehicle.position,Math.min(18,patrolShot.guardDistance),this.#world);
@@ -247,7 +261,7 @@ export class Seclusion {
   if(mode!=='ground'||!terminalReach(position,vehicle,annex.doorOpen,annex.guardHP>0))story=leaveTerminal(story);
 
   const tick=s.tick+1,phase=health===0?'dead':aircraft.hull===0?'crashed':!s.freeCity&&finale==='resolved'?'complete':tick===this.#segmentStart+MAX_TICKS?(s.freeCity?'checkpoint':'timeout'):'running';
-  let candidate={...s,tick,mode,district:districtAt(position),position,yaw,pitch,vehicle,inventory,mission,credits,health,annex,weapon,aircraft,economy,story,finale,notice,phase,...(gear?{gear}:{}),...(patrols?{patrols}:{}),...(encounters?{encounters}:{})};
+  let candidate={...s,...(sorties?{sorties}:{}),tick,mode,district:districtAt(position),position,yaw,pitch,vehicle,inventory,mission,credits,health,annex,weapon,aircraft,economy,story,finale,notice,phase,...(gear?{gear}:{}),...(patrols?{patrols}:{}),...(encounters?{encounters}:{})};
   if(s.freeCity){candidate=advanceCity(s,candidate,{interactedSite},this.cityContext);candidate.encounters=reconcileEncounters(candidate.encounters,activeMissionActors(candidate.freeCity),this.#world);}
   const next=freeze(candidate);
   try{

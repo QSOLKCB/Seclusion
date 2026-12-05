@@ -20,8 +20,8 @@ The owner-authorized migration selects Bun **1.4.5** for JavaScript regression a
 | Milestone | Current status | Outstanding promotion gates |
 | --- | --- | --- |
 | BUN-001 | Implemented; exact-head local/CI verified; delegated review recorded | External GitHub review and owner acceptance |
-| SEC-205 · v1.4.0 | Implemented; local exploratory qualification in progress | Exact-head endurance/browser/performance, cumulative CI, independent review and owner acceptance |
-| SEC-206 · v1.5.0 | Planned | Qualified SEC-205 predecessor and all milestone acceptance gates |
+| SEC-205 · v1.4.0 | Implemented and independently reviewed at `956c7a9`; cumulative CI and native/software observations passed | Owner playthrough and release acceptance |
+| SEC-206 · v1.5.0 | Machine Garage in implementation, stacked on SEC-205 at `956c7a9` | Machine qualification, independent review and owner acceptance |
 | SEC-207 · v1.6.0 | Planned | Qualified city/machine systems and creator acceptance |
 | SEC-208 · v1.7.0 | Planned | Qualified Foundry II authoring and campaign/integration acceptance |
 

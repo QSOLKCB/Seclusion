@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {drawMachineInstruments,machineTitle} from '../machines/instruments.js';
 // Original modular signal instrument. Coordinates are model-space game units.
 const chassis={service:['#637a7e','#e6b16a'],pulse:['#617e94','#71e9d4'],heavy:['#735c64','#ed8c6f'],signal:['#4c6661','#c3e184']};
 function tint(hex,n){const k=parseInt(hex.slice(1),16);return 'rgb('+[k>>16,(k>>8)&255,k&255].map(v=>Math.min(255,Math.round(v*n))).join(',')+')';}
@@ -106,9 +107,11 @@ function cockpit(g,w,h,s){
   polygon(g,[[0,441],[142,444],[223,480],[382,488],[380,494],[212,484],[133,451],[0,450]],'#768b85');g.restore();}
  g.fillStyle='#23333b';g.fillRect(270,500,460,60);g.fillStyle='#0a1b25';g.fillRect(295,510,410,46);
  g.font='bold 15px monospace';g.fillStyle=t;const speed=Math.round(Math.abs(air?s.aircraft.speed:s.vehicle.speed)*3.6);
- g.fillText(air?'VT / 09':'COURIER / 09',306,529);g.fillText(String(speed).padStart(3,'0')+' KM/H',515,529);
+ const build=s.machines?.assets[s.machines.active[air?'air':'road']].equipped;
+ g.fillText(build?machineTitle(build.frame).toUpperCase():(air?'VT / 09':'COURIER / 09'),306,529);g.fillText(String(speed).padStart(3,'0')+' KM/H',515,529);
  g.font='12px monospace';g.fillText(air?'ALT '+s.aircraft.altitude.toFixed(1)+' M':'HULL '+s.vehicle.hull+'%',306,548);
  for(let i=0;i<20;i++){g.fillStyle=i<Math.ceil(speed/3)?t:'#384d52';g.fillRect(515+i*8,538,6,7);}
+ if(build)drawMachineInstruments(g,s,build);
  g.restore();
 }
 export class CityInstruments {

@@ -24,3 +24,5 @@ The second-generation city loads its 512² material atlas, modular equipment, in
 New patrol campaigns use separate v5 save slots; v3/v4 historical replays remain verifiable. In the campaign vault, load an older running Armoury campaign and choose Enable patrols to explicitly continue from its verified checkpoint without altering the original stored save.
 
 Free City v1.4.0 candidate adds locally served interiors, contracts, markets and mission actors without a network dependency. Its separate v6 vault preserves v3/v4/v5 slots. Use **Continue verified campaign in Free City** for an explicit upgrade; export a portable save first. At the 36,000-tick segment boundary, save and explicitly continue within the eight-segment/8 MiB history cap. The original ending remains resolved. See [SEC-205](docs/SEC-205.md) for compatibility and limits.
+
+Machine Garage uses the same local server and project-relative root. Its v7 save, backup and damaged archive use separate local storage keys. The workshop and six practice courses work from the extracted static package. [Machine Garage guide](docs/SEC-206.md)

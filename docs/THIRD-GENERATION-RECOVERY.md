@@ -1,5 +1,33 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## SEC-206 machine domain boundary
+
+Core commit `f8e7650d8a3613e372aa6048b9420113cd27692b`, tree `a1f62b5dee2334f3be2a89f10dd0c812562fe017`, contains the machine domain, v7 vault, replay dispatch and shared movement kernels. For the exact file inventory run `git diff --name-status 956c7a9 f8e7650`. The detached `seclusion-sec206-core` checkout passed the eight machine-domain/gameplay tests and a two-cycle end-to-end ownership probe with real road and VTOL controls. The independent integration audit exercised 21 rejection cases and preserved v3–v6 receipts. Its local SHA-256 is `66be20b34202f4d506dc59d4f739ddc751838af92dc08b47da5a210e9b6f0a96`.
+
+The full v7 candidate adds the two mounted sortie targets and names its content `free-city.machine-garage.sorties.v1`. The core probe's earlier prototype content ID is retained in the core commit. The source-verifiable v3–v6 compatibility contract continues unchanged.
+
+## SEC-205 qualification and SEC-206 branch
+
+SEC-205 technical qualification completed at `956c7a98c04275f24aad64ee31b8b94f469938ac`,
+tree `fe62a7df9d921dd2740a2540c9268f9c8df4a39f`. All three PR workflows and both push workflows passed,
+including the historical city road submission and DPR tests. All 122 Bun and 11 Python regressions passed.
+The exact candidate completed 1,000 contract/trade lifecycle cycles, the real 8 MiB saturation test,
+and playwright campaign and quota recovery. Both ending routes and their eight jobs replayed across Bun and Chromium.
+The Free City observatory ran 80 measurements with SwiftShader and 80 on an NVIDIA RTX 5060 Ti with the Vulkan backend.
+Native Foundry measurements exercised both viewport widths at DPR 1, 1.25, 2 and 3.
+
+Local exact-head receipt `.evidence/third-generation/956c7a9-local-checkpoint.json` in the original checkout
+has SHA-256 `0714b4e36fcba409c43a0eab77f8779791250869dacd7069799924e6be096661`.
+The final browser manifest in the detached `seclusion-sec205-verified` checkout has SHA-256
+`ded9cb74a444753b173afe41625f97a7225532d82ea2a6c246c51b80ec05ef1f`.
+[PR #23](https://github.com/QSOLKCB/Seclusion/pull/23) records the CI links and final external code review with zero findings.
+Three Sourcery findings received individual tested corrections. Its full re-review exceeded the service diff-size limit.
+Owner acceptance, merge and release remain outstanding.
+
+SEC-206 branch `codex/sec-206-machine-garage` starts from that exact predecessor.
+Changes add v7 machine ownership, docked transactions, versioned handling profiles, an interactive workshop and isolated seeded trials.
+The existing PR #23 remains on its verified SEC-205 branch.
+
 ## Corrected SEC-205 candidate
 
 The primary checkout remains on `codex/sec-205-free-city` for [PR #23](https://github.com/QSOLKCB/Seclusion/pull/23).

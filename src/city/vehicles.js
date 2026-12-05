@@ -10,8 +10,8 @@ function shell(data,sections,color){
  }
  for(const r of [rings[0],rings.at(-1)]){quad(r[0],r[1],r[4],r[5],.68);quad(r[1],r[2],r[3],r[4],.85);}
 }
-export function courierModel(){
- const data=[],paint=[.34,.51,.51],black=[.08,.13,.16],copper=[.89,.49,.20];
+export function courierModel(paint=[.34,.51,.51]){
+ const data=[],black=[.08,.13,.16],copper=[.89,.49,.20];
  const part=(p,size,color)=>boxVertices(p,size,color,data);
  shell(data,[[-1.82,.68,.35,.59,.57],[-1.42,.90,.26,.84,.76],[.92,.92,.26,.85,.76],[1.72,.82,.31,.83,.69]],paint);
  shell(data,[[-.78,.76,.75,.81,.65],[-.25,.70,.76,1.42,.54],[.54,.69,.76,1.44,.54],[1.11,.77,.76,.86,.61]],[.17,.28,.31]);
@@ -26,8 +26,8 @@ export function courierModel(){
  for(let j=0;j<5;j++)part([0,.85,1.12+j*.10],[.75,.035,.042],black);
  return data;
 }
-export function shuttleModel(){
- const data=[],hull=[.40,.54,.57],part=(p,size,col)=>boxVertices(p,size,col,data);
+export function shuttleModel(hull=[.40,.54,.57]){
+ const data=[],part=(p,size,col)=>boxVertices(p,size,col,data);
  shell(data,[[-1.4,.23,-.18,.17,.12],[-.7,.48,-.33,.48,.33],[.28,.55,-.30,.50,.38],[1.15,.39,-.20,.28,.27]],hull);
  shell(data,[[-1.13,.22,.10,.19,.14],[-.54,.40,.22,.56,.27],[.20,.41,.26,.61,.29]],[.15,.29,.32]);
  for(const x of [-1,1]){

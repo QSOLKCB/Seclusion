@@ -43,3 +43,22 @@ body:has(.city)>header{display:none}
 #free-city .city-story,#free-city .city-ledger,#free-city .city-trading{padding:12px 16px;margin:12px 0;background:#14232c;border-top:2px solid #876b4c}#free-city h3{font-size:1rem;color:#c6ece0}#free-city label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}#free-city select,#free-city input{font:inherit;max-width:100%;min-height:44px;padding:6px;border:1px solid #547d80;background:#0d1b24;color:#e1f5f2}#free-city input[type=number]{width:5em}#free-city button{min-height:44px}#free-city select:focus-visible,.city summary:focus-visible{outline:2px solid #f3b76b;outline-offset:3px}
 #city-wallet,#city-reputation{font-family:monospace;color:#9ee2d8}#city-warning,#city-message{color:#f0c588}#city-message{min-height:1.5em}#city-contracts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.city-contract{padding:12px 16px;border:1px solid #45656a;background:#101d25;overflow-wrap:anywhere}.city-contract h3{margin:.2em 0 .5em}.city-contract-status{display:inline-block;padding:3px 7px;background:#223941;color:#a9dfd5;font-size:.85rem}.city-contract[data-status=ACTIVE]{border-color:#c69565}.city-contract[data-status=COMPLETED] .city-contract-status{color:#b2e5a2}.city-contract[data-status=FAILED] .city-contract-status{color:#ffc3a3}.city-contract p,.city-contract li{font-size:.9rem;line-height:1.5}.city-contract li{padding:3px 0}.city-contract li[data-progress=done]{color:#9cc6b1}.city-contract li[data-progress=done]::after{content:' · done'}.city-contract li[aria-current=step]{color:#f0c588;font-weight:600}.city-quotes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.city-quotes>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.city-quotes output{min-height:1.5em}#city-services{list-style:none;padding:0}#city-services li{display:grid;grid-template-columns:minmax(120px,1fr) minmax(130px,1.5fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #34484d}#city-services output{font-size:.9rem;color:#b8cbc8}
 @media(max-width:700px){#city-contracts,.city-quotes{grid-template-columns:1fr}#city-services li{grid-template-columns:1fr}#city-services button{justify-self:start}.free-city-entry,#free-city .city-story,#free-city .city-ledger,#free-city .city-trading{padding:10px}.city .mast nav{max-width:46%;line-height:1.8}}
+
+.machine-workshop {padding: 12px 16px}
+.machine-workbench {display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start}
+.machine-workbench section {min-width: 0}
+.machine-workbench label {display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px}
+#machine-preview {display: block; width: 100%; height: auto; margin: 10px 0; touch-action: none; cursor: grab}
+#machine-preview:active {cursor: grabbing}
+.machine-slots {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 12px 0}
+.machine-stats {width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums}
+.machine-stats th,.machine-stats td {text-align: right; border-bottom: 1px solid #34484d; padding: .32em .42em}
+.machine-stats th:first-child {text-align: left}
+#machine-message {display: block; min-height: 1.5em; color: #efd09d}
+@media(max-width: 720px) {.machine-workbench {grid-template-columns: 1fr}.machine-slots {grid-template-columns: 1fr 1fr}}
+
+.machine-course{color:var(--ink,#e3f0ef);background:#18232d;border:1px solid #5a7b82;width:min(95vw,44rem);max-height:92dvh;overflow:auto}
+.machine-course::backdrop{background:#080f18d9}
+.machine-course canvas{width:100%;height:auto;display:block}
+.machine-course [data-pads]{display:flex;flex-wrap:wrap;gap:.3rem}
+.machine-course [data-pads] button{touch-action:none}
