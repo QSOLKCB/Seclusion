@@ -10,7 +10,7 @@ export function trackFor(s){
 export function planTick(before,after){
  const track=trackFor(after),effects=[];
  if(after.weapon.shots>before.weapon.shots)effects.push('shot');
- if(after.annex.guardHP<before.annex.guardHP||after.patrols?.some((p,i)=>p.hp<before.patrols?.[i]?.hp)||after.encounters?.some((p,i)=>p.id!=='escort-hauler'&&p.hp<before.encounters?.[i]?.hp))effects.push('hit');
+ if(after.notice==='jammer-hit'||after.notice==='jammer-down'||after.annex.guardHP<before.annex.guardHP||after.patrols?.some((p,i)=>p.hp<before.patrols?.[i]?.hp)||after.encounters?.some((p,i)=>p.id!=='escort-hauler'&&p.hp<before.encounters?.[i]?.hp))effects.push('hit');
  if(after.health<before.health)effects.push('hurt');
  if(after.weapon.mag>before.weapon.mag&&after.weapon.reserve<before.weapon.reserve)effects.push('reload');
  if(after.annex.doorOpen&&!before.annex.doorOpen)effects.push('door');
@@ -24,5 +24,13 @@ export function planTick(before,after){
  if(after.phase!=='running'&&before.phase==='running'&&(!after.freeCity||['dead','crashed'].includes(after.phase)))effects.push('death');
  const engine=after.mode==='ground'?null:after.mode;
  const speed=engine==='air'?Math.abs(after.aircraft.speed):engine==='street'?Math.abs(after.vehicle.speed):0;
- return Object.freeze({track,offsetTicks:after.tick%TRACKS[track].loopTicks,effects:Object.freeze(effects),engine,rate:engine==='air'?1+speed/36:.75+speed/12});
+ let rate=engine==='air'?1+speed/36:.75+speed/12;
+ if(after.machines&&engine){
+  const frame=after.machines.active[engine==='air'?'air':'road'];
+  const {power}=after.machines.assets[frame].equipped;
+  if(frame==='dray')rate*=.84;
+  if(frame==='tern')rate*=1.13;
+  if(power!=='stock')rate*=1.06;
+ }
+ return Object.freeze({track,offsetTicks:after.tick%TRACKS[track].loopTicks,effects:Object.freeze(effects),engine,rate});
 }

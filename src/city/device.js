@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {Input,DEFAULT,parseProfile,PROFILE_SLOT} from './input.js';
-export function bindInput({canvas,active,pause,toggle,report,mode}){
+export function bindInput({canvas,active,pause,toggle,report,mode,mountedWeapons=()=>false}){
  const $=id=>document.getElementById(id),input=new Input(),abort=new AbortController(),signal=abort.signal;
  const on=(target,name,fn,options={})=>target.addEventListener(name,fn,{...options,signal});
  let frame=0,disposed=false,locked=false,epoch=0,request=null;const pointers=new Map();
@@ -50,12 +50,13 @@ export function bindInput({canvas,active,pause,toggle,report,mode}){
   if(e.button===0||e.button===2){input.mouseButton(e.button,true);e.preventDefault();}
  },{capture:true});
  on(window,'mouseup',e=>input.mouseButton(e.button,false),{capture:true});
- on(window,'pointercancel',e=>{input.release(e.pointerId);if(e.pointerType==='mouse')input.cancelMouse();});
+ on(window,'pointercancel',e=>{input.cancelTouch(e.pointerId);if(e.pointerType==='mouse')input.cancelMouse();});
  for(const el of document.querySelectorAll('[data-stick],[data-touch]')){
   const update=e=>{const r=el.getBoundingClientRect();input.stick(e.pointerId,el.dataset.stick,(e.clientX-r.left-r.width/2)/(r.width/2),(e.clientY-r.top-r.height/2)/(r.height/2));};
   on(el,'pointerdown',e=>{if(!active())return;e.preventDefault();el.setPointerCapture(e.pointerId);pointers.set(e.pointerId,el);if(el.dataset.stick)update(e);else input.touch(e.pointerId,el.dataset.touch,true);});
   on(el,'pointermove',e=>{if(active()&&el.dataset.stick&&el.hasPointerCapture(e.pointerId))update(e);});
-  for(const name of ['pointerup','pointercancel','lostpointercapture'])on(el,name,e=>{pointers.delete(e.pointerId);input.release(e.pointerId);});
+  on(el,'pointerup',e=>{pointers.delete(e.pointerId);input.release(e.pointerId);});
+  for(const name of ['pointercancel','lostpointercapture'])on(el,name,e=>{if(pointers.delete(e.pointerId))input.cancelTouch(e.pointerId);});
  }
  for(const el of document.querySelectorAll('[data-select]'))on(el,'pointerdown',e=>{e.preventDefault();const n=input.selection+Number(el.dataset.select);input.select(n<1?14:n>14?1:n);});
  on($('action-select'),'change',()=>input.select(Number($('action-select').value)));
@@ -65,7 +66,7 @@ export function bindInput({canvas,active,pause,toggle,report,mode}){
   if(disposed)return;
   try{const p=input.poll(navigator.getGamepads?.()??[]);if(p.lost&&active()){pause();report('Controller disconnected. Resume when ready.');}else if(p.pause)toggle();
    $('action-select').value=String(input.selection);showDevice();
-   $('touch-fire').textContent=mode()==='ground'?'Fire':'Thrust: move stick';$('touch-lift').hidden=mode()!=='air';
+   $('touch-fire').textContent=(mode()==='ground'||mountedWeapons())?'Fire':'Thrust: move stick';$('touch-lift').hidden=mode()!=='air';
   }catch(e){input.reset();showDevice();report('Controller unavailable: '+e.message);}
   frame=requestAnimationFrame(poll);
  }

@@ -25,19 +25,19 @@ export function canLand(a,car,geometry=world){
  const dest=[PAD[0],PAD_HEIGHT,PAD[1]];
  return a.pilot!==null&&a.speed===0&&distance(a.position,PAD)<=1&&a.altitude<=1.6&&airClear(pose(a),dest,car,geometry);
 }
-export function flightStep(a,{forward,steer,lift,brake},car,geometry=world,math=null){
- const yaw=steer?(math?math.wrap(a.yaw-steer*.035):wrap(a.yaw-steer*.035)):a.yaw;
+export function flightStep(a,{forward,steer,lift,brake},car,geometry=world,math=null,profile=null){
+ const yaw=steer?(math?math.wrap(a.yaw-steer*(profile?.turn??.035)):wrap(a.yaw-steer*(profile?.turn??.035))):a.yaw;
  let speed=a.speed;
- if(brake)speed=Math.sign(speed)*Math.max(0,Math.abs(speed)-1);
- else if(forward)speed=clamp(speed+forward*.3,-8,18);
+ if(brake)speed=Math.sign(speed)*Math.max(0,Math.abs(speed)-(profile?.braking??1));
+ else if(forward)speed=clamp(speed+forward*(profile?.acceleration??.3),-8,profile?.maxSpeed??18);
  else speed=Math.sign(speed)*Math.max(0,Math.abs(speed)-.25);
  if(math)speed=math.scalar(speed);
- const rawAltitude=clamp(a.altitude+lift*8/60,PAD_HEIGHT,AIR_CEILING),altitude=math?math.scalar(rawAltitude):rawAltitude;
+ const rawAltitude=clamp(a.altitude+lift*(profile?.lift??8)/60,PAD_HEIGHT,AIR_CEILING),altitude=math?math.scalar(rawAltitude):rawAltitude;
  const rawPosition=[a.position[0]-Math.sin(yaw)*speed/60,a.position[1]-Math.cos(yaw)*speed/60],position=math?math.point(rawPosition):rawPosition;
  const from=pose(a),to=[position[0],altitude,position[1]];
  if(!airClear(from,to,car,geometry)){
   // Rejected translation retains the prior legal pose. No repeated idle damage.
-  return {aircraft:{...a,speed:0,hull:Math.max(0,a.hull-(Math.abs(speed)>=1||lift?5:0))},notice:'air-impact'};
+  return {aircraft:{...a,speed:0,hull:Math.max(0,a.hull-(Math.abs(speed)>=1||lift?Math.ceil(5*(profile?.impactScale??1)):0))},notice:'air-impact'};
  }
  const surveyed=a.mission==='ready'&&Math.hypot(to[0]-SURVEY[0],to[1]-SURVEY[1],to[2]-SURVEY[2])<=3;
  return {aircraft:{...a,position,altitude,yaw,speed,mission:surveyed?'surveyed':a.mission},notice:surveyed?'surveyed':'none'};

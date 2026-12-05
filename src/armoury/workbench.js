@@ -5,9 +5,24 @@ import {verifyRange} from './range.js';
 const $=id=>document.getElementById(id);
 function option(id,title=id){const o=document.createElement('option');o.value=id;o.textContent=title;return o;}
 const statNames={damage:'Damage score',spread:'Spread units',handling:'Discharge interval (ticks)',reload:'Reload (ticks)',heat:'Heat per shot',cost:'Price (CR)'};
+// One inspection gesture for both qualified equipment and machine previews.
+export function bindPreviewRotation(canvas,slider,draw,signal){
+ let pointer=null;
+ const on=(el,event,fn)=>el.addEventListener(event,fn,{signal});
+ on(slider,'input',draw);
+ on(canvas,'pointerdown',e=>{
+  pointer={id:e.pointerId,x:e.clientX,angle:Number(slider.value)};
+  canvas.setPointerCapture(e.pointerId);
+ });
+ on(canvas,'pointermove',e=>{
+  if(pointer?.id!==e.pointerId)return;
+  slider.value=((pointer.angle+e.clientX-pointer.x)%360+360)%360;draw();
+ });
+ on(canvas,'lostpointercapture',()=>{pointer=null;});
+}
 export function bindWorkbench({campaign,transact,enter,leave,replay,download}){
  const frame=$('gear-frame'),message=$('gear-message'),canvas=$('model-preview'),ctx=canvas.getContext('2d');
- let current=standard,generation=0,last=null,prior=null,pointer=null;
+ let current=standard,generation=0,last=null,prior=null;
  frame.replaceChildren(...FRAMES.map(k=>option(k,label(k))));
  function preview(){
   const w=canvas.width,h=canvas.height;ctx.fillStyle='#14232c';ctx.fillRect(0,0,w,h);
@@ -32,10 +47,7 @@ export function bindWorkbench({campaign,transact,enter,leave,replay,download}){
  }
  frame.onchange=()=>update({...standard,frame:frame.value});
  for(const slot of SLOTS)$('mod-'+slot).onchange=()=>update({format:FORMAT,frame:frame.value,mods:SLOTS.map(k=>$('mod-'+k).value)});
- $('model-rotation').oninput=preview;
- canvas.onpointerdown=e=>{pointer={id:e.pointerId,x:e.clientX,angle:Number($('model-rotation').value)};canvas.setPointerCapture(e.pointerId);};
- canvas.onpointermove=e=>{if(pointer?.id===e.pointerId){$('model-rotation').value=((pointer.angle+e.clientX-pointer.x)%360+360)%360;preview();}};
- canvas.onlostpointercapture=()=>{pointer=null;};
+ bindPreviewRotation(canvas,$('model-rotation'),preview);
  const action=fn=>{try{message.textContent=fn()||'';}catch(e){message.textContent=e.message;}};
  for(const op of ['purchase','equip'])$('gear-'+op).onclick=()=>action(()=>{const r=transact(op,current);compare();return r.reason;});
  $('gear-equipped').onclick=()=>update(campaign().gear?.equipped||standard);

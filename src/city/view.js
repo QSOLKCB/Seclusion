@@ -5,6 +5,8 @@ import {invariant,unitQuaternion} from './invariants.js';
 import {world,GARAGE,DROP,DOOR,GUARD,PAD,SURVEY,HUB} from './scene.js';
 import {DistrictSurfaces} from './surfaces.js';
 import {RigidMesh} from './rigid-mesh.js';
+import {SORTIE_TARGETS} from '../machines/sorties.js';
+import {machineModel,sortieModel} from '../machines/models.js';
 import {courierModel,shuttleModel} from './vehicles.js';
 import {PATROLS,patrolCenter} from './patrols.js';
 import {ENCOUNTERS} from '../free-city/encounters.js';
@@ -56,12 +58,29 @@ export class StreetView {
  }
  draw(s,{camera=[0,0],precision=false}={}){
   const r=this.renderer,v=s.vehicle,street=s.mode==='street',air=s.mode==='air',a=s.aircraft;
+  if(s.machines){
+   const road=s.machines.assets[s.machines.active.road].equipped;
+   const flight=s.machines.assets[s.machines.active.air].equipped;
+   if(this.roadBuild!==road){this.car.replaceModel(machineModel(road));this.roadBuild=road;}
+   if(this.airBuild!==flight){this.craft.replaceModel(machineModel(flight));this.airBuild=flight;}
+  }else if(this.roadBuild){
+   this.car.replaceModel(courierModel());this.craft.replaceModel(shuttleModel());
+   this.roadBuild=null;this.airBuild=null;
+  }
   const q=orientation(s.yaw+camera[0],s.pitch+camera[1]);invariant(unitQuaternion(q),'INV-MATH-001','Camera orientation');
   const eye=[s.position[0],air?a.altitude+.2:street?1.38:1.59,s.position[1]],fov=precision&&!street&&!air?.76:1.12;
   r.begin(eye,q,{fog:.012,fov});this.surfaces.draw(eye,q,fov);if(a.mission==='ready')r.draw(this.ring);
   if(!air)this.craft.draw(a.position[0],a.altitude,a.position[1],a.yaw);
   if(!s.annex.doorOpen)r.draw(this.door);if(s.annex.guardHP>0)r.draw(this.guard);else if(s.annex.status==='breach')r.draw(this.loot);
   if(!street)this.car.draw(v.position[0],0,v.position[1],v.yaw);
+  if(s.sorties){
+   this.sortieMeshes??={};
+   for(const kind of ['road','air']){
+    if(!s.sorties[kind].hp)continue;
+    const drone=this.sortieMeshes[kind]??=new RigidMesh(r,sortieModel(kind),{retain:true});
+    drone.draw(...SORTIE_TARGETS[kind].position,0);
+   }
+  }
   if(s.encounters){const meshes=this.#encounterMeshes();for(const [i,p] of s.encounters.entries())if(p.hp&&['active','arrived'].includes(p.status)){
    const d=ENCOUNTERS[i],hauler=d.kind==='hauler',leg=Math.max(1,p.waypoint),from=d.route[leg-1],to=d.route[leg];
    const heading=hauler?Math.atan2(from[0]-to[0],from[1]-to[1]):0;
