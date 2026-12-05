@@ -73,8 +73,8 @@ jobs:
           path: .evidence/
           include-hidden-files: true
   # OPT-CRIT-001 / OPT-PAR-001: independent exact-head workloads run on
-  # separate runners; the full native mission retains its original check name.
-  hostile-city:
+  # separate runners; the original hostile-city check aggregates every gate.
+  hostile-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -197,3 +197,19 @@ jobs:
           name: hostile-ui-${{ github.event.pull_request.head.sha || github.sha }}
           path: .evidence/
           include-hidden-files: true
+  hostile-city:
+    if: always()
+    needs: [hostile-browser, hostile-resources, hostile-world, hostile-circuit, hostile-ui]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every Hostile City qualification workload
+        env:
+          BROWSER: ${{ needs.hostile-browser.result }}
+          RESOURCES: ${{ needs.hostile-resources.result }}
+          WORLD: ${{ needs.hostile-world.result }}
+          CIRCUIT: ${{ needs.hostile-circuit.result }}
+          UI: ${{ needs.hostile-ui.result }}
+        run: |
+          printf 'browser=%s resources=%s world=%s circuit=%s ui=%s\n' "$BROWSER" "$RESOURCES" "$WORLD" "$CIRCUIT" "$UI"
+          test "$BROWSER" = success && test "$RESOURCES" = success && test "$WORLD" = success && test "$CIRCUIT" = success && test "$UI" = success

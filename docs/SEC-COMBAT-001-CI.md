@@ -23,11 +23,11 @@ Use observable movement ticks and distance progress, a finite stall
 watchdog, independent wall watchdog and at most four route plans.
 No injected poses, altered physical geometry or skipped destinations.
 
-Parallel DAG: native browser and its Bun peer stay together in hostile-city;
+Parallel DAG: native browser and its Bun peer stay together in hostile-browser;
 resource endurance, historical world route receipts, Circuit route, and
 Guild route + fixtures + UI/checkpoint/Foundry acceptance run in independent
 exact-head jobs. Guild extraction remains a dependency of fixture and UI
-checks. Each job uploads its own evidence even on failure. Existing
+checks. Each workload job uploads its own evidence even on failure. The original hostile-city check is an always-run aggregate requiring all five workloads to succeed (including rejection of skipped/cancelled results). Existing
 foundation/historical jobs and Pages deployment gates are unchanged.
 All original run commands are retained; browser setup/package generation
 is duplicated for isolation rather than reusing unqualified artifacts.
