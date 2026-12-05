@@ -14,8 +14,9 @@ import {cityContacts,encounterModel} from '../free-city/presentation.js';
 import {PICKUPS,RESUPPLY} from '../playability/resources.js';
 import {patrolPose} from '../playability/actors.js';
 import {supplyMesh,stationMesh,mountedMesh} from '../playability/presentation.js';
+import {GenesisView} from '../genesis/presentation.js';
 export class StreetView {
- constructor(canvas,{retain=false,profile='enhanced',geometry=world,freeCity=false}={}){
+ constructor(canvas,{retain=false,profile='enhanced',geometry=world,freeCity=false,generatedWorld=null}={}){
   this.renderer=new Renderer(canvas);
   try{
    this.renderer.gl.clearColor(.055,.083,.12,1);
@@ -29,11 +30,12 @@ export class StreetView {
    for(let z=28;z<59;z+=4)boxVertices([0,.006,z],[.13,.008,1.8],[.85,.55,.21],data);
    boxVertices([HUB[0],.015,HUB[1]],[2,.02,2],[.17,.82,.78],data);
    boxVertices([HUB[0]+1.5,1,HUB[1]],[.35,2,.35],[.17,.82,.78],data);
-   for(const b of geometry.boxes)boxVertices(b.center,b.size,b.color,data);
+   for(const b of geometry.coreBoxes??geometry.boxes)boxVertices(b.center,b.size,b.color,data);
    for(const [p,color] of [[GARAGE,[.9,.52,.15]],[DROP,[.16,.9,.75]]]){boxVertices([p[0],.015,p[1]],[2,.02,2],color,data);boxVertices([p[0],1.05,p[1]],[.16,2.1,.16],color,data);}
    if(freeCity)cityContacts(data);
    this.encounterMeshes=null;
-   this.surfaces=new DistrictSurfaces(this.renderer,data,profile==='enhanced');
+   this.surfaces=new DistrictSurfaces(this.renderer,data,profile==='enhanced',true,Boolean(generatedWorld));
+   this.genesis=generatedWorld?new GenesisView(this.renderer,generatedWorld):null;
    this.car=new RigidMesh(this.renderer,courierModel(),{retain});
    this.door=this.renderer.mesh(boxVertices([DOOR[0],1.25,DOOR[1]],[2.2,2.5,.3],[.65,.31,.12]));
    const guard=[];boxVertices([GUARD[0],1.13,GUARD[1]],[.57,.72,.46],[.49,.31,.23],guard);boxVertices([GUARD[0],1.59,GUARD[1]+.41],[.6,.15,.04],[1,.65,.2],guard);for(const x of [-.26,.26]){boxVertices([GUARD[0]+x,.37,GUARD[1]+.06],[.23,.62,.35],[.19,.26,.28],guard);boxVertices([GUARD[0]+x,1.16,GUARD[1]+.16],[.25,.52,.38],[.51,.42,.30],guard);}
@@ -71,8 +73,8 @@ export class StreetView {
    this.roadBuild=null;this.airBuild=null;
   }
   const q=orientation(s.yaw+camera[0],s.pitch+camera[1]);invariant(unitQuaternion(q),'INV-MATH-001','Camera orientation');
-  const eye=[s.position[0],s.playability?(air?a.altitude:1.59):(air?a.altitude+.2:street?1.38:1.59),s.position[1]],fov=precision&&!street&&!air?.76:1.12;
-  r.begin(eye,q,{fog:.012,fov});this.surfaces.draw(eye,q,fov);if(a.mission==='ready')r.draw(this.ring);
+  const eye=[s.position[0],s.playability?(air?a.altitude:1.59+(s.genesis?.elevation??0)):(air?a.altitude+.2:street?1.38:1.59),s.position[1]],fov=precision&&!street&&!air?.76:1.12;
+  r.begin(eye,q,{fog:s.genesis?.0025:.012,fov});if(!s.genesis||s.genesis.layer==='surface'&&Math.hypot(eye[0],eye[2])<250)this.surfaces.draw(eye,q,fov);this.genesis?.draw(s,eye);if(a.mission==='ready')r.draw(this.ring);
   if(!air)this.craft.draw(a.position[0],a.altitude,a.position[1],a.yaw);
   if(!s.annex.doorOpen)r.draw(this.door);if(s.annex.guardHP>0)r.draw(this.guard);else if(s.annex.status==='breach')r.draw(this.loot);
   if(!street)this.car.draw(v.position[0],0,v.position[1],v.yaw);

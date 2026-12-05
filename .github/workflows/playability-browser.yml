@@ -1,0 +1,36 @@
+name: Frozen Playability browser reference
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0c0e89b8a92b54711dc2a33789e85e5f47b7bfee
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun run scripts/playability_core_route.mjs
+        env:
+          SECLUSION_PLAYABILITY_OUT: .evidence/sec-fix-001/core-route
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/package_offline.py --out .evidence/sec-fix-001/seclusion.zip --extract .evidence/playability-site
+      - run: python scripts/playability_acceptance.py --package .evidence/playability-site --out .evidence/sec-fix-001/browser
+      - run: bun run scripts/playability_replay_peer.mjs .evidence/playability-site .evidence/sec-fix-001/browser .evidence/sec-fix-001/browser-peer.json
+      - run: python scripts/playability_chapter_acceptance.py --out .evidence/sec-fix-001/chapter-browser
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/playability-site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playability-v1.7.1-0c0e89b
+          path: .evidence/sec-fix-001/
+          include-hidden-files: true

@@ -1,0 +1,2074 @@
+{
+  "format": "seclusion.genesis-browser.v1",
+  "status": "pass",
+  "servedMatchesSourceAtStart": true,
+  "packageManifestSha256": "3e084760608f960858cb8500cab77272f7a7d1abd6712e53601c8d661ffe3e58",
+  "playwright": "1.56.0",
+  "driverSha256": "044a0e9dd665499c199c8a4a5d1fe519b4770d90d7861cf95667818e8755193d",
+  "viewport": {
+    "width": 960,
+    "height": 800
+  },
+  "limitations": [
+    "Native keyboard route, not a human playthrough.",
+    "SwiftShader observations do not establish owner hardware performance."
+  ],
+  "chromium": "141.0.7390.37",
+  "initialLoad": {
+    "navigation": {
+      "name": "http://127.0.0.1:36915/Seclusion/",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 508.09999999962747,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.0",
+      "renderBlockingStatus": "non-blocking",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 0,
+      "domainLookupStart": 4.400000000372529,
+      "domainLookupEnd": 4.400000000372529,
+      "connectStart": 4.400000000372529,
+      "secureConnectionStart": 0,
+      "connectEnd": 4.599999999627471,
+      "requestStart": 4.699999999254942,
+      "responseStart": 6.699999999254942,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 6.699999999254942,
+      "responseEnd": 7.699999999254942,
+      "transferSize": 21565,
+      "encodedBodySize": 21265,
+      "decodedBodySize": 21265,
+      "responseStatus": 200,
+      "serverTiming": [],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 14.599999999627471,
+      "domContentLoadedEventStart": 503.69999999925494,
+      "domContentLoadedEventEnd": 503.7999999988824,
+      "domComplete": 508.09999999962747,
+      "loadEventStart": 508.09999999962747,
+      "loadEventEnd": 508.09999999962747,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null
+    },
+    "readyMs": 539.2999999988824,
+    "heapBytes": 27600000
+  },
+  "observedMaxSpeed": {
+    "street": 8.52,
+    "air": 18.0
+  },
+  "generatedWorld": {
+    "bounds": [
+      -512,
+      -512,
+      512,
+      512
+    ],
+    "districts": [
+      {
+        "id": "district-0",
+        "name": "Signal Gardens",
+        "theme": "research",
+        "faction": "circuit",
+        "bounds": [
+          -512,
+          -512,
+          0,
+          0
+        ],
+        "center": [
+          -256,
+          -256
+        ],
+        "color": [
+          0.34,
+          0.42,
+          0.58
+        ]
+      },
+      {
+        "id": "district-1",
+        "name": "Ferrite Works",
+        "theme": "industrial",
+        "faction": "guild",
+        "bounds": [
+          0,
+          -512,
+          512,
+          0
+        ],
+        "center": [
+          256,
+          -256
+        ],
+        "color": [
+          0.38,
+          0.3,
+          0.24
+        ]
+      },
+      {
+        "id": "district-2",
+        "name": "Lantern Terraces",
+        "theme": "residential",
+        "faction": "guild",
+        "bounds": [
+          -512,
+          0,
+          0,
+          512
+        ],
+        "center": [
+          -256,
+          256
+        ],
+        "color": [
+          0.43,
+          0.5,
+          0.48
+        ]
+      },
+      {
+        "id": "district-3",
+        "name": "Copper Exchange",
+        "theme": "trading",
+        "faction": "neutral",
+        "bounds": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "center": [
+          256,
+          256
+        ],
+        "color": [
+          0.53,
+          0.35,
+          0.26
+        ]
+      }
+    ],
+    "boxes": 450,
+    "sites": 147,
+    "interiors": 16,
+    "generationMs": 22.299999998882413,
+    "generationScope": "Separate warmed generator call in the actual browser; initial application load is recorded independently."
+  },
+  "roadHeading": [
+    {
+      "target": [
+        0,
+        54
+      ],
+      "attempts": 0,
+      "error": 4.102067345659824e-10
+    },
+    {
+      "target": [
+        0,
+        80
+      ],
+      "attempts": 0,
+      "error": 4.102067345659824e-10
+    },
+    {
+      "target": [
+        0,
+        128
+      ],
+      "attempts": 0,
+      "error": 4.102067345659824e-10
+    },
+    {
+      "target": [
+        84,
+        128
+      ],
+      "attempts": 39,
+      "error": 0.02325307612008731
+    },
+    {
+      "target": [
+        84,
+        172
+      ],
+      "attempts": 40,
+      "error": -0.0342089974583053
+    },
+    {
+      "target": [
+        84,
+        128
+      ],
+      "attempts": 72,
+      "error": -0.040842206371183014
+    },
+    {
+      "target": [
+        128,
+        128
+      ],
+      "attempts": 32,
+      "error": -0.03528284936946658
+    },
+    {
+      "target": [
+        128,
+        384
+      ],
+      "attempts": 36,
+      "error": -0.04101280465660828
+    },
+    {
+      "target": [
+        -128,
+        384
+      ],
+      "attempts": 37,
+      "error": -0.02734593359037873
+    },
+    {
+      "target": [
+        -128,
+        128
+      ],
+      "attempts": 39,
+      "error": -0.027970665856710722
+    },
+    {
+      "target": [
+        0,
+        128
+      ],
+      "attempts": 38,
+      "error": -0.03824032052318116
+    },
+    {
+      "target": [
+        0,
+        80
+      ],
+      "attempts": 40,
+      "error": 0.035218168332096206
+    },
+    {
+      "target": [
+        0,
+        44
+      ],
+      "attempts": 4,
+      "error": 0.02755918770674711
+    }
+  ],
+  "frameIntervals": {
+    "samples": 17160,
+    "medianMs": 16.70000000001164,
+    "p95Ms": 50,
+    "worstMs": 449.89999999999986,
+    "scope": "Active RAF intervals including native input automation and screenshots."
+  },
+  "workingSets": {
+    "visibleChunks": {
+      "minimum": 1,
+      "maximum": 63
+    },
+    "retainedChunks": {
+      "minimum": 16,
+      "maximum": 70
+    },
+    "submittedVertices": {
+      "minimum": 432,
+      "maximum": 172692
+    },
+    "retainedBytes": {
+      "minimum": 1233792,
+      "maximum": 4671648
+    },
+    "cpuGeometryBytes": {
+      "minimum": 9764928,
+      "maximum": 9764928
+    },
+    "nearbySites": {
+      "minimum": 0,
+      "maximum": 3
+    },
+    "totalChunks": {
+      "minimum": 76,
+      "maximum": 76
+    }
+  },
+  "memoryBeforeReload": 27600000,
+  "saveWallSeconds": 5.4297890679990815,
+  "restoreWallSeconds": 5.791379973999938,
+  "environment": {
+    "width": 919,
+    "height": 517,
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "heap": 27600000
+  },
+  "travelMetres": {
+    "ground": 509.58486832594406,
+    "street": 1297.2795141110398,
+    "air": 1052.0330334631253
+  },
+  "travelScope": "Sampled planar path lengths; excludes vertical lift/climb and vehicle handoff displacement.",
+  "wallSeconds": 430.4888514940012,
+  "simulatedSeconds": 414.25,
+  "files": [
+    {
+      "path": "after-load.json",
+      "bytes": 557039,
+      "sha256": "88902cb0ec3d57f7f543791f32ded2e7ada6c747789b59393bd76202fe5a0dd8"
+    },
+    {
+      "path": "before-save.json",
+      "bytes": 557039,
+      "sha256": "88902cb0ec3d57f7f543791f32ded2e7ada6c747789b59393bd76202fe5a0dd8"
+    },
+    {
+      "path": "city-map.png",
+      "bytes": 145658,
+      "sha256": "efa5ee7eb7b627f70bd850273295e44e35b09550dff3378625b3eaae318b4f84"
+    },
+    {
+      "path": "district-crossing.png",
+      "bytes": 416284,
+      "sha256": "43742999c5daa815e75aae5c9ee3742e2ccf728b1e18c4910fba1a810d01c776"
+    },
+    {
+      "path": "district-flight.png",
+      "bytes": 87520,
+      "sha256": "46086b0ee873a30b84acece66cfa52b30b3c53a252b7c4921b9c44270d61008f"
+    },
+    {
+      "path": "district-road.png",
+      "bytes": 82165,
+      "sha256": "17ee25b41a7ed0e19375be6ba806f3a50bd18335d9e373e891cee829b0eb00c4"
+    },
+    {
+      "path": "frame-intervals.json",
+      "bytes": 312965,
+      "sha256": "cb27ee316d59b2667b6d83ca26e135826601d23859d8e6d768c3e170e9b4da2b"
+    },
+    {
+      "path": "interior.png",
+      "bytes": 74349,
+      "sha256": "fda61df095876afe8b3aedd3156e1bbcf5a0529ff14a4fa6371c763d3fafadc0"
+    },
+    {
+      "path": "start.png",
+      "bytes": 415646,
+      "sha256": "2f504b56c304a7bb2cbad94fcb7f8bfc2d2c6a282e9b7d6e423d2d45f663b2e9"
+    },
+    {
+      "path": "underground.png",
+      "bytes": 71927,
+      "sha256": "bf820c6aff5541d8ed5e1f4ed0152309e021d376053d4d1bbe82e8524481ae61"
+    },
+    {
+      "path": "video/068c4704608897d52a6f4536523146fb.webm",
+      "bytes": 42733287,
+      "sha256": "429c6f691d0ddd96f8de768756eafa279bfd937a216b2d5a0fb207d68941035b"
+    },
+    {
+      "path": "working-sets.json",
+      "bytes": 2834193,
+      "sha256": "1c74c49dbb66953d5684c391d10b3a8f3143992f77fe0ea3ae558c466dbb8c13"
+    }
+  ],
+  "source": {
+    "repository": "QSOLKCB/Seclusion",
+    "commit": "809473758782fd65e2b4b060b5634006ab852705",
+    "tree": "a8ff3e676be41e2a664b12681e4eea7e846a7f71",
+    "worktreeStatus": ""
+  },
+  "rawReceiptSha256": "a2b4f5681291811ddffea8e967f6aca0a43ec60f5b58f1dfe8e286eec3131e73",
+  "rawReceiptLocalPath": ".evidence/sec-world-001/final-native-8094737/manifest.json",
+  "runtimeFiles": [
+    {
+      "path": "index.html",
+      "sha256": "0d908c615277f02e564a86e155309db52ff3e0f198f26f1b19c923a9c369099c",
+      "bytes": 21265
+    },
+    {
+      "path": "src/air/app.js",
+      "sha256": "66de877bc640640bc29efb08196e00bb0f3c042baeb276d8bdb75ef5319237ff",
+      "bytes": 9095
+    },
+    {
+      "path": "src/air/combat.js",
+      "sha256": "ab168f851178e660efd13473bdba7b5f23c6c35e7d8ab085b0d4db1fad25b1de",
+      "bytes": 1499
+    },
+    {
+      "path": "src/air/flight.js",
+      "sha256": "f02627edbc132fbf58ab032e59cc810185219c379e592ae5a46db8f52930d184",
+      "bytes": 2914
+    },
+    {
+      "path": "src/air/scene.js",
+      "sha256": "790538dc1b0fad1c4964022e0df245172d5587d7307aa93437f57f190dbcf10b",
+      "bytes": 2346
+    },
+    {
+      "path": "src/air/state.js",
+      "sha256": "10f8eb0760b8fb9036a2597af011645eb9d36e3c8173d746993879ac76ff82e8",
+      "bytes": 10299
+    },
+    {
+      "path": "src/air/view.js",
+      "sha256": "7979d0d812ea0c89a580b32db3bc59504e0275072f27461519c506ccc27248b5",
+      "bytes": 3644
+    },
+    {
+      "path": "src/app.js",
+      "sha256": "25849b4fed34a4aa5ad66e304a8043df48bbf4a71edfe79389cbb028b1736186",
+      "bytes": 4373
+    },
+    {
+      "path": "src/armoury/equipment.js",
+      "sha256": "926e854ea4194d627b02dfb8eb3d9a04e7543829a0825190a24889dea2d323aa",
+      "bytes": 5486
+    },
+    {
+      "path": "src/armoury/range-view.js",
+      "sha256": "216d7ab4a17fa6d95747ceab54c55313f63c34b1c9a72dbb63f667d51b2c2497",
+      "bytes": 1967
+    },
+    {
+      "path": "src/armoury/range.js",
+      "sha256": "3878773aab055c013cc2b1437744ddaf5d715399b6f515a942e69fa61e53c591",
+      "bytes": 5004
+    },
+    {
+      "path": "src/armoury/workbench.js",
+      "sha256": "04fc482e6176f5211677bf504b057f01e6a02fd6f6455bac5b0ddfa40b3e0746",
+      "bytes": 5670
+    },
+    {
+      "path": "src/boots/app.js",
+      "sha256": "f17f40602088f13f504338100c7307454ce30bc685acca9ce691c99a1b82db6b",
+      "bytes": 7493
+    },
+    {
+      "path": "src/boots/combat.js",
+      "sha256": "a95a03e8ac9e25f01f3bad5b9df07afc4b7ff4a457fbcbe15ddadf6de6724886",
+      "bytes": 1399
+    },
+    {
+      "path": "src/boots/scene.js",
+      "sha256": "85c19b1fdfb74794aa80c0286910b88a82eaa544492f2157d0e3a3afca545ffc",
+      "bytes": 1977
+    },
+    {
+      "path": "src/boots/state.js",
+      "sha256": "3c5215999cefa42be84d5afc9a996ec2ec564391e1cd2c15b3f01b1a0c475bfa",
+      "bytes": 8855
+    },
+    {
+      "path": "src/boots/view.js",
+      "sha256": "0ee82d1b8bd7cf8b36896cab136b1440c9260be243daadeb9bc1e2ea41b59c39",
+      "bytes": 2465
+    },
+    {
+      "path": "src/city/app.js",
+      "sha256": "7828c2a750e15ec6936456968bc33c139fb4a126c7f0ef61b019b1c41b44156f",
+      "bytes": 38506
+    },
+    {
+      "path": "src/city/combat.js",
+      "sha256": "341f836ff05695f65bd80585bae058d16f63bf1ae91633d341ce5773f41e8151",
+      "bytes": 1718
+    },
+    {
+      "path": "src/city/device.js",
+      "sha256": "000d41655a089a0f0181f44a2807ac6eeca0d5878935ff5229a82f020fccbffb",
+      "bytes": 4999
+    },
+    {
+      "path": "src/city/district-art.js",
+      "sha256": "cbe77caa07a155f07fceed1db7fb03e87eaa94a520e45a639be8096dbeb299ab",
+      "bytes": 7357
+    },
+    {
+      "path": "src/city/flight.js",
+      "sha256": "07391d0a513b65009937c2ade8de8542be7c3e7ee3b1cd1debd0ec2bf4fa8148",
+      "bytes": 3877
+    },
+    {
+      "path": "src/city/input.js",
+      "sha256": "41fd94b0cfe0d6092200a59769ce1829908313d3d51678b0bdda8fdc334680c4",
+      "bytes": 9852
+    },
+    {
+      "path": "src/city/invariants.js",
+      "sha256": "123fcdec6e66e76fb39ffd35716c9795ede1d42623fe2bfb4aff2f26837cf384",
+      "bytes": 2616
+    },
+    {
+      "path": "src/city/patrols.js",
+      "sha256": "65c95d323d16d7838fac2cdfea5b60d3559d093d9a17060cf62c4ad03d732c94",
+      "bytes": 4178
+    },
+    {
+      "path": "src/city/pointer.js",
+      "sha256": "9cc50a5b30aafeacb368fc2c8bb7e03a03afa4f69cf59ca1edb28d8d1ef04940",
+      "bytes": 2475
+    },
+    {
+      "path": "src/city/presentation.js",
+      "sha256": "3463f1a8e97b148bf75c013615ddf112443f39e43e23a60ef3ee330edf1cf53b",
+      "bytes": 10644
+    },
+    {
+      "path": "src/city/rigid-mesh.js",
+      "sha256": "1e6f67ed9c2da00844df07b5d82d19e582c187d35b01f5df3aed9c492e0c0239",
+      "bytes": 1214
+    },
+    {
+      "path": "src/city/road.js",
+      "sha256": "53a13efffe402e549a21bd65459a0887978288a09ff85b7cac051088c714fbf7",
+      "bytes": 1379
+    },
+    {
+      "path": "src/city/save.js",
+      "sha256": "635497bee249ae24662eb9aaae8a6ce5abc73d1935f569843c4e40dcf39612d7",
+      "bytes": 5481
+    },
+    {
+      "path": "src/city/scene.js",
+      "sha256": "45e68e8e5caaf0c7ac21b6d3125a2d16ea43221cbb74a9cc770762afeca5366c",
+      "bytes": 3106
+    },
+    {
+      "path": "src/city/spatial.js",
+      "sha256": "4d0912fa3f1a2406d1d0e04e17b875c6aa76e2c7329a70a4493f75a2758a0719",
+      "bytes": 2774
+    },
+    {
+      "path": "src/city/state.js",
+      "sha256": "9de8fc5c4457419142eaed0a02d170a7e5575c5f56d7f63e8c9c52ae2cc6938f",
+      "bytes": 39534
+    },
+    {
+      "path": "src/city/surfaces.js",
+      "sha256": "f3acc9b91c94678ec6c78d4360a5a7abe40f3b324062bb346ec59f09f87a960c",
+      "bytes": 3252
+    },
+    {
+      "path": "src/city/vehicles.js",
+      "sha256": "0c8a6f1c675ddc7fc7de4945f6a68eaabed769b4d4f54a1573f3b3c720cad162",
+      "bytes": 2424
+    },
+    {
+      "path": "src/city/view.js",
+      "sha256": "772b3fe87586ba83e1c928943fc4cfbe9a361d59c728629a2ae78e07bb2d2d81",
+      "bytes": 7863
+    },
+    {
+      "path": "src/foundry/app.js",
+      "sha256": "1524d2f192978c43be501d421d55cd0cadaee915cf497f31ff09d58dc6e12ab1",
+      "bytes": 9382
+    },
+    {
+      "path": "src/foundry/campaign-run.js",
+      "sha256": "b505803020ba508182ec017599fb2ee80b4b04d21a74c4aa689e7b6f0bc89919",
+      "bytes": 9141
+    },
+    {
+      "path": "src/foundry/campaign.js",
+      "sha256": "93e451eaee34ea84b212e7aa5273e21e1e831224fe2e9ae7db13d80a5905151a",
+      "bytes": 6136
+    },
+    {
+      "path": "src/foundry/chapter-data.js",
+      "sha256": "6ca2d8259584bc3f2d55cacd0a700624f9270096fe76fd1368427ce27957283c",
+      "bytes": 7966
+    },
+    {
+      "path": "src/foundry/chapter-duration.js",
+      "sha256": "f5786eabe5b4176ceec74ea5048ae5e5bac1830779d3e09c736c51da4b8f04fa",
+      "bytes": 5327
+    },
+    {
+      "path": "src/foundry/chapter-geometry.js",
+      "sha256": "7d95270d955f54a0f1c3df052678c03b046c753736702c0843674cf5daca3898",
+      "bytes": 9254
+    },
+    {
+      "path": "src/foundry/chapter-graph.js",
+      "sha256": "a1b61c5b96e329443d0f6a8d4722185a34cdbefa331047cb2abace817028a6b4",
+      "bytes": 4009
+    },
+    {
+      "path": "src/foundry/chapter-movement.js",
+      "sha256": "44dd670d83e6b4671333a623cd64471b5f152b85a577876adb53c48cb50cf5e7",
+      "bytes": 4042
+    },
+    {
+      "path": "src/foundry/chapter-player.css",
+      "sha256": "f0d248e1b93882bc0d0129855b1de9c24f49d155e881b7dcff81962be49bc6a6",
+      "bytes": 950
+    },
+    {
+      "path": "src/foundry/chapter-player.js",
+      "sha256": "5977191e663aa968a80cf068b7e9eb4ef5aeb70c23eb3b41a093f16981523873",
+      "bytes": 17759
+    },
+    {
+      "path": "src/foundry/chapter-run.js",
+      "sha256": "15418967761a17097133113462d25fe4e9162bc22df4a09136712df8b3395b5b",
+      "bytes": 16578
+    },
+    {
+      "path": "src/foundry/chapter-starter.js",
+      "sha256": "ef3937a0e9341a55936de80b52e9a297fbd1c88025cea6ea6b64e03e0de9fc9c",
+      "bytes": 3857
+    },
+    {
+      "path": "src/foundry/chapter.js",
+      "sha256": "0cc435b5a28f228124b0eeb3ba96e1718e50c808d18049bc2a8856b67597af69",
+      "bytes": 7311
+    },
+    {
+      "path": "src/foundry/district-editor.js",
+      "sha256": "2be0a23a93a512a771ec3e76f2662711a9e86a49dfa0b5777b08d272eff30e09",
+      "bytes": 6987
+    },
+    {
+      "path": "src/foundry/editor.js",
+      "sha256": "89295b4f067cca6e166f9b8f3983d8635bafd6bbd9b127467b4d11f5767ae96e",
+      "bytes": 4592
+    },
+    {
+      "path": "src/foundry/encounter-bindings.js",
+      "sha256": "8e4627c52b1e420e48a88b320b34c9459675aa9a2c4b10703876c7c68bfd3a3b",
+      "bytes": 2295
+    },
+    {
+      "path": "src/foundry/encounter-editor.js",
+      "sha256": "b797dacfa6d63f67c22fcf3b9703d0eb85813031147ca1e58ec237f6f2aa73e8",
+      "bytes": 5221
+    },
+    {
+      "path": "src/foundry/encounter-preview.js",
+      "sha256": "1bd644617a9daf7b8651b761b915f6bdfe7b9f7a2d6170566fca905406900aae",
+      "bytes": 1273
+    },
+    {
+      "path": "src/foundry/linked-chapter.js",
+      "sha256": "fbeb77b471a80b6a8b0ce1571100b819dd63c9ab098d50f51616cd5748f62c43",
+      "bytes": 1564
+    },
+    {
+      "path": "src/foundry/linked-data.js",
+      "sha256": "f138f2d567c3fd7ebd90fc471e7efb397c02401e0af8c7cce33dd25231dc9e86",
+      "bytes": 3683
+    },
+    {
+      "path": "src/foundry/linked-models.js",
+      "sha256": "9950df9115c8becb91d720c51b95a044f03c3827735a6f5831d3d9c5bb5ba5cd",
+      "bytes": 1759
+    },
+    {
+      "path": "src/foundry/material-finishes.js",
+      "sha256": "c115a7fb9ee9d29de3244a8e605882d9affbfc8e394d27b5810a1011f12ab6e6",
+      "bytes": 2542
+    },
+    {
+      "path": "src/foundry/opponent-bodies.js",
+      "sha256": "22fc1b0483e5418d8dcd4668d2cd4224a98d75853cb1ca15435ebc6e1a113c00",
+      "bytes": 701
+    },
+    {
+      "path": "src/foundry/opposition.js",
+      "sha256": "6a98364bd0260ff9c56ad9670d1f48be1e7b65400bd536ae78ec3afc53558a25",
+      "bytes": 3382
+    },
+    {
+      "path": "src/foundry/pack.js",
+      "sha256": "df5287672a759c2f57b1cc1f8e68eed372b60b4c27dfb9bad7f6d3a227c74738",
+      "bytes": 8501
+    },
+    {
+      "path": "src/foundry/render.js",
+      "sha256": "d30405c3687f7243c25eb9c52af2a2a09885992ebe8398627e4d07abd0c58b76",
+      "bytes": 797
+    },
+    {
+      "path": "src/foundry/run.js",
+      "sha256": "fd5aa04e8f2ebba8e5027e5e789abd85514b0c17c9ab60aeb31c135152ab325c",
+      "bytes": 1795
+    },
+    {
+      "path": "src/foundry/scene-assets.js",
+      "sha256": "d957b865d65cf2ca1a80941ea82d57386458378522361d32f84b9aedf5ca140a",
+      "bytes": 10411
+    },
+    {
+      "path": "src/foundry/scene-controls.js",
+      "sha256": "0185e0c9069d96f356e4c02650295e155d1718c7b54498714e56d472c54c9b41",
+      "bytes": 1618
+    },
+    {
+      "path": "src/foundry/scene-editor.js",
+      "sha256": "049458a2c383a32b08b0dee48bcf31e4478c9da789985da07e11b8c829347c89",
+      "bytes": 12923
+    },
+    {
+      "path": "src/foundry/scene-viewport.js",
+      "sha256": "f4743b03fecadc7c45f44da57cee5f36ad9dbcfb40db5435770f202a82daa868",
+      "bytes": 14861
+    },
+    {
+      "path": "src/foundry/solid-opposition.js",
+      "sha256": "f26ef795ffafa7968db4665062ff064c30659ef443d8b0a32bd215377aff723e",
+      "bytes": 3033
+    },
+    {
+      "path": "src/foundry/story-editor.js",
+      "sha256": "f6f434e14f198e40006a9cfd8dcb49fc471f0a224c3f5a940d0255d8c05f5dd8",
+      "bytes": 10116
+    },
+    {
+      "path": "src/foundry/studio.js",
+      "sha256": "63f9f2aaf1f90e0d8a1da4ed1beb5de4352678a5146ff627a48e556b41e35841",
+      "bytes": 12002
+    },
+    {
+      "path": "src/free-city/domain.js",
+      "sha256": "57ab91d81bf35b862dc572bc9a2b634bb8284a53555c17912c05d756c012c576",
+      "bytes": 26044
+    },
+    {
+      "path": "src/free-city/encounters.js",
+      "sha256": "9f96512c0d3f35e1d5eb53264646e761ddc4c18cb92b26624d27d28e77da78c0",
+      "bytes": 12299
+    },
+    {
+      "path": "src/free-city/math.js",
+      "sha256": "93075123ba637e41fccfa140574df66c6f9154d9ad222b90ddcd68caf2e04777",
+      "bytes": 2588
+    },
+    {
+      "path": "src/free-city/panel.js",
+      "sha256": "3ec01c5c7d2be30297c0a7d4fa36f50e218090b5a0b5d378fad0352b8f92ccf3",
+      "bytes": 15745
+    },
+    {
+      "path": "src/free-city/presentation.js",
+      "sha256": "e9cbb5bf0977f93f2399ecda434d1b6aab6c23888a57f8f13105cab32b4f70eb",
+      "bytes": 2517
+    },
+    {
+      "path": "src/free-city/world.js",
+      "sha256": "21a156e3723b5626216763bdb8c6cbe485b600bfeca31c737abbb0e8bc5ea73c",
+      "bytes": 4804
+    },
+    {
+      "path": "src/genesis/generator.js",
+      "sha256": "c1e7082ae14a0ee02dd291eea2ce10ba40e0184b959b7e0bf3254746db9d8059",
+      "bytes": 17830
+    },
+    {
+      "path": "src/genesis/integration.js",
+      "sha256": "999f7fe42ce7e7f278a38d47b820a3b1f23cb29b039fbbeaf70a2fe4a32dfd06",
+      "bytes": 5425
+    },
+    {
+      "path": "src/genesis/presentation.js",
+      "sha256": "b05d74600b3fba217cec402002caa4b98048606fe87766771a95df25c9d35570",
+      "bytes": 8107
+    },
+    {
+      "path": "src/genesis/progression.js",
+      "sha256": "0880f9b998b0ee67835a343e9f1fcdfe3206af1f3a9741a7ee56474c7a0101a0",
+      "bytes": 14257
+    },
+    {
+      "path": "src/genesis/scene-adapter.js",
+      "sha256": "a9fafe3891efa413be246c1b77e6988a9e8063bbb6d72d34585f42d092732039",
+      "bytes": 1440
+    },
+    {
+      "path": "src/genesis/workbench.js",
+      "sha256": "50e476cd40b4d4ec93da463d1757e422760c2be8823cd52b0a944cefbbb816ef",
+      "bytes": 5916
+    },
+    {
+      "path": "src/genesis/world-admission.js",
+      "sha256": "31a700d4d3fd6aad06ca1671ce9f036a96396aab2d51add782cbe87caa622483",
+      "bytes": 9961
+    },
+    {
+      "path": "src/lab/chapter-capacity.js",
+      "sha256": "2750b7c6b07c33a4f57b90ce18e0a3b9818272d82a07a39630bd9044796a9159",
+      "bytes": 3352
+    },
+    {
+      "path": "src/lab/chapter-fixtures.js",
+      "sha256": "a2d24c937c6d01e07bc9ad15e3a05ffbf96b66ba69704ff5ba968b904985ee06",
+      "bytes": 6934
+    },
+    {
+      "path": "src/lab/city-fixtures.js",
+      "sha256": "9cf7773217b60fcbab245002dafea7ce2645c6fa7d261fd9b42c6f3484d88695",
+      "bytes": 986
+    },
+    {
+      "path": "src/lab/city-performance.js",
+      "sha256": "672cd984f5be6031e3a58f2efa9fab0c972de10232c7c85cc0d9c2007d2f7f9a",
+      "bytes": 5251
+    },
+    {
+      "path": "src/lab/fixture.js",
+      "sha256": "a4c1565a324c33e0d6951ac9ae520885345aee4b79391c6a764a8a60d0c61203",
+      "bytes": 4940
+    },
+    {
+      "path": "src/lab/foundry-performance.js",
+      "sha256": "c6f30f8a7b14a885e70bbdda514dec0dbc7345b60679982e0f0f330b1306feba",
+      "bytes": 3508
+    },
+    {
+      "path": "src/lab/free-city-fixtures.js",
+      "sha256": "b75507878c6e268eec71ebbea39fa7822df1a5d3abc9e9f04b36b23562c43bcc",
+      "bytes": 12023
+    },
+    {
+      "path": "src/lab/free-city-performance.js",
+      "sha256": "e5e6d3fe4a18b80aea48f9043f8572a6e2e4c470ad7f760885beb8d78f5149f9",
+      "bytes": 6647
+    },
+    {
+      "path": "src/lab/genesis-route.js",
+      "sha256": "3d8976c308475c8b5a65725e7269bc0095df2c0bd65c0c3fc15f83f16e2b1bb9",
+      "bytes": 7684
+    },
+    {
+      "path": "src/lab/long-night-fixtures.js",
+      "sha256": "473745794261fa15e68c0a2fb19179e7aee86e3df71809333bb8b81c4e61eaba",
+      "bytes": 1067
+    },
+    {
+      "path": "src/lab/long-night-performance.js",
+      "sha256": "af00fc4e7327aad05d018853adbb506c0d27105f6de8893da11c2c767301183a",
+      "bytes": 3518
+    },
+    {
+      "path": "src/lab/long-night-route.js",
+      "sha256": "6e1e58220d8fba4f7c1903435e36872efda333beb0df09ee8a5f0e6a4f8ab911",
+      "bytes": 4997
+    },
+    {
+      "path": "src/lab/long-night-sources.js",
+      "sha256": "5e27bbcdf6568f6fd474057cc592da6cc60ad99b6a777f2e047629eb1853baf4",
+      "bytes": 1888
+    },
+    {
+      "path": "src/lab/machine-course-fixtures.js",
+      "sha256": "0ce883ab269701ba1408387e5244cf9d5edcf044893658de9fc3349005743a0c",
+      "bytes": 1502
+    },
+    {
+      "path": "src/lab/machine-fixtures.js",
+      "sha256": "0393edfb02c9164c4ffe388cb4210964b66a85f87b1e62e020ce8d96e180f146",
+      "bytes": 5196
+    },
+    {
+      "path": "src/lab/machine-performance.js",
+      "sha256": "640d85dc290f6e08bd1f7fcea2d0a6fd8f311689ee74eea65b7aadae241d2a48",
+      "bytes": 3364
+    },
+    {
+      "path": "src/lab/night-departure.js",
+      "sha256": "e50c513d8284d75c98c75f19342299158519e2fa52f3294b765ac6c23a39071e",
+      "bytes": 2061
+    },
+    {
+      "path": "src/lab/playability-detour-fixture.js",
+      "sha256": "25ea86ec36bd7f597d9ea6577fce06d2c947deb977ea852854121169d83808b0",
+      "bytes": 978
+    },
+    {
+      "path": "src/lab/playable-night-route.js",
+      "sha256": "f6781cbf18a42b1e6b3bb738529094fd91f78c8dc9e756431f009b4a1eb44d26",
+      "bytes": 5943
+    },
+    {
+      "path": "src/lab/profiles.js",
+      "sha256": "c850f06e4d6ab211220da85553c7ed4619d0226c20bd46a8b2442ef0883885bc",
+      "bytes": 843
+    },
+    {
+      "path": "src/lab/render.js",
+      "sha256": "56e1bd4bfd7e75f5a1a701631dfd1199efe0c05429f9e918748d7c604f043061",
+      "bytes": 4089
+    },
+    {
+      "path": "src/lab/trial-size.js",
+      "sha256": "44bfa702017b45c7c011c219ce935b55b6299781fb7a355208ef8c62a86a8a33",
+      "bytes": 1028
+    },
+    {
+      "path": "src/long-night/app.js",
+      "sha256": "ea7d855f47d4d377643c29d24f24cca8f0715434bc4e3501c15bc44d0c36246f",
+      "bytes": 10195
+    },
+    {
+      "path": "src/long-night/campaign.js",
+      "sha256": "5540f98b59fa7d14ffe114259cd0d3cbaef290b749857fb5c98dbc10fcffa691",
+      "bytes": 20504
+    },
+    {
+      "path": "src/long-night/content.js",
+      "sha256": "ef2f9e63793e63f5290dd557e28132b54961b176da2babd0d4e3f3e15ef01da4",
+      "bytes": 2297
+    },
+    {
+      "path": "src/long-night/journal.js",
+      "sha256": "1cf264ebc4ef1e74411b26e4f23c38f0c44cf5bf481190f63bcbee5ff289a406",
+      "bytes": 3148
+    },
+    {
+      "path": "src/long-night/services.js",
+      "sha256": "b69ca7efdd873dceae04c92f0a366cd2f04e551a87fd10bb1a95a99d26d97ab2",
+      "bytes": 3920
+    },
+    {
+      "path": "src/long-night/source.js",
+      "sha256": "2f58533f3e05edb007dd8074aaa764947192546a7ec97a38daf2526cb7ae14d0",
+      "bytes": 2792
+    },
+    {
+      "path": "src/long-night/transfer.js",
+      "sha256": "639e9561d8c02090e8880a471d208172f0a71659b2567066c8f18c424dca7e27",
+      "bytes": 1638
+    },
+    {
+      "path": "src/machines/domain.js",
+      "sha256": "18ba0f52950c90b5f535c0edae00dcc19f5d70c07cb51cdd05750027e88ef6ae",
+      "bytes": 11866
+    },
+    {
+      "path": "src/machines/instruments.js",
+      "sha256": "9fee24a8598544b1e64a5b5973458c0fc921e87ae4c839a563bc51b18bb3f08e",
+      "bytes": 3493
+    },
+    {
+      "path": "src/machines/models.js",
+      "sha256": "05e57a803eec48834d85a9feb39c18f87f3fb44cfc840bfab2ada791595a13d3",
+      "bytes": 5046
+    },
+    {
+      "path": "src/machines/practice-ui.js",
+      "sha256": "a1e3555763bb5fa576b13110de95d885ddd7f45383540ffdbe6b635f4dcd42c2",
+      "bytes": 8667
+    },
+    {
+      "path": "src/machines/practice.js",
+      "sha256": "88ad3fb53a0bddf25e0095495b39958a219c8f172b623e28c0215b649e60cdbc",
+      "bytes": 7847
+    },
+    {
+      "path": "src/machines/sorties.js",
+      "sha256": "301f27b566e81d1a93acc9695f780418c2f8e16c26cc8dfcc9d04951441f77cf",
+      "bytes": 2016
+    },
+    {
+      "path": "src/machines/workshop.js",
+      "sha256": "141ba0baded1185b434fdb8fffb44ed8f798f422ff02eb63972ccf2c5bff4087",
+      "bytes": 7822
+    },
+    {
+      "path": "src/music/app.js",
+      "sha256": "cad927d456b30b75bf16f76e1d34e70eee88bf6cf0589662696f20fb4ed17528",
+      "bytes": 16258
+    },
+    {
+      "path": "src/music/events.js",
+      "sha256": "4abbb3d1394645c06de5f8a1c314081c192a74c8b7c07cb2cc0260bee2bfcf05",
+      "bytes": 3568
+    },
+    {
+      "path": "src/music/player.js",
+      "sha256": "e29926052855427e65f0b07636a3fb5c9b4abc2093ee569f15022041b226b16e",
+      "bytes": 5762
+    },
+    {
+      "path": "src/music/score.js",
+      "sha256": "90ddea402172e014f99a07fd3b59cfe3ba7c526959550242642ef645c0f23f89",
+      "bytes": 5154
+    },
+    {
+      "path": "src/playability/actors.js",
+      "sha256": "b4dc6d451bc6e395c70e7d2adf77519946ba0ff0db5c799e0ed47d3884cd040e",
+      "bytes": 8155
+    },
+    {
+      "path": "src/playability/presentation.js",
+      "sha256": "62ec9cd7e38ed1d8031728c56c28c1b757334f7326a0e749abab8fa4323b3e60",
+      "bytes": 2279
+    },
+    {
+      "path": "src/playability/resources.js",
+      "sha256": "fed50a5724c1fe16ee387dfded77b31fc8e8019d98ee2ffe122b9215302c337e",
+      "bytes": 6803
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "4f3bbed9f1885b4fc081d72c2eb61df1ba35d6e76a2459c7aaef1921b961bf5a",
+      "bytes": 1130
+    },
+    {
+      "path": "src/signal/app.js",
+      "sha256": "57ac3c4e08a63352b1dc059adb31af8b0db4a18f2b65e9bc44bf86b1f550cc58",
+      "bytes": 14945
+    },
+    {
+      "path": "src/signal/save.js",
+      "sha256": "f7a1b98abe7693a0e9f803ef9eb986151a187597351bf573fb2bed7268a8a9ae",
+      "bytes": 3831
+    },
+    {
+      "path": "src/signal/state.js",
+      "sha256": "794ba013f5f36293b91a2e4305a81fc8066415c6ca274ba18862f6298049be4f",
+      "bytes": 11936
+    },
+    {
+      "path": "src/signal/story.js",
+      "sha256": "7a2e5c444c525808c120be4de58b557fda5a049935f8a1aef681d6c8658732c6",
+      "bytes": 3784
+    },
+    {
+      "path": "src/state.js",
+      "sha256": "3f74c105e22b2b49cad40d975cf03ed6108d3dee10cc2b1831004d3c888e6271",
+      "bytes": 3844
+    },
+    {
+      "path": "src/streets/app.js",
+      "sha256": "c56ec6e6a1793ebc19172d9f53bff04d8d099cad7e604bf341626909dfabced2",
+      "bytes": 6042
+    },
+    {
+      "path": "src/streets/scene.js",
+      "sha256": "8bcd912854776bbab7b26fc4df616c1bb8b493822646f70becccc93265427058",
+      "bytes": 1500
+    },
+    {
+      "path": "src/streets/state.js",
+      "sha256": "b2482145f657975fa58afd21e4669ae4442626a9f760a09d72a3413c4d5dd2a6",
+      "bytes": 6786
+    },
+    {
+      "path": "src/streets/view.js",
+      "sha256": "708ec733296f380c3ecd65c75edd15463ed02fb0a611a7f5ae41e48448149171",
+      "bytes": 1935
+    },
+    {
+      "path": "src/underworld/app.js",
+      "sha256": "267cd324b871eed2d7cd70fb17a4aeba554329a575d27238b0e864148676256c",
+      "bytes": 12761
+    },
+    {
+      "path": "src/underworld/economy.js",
+      "sha256": "6549816d630659becd68529b20e8e145d9faac1033e115538ab241df3dd2e5ea",
+      "bytes": 3936
+    },
+    {
+      "path": "src/underworld/save.js",
+      "sha256": "9194cb9e0de024517afe5efa6dccbab755086b70e4a44bda4a7b9ffe4b151f4c",
+      "bytes": 2898
+    },
+    {
+      "path": "src/underworld/state.js",
+      "sha256": "b4d6d50d8563111c4be125b3237d2bf8c77c220fecbab3ed2ee2cacb6d179ce1",
+      "bytes": 11336
+    },
+    {
+      "path": "style.css",
+      "sha256": "d5991b31ea7a95172438a692d8f6ad007ac35fad24469b5f3945c834b59ea2cd",
+      "bytes": 11624
+    },
+    {
+      "path": "vendor/LOCK.json",
+      "sha256": "c3317add65d769249ade51ac41725fae9e40b508b3f67997cb044472f732d56b",
+      "bytes": 7531
+    },
+    {
+      "path": "vendor/fpsjs/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "vendor/fpsjs/NOTICE",
+      "sha256": "1cadc42ae52cb677f340f32855541740628bc2774c5fd6fdc9b3526e2da12f46",
+      "bytes": 528
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/floor.js",
+      "sha256": "c103b4e8574481b5ce8a19093ee399a979f1be2a879dfb3f38e39b02197771df",
+      "bytes": 3761
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/scene.js",
+      "sha256": "4bdd43bd9e9c182343b9d49d71366e5781f1091cb7ae07a89a351218cfd56420",
+      "bytes": 5060
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/station.js",
+      "sha256": "46504ada37c95294746fba8ac492bae3db3c34f5b7a3364a78ccd6fe0b161ae1",
+      "bytes": 1934
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/view.js",
+      "sha256": "8bd4e8c0cbec24880562e4035c0b562576b30ea7047341ca6d3e9047d708af74",
+      "bytes": 2387
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/world.js",
+      "sha256": "5a5b7dc61d16813b218e0238a15e426943fb0cfe36481ece7eb9704384a9e656",
+      "bytes": 1702
+    },
+    {
+      "path": "vendor/fpsjs/modules/materials/program.js",
+      "sha256": "5ec051cc613129732a9cef293ec35eabf945d7a7ac2b3a1af9f202d3244d72b3",
+      "bytes": 1186
+    },
+    {
+      "path": "vendor/fpsjs/modules/proving-ground/clock.js",
+      "sha256": "64a204e9473b975f35d6c344a1e516dbdb483a58f49a31635dce1162b3f1c118",
+      "bytes": 836
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/orbit.js",
+      "sha256": "8a0e0c900c466f3b41167e8d1efdfcbe4de47d6c0336fcdad710bc299d2954e7",
+      "bytes": 2904
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/pass.js",
+      "sha256": "33d51473b74ed7b7a90d052ce1cb17a4bac107eb708cec6dd126a9bdaa29759d",
+      "bytes": 5002
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/sample.js",
+      "sha256": "b4e9659e2190e0c477123c1138d32d2eade5f76d7288701d6166cbad5893a578",
+      "bytes": 957
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/splats.js",
+      "sha256": "55f79effbf8ea7365add10738a159ebe419c383ad96a7f19b2e72a8c43a339a6",
+      "bytes": 2863
+    },
+    {
+      "path": "vendor/fpsjs/modules/sdk/index.js",
+      "sha256": "247ad87f3dd32e949b8506b8799f38366af97989426a5fe664cea050d6032bda",
+      "bytes": 673
+    },
+    {
+      "path": "vendor/fpsjs/modules/sdk/mission.js",
+      "sha256": "6f5ce605517b9b8e35b97cbf841a2d6f0dc678ae492c5ad31642343ff9943a11",
+      "bytes": 3231
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/NOTICE",
+      "sha256": "3e00b198d9b7e8cf9aba1b6095caf815dd276bd7cff6c3e517927bf690c2c302",
+      "bytes": 15487
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/UPSTREAM-MANIFEST.json",
+      "sha256": "9e9bf9bec5af610c5e990112858610217ff200c419c518a53742f6c44ec17698",
+      "bytes": 4523
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/chip-audio/index.js",
+      "sha256": "7602c958dc91953e043cf11dd52c7b6e0274abba8e01841e6a30947be5ed6385",
+      "bytes": 9930
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/collision/index.js",
+      "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1",
+      "bytes": 12454
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/math/index.js",
+      "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+      "bytes": 3042
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/render-packing/index.js",
+      "sha256": "c42239a5be626feb53f11243dddaa034821daaa7ca667741495420dca8558733",
+      "bytes": 2951
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/render-webgl/index.js",
+      "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d",
+      "bytes": 7559
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/time/index.js",
+      "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2",
+      "bytes": 2752
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/vehicle-audio/index.js",
+      "sha256": "fae1d9d8a9c68cffc02deb5233baf66e8ce94085d813c6e71111f8c456e0b283",
+      "bytes": 6238
+    }
+  ],
+  "route": [
+    {
+      "action": "Fresh generated city",
+      "wallSeconds": 2.052931082000214,
+      "travelMetres": {
+        "ground": 0.0,
+        "street": 0.0,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "14",
+        "mode": "ground",
+        "z": "23",
+        "credits": "0",
+        "x": "0",
+        "carZ": "19",
+        "carX": "0",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": ""
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 10.157570638000834,
+      "travelMetres": {
+        "ground": 6.525,
+        "street": 33.761,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        54
+      ],
+      "state": {
+        "tick": "465",
+        "mode": "street",
+        "z": "52.761",
+        "credits": "0",
+        "x": "0",
+        "carZ": "52.761",
+        "carX": "0",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 14.152065416001278,
+      "travelMetres": {
+        "ground": 6.525,
+        "street": 60.132999999999996,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        80
+      ],
+      "state": {
+        "tick": "705",
+        "mode": "street",
+        "z": "79.133",
+        "credits": "0",
+        "x": "0",
+        "carZ": "79.133",
+        "carX": "0",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 20.838113449000957,
+      "travelMetres": {
+        "ground": 6.525,
+        "street": 108.093666,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        128
+      ],
+      "state": {
+        "tick": "1106",
+        "mode": "street",
+        "z": "127.093666",
+        "credits": "0",
+        "x": "0",
+        "carZ": "127.093666",
+        "carX": "0",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 36.97709577800015,
+      "travelMetres": {
+        "ground": 6.525,
+        "street": 191.6083860505316,
+        "air": 0.0
+      },
+      "target": [
+        84,
+        128
+      ],
+      "state": {
+        "tick": "2074",
+        "mode": "street",
+        "z": "127.993526",
+        "credits": "0",
+        "x": "83.268855",
+        "carZ": "127.993526",
+        "carX": "83.268855",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 48.113643942000635,
+      "travelMetres": {
+        "ground": 6.525,
+        "street": 234.82888044791076,
+        "air": 0.0
+      },
+      "target": [
+        84,
+        172
+      ],
+      "state": {
+        "tick": "2742",
+        "mode": "street",
+        "z": "170.961566",
+        "credits": "0",
+        "x": "83.971472",
+        "carZ": "170.961566",
+        "carX": "83.971472",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "1",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Recovered supply case inside connected room",
+      "wallSeconds": 96.68661207100013,
+      "travelMetres": {
+        "ground": 218.81703460098905,
+        "street": 234.82888044791076,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "5647",
+        "mode": "ground",
+        "z": "182.7273",
+        "credits": "0",
+        "x": "173.29995",
+        "carZ": "170.961566",
+        "carX": "83.971472",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": ""
+      }
+    },
+    {
+      "action": "Traversed underground maintenance room",
+      "wallSeconds": 98.96829674000037,
+      "travelMetres": {
+        "ground": 225.99181426037111,
+        "street": 234.82888044791076,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "5776",
+        "mode": "ground",
+        "z": "184.451016",
+        "credits": "0",
+        "x": "178.857821",
+        "carZ": "170.961566",
+        "carX": "83.971472",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "district-3-maintenance",
+        "elevation": "-4.8",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": ""
+      }
+    },
+    {
+      "action": "Aligned beside parked vehicle",
+      "wallSeconds": 146.4946595319998,
+      "travelMetres": {
+        "ground": 439.4597879041402,
+        "street": 234.82888044791076,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "8625",
+        "mode": "ground",
+        "z": "170.985082",
+        "credits": "0",
+        "x": "86.984465",
+        "carZ": "170.961566",
+        "carX": "83.971472",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": ""
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 162.223134494001,
+      "travelMetres": {
+        "ground": 439.4597879041402,
+        "street": 277.90869755144314,
+        "air": 0.0
+      },
+      "target": [
+        84,
+        128
+      ],
+      "state": {
+        "tick": "9568",
+        "mode": "street",
+        "z": "129.091649",
+        "credits": "0",
+        "x": "84.075237",
+        "carZ": "129.091649",
+        "carX": "84.075237",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 172.44218474599984,
+      "travelMetres": {
+        "ground": 439.4597879041402,
+        "street": 320.79685104559996,
+        "air": 0.0
+      },
+      "target": [
+        128,
+        128
+      ],
+      "state": {
+        "tick": "10181",
+        "mode": "street",
+        "z": "127.893215",
+        "credits": "0",
+        "x": "126.741417",
+        "carZ": "127.893215",
+        "carX": "126.741417",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 209.48130345800018,
+      "travelMetres": {
+        "ground": 439.4597879041402,
+        "street": 576.380912042005,
+        "air": 0.0
+      },
+      "target": [
+        128,
+        384
+      ],
+      "state": {
+        "tick": "12404",
+        "mode": "street",
+        "z": "383.234972",
+        "credits": "0",
+        "x": "128.096168",
+        "carZ": "383.234972",
+        "carX": "128.096168",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 246.52811634800128,
+      "travelMetres": {
+        "ground": 439.4597879041402,
+        "street": 831.7095045138352,
+        "air": 0.0
+      },
+      "target": [
+        -128,
+        384
+      ],
+      "state": {
+        "tick": "14626",
+        "mode": "street",
+        "z": "383.917849",
+        "credits": "0",
+        "x": "-126.945211",
+        "carZ": "383.917849",
+        "carX": "-126.945211",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 283.87208257600105,
+      "travelMetres": {
+        "ground": 439.4597879041402,
+        "street": 1086.7155839942575,
+        "air": 0.0
+      },
+      "target": [
+        -128,
+        128
+      ],
+      "state": {
+        "tick": "16867",
+        "mode": "street",
+        "z": "129.250704",
+        "credits": "0",
+        "x": "-127.870813",
+        "carZ": "129.250704",
+        "carX": "-127.870813",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 305.28853145500034,
+      "travelMetres": {
+        "ground": 439.4597879041402,
+        "street": 1213.9772310747594,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        128
+      ],
+      "state": {
+        "tick": "18152",
+        "mode": "street",
+        "z": "128.011762",
+        "credits": "0",
+        "x": "-0.890307",
+        "carZ": "128.011762",
+        "carX": "-0.890307",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 316.9924826480001,
+      "travelMetres": {
+        "ground": 439.4597879041402,
+        "street": 1261.1212657230355,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        80
+      ],
+      "state": {
+        "tick": "18855",
+        "mode": "street",
+        "z": "81.109831",
+        "credits": "0",
+        "x": "-0.024022",
+        "carZ": "81.109831",
+        "carX": "-0.024022",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 322.6254247680008,
+      "travelMetres": {
+        "ground": 439.4597879041402,
+        "street": 1297.2795141110398,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        44
+      ],
+      "state": {
+        "tick": "19192",
+        "mode": "street",
+        "z": "44.960266",
+        "credits": "0",
+        "x": "0.083321",
+        "carZ": "44.960266",
+        "carX": "0.083321",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "0",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Completed district delivery without resetting resources",
+      "wallSeconds": 328.5095267880006,
+      "travelMetres": {
+        "ground": 460.30981196981764,
+        "street": 1297.2795141110398,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "19518",
+        "mode": "ground",
+        "z": "24.466669",
+        "credits": "225",
+        "x": "3.024025",
+        "carZ": "44.960266",
+        "carX": "0.083321",
+        "health": "96",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "1",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": ""
+      }
+    },
+    {
+      "action": "Entered the same campaign aircraft",
+      "wallSeconds": 339.7273213669996,
+      "travelMetres": {
+        "ground": 509.58486832594406,
+        "street": 1297.2795141110398,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "20186",
+        "mode": "air",
+        "z": "-23.4",
+        "credits": "225",
+        "x": "5",
+        "carZ": "44.960266",
+        "carX": "0.083321",
+        "health": "96",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "5",
+        "airZ": "-23.4",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "1",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Air destination",
+      "wallSeconds": 367.07017278900094,
+      "travelMetres": {
+        "ground": 509.58486832594406,
+        "street": 1297.2795141110398,
+        "air": 349.20575731348293
+      },
+      "target": [
+        -256,
+        -256
+      ],
+      "state": {
+        "tick": "21826",
+        "mode": "air",
+        "z": "-255.710536",
+        "credits": "225",
+        "x": "-255.689753",
+        "carZ": "44.960266",
+        "carX": "0.083321",
+        "health": "96",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "47.86655",
+        "airX": "-255.689753",
+        "airZ": "-255.710536",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "1",
+        "genesisStage": "1",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Air destination",
+      "wallSeconds": 398.95869982300064,
+      "travelMetres": {
+        "ground": 509.58486832594406,
+        "street": 1297.2795141110398,
+        "air": 860.6156197874448
+      },
+      "target": [
+        256,
+        -256
+      ],
+      "state": {
+        "tick": "23740",
+        "mode": "air",
+        "z": "-256.003564",
+        "credits": "225",
+        "x": "255.665269",
+        "carZ": "44.960266",
+        "carX": "0.083321",
+        "health": "96",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "47.86655",
+        "airX": "255.665269",
+        "airZ": "-256.003564",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "1",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Air destination",
+      "wallSeconds": 411.5193962960002,
+      "travelMetres": {
+        "ground": 509.58486832594406,
+        "street": 1297.2795141110398,
+        "air": 1052.0330334631253
+      },
+      "target": [
+        428,
+        -172
+      ],
+      "state": {
+        "tick": "24493",
+        "mode": "air",
+        "z": "-172.146065",
+        "credits": "225",
+        "x": "427.70575",
+        "carZ": "44.960266",
+        "carX": "0.083321",
+        "health": "96",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "47.86655",
+        "airX": "427.70575",
+        "airZ": "-172.146065",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "1",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "12",
+        "mountedReserve": "48"
+      }
+    },
+    {
+      "action": "Landed and disembarked in another district",
+      "wallSeconds": 417.60176603200125,
+      "travelMetres": {
+        "ground": 509.58486832594406,
+        "street": 1297.2795141110398,
+        "air": 1052.0330334631253
+      },
+      "state": {
+        "tick": "24855",
+        "mode": "ground",
+        "z": "-172",
+        "credits": "225",
+        "x": "430.6",
+        "carZ": "44.960266",
+        "carX": "0.083321",
+        "health": "96",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "428",
+        "airZ": "-172",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "1",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": ""
+      }
+    },
+    {
+      "action": "Save/Continue retains world, resources, operation and assets",
+      "wallSeconds": 430.48377913900003,
+      "travelMetres": {
+        "ground": 509.58486832594406,
+        "street": 1297.2795141110398,
+        "air": 1052.0330334631253
+      },
+      "replayBytes": 557039,
+      "sha256": "88902cb0ec3d57f7f543791f32ded2e7ada6c747789b59393bd76202fe5a0dd8",
+      "state": {
+        "tick": "24855",
+        "mode": "ground",
+        "z": "-172",
+        "credits": "225",
+        "x": "430.6",
+        "carZ": "44.960266",
+        "carX": "0.083321",
+        "health": "96",
+        "mag": "6",
+        "reserve": "48",
+        "altitude": "1.2",
+        "airX": "428",
+        "airZ": "-172",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "genesisOperation": "1",
+        "genesisStage": "2",
+        "layer": "surface",
+        "elevation": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": ""
+      }
+    }
+  ]
+}

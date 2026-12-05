@@ -1,0 +1,28 @@
+{
+  "format": "seclusion.genesis-peer.v1",
+  "status": "pass",
+  "runtime": "Bun 1.4.5",
+  "driverSha256": "b7371d314bb8d3256677002962755a9162bfcee880bfa3601926635bb26f7c48",
+  "packageManifestSha256": "3e084760608f960858cb8500cab77272f7a7d1abd6712e53601c8d661ffe3e58",
+  "browserReceiptSha256": "a2b4f5681291811ddffea8e967f6aca0a43ec60f5b58f1dfe8e286eec3131e73",
+  "records": [
+    {
+      "name": "before-save.json",
+      "bytes": 557039,
+      "sha256": "88902cb0ec3d57f7f543791f32ded2e7ada6c747789b59393bd76202fe5a0dd8",
+      "rules": "seclusion.genesis.v1",
+      "tick": 24855,
+      "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+      "restoreMs": 8344.371285000001
+    },
+    {
+      "name": "after-load.json",
+      "bytes": 557039,
+      "sha256": "88902cb0ec3d57f7f543791f32ded2e7ada6c747789b59393bd76202fe5a0dd8",
+      "rules": "seclusion.genesis.v1",
+      "tick": 24855,
+      "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+      "restoreMs": 8906.170188000002
+    }
+  ]
+}

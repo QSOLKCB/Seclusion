@@ -1,0 +1,322 @@
+[
+  {
+    "seed": 0,
+    "spec": {
+      "seed": 0,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 1,
+    "spec": {
+      "seed": 1,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 2,
+    "spec": {
+      "seed": 2,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 3,
+    "spec": {
+      "seed": 3,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 4,
+    "spec": {
+      "seed": 4,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 5,
+    "spec": {
+      "seed": 5,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 6,
+    "spec": {
+      "seed": 6,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 7,
+    "spec": {
+      "seed": 7,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 8,
+    "spec": {
+      "seed": 8,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 9,
+    "spec": {
+      "seed": 9,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 10,
+    "spec": {
+      "seed": 10,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 11,
+    "spec": {
+      "seed": 11,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 12,
+    "spec": {
+      "seed": 12,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 13,
+    "spec": {
+      "seed": 13,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 14,
+    "spec": {
+      "seed": 14,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 15,
+    "spec": {
+      "seed": 15,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 16,
+    "spec": {
+      "seed": 16,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 17,
+    "spec": {
+      "seed": 17,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 18,
+    "spec": {
+      "seed": 18,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 19,
+    "spec": {
+      "seed": 19,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 20,
+    "spec": {
+      "seed": 20,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 21,
+    "spec": {
+      "seed": 21,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 22,
+    "spec": {
+      "seed": 22,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 23,
+    "spec": {
+      "seed": 23,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 24,
+    "spec": {
+      "seed": 24,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 25,
+    "spec": {
+      "seed": 25,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 26,
+    "spec": {
+      "seed": 26,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 27,
+    "spec": {
+      "seed": 27,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 28,
+    "spec": {
+      "seed": 28,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 29,
+    "spec": {
+      "seed": 29,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 30,
+    "spec": {
+      "seed": 30,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  },
+  {
+    "seed": 31,
+    "spec": {
+      "seed": 31,
+      "interiorDensity": 3,
+      "budget": 256
+    },
+    "reason": "GENESIS admission: box budget exceeded",
+    "expected": true
+  }
+]

@@ -69,3 +69,5 @@ body:has(.city)>header{display:none}
 .weapon-status{position:absolute;bottom:16px;left:16px;max-width:50%;padding:8px 12px;background:#0b1825e8;border-left:3px solid #8ddfc5;color:#dcf1e9;font:600 clamp(11px,1.2vw,15px) monospace;pointer-events:none}
 .weapon-status[data-empty=true]{border-color:#f0bd7f;color:#ffdfac}.supply-hint{position:absolute;top:58px;left:16px;max-width:70%;padding:6px 9px;color:#baf2d7;background:#0b1825de;font:12px monospace;pointer-events:none}.supply-hint:empty{display:none}
 @media(max-width:680px){.main-menu{grid-template-columns:1fr;padding:14px;gap:8px}.weapon-status{bottom:8px;left:8px;max-width:66%}.supply-hint{left:8px;top:46px}}
+
+#world-map{width:min(800px,94vw);max-height:94vh;background:#0c1923;color:#dfefea;border:1px solid #64858a}#world-map::backdrop{background:#02080cbb}#world-map-canvas{display:block;width:min(100%,65vh);height:auto;margin:auto}#world-map p{max-width:70ch}

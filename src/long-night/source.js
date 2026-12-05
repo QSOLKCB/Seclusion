@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 import {decodeSave,encodeSave,FREE_CITY_SAVE_LIMIT,SAVE_FORMAT} from '../city/save.js';
-import {restoreRun,RULES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES,PLAYABILITY_RULES} from '../city/state.js';
+import {restoreRun,RULES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES,PLAYABILITY_RULES,GENESIS_RULES} from '../city/state.js';
 import {initialGear} from '../armoury/equipment.js';
 import {initialMachines,machineCapacity} from '../machines/domain.js';
 import {cargoUnits} from '../free-city/domain.js';
 import {readDocument} from '../foundry/chapter-data.js';
 
-const editions=[RULES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES,PLAYABILITY_RULES];
+const editions=[RULES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES,PLAYABILITY_RULES,GENESIS_RULES];
 export const byteLength=text=>new TextEncoder().encode(text).length;
 export async function digest(text) {
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
@@ -28,6 +28,7 @@ export async function sourceAnchor(text) {
   const input=readDocument(text,FREE_CITY_SAVE_LIMIT),save=input?.format===SAVE_FORMAT;
   if(!save&&!editions.includes(input?.rules))throw Error('Choose an official completed city replay or save.');
   const source=save?decodeSave(text):restoreRun(text),s=source.state;
+  if(s.genesis)throw Error('Genesis world progress cannot depart for Long Night yet. Keep this save; load a completed historical city or Playability save for that campaign.');
   requireNightDeparture(s);
   const record=JSON.parse(encodeSave(source)),canonical=JSON.stringify(record);
   const gear=s.gear??initialGear(),machines=s.machines??initialMachines();

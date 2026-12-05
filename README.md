@@ -15,6 +15,21 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
+## Genesis · v1.8.0 candidate
+
+**New Game** opens a finite 1,024 × 1,024 metre city with four connected districts, accessible rooms, maintenance lifts, motor depots and landing aprons. Your car faces the north gate. Board with **E**, drive with **WASD**, brake with **Space**, and open the city map with **M**. Follow the gold objective marker to recover supplies, reconnect aerial carriers, repair an underground relay and link the district depots.
+
+The loaded starter carbine, independent mounted pulse rigs and physical supplies from Playability remain. Aircraft are available from the start at the original pad. Lit cabinets provide ammunition, medicine and portable repair kits; salvage and depot recovery are recorded in the same campaign ledger. **R** reloads; **E** interacts, exits a stopped car or lands above a clear apron.
+
+[Genesis guide and qualification](docs/SEC-WORLD-001.md) · [Foundry world workbench](foundry/genesis.html) · [Owner playthrough checklist](docs/GAMEPLAY-001.md) · [Recovery](docs/PLAYABILITY-REVOLUTION-RECOVERY.md)
+
+Foundry accepts a seed and bounded generation settings, displays the admitted road/interior routes, allows geometry edits, and exports/imports playable world settings. No JSON editing is required. A fresh campaign uses the new world rules; existing saves retain their original history. Explicit continuation is available in Load Game. Previous Long Night campaigns remain in the vault; generated-world progress is not silently discarded to enter an older chapter format.
+
+Generator qualification accepted 1,000 city seeds and 64 individual districts, with 32 intentional budget rejections recorded separately. The complete four-operation public-command route took 20 min 23 s of simulation. These are automated results, not a human pacing or enjoyment claim. Generated opposition belongs to Hostile City; enhanced graphics remain [blocked on released engine capabilities](docs/PLAYABILITY-UPSTREAM.md). Final packaged traversal and peer replay checks passed; exact-head CI and owner acceptance are tracked in the evidence guide.
+
+<details>
+<summary>Previous candidate history and evidence</summary>
+
 > **The Armoury · v1.3.0 candidate.** Four fictional frames, a modification laboratory, isolated seeded practice, replayed service transactions and a v4 campaign vault. [Implementation and acceptance](docs/SEC-204.md).
 
 **v1.3.1 combat-feedback candidate:** distinctive original weapon frames, quick/chorded mouse fire and five optional hostile security patrols in new city campaigns. See [SEC-204](docs/SEC-204.md#v131--combat-feedback-correction).
@@ -36,6 +51,9 @@ Enemies now occupy solid volumes, and mounted weapons can hit ordinary hostile u
 [Player guide and limits](docs/SEC-FIX-001.md) · [Reproduced defects](docs/SEC-FIX-001-REPRODUCTION.md) · [Owner playthrough checklist](docs/GAMEPLAY-001.md) · [Recovery](docs/PLAYABILITY-REVOLUTION-RECOVERY.md)
 
 This correction does not enlarge the city. Genesis and Hostile City remain the next work; enhanced presentation is [blocked on engine prerequisites](docs/PLAYABILITY-UPSTREAM.md). Owner gameplay acceptance is outstanding.
+
+
+</details>
 
 ## The city is your prison.
 

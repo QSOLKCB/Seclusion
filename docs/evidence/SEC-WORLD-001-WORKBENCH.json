@@ -1,0 +1,456 @@
+{
+  "format": "seclusion.genesis-workbench-acceptance.v1",
+  "status": "passed",
+  "environment": {
+    "python": "3.13.14",
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "playwright": "1.56.0",
+  "chromium": "141.0.7390.37",
+  "packageManifestSha256": "3e084760608f960858cb8500cab77272f7a7d1abd6712e53601c8d661ffe3e58",
+  "driverSha256": "20e35305056bef80c79cf6db9a5a7b82c4f5c17a0da7e7cc052351338a815585",
+  "checks": [
+    {
+      "name": "initial four-district preview is admitted",
+      "report": "ACCEPTED\n4 districts \u00b7 16 interiors \u00b7 52 rooms\n450 boxes \u00b7 147 sites\n86 road, 367 foot, 11 air clearance witnesses\n9.42 km admitted road edges\n35.7 ms generation + campaign admission (this browser)",
+      "identity": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}"
+    },
+    {
+      "name": "generation fields and map/perspective controls",
+      "report": "ACCEPTED\n4 districts \u00b7 32 interiors \u00b7 100 rooms\n692 boxes \u00b7 280 sites\n106 road, 740 foot, 11 air clearance witnesses\n10.45 km admitted road edges\n50.8 ms generation + campaign admission (this browser)",
+      "preview": "Preview at 411.6, 161.9 \u00b7 31 visible chunks"
+    },
+    {
+      "name": "position, size and colour form edit retained in export",
+      "edit": {
+        "id": "district-0-building-0-roof",
+        "center": [
+          -331.5,
+          10.8,
+          -336
+        ],
+        "size": [
+          37,
+          14.399999999999999,
+          24
+        ],
+        "color": [
+          0.7333333333333333,
+          0.4666666666666667,
+          0.3333333333333333
+        ]
+      },
+      "identity": "seclusion.genesis.generator.v1/{\"seed\":17,\"size\":1024,\"districts\":4,\"roadDensity\":3,\"interiorDensity\":3,\"theme\":\"mixed\",\"resourceDensity\":3,\"encounterDensity\":2,\"budget\":1280,\"edits\":[{\"id\":\"district-0-building-0-roof\",\"center\":[-331.5,10.8,-336],\"size\":[37,14.399999999999999,24],\"color\":[0.7333333333333333,0.4666666666666667,0.3333333333333333]}]}"
+    },
+    {
+      "name": "blocked manual geometry rejected without replacing accepted world",
+      "notice": "Rejected: GENESIS admission: generated geometry overlaps preserved city core"
+    },
+    {
+      "name": "malformed imported edits rejected without replacing accepted world",
+      "notice": "Rejected: Unknown or duplicate edited identity."
+    },
+    {
+      "name": "restore generated box then import recreates edited world",
+      "identity": "seclusion.genesis.generator.v1/{\"seed\":17,\"size\":1024,\"districts\":4,\"roadDensity\":3,\"interiorDensity\":3,\"theme\":\"mixed\",\"resourceDensity\":3,\"encounterDensity\":2,\"budget\":1280,\"edits\":[{\"id\":\"district-0-building-0-roof\",\"center\":[-331.5,10.8,-336],\"size\":[37,14.399999999999999,24],\"color\":[0.7333333333333333,0.4666666666666667,0.3333333333333333]}]}"
+    },
+    {
+      "name": "controlled delayed import rejects stale publication while camera controls remain independent"
+    },
+    {
+      "name": "three complete generated worlds are byte-identical in Bun and Chromium",
+      "worlds": [
+        {
+          "spec": {
+            "seed": 0,
+            "roadDensity": 1,
+            "interiorDensity": 1
+          },
+          "bytes": 160693,
+          "sha256": "0585ed65531bdc1fe5f4076f63a85c1d332f91f872b01fb6a4cc918063e71e4c"
+        },
+        {
+          "spec": {
+            "seed": 2096
+          },
+          "bytes": 214754,
+          "sha256": "2f22e4cad7c885c96d131d83a45325b92a9b65ddc33e9a3da01fa9a769d02892"
+        },
+        {
+          "spec": {
+            "seed": 4294967295,
+            "roadDensity": 3,
+            "interiorDensity": 3,
+            "resourceDensity": 3
+          },
+          "bytes": 344238,
+          "sha256": "9b31896420bda0dee9e6b2ac3e31a82a68ecd1640b85556fd7fee9b588e413d3"
+        }
+      ]
+    },
+    {
+      "name": "edited world launches actual movement and weapon input with original ready supplies",
+      "initial": {
+        "range": "false",
+        "tick": "0",
+        "mode": "ground",
+        "yaw": "0",
+        "pitch": "0",
+        "speed": "0",
+        "z": "23",
+        "contract": "available",
+        "credits": "0",
+        "notice": "garage",
+        "x": "0",
+        "carZ": "19",
+        "carX": "0",
+        "carYaw": "-3.141592654",
+        "airYaw": "0",
+        "annex": "locked",
+        "guard": "3",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "shots": "0",
+        "altitude": "1.2",
+        "airMission": "ready",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "xp": "0",
+        "rank": "1",
+        "guild": "0",
+        "syndicate": "0",
+        "salvageAnnex": "unavailable",
+        "salvageSurvey": "unavailable",
+        "logs": "0",
+        "connected": "false",
+        "progress": "0",
+        "failures": "0",
+        "decoded": "false",
+        "ending": "",
+        "district": "district-09",
+        "finale": "pending",
+        "phase": "running",
+        "roadJammer": "3",
+        "airJammer": "3",
+        "city": "true",
+        "citySequence": "0",
+        "completedContracts": "0",
+        "patrols": "5",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":17,\"size\":1024,\"districts\":4,\"roadDensity\":3,\"interiorDensity\":3,\"theme\":\"mixed\",\"resourceDensity\":3,\"encounterDensity\":2,\"budget\":1280,\"edits\":[{\"id\":\"district-0-building-0-roof\",\"center\":[-331.5,10.8,-336],\"size\":[37,14.399999999999999,24],\"color\":[0.7333333333333333,0.4666666666666667,0.3333333333333333]}]}",
+        "genesisOperation": "0",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "worldCollected": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "collected": "",
+        "reloadLeft": "0"
+      },
+      "after": {
+        "range": "false",
+        "tick": "32",
+        "mode": "ground",
+        "yaw": "0",
+        "pitch": "0",
+        "speed": "0",
+        "z": "22.175",
+        "contract": "available",
+        "credits": "0",
+        "notice": "cooling",
+        "x": "0",
+        "carZ": "19",
+        "carX": "0",
+        "carYaw": "-3.141592654",
+        "airYaw": "0",
+        "annex": "locked",
+        "guard": "3",
+        "health": "100",
+        "mag": "5",
+        "reserve": "48",
+        "shots": "1",
+        "altitude": "1.2",
+        "airMission": "ready",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "xp": "0",
+        "rank": "1",
+        "guild": "0",
+        "syndicate": "0",
+        "salvageAnnex": "unavailable",
+        "salvageSurvey": "unavailable",
+        "logs": "0",
+        "connected": "false",
+        "progress": "0",
+        "failures": "0",
+        "decoded": "false",
+        "ending": "",
+        "district": "district-09",
+        "finale": "pending",
+        "phase": "running",
+        "roadJammer": "2",
+        "airJammer": "3",
+        "city": "true",
+        "citySequence": "0",
+        "completedContracts": "0",
+        "patrols": "5",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":17,\"size\":1024,\"districts\":4,\"roadDensity\":3,\"interiorDensity\":3,\"theme\":\"mixed\",\"resourceDensity\":3,\"encounterDensity\":2,\"budget\":1280,\"edits\":[{\"id\":\"district-0-building-0-roof\",\"center\":[-331.5,10.8,-336],\"size\":[37,14.399999999999999,24],\"color\":[0.7333333333333333,0.4666666666666667,0.3333333333333333]}]}",
+        "genesisOperation": "0",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "worldCollected": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "collected": "",
+        "reloadLeft": "0"
+      }
+    },
+    {
+      "name": "edited world save verifies exactly in Bun and resumes with exact resources and pose",
+      "after": {
+        "range": "false",
+        "tick": "32",
+        "mode": "ground",
+        "yaw": "0",
+        "pitch": "0",
+        "speed": "0",
+        "z": "22.175",
+        "contract": "available",
+        "credits": "0",
+        "notice": "cooling",
+        "x": "0",
+        "carZ": "19",
+        "carX": "0",
+        "carYaw": "-3.141592654",
+        "airYaw": "0",
+        "annex": "locked",
+        "guard": "3",
+        "health": "100",
+        "mag": "5",
+        "reserve": "48",
+        "shots": "1",
+        "altitude": "1.2",
+        "airMission": "ready",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "xp": "0",
+        "rank": "1",
+        "guild": "0",
+        "syndicate": "0",
+        "salvageAnnex": "unavailable",
+        "salvageSurvey": "unavailable",
+        "logs": "0",
+        "connected": "false",
+        "progress": "0",
+        "failures": "0",
+        "decoded": "false",
+        "ending": "",
+        "district": "district-09",
+        "finale": "pending",
+        "phase": "running",
+        "roadJammer": "2",
+        "airJammer": "3",
+        "city": "true",
+        "citySequence": "0",
+        "completedContracts": "0",
+        "patrols": "5",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":17,\"size\":1024,\"districts\":4,\"roadDensity\":3,\"interiorDensity\":3,\"theme\":\"mixed\",\"resourceDensity\":3,\"encounterDensity\":2,\"budget\":1280,\"edits\":[{\"id\":\"district-0-building-0-roof\",\"center\":[-331.5,10.8,-336],\"size\":[37,14.399999999999999,24],\"color\":[0.7333333333333333,0.4666666666666667,0.3333333333333333]}]}",
+        "genesisOperation": "0",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "worldCollected": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "collected": "",
+        "reloadLeft": "0"
+      },
+      "saveSha256": "1c81772785bcb1560fa7e3ae110c3fce3b284fb88286b576c2c6d0c8661962ef"
+    },
+    {
+      "name": "restart preserves the edited city specification with fresh supplies and keeps the prior explicit save",
+      "after": {
+        "range": "false",
+        "tick": "0",
+        "mode": "ground",
+        "yaw": "0",
+        "pitch": "0",
+        "speed": "0",
+        "z": "23",
+        "contract": "available",
+        "credits": "0",
+        "notice": "garage",
+        "x": "0",
+        "carZ": "19",
+        "carX": "0",
+        "carYaw": "-3.141592654",
+        "airYaw": "0",
+        "annex": "locked",
+        "guard": "3",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "shots": "0",
+        "altitude": "1.2",
+        "airMission": "ready",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "xp": "0",
+        "rank": "1",
+        "guild": "0",
+        "syndicate": "0",
+        "salvageAnnex": "unavailable",
+        "salvageSurvey": "unavailable",
+        "logs": "0",
+        "connected": "false",
+        "progress": "0",
+        "failures": "0",
+        "decoded": "false",
+        "ending": "",
+        "district": "district-09",
+        "finale": "pending",
+        "phase": "running",
+        "roadJammer": "3",
+        "airJammer": "3",
+        "city": "true",
+        "citySequence": "0",
+        "completedContracts": "0",
+        "patrols": "5",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":17,\"size\":1024,\"districts\":4,\"roadDensity\":3,\"interiorDensity\":3,\"theme\":\"mixed\",\"resourceDensity\":3,\"encounterDensity\":2,\"budget\":1280,\"edits\":[{\"id\":\"district-0-building-0-roof\",\"center\":[-331.5,10.8,-336],\"size\":[37,14.399999999999999,24],\"color\":[0.7333333333333333,0.4666666666666667,0.3333333333333333]}]}",
+        "genesisOperation": "0",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "worldCollected": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "collected": "",
+        "reloadLeft": "0"
+      }
+    }
+  ],
+  "graphics": {
+    "width": 500,
+    "height": 312,
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "heapBytes": 68000000
+  },
+  "elapsedSeconds": 11.693,
+  "limitations": [
+    "SwiftShader observations do not establish native GPU performance.",
+    "Workbench and short playtest controls do not establish city traversal, mission duration or owner enjoyment.",
+    "Cross-runtime serialization is a separate read-only generation experiment, not player input."
+  ],
+  "files": [
+    {
+      "path": "after-rejected-edit.json",
+      "sha256": "9201e08586f59db50232bee1f9314879fc7eda11cb576df26ff30cc6e32bcbb2"
+    },
+    {
+      "path": "bun-peer.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "edited-spec.json",
+      "sha256": "9201e08586f59db50232bee1f9314879fc7eda11cb576df26ff30cc6e32bcbb2"
+    },
+    {
+      "path": "edited-world-playtest.png",
+      "sha256": "00a2bbf3c147b5cb3898647b8e499130d9630cada5ee4b5d74070ed7e3d895ab"
+    },
+    {
+      "path": "generated-city-preview.png",
+      "sha256": "aecc10158d577076d84ab671c6133e3c8bebe2fe6a073d3b9ca786f0f3beb17e"
+    },
+    {
+      "path": "initial-spec.json",
+      "sha256": "8c127bf8b4d2e4bd86ba3136a3edbe5759c0ead0c14f478dc9c2f99d30050c76"
+    },
+    {
+      "path": "playtest-save.json",
+      "sha256": "1c81772785bcb1560fa7e3ae110c3fce3b284fb88286b576c2c6d0c8661962ef"
+    },
+    {
+      "path": "restarted-edited-save.json",
+      "sha256": "e428abb790613f2fd6c5a136064c1ed4ef7bdb889bcb720f03ad34e83542d972"
+    },
+    {
+      "path": "roundtrip-spec.json",
+      "sha256": "9201e08586f59db50232bee1f9314879fc7eda11cb576df26ff30cc6e32bcbb2"
+    },
+    {
+      "path": "save-peer.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "save-peer.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "video/d6eeebaad828b11f3bd2e73dca782436.webm",
+      "sha256": "1153bd5cb2705c693701c7e5e448128e352ac41f5b85d6f668488fcec1b14740"
+    },
+    {
+      "path": "world-0-bun.json",
+      "sha256": "0585ed65531bdc1fe5f4076f63a85c1d332f91f872b01fb6a4cc918063e71e4c"
+    },
+    {
+      "path": "world-0-chromium.json",
+      "sha256": "0585ed65531bdc1fe5f4076f63a85c1d332f91f872b01fb6a4cc918063e71e4c"
+    },
+    {
+      "path": "world-1-bun.json",
+      "sha256": "2f22e4cad7c885c96d131d83a45325b92a9b65ddc33e9a3da01fa9a769d02892"
+    },
+    {
+      "path": "world-1-chromium.json",
+      "sha256": "2f22e4cad7c885c96d131d83a45325b92a9b65ddc33e9a3da01fa9a769d02892"
+    },
+    {
+      "path": "world-2-bun.json",
+      "sha256": "9b31896420bda0dee9e6b2ac3e31a82a68ecd1640b85556fd7fee9b588e413d3"
+    },
+    {
+      "path": "world-2-chromium.json",
+      "sha256": "9b31896420bda0dee9e6b2ac3e31a82a68ecd1640b85556fd7fee9b588e413d3"
+    }
+  ],
+  "runtimeSource": {
+    "commit": "809473758782fd65e2b4b060b5634006ab852705",
+    "tree": "a8ff3e676be41e2a664b12681e4eea7e846a7f71",
+    "verifiedRuntimeFiles": 173,
+    "method": "Each runtime file hash independently matched git show COMMIT:path; served runtime also matched source at execution start."
+  },
+  "rawReceipt": {
+    "localPath": ".evidence/sec-world-001/workbench-final-8094737/manifest.json",
+    "sha256": "0e1efeb8588240bad2ca09967518e33cd2338c74780e85e877b2870dee9d0d79",
+    "servedMatchesSourceAtStart": true
+  },
+  "independentPackageZipSha256": "c180e8c85e3efe9d1527572d3d4fde630729f1b5b83f90e7b8717b197b330272",
+  "independentSpatialTests": {
+    "source": "809473758782fd65e2b4b060b5634006ab852705",
+    "file": "tests/genesis-spatial-parity.test.js",
+    "passed": 3,
+    "failed": 0,
+    "seconds": 2.07,
+    "localLog": ".evidence/sec-world-001/independent-opt-8094737.log",
+    "sha256": "b22e5f7924f051fa76ef8e7dd09341681029479788b695bf92497ec7fa240720"
+  }
+}
