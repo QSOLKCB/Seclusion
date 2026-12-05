@@ -313,3 +313,36 @@ unchanged. UI browser qualification, cross-runtime generated geometry,
 integrated mission travel, final CI and owner acceptance remain pending. Next:
 independent integration review and actual Foundry form/edit/import/export/
 playtest browser acceptance. No merge, tag or release occurred.
+
+## GENESIS workbench and independent integration review
+
+Branch remains `codex/sec-world-001-genesis`. The clean served runtime was
+`409471b45b82ecb72425b377afc54faa2d3a3e59`, tree
+`641dda20a95c6945284e3dfe95462e5c781a0d73`; driver changes are separately
+committed through `6bf2a27`. All 173 served runtime files were independently
+matched to that source. Ten packaged Chromium workbench checks passed in
+10.575 seconds, including form generation/editing, rejected changes preserving
+the accepted world, import ordering, export/import, actual playtest input,
+three complete Bun/V8 world serializations, and a v11 edited-world save verified
+in both runtimes. Receipt SHA-256:
+`92bc3a8fe29c98aa871ee4cf1a2e927acaea92fa93ef60d02243540c866b4959`.
+Tracked receipt and genuine screenshots are in `docs/evidence`; the full local
+run is `.evidence/sec-world-001/workbench-final-409471b-attempt-3`.
+
+The independent integration review reproduced basement-to-road boarding through
+a floor using 7,388 real public commands against intermediate `b91f050`.
+`39725f9` now rejects the interaction normally and preserves replay. The new
+public-route regression passed 11 assertions in 14.47 seconds. Lift transfer
+also now includes parked machine bodies in its destination check. A delayed
+File.text browser experiment reproduced stale import overwrite; `409471b`
+fixes it without cancelling imports on camera movement. Exact before/after
+proof hashes and author-independence boundaries are recorded in
+`docs/SEC-WORLD-001-REVIEW.md`.
+
+Failed pre-fix and driver attempts are retained. The successful package is
+explicitly 409471b: concurrent later UI/collision edits are not claimed as
+executed. Measured patrol-query optimization, whole-city native browser
+traversal, exact-head CI, a minor retained-core HUD label correction and owner
+acceptance remain pending in this record. Next: bind subsequent runtime changes
+to new qualification, update the final acceptance inventory and open the stacked
+review PR. No merge, tag or release occurred.
