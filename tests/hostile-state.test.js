@@ -42,6 +42,7 @@ test('blocked fixed recovery poses choose collision-free alternatives while pres
   hostile:{...base.hostile,kills:base.hostile.actors.length,actors:base.hostile.actors.map(a=>({...a,hp:0,status:'disabled'})),collected:[base.hostile.actors[0].id]}};
  const result=reduceHostileAction(dead,action(dead,'recover','checkpoint','garage09'),run.world,run.hostileObjectives);assert.equal(result.ok,true);
  assert.notDeepEqual(result.state.vehicle.position,[0,19]);assert.equal(solidConflict(result.state),null);assert.equal(result.state.phase,'running');assert.equal(result.state.health,75);assert.equal(result.state.weapon.reserve,12);assert.equal(result.state.hostile.recoveries,1);
+ const boundary={...dead,tick:36000};assert.equal(reduceHostileAction(boundary,action(boundary,'recover','checkpoint','garage09'),run.world,run.hostileObjectives,36000).state.phase,'checkpoint');
  const disabled={...dead,phase:'running',health:100,aircraft:{...dead.aircraft,hull:100}};assert.equal(reduceHostileAction(disabled,action(disabled,'recover','checkpoint','garage09'),run.world,run.hostileObjectives).ok,true);
  assert.deepEqual(result.state.hostile.collected,dead.hostile.collected);assert.deepEqual(result.state.hostile.actors,dead.hostile.actors);assertPlayability(dead,result.state);
  assert.equal(reduceHostileAction(result.state,action(result.state,'recover','checkpoint','garage09'),run.world,run.hostileObjectives).ok,false);

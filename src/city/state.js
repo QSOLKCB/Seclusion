@@ -186,7 +186,7 @@ export class Seclusion {
  #hostileAction(raw){
   if(this.#fault)throw this.#fault;if(this.#edition!==HOSTILE_RULES)throw Error('Hostile City required.');
   if(this.#transactions>=4096)return {ok:false,reason:'Segment transaction budget reached.'};
-  const result=reduceHostileAction(this.#state,raw,this.#world,this.hostileObjectives);if(!result.ok)return result;
+  const result=reduceHostileAction(this.#state,raw,this.#world,this.hostileObjectives,this.#segmentStart+MAX_TICKS);if(!result.ok)return result;
   const next=freeze(result.state);assertSolidActors(next);assertFreeCity(this.#state,next,this.cityContext);assertPlayability(this.#state,next);assertHostiles(this.#state,next,this.#world,this.#hostileCatalogue);assertHostileMission(this.#state,next,this.hostileObjectives);
   this.#budget(result.record,next);this.#append(result.record);this.#transactions++;this.#state=next;return {ok:true,reason:result.reason};
  }

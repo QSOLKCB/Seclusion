@@ -13,7 +13,7 @@ export function hostileQuote(s,op,kind,item){
  if(op==='equip'&&(!s.hostile.ownedRigs.includes(item)||s.hostile.rigs[kind]===item))return reject('Own an unequipped compatible instrument first.');
  return {ok:true,total:op==='buy'?p.cost:0};
 }
-export function reduceHostileAction(s,raw,world,objectives){
+export function reduceHostileAction(s,raw,world,objectives,segmentEnd=Infinity){
  if(!fields(raw,['format','seq','op','kind','item','expectedTotal'])||raw.format!==HOSTILE_ACTION_FORMAT||!Number.isSafeInteger(raw.seq)||raw.seq<0||raw.seq>32768||!['buy','equip','choose','recover'].includes(raw.op)||!['road','air','faction','checkpoint'].includes(raw.kind)||typeof raw.item!=='string'||raw.item.length>48||!Number.isSafeInteger(raw.expectedTotal)||raw.expectedTotal<0||raw.expectedTotal>1000)throw TypeError('Invalid Hostile City action');
  if(raw.seq!==s.hostile.nextSequence)return reject('Stale operation or workshop request.');
  let next=s,reason='';
@@ -62,5 +62,5 @@ export function reduceHostileAction(s,raw,world,objectives){
    hostile:freeze({...h,rigs:raw.op==='equip'?{...h.rigs,[raw.kind]:raw.item}:h.rigs,ownedRigs:raw.op==='buy'?[...h.ownedRigs,raw.item]:h.ownedRigs}),
    playability:raw.op==='equip'?freeze({...s.playability,mounted:{...s.playability.mounted,[raw.kind]:{...w,mag:w.mag-overflow,reserve:w.reserve+overflow}}}):s.playability,notice:raw.op==='buy'?'Mounted equipment purchased.':'Mounted equipment fitted.'};reason=next.notice;
  }
- next={...next,hostile:freeze({...next.hostile,nextSequence:s.hostile.nextSequence+1})};return {ok:true,state:next,record:Object.freeze({...raw}),reason};
+ next={...next,...(raw.op==='recover'&&next.tick>=segmentEnd?{phase:'checkpoint'}:{}),hostile:freeze({...next.hostile,nextSequence:s.hostile.nextSequence+1})};return {ok:true,state:next,record:Object.freeze({...raw}),reason};
 }
