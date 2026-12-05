@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {starterPack,admitPack,parsePack,serializePack,compilePack,FoundryDraft,PACK_BYTES,LIMITS} from '../src/foundry/pack.js';
 import {FoundryRun,verifyFoundry,MAX_TICKS,RUN_BYTES} from '../src/foundry/run.js';

@@ -1,0 +1,173 @@
+{
+  "schema": "seclusion.donor-screening.v1",
+  "mission": "MISSION SECLUSION — THE THIRD GENERATION",
+  "milestone": "SEC-205",
+  "scope": "Read-only local screening; retain existing pins; no new donor runtime qualification",
+  "target": {
+    "repository": "QSOLKCB/Seclusion",
+    "baseCommit": "4518ddb69209004ec83a8e7d210a4874b1c1e7fa",
+    "baseTree": "671fa1bb5fea400176971ae7aebadc9411c73b27"
+  },
+  "newSourceImports": [],
+  "newAssetImports": [],
+  "donorMutations": [],
+  "donors": [
+    {
+      "repository": "QSOLKCB/FPSJS",
+      "localPath": "~/FPSJS",
+      "origin": "https://github.com/QSOLKCB/FPSJS",
+      "localCommit": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+      "localTree": "7c4f84b6f368af0b7de52ef162b44dcf80e48c688f9b94c069898da8277bea00",
+      "gitObjectFormat": "sha256",
+      "worktreeBefore": "clean",
+      "worktreeAfter": "clean",
+      "inspectedCommit": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+      "license": "Apache-2.0",
+      "notices": ["NOTICE", "vendor/vanillajs/NOTICE"],
+      "inspectedFiles": [
+        "README.md", "LICENSE", "NOTICE", "package.json", "docs/SDK.md",
+        "docs/RANGE_SYSTEMS.md", "modules/sdk/index.js", "modules/hybrid/floor.js",
+        "modules/hybrid/world.js", "modules/intelligence/relay.js"
+      ],
+      "additionalInspection": "Export/import declarations in hybrid and SDK modules; Foundry file inventory only",
+      "interfaces": [
+        "admitScene", "readScene", "compileScene", "floor.clear", "floor.route",
+        "floor.move", "HybridView", "GroundClock", "orientation", "OrbitCamera",
+        "RelayEncounter"
+      ],
+      "dependencies": "SDK closure uses the existing pinned VANILLAJS math, collision, rendering and time modules. RelayEncounter additionally imports VANILLAJS navigation, absent from Seclusion's selected closure.",
+      "compatibility": "Local revision equals the existing engine pin. Selected file bytes match; newly inspected encounter capability is not qualified.",
+      "candidateFunctionality": "Shared scene/collision/navigation coordinates; bounded encounter decisions and lifecycle rules",
+      "decision": "RETAIN existing SDK; DEFER direct relay-drill reuse",
+      "reason": "Existing SDK is the integration boundary. Drill-specific arena, actor count and mutable state would require an explicit adapter and new replay/lifecycle qualification.",
+      "qualificationChecks": ["selected-vendor-integrity", "local-pinned-byte-comparison"],
+      "donorTestsExecuted": [],
+      "proposedUpstreamTasks": ["General bounded encounter/navigation interface independent of the relay-drill arena, with explicit lifecycle admission and immutable snapshots"]
+    },
+    {
+      "repository": "QSOLKCB/VANILLAJS",
+      "localPath": "~/VANILLAJS",
+      "origin": "https://github.com/QSOLKCB/VANILLAJS",
+      "localCommit": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "localTree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2",
+      "gitObjectFormat": "sha1",
+      "worktreeBefore": "clean",
+      "worktreeAfter": "clean",
+      "inspectedCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+      "inspectedTree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+      "inspectionMethod": "git show at the existing v3.5.0 pin; no checkout change",
+      "license": "Apache-2.0; preserve path-specific notices for any future admission",
+      "notices": ["NOTICE"],
+      "inspectedFiles": ["LICENSE", "NOTICE", "package.json"],
+      "exportAndDependencyInspection": [
+        "modules/navigation/index.js", "modules/vehicle3d/index.js",
+        "modules/airframe/index.js", "modules/input/index.js",
+        "modules/chip-audio/index.js", "modules/vehicle-audio/index.js",
+        "modules/geometry/index.js"
+      ],
+      "interfaces": [
+        "NavigationGrid", "findPath", "formationSlots", "FlowFieldSearch",
+        "validateVehicle", "parseVehicle", "serializeVehicle", "vehiclePreset",
+        "createVehicle", "vehiclePose", "createAirframeConfig", "sampleAirframe",
+        "stepAirframe", "Actions", "attachKeyboard", "attachMouseLook", "deadzone",
+        "FlightGamepad", "makeChipWave", "createChipAudio", "isChipAudio",
+        "validateVehicleSound", "parseVehicleSound", "serializeVehicleSound",
+        "createVehicleVoice", "boxMeshBatch", "classifyAABBPlane",
+        "classifyAABBFrustum", "StaticAABBIndex"
+      ],
+      "dependencies": {
+        "navigation": "self-contained native ES module",
+        "vehicle3d": ["math", "collision"],
+        "airframe": ["math", "flight"],
+        "input": ["math"],
+        "geometry": ["collision"],
+        "chipAudioAndVehicleAudio": "self-contained native ES modules already admitted"
+      },
+      "compatibility": "Existing selected closure remains pinned and byte-identical. vehicle3d defaults to 1/120 s but explicitly admits 1/240, 1/120 and 1/60 s through internal 1/240 s substeps; Circuit-Overdrive uses its 1/60 s call. airframe exposes a 1/120 s step. State and contact contracts still differ from Seclusion; new modules require separate integration qualification.",
+      "candidateFunctionality": "Bounded grid navigation; vehicle recipe admission; procedural geometry queries; existing deterministic audio",
+      "decision": "RETAIN existing closure; DEFER new module imports and wholesale vehicle/input replacement",
+      "reason": "Do not create a second simulation, change temporal semantics implicitly, or replace corrected input admission. Local latest HEAD is not an approved pin update.",
+      "qualificationChecks": ["selected-vendor-integrity", "local-pinned-byte-comparison"],
+      "donorTestsExecuted": [],
+      "proposedUpstreamTasks": ["Document fixed-step and ownership adapter requirements for vehicle3d and airframe consumers"]
+    },
+    {
+      "repository": "QSOLKCB/OPT",
+      "localPath": "~/OPT",
+      "origin": "https://github.com/QSOLKCB/OPT",
+      "localCommit": "071fedcae596f7254bbd47bbd1c55e168c5fcfd3",
+      "localTree": "dbea3b449b5d1f8785182813bb1410c1f83e00ca",
+      "gitObjectFormat": "sha1",
+      "worktreeBefore": "clean",
+      "worktreeAfter": "clean",
+      "inspectedCommit": "071fedcae596f7254bbd47bbd1c55e168c5fcfd3",
+      "license": "Apache-2.0",
+      "notices": [],
+      "noticeObservation": "No NOTICE file found in the tracked inventory",
+      "inspectedFiles": [
+        "LICENSE", "AGENTS.md", "README4AI.md", "OPTIMIZATION-PROBLEM.md", "CATALOG.md",
+        "optimizations/OPT-ID-001-semantic-identity-before-reuse.md",
+        "optimizations/OPT-ENV-001-execution-capability-bound-identity.md",
+        "optimizations/OPT-LIFE-001-workload-completion-boundaries.md",
+        "optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md",
+        "optimizations/OPT-TRUST-001-integrity-is-not-authenticity.md",
+        "optimizations/OPT-REDUCE-001-early-working-set-reduction.md",
+        "optimizations/OPT-INV-002-invariant-gated-work-elimination.md",
+        "optimizations/OPT-CRIT-001-critical-path-prioritization.md",
+        "examples/execution_evidence.py"
+      ],
+      "exportInspection": ["examples/invariant_elision.py"],
+      "interfaces": [
+        "Binding", "execution_identity", "Outcome", "assess_completion",
+        "AttemptLedger", "assess_integrity", "Record", "discriminator",
+        "full_identity", "deduplicate"
+      ],
+      "dependencies": "Inspected evidence examples use Python standard library; no reference code imported",
+      "compatibility": "Methodology only; no runtime coupling to the pinned browser engines",
+      "candidateFunctionality": "Exact workload coverage, runtime identity, failed-observation retention, conservative work elimination and evidence scope",
+      "decision": "ADOPT methodology in original target contracts; DEFER every unmeasured optimization",
+      "reason": "Reference implementations and catalog status do not establish target speedup, browser compatibility, authentication or general proof. Keep full reference work and compare complete equivalent lifecycles before promotion.",
+      "qualificationChecks": [],
+      "donorTestsExecuted": [],
+      "proposedUpstreamTasks": []
+    }
+  ],
+  "privateResearchDisposition": "Local NS reference supplies no admitted game runtime. No source or private research material imported or reproduced.",
+  "checks": [
+    {
+      "id": "selected-vendor-integrity",
+      "classification": "VERIFIED",
+      "scope": "Selected source-file integrity only",
+      "command": "python3 scripts/verify_vendor.py",
+      "observedResult": "Verified 25 selected engine files",
+      "exitCode": 0
+    },
+    {
+      "id": "local-pinned-byte-comparison",
+      "classification": "VERIFIED",
+      "scope": "All 25 vendor lock entries match local donor objects at their exact pins",
+      "method": "Python standard-library loop over vendor/LOCK.json. For each entry, run git -C $HOME/<FPSJS-or-VANILLAJS> show <sourceCommit-or-engine-pin>:<sourcePath> as an argument vector and compare returned bytes with the local vendored file. Use VANILLAJS only for entries declaring sourceRepository QSOLKCB/VANILLAJS; otherwise use FPSJS.",
+      "comparedFiles": 25,
+      "mismatches": [],
+      "exitCode": 0
+    }
+  ],
+  "checkExecution": {
+    "observedAtUtc": "2026-12-03T13:44:25.598510+00:00",
+    "sourceCommit": "4518ddb69209004ec83a8e7d210a4874b1c1e7fa",
+    "sourceTree": "671fa1bb5fea400176971ae7aebadc9411c73b27",
+    "worktreeCleanliness": "dirty: concurrent BUN-001 implementation; vendor files unchanged",
+    "python": "3.14.4",
+    "git": "2.53.0",
+    "environment": "Local Linux checkout; source-only read operations, no browser or donor executable execution",
+    "fixture": "vendor/LOCK.json exact file list and source pins",
+    "vendorLockSha256": "c3317add65d769249ade51ac41725fae9e40b508b3f67997cb044472f732d56b",
+    "configuration": "All selected entries; byte equality; no sampling; no donor checkout changes",
+    "limitation": "Not clean exact-head acceptance. No newly inspected capability or performance claim is qualified. No donor tests executed."
+  },
+  "uninspectedInThisPass": [
+    "YANG-MILLS", "Games2", "GAMES", "ARCADE", "OFFLINE-GAMES", "QwakeTF",
+    "Ski-Shooter", "AFTER-ZERO", "CorpoWars3d", "CorpoWars", "Bullet-Time",
+    "Quickscoper", "Outruin", "E8-Pinball", "Circuit-Overdrive", "Vehicular-Warfare"
+  ]
+}

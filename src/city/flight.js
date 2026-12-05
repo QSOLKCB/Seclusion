@@ -15,26 +15,27 @@ function hits(a,b,min,max){
   const t0=(l-a[i])/d,t1=(h-a[i])/d;lo=Math.max(lo,Math.min(t0,t1));hi=Math.min(hi,Math.max(t0,t1));if(lo>hi)return false;
  }return true;
 }
-export function airClear(a,b,car){
+export function airClear(a,b,car,geometry=world){
  const inside=p=>p.every(Number.isFinite)&&p[0]>AIR_BOUNDS[0]+AIR_RADIUS&&p[0]<AIR_BOUNDS[2]-AIR_RADIUS&&p[2]>AIR_BOUNDS[1]+AIR_RADIUS&&p[2]<AIR_BOUNDS[3]-AIR_RADIUS&&p[1]>=PAD_HEIGHT&&p[1]<=AIR_CEILING;
- return inside(a)&&inside(b)&&!world.boxes.some(q=>hits(a,b,q.min,q.max))&&!hits(a,b,[car[0]-2,0,car[1]-2],[car[0]+2,1.47,car[1]+2]);
+ return inside(a)&&inside(b)&&!geometry.boxes.some(q=>hits(a,b,q.min,q.max))&&!hits(a,b,[car[0]-2,0,car[1]-2],[car[0]+2,1.47,car[1]+2]);
 }
 const pose=a=>[a.position[0],a.altitude,a.position[1]];
-export function canLaunch(a,car){return a.pilot===null&&a.hull>0&&a.speed===0&&a.altitude===PAD_HEIGHT&&distance(a.position,PAD)===0&&airClear(pose(a),pose(a),car);}
-export function canLand(a,car){
+export function canLaunch(a,car,geometry=world){return a.pilot===null&&a.hull>0&&a.speed===0&&a.altitude===PAD_HEIGHT&&distance(a.position,PAD)===0&&airClear(pose(a),pose(a),car,geometry);}
+export function canLand(a,car,geometry=world){
  const dest=[PAD[0],PAD_HEIGHT,PAD[1]];
- return a.pilot!==null&&a.speed===0&&distance(a.position,PAD)<=1&&a.altitude<=1.6&&airClear(pose(a),dest,car);
+ return a.pilot!==null&&a.speed===0&&distance(a.position,PAD)<=1&&a.altitude<=1.6&&airClear(pose(a),dest,car,geometry);
 }
-export function flightStep(a,{forward,steer,lift,brake},car){
- const yaw=steer?wrap(a.yaw-steer*.035):a.yaw;
+export function flightStep(a,{forward,steer,lift,brake},car,geometry=world,math=null){
+ const yaw=steer?(math?math.wrap(a.yaw-steer*.035):wrap(a.yaw-steer*.035)):a.yaw;
  let speed=a.speed;
  if(brake)speed=Math.sign(speed)*Math.max(0,Math.abs(speed)-1);
  else if(forward)speed=clamp(speed+forward*.3,-8,18);
  else speed=Math.sign(speed)*Math.max(0,Math.abs(speed)-.25);
- const altitude=clamp(a.altitude+lift*8/60,PAD_HEIGHT,AIR_CEILING);
- const position=[a.position[0]-Math.sin(yaw)*speed/60,a.position[1]-Math.cos(yaw)*speed/60];
+ if(math)speed=math.scalar(speed);
+ const rawAltitude=clamp(a.altitude+lift*8/60,PAD_HEIGHT,AIR_CEILING),altitude=math?math.scalar(rawAltitude):rawAltitude;
+ const rawPosition=[a.position[0]-Math.sin(yaw)*speed/60,a.position[1]-Math.cos(yaw)*speed/60],position=math?math.point(rawPosition):rawPosition;
  const from=pose(a),to=[position[0],altitude,position[1]];
- if(!airClear(from,to,car)){
+ if(!airClear(from,to,car,geometry)){
   // Rejected translation retains the prior legal pose. No repeated idle damage.
   return {aircraft:{...a,speed:0,hull:Math.max(0,a.hull-(Math.abs(speed)>=1||lift?5:0))},notice:'air-impact'};
  }

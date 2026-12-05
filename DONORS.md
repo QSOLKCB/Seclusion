@@ -82,3 +82,31 @@ The existing engine pins provide face-shaded XYZ/RGB geometry, perspective/view 
 Combat Master informed control responsiveness and practice flow, Privateer Gemini Gold informed persistent services, and MechWarrior 2 informed read-at-a-glance instruments. Their models, story and UI are excluded. The quaternion article and js_3d_engine were reviewed as camera/projection references. The native JavaScript geometry tutorials are alternatives for previews. 3DTinyJS was unavailable. Existing Circuit-Overdrive, Boomer-Shooter, QUICKSCOPER and Vehicular-Warfare assessments above remain the admission record. Generic draw timing and reference screenshots cannot qualify a new engine or third-party asset.
 
 The Armoury catalogue, original signal instruments, modification slots, target panels, gallery and deterministic challenge scoring are authored in src/armoury. They share the city renderer and first-person presentation from SEC-203. No commercial equipment models, sounds, specifications or online progression systems were imported.
+
+## Third generation — local screening for SEC-205
+
+This inspection preserves the historical assessments above. The public-source identities, inspected interfaces, decisions and source-integrity observations are recorded in [THIRD-GENERATION-DONORS.json](docs/THIRD-GENERATION-DONORS.json). Local donor checkouts were read-only and clean before and after inspection. No donor branch, file, dependency or configuration was changed. No new source or assets were imported and no engine pin changed.
+
+| Local checkout | Inspected revision | Decision |
+| --- | --- | --- |
+| `~/FPSJS` | `f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7` | Retain the existing SDK closure. Its scene, collision and floor-query contracts are already the integration boundary. The relay-drill policy is a research candidate, not an admitted encounter implementation. |
+| `~/VANILLAJS` | `9d95d74b355ec17add32db0b55f0f71130f9c004` | Inspect the existing v3.5.0 pin through `git show`; the local checkout has advanced. Retain the selected closure. Navigation, geometry and machine modules remain unqualified candidates. |
+| `~/OPT` | `071fedcae596f7254bbd47bbd1c55e168c5fcfd3` | Use the exact requested catalog as methodology. No reference implementation, threshold, worker pool or performance claim is imported. |
+
+The local NS research reference supplies no admitted game runtime. No source or private research material is imported or reproduced here. Seclusion's own INV-001 policy and the owner-defined invariants govern the game implementation.
+
+### Engine boundaries
+
+FPSJS `modules/sdk/index.js`, `docs/SDK.md` and `modules/hybrid/{floor,world}.js` provide validated frozen scenes, one transform for render boxes and collision bounds, and floor `clear`, `route` and `move` queries in shared XZ metres. The SDK walking plane is Y=0, with a 0.6 m standing footprint and 1.8 m height. It does not establish elevated walkable surfaces, jumping or volumetric navigation. Its supported scene quotas remain authoritative.
+
+The inspected `modules/intelligence/relay.js` uses bounded navigation searches, round-robin decisions, explicit responder ownership, completion of a cardinal segment before replanning, and offline removal of defeated actors. It also has hardcoded arena and three-drone rules and depends on a navigation module outside Seclusion's selected closure. Direct transplantation is deferred; any later adapter requires target collision, lifecycle and replay tests.
+
+At the pinned VANILLAJS revision, `NavigationGrid`, `findPath`, `formationSlots` and `FlowFieldSearch` are possible bounded navigation tools. `vehicle3d` defaults to 1/120 s and explicitly admits 1/240, 1/120 and 1/60 s calls through internal 1/240 s substeps; Circuit-Overdrive's Proving Grounds uses the admitted 1/60 s call. `airframe` exposes a 1/120 s step. These modules have their own state and contact contracts and cannot replace Seclusion's vehicle ownership and physics without a separately versioned, tested adapter. Existing mouse/controller admission fixes remain Seclusion-owned. The already admitted chip and vehicle audio files are unchanged.
+
+### Evidence and optimization boundaries
+
+OPT's ID-001, ENV-001, LIFE-001, OBS-001 and TRUST-001 distinguish exact work identity, runtime capabilities, complete task outcomes, retained failed observations and byte integrity from authenticated execution. These inform BUN-001 inventory reconciliation and receipts: an unchanged test count or zero exit alone does not prove parity; Bun's JavaScriptCore is distinct from Chromium's V8. REDUCE-001 and INV-002 require a sound necessary-condition argument before eliminating work; CRIT-001 requires actual critical-path measurements. No new optimization has been qualified by this inspection.
+
+**EXECUTED source-integrity check:** `python3 scripts/verify_vendor.py` verified all 25 selected files. A separate Python standard-library loop compared every `vendor/LOCK.json` entry byte-for-byte with `git show <exact-pin>:<sourcePath>` in the matching local donor; 25 comparisons, zero mismatches. The recorded repetition ran from a dirty implementation worktree rooted at `4518ddb69209004ec83a8e7d210a4874b1c1e7fa`, with the vendor closure unchanged. The manifest records runtime and lock identity. This is source-integrity evidence, not clean exact-head acceptance or new browser compatibility evidence. No donor tests were executed.
+
+Proposed upstream work, not implemented: a general FPSJS bounded encounter/navigation interface independent of the relay-drill arena; clearer VANILLAJS adapter requirements for consumers with a different fixed-step or ownership contract. Other third-generation donor candidates remain uninspected in this pass; historical screening is not promoted to new qualification.

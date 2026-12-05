@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Underworld,verifyUnderworld} from '../src/underworld/state.js';
 import {PAD,PAD_EXIT,SURVEY} from '../src/air/scene.js';

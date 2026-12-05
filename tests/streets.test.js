@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Streets,verifyStreets,REWARD,MAX_TICKS} from '../src/streets/state.js';
 const use=[0,0,0,0,1,0],walk=[0,1,0,0,0,0],brake=[0,0,0,0,0,1],idle=[0,0,0,0,0,0];

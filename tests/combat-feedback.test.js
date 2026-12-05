@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Input} from '../src/city/input.js';
 import {instrumentGeometry} from '../src/city/presentation.js';

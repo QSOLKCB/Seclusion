@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {TRACKS,PHRASES,RATE,SAMPLES_PER_TICK,phrase,renderTrack,trackWav,effect,EFFECTS,enginePCM} from '../src/music/score.js';

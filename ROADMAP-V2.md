@@ -13,6 +13,20 @@ Released foundation: v1.0.0 at `dd80b7f305f0187c24d6c12cdf81fe9d3ff14c1d`. The f
 
 **SEC-204 · v1.3.0 candidate.** Four fictional frames, a modification laboratory, isolated seeded practice, replayed service transactions and a v4 campaign vault. [Contract and evidence](docs/SEC-204.md).
 
+### Third-generation prerequisite: BUN-001
+
+The owner-authorized migration selects Bun **1.4.5** for JavaScript regression and compatible evidence scripts. BUN-001 is **locally and CI verified at `986ec4b`**, with all 81 original tests preserved and 82 migrated tests passing; the exact official action exception SEC-AUTH-001 is resolved. [Evidence](docs/BUN-001.md). Before SEC-205 gameplay work, reconcile the [81-test baseline inventory](docs/BUN-001-inventory.json), preserve every assertion and negative regression, compare deterministic replay/audio/endurance evidence, qualify retained compatibility APIs and commit the tooling migration as an isolated change. Use `bun test ./tests`, `bun run scripts/music_receipt.mjs`, and `bun run scripts/containment_endurance.mjs`. Retain Python standard library/uv and actual Chromium acceptance. No npm dependencies, dependency-install step or required Bun production runtime. Historical Node receipts remain historical Node receipts. The permanent rule is in [AGENTS.md](AGENTS.md#3a-bun-001--permanent-javascript-tooling-contract).
+
+| Milestone | Current status | Outstanding promotion gates |
+| --- | --- | --- |
+| BUN-001 | Implemented; exact-head local/CI verified; delegated review recorded | External GitHub review and owner acceptance |
+| SEC-205 · v1.4.0 | Implemented; local exploratory qualification in progress | Exact-head endurance/browser/performance, cumulative CI, independent review and owner acceptance |
+| SEC-206 · v1.5.0 | Planned | Qualified SEC-205 predecessor and all milestone acceptance gates |
+| SEC-207 · v1.6.0 | Planned | Qualified city/machine systems and creator acceptance |
+| SEC-208 · v1.7.0 | Planned | Qualified Foundry II authoring and campaign/integration acceptance |
+
+Each milestone must separately record implemented, locally verified, CI verified, independently reviewed, owner accepted and released states as evidence becomes available. Candidate version numbers confer no merge, tag or release authority.
+
 ## 1. Product boundary
 
 Seclusion is an original offline single-player cyberpunk action RPG. Keep the complete v1.0.0 campaign, continuous ground/street/air world, native keyboard/mouse, controller and touch input, and local campaign vault as release prerequisites. Post-release work improves quality, expands content and develops local authoring tools within that architecture. No multiplayer, accounts, cloud services, online market, battle pass, pay-to-win progression, mandatory network or commercial game assets. No requirement for a particular real-world weapons catalogue. Fictional equipment and abstract game statistics only.
@@ -120,6 +134,8 @@ Original fictional weapon archetypes with game-only attributes (damage score, ac
 Gate: invalid/duplicate attachments and unaffordable loadouts reject atomically; capacity and economy conserved; target scoring and command replay deterministic; range cannot generate campaign rewards. Compare loadouts on the same seeded fixtures.
 
 ### SEC-205 — THE FREE CITY
+
+The implementation candidate and its eight playable activities, v6 compatibility and bounded continuation are documented in [SEC-205](docs/SEC-205.md). Candidate status is not release status.
 Expand the courier economy into a network of faction contacts, delivery, salvage, escort, reconnaissance, recovery and fictional bounty contracts. Add bounded local inventories, supply/demand rules, price variation, risk/reward, equipment dealers, garages and hangars. Multiple routes and mission choices, coherent faction consequences and local job board. Reuse the same player, persistent assets, district graph and economy; no forced campaign reset. Provide meaningful optional activities without grind.
 Gate: transaction conservation, repeat reward idempotency, deterministic generated contract IDs, reachable objectives, no impossible softlocks, explicit cancellation/failure/retry behavior and branch persistence.
 

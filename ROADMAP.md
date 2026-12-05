@@ -92,7 +92,7 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 **Status:** Planned for SEC-010 (v1.0.0); permanent development discipline thereafter. This is a cross-cutting work package, not a separate release or dependency.
 
-Define the admissible state space, reject its complement and expose impossible internal states before committing them. Prefer constructive validity, pure predicates, explicit ownership and transactional boundaries over silent defaults or speculative defensive fallbacks. Use a minimal original native JavaScript invariant helper with stable diagnostic IDs; Node strict assertions remain available for tests. No npm package, transpiler or production build step required.
+Define the admissible state space, reject its complement and expose impossible internal states before committing them. Prefer constructive validity, pure predicates, explicit ownership and transactional boundaries over silent defaults or speculative defensive fallbacks. Use a minimal original native JavaScript invariant helper with stable diagnostic IDs; strict assertions run through Bun's qualified `node:assert/strict` compatibility API under BUN-001. No npm package, transpiler or production build step required.
 
 | Contract family | Required implementation and negative tests |
 | --- | --- |
@@ -117,3 +117,7 @@ See [ROADMAP-V2.md](ROADMAP-V2.md) for the proposed v1.0.x–v2.0.0 quality, opt
 ## Promotion rules
 
 Each mission begins by resolving the exact baseline and reading AGENTS.md. Define scope and acceptance before implementation. Preserve evidence and distinguish executed, inferred, failed and not run. A gate failure blocks promotion, not bounded investigation. Never change gates silently. Update README status and this roadmap only with evidence; do not merge or tag without owner authorization.
+
+## Third-generation tooling prerequisite
+
+BUN-001 permanently selects Bun 1.4.5 for JavaScript regression and compatible evidence utilities, with `bun:test`, strict assertions and bounded test discovery. Migration is locally and CI verified at `986ec4b`, preserving all 81 original tests and deterministic evidence before SEC-205 gameplay changes. SEC-AUTH-001 is resolved. SEC-205 is an implementation candidate with cumulative qualification in progress; see [its player and engineering guide](docs/SEC-205.md). The [baseline inventory](docs/BUN-001-inventory.json) contains 81 tests in 15 files. Historical Node results retain their original attribution; Python/uv, actual Chromium, vendor, offline and Pages gates remain. See [ROADMAP-V2.md](ROADMAP-V2.md) for SEC-205–208; implementation, local verification, CI verification, independent review, owner acceptance and release are distinct statuses.

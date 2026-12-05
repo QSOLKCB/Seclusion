@@ -1,0 +1,121 @@
+{
+  "format": "seclusion.bun-baseline.v1",
+  "source": {
+    "repository": "QSOLKCB/Seclusion",
+    "milestone": "BUN-001",
+    "commit": "4518ddb69209004ec83a8e7d210a4874b1c1e7fa",
+    "tree": "671fa1bb5fea400176971ae7aebadc9411c73b27",
+    "status": "",
+    "versions": {
+      "node": "v22.18.0",
+      "bun": "1.4.5",
+      "uv": "uv 0.13.9 (x86_64-unknown-linux-gnu)",
+      "python3": "Python 3.14.4",
+      "git": "git version 2.53.0"
+    },
+    "files": [
+      {
+        "path": "tests/air.test.js",
+        "sha256": "52f8075dbb88f63a40e1bc030170466b3ab541fd366376a6d8acbf07f69b77c0"
+      },
+      {
+        "path": "tests/armoury.test.js",
+        "sha256": "2759e956ed613bc9225eef091ab1c54b4340a1bfbbb1d6f66739939b04ac1d8c"
+      },
+      {
+        "path": "tests/boots.test.js",
+        "sha256": "413514167a26e736f8dc0dfa529adbbd27968827ca4e72595f054930ee990710"
+      },
+      {
+        "path": "tests/city-workload.test.js",
+        "sha256": "ad434937be5e08108d35e9a12fa9d6f9efd30f02310ad5c1d4c841f0096248ab"
+      },
+      {
+        "path": "tests/city.test.js",
+        "sha256": "b649c75ebb2c0e43158b6e517ee8fff11644d0bc0d9f59573124cb11808f10be"
+      },
+      {
+        "path": "tests/combat-feedback.test.js",
+        "sha256": "4706c1ad8a5ae624abfbc330d14c21e70348fa7d39bbf12b5dd79c5512679d55"
+      },
+      {
+        "path": "tests/containment.test.js",
+        "sha256": "b64b5e5d601b93c1dce63132fa00d4141d684b680ed8d68b61963e8d266498e0"
+      },
+      {
+        "path": "tests/controls.test.js",
+        "sha256": "ebdad5e733d3eb3ae2b12caa7a72ae5ac029c49f06550f9042fef8e93e77ebcc"
+      },
+      {
+        "path": "tests/foundry.test.js",
+        "sha256": "c70cf19a36b7c547f679cfa252ae66d6cfef0d9ddd42dc963b6286c7e09e3965"
+      },
+      {
+        "path": "tests/music.test.js",
+        "sha256": "5f74c06d474a5343ac767b1f79a6ccd45b12e62ea454645b3f1c42b73b6817e9"
+      },
+      {
+        "path": "tests/rigid-mesh.test.js",
+        "sha256": "ce63a2ab7bee58e63e8696ed57058b41a3fc6823255ede20a01728086d5fb099"
+      },
+      {
+        "path": "tests/signal.test.js",
+        "sha256": "4f5448ca2a7b3404f0dcc06043752222878fd73e1d462aa36344794c779d4148"
+      },
+      {
+        "path": "tests/state.test.js",
+        "sha256": "690be12600aff632bc42f38165693998cff12992f000e5cdbfc1d7cb2a4a73d7"
+      },
+      {
+        "path": "tests/streets.test.js",
+        "sha256": "4af94d839a46260071b4058baead59190346881e5d892b637874a37be5efa97c"
+      },
+      {
+        "path": "tests/test_containment_commands.py",
+        "sha256": "c7970fc94233efc3a6c89e4fa15754518c9775f4704ea71af7a42a4d9f4160e7"
+      },
+      {
+        "path": "tests/underworld.test.js",
+        "sha256": "47a7a1a08327c7a1566fb31f4805b18d5d13a5e152c004f1782ebdd55b6d4788"
+      }
+    ]
+  },
+  "testCount": 81,
+  "testFiles": 15,
+  "staticAssertionSites": 705,
+  "scope": "Original suite/audio/endurance against clean base; supplemental runtime-semantics fixture added to otherwise unchanged game sources before runner migration.",
+  "supplementalFixture": {
+    "path": "scripts/runtime_semantics.mjs",
+    "sha256": "43271c61a7254f0c54f9f0c17624ed7af3eb449c8210f2d1e67a6d057950ce96"
+  },
+  "files": [
+    {
+      "path": "identity.json",
+      "sha256": "92eafcdcda36bd4c4572aa400d651b9867c0febf7a49035870594d93ec017702"
+    },
+    {
+      "path": "node-tests-unsandboxed.tap",
+      "sha256": "83cfe3ceb8a25f1cf25371eaf8a9a000706322ba39783ffe726e56eac5329230"
+    },
+    {
+      "path": "executed-inventory.json",
+      "sha256": "9094c812eb2a1f6b9149c6ca4ecdc4c476e47e890627892fd16db30deb00a72d"
+    },
+    {
+      "path": "machine-score.json",
+      "sha256": "7a6cc053278638f1a0904dd893716cdc9abc597852eed621d01989e57e85bb7a"
+    },
+    {
+      "path": "containment/endurance.json",
+      "sha256": "abd7f94a9b778e92b847cafe488d86ed01da2d0041a577f7ef788aff33d028d2"
+    },
+    {
+      "path": "containment/endurance-run.json",
+      "sha256": "6fb8af5f94a4b14f3bd664e575d3cb1aed70fcc38735aa07e7b2535ce518f889"
+    },
+    {
+      "path": "runtime-semantics.json",
+      "sha256": "4c1b0c9af510783e8d2e2d809a6b031830a82010618a6e350da34d65a378e50e"
+    }
+  ]
+}

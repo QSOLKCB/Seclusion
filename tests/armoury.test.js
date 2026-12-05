@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Seclusion,ARMOURY_RULES,restoreRun} from '../src/city/state.js';
 import {encodeSave,decodeSave,saveLocal,loadLocal,SLOT,ARMOURY_SLOT} from '../src/city/save.js';

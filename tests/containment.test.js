@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {route,WORKLOAD} from '../src/lab/fixture.js';
 import {RENDER_WORKLOAD,renderPose,cameraRecord} from '../src/lab/profiles.js';

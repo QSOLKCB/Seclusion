@@ -19,6 +19,8 @@
 
 **v1.3.1 combat-feedback candidate:** distinctive original weapon frames, quick/chorded mouse fire and five optional hostile security patrols in new city campaigns. See [SEC-204](docs/SEC-204.md#v131--combat-feedback-correction).
 
+**v1.4.0 · THE FREE CITY candidate:** eight playable optional contracts, accessible faction/Works interiors, finite commodity trading, services, mission encounters and a separate v6 campaign vault. Start or explicitly continue a verified campaign using the **Free City** controls at the game root. BUN-001 is locally and CI qualified; SEC-205 cumulative candidate gates remain in progress. [Player guide, limits and evidence](docs/SEC-205.md).
+
 ## The city is your prison.
 
 In the proposed setting of 2096, an automated containment system has sealed a futuristic metropolis from the outside world. Its infrastructure still operates, but corporate remnants, autonomous machines, mercenaries and independent settlements compete for control.
@@ -129,6 +131,21 @@ See [ROADMAP.md](ROADMAP.md) for detailed v1.0.0 mission acceptance gates and [R
 - Independent exact-head review, green applicable CI and owner authorization before merge or release.
 
 Read [AGENTS.md](AGENTS.md) before contributing. It defines development constraints, architecture invariants, licensing gates, testing expectations and release authority.
+
+## Development verification — BUN-001
+
+Bun **1.4.5** is the selected JavaScript test and utility runtime. The migration is in implementation; full baseline parity, browser acceptance, CI and independent review are separate gates. The [original inventory](docs/BUN-001-inventory.json) records 81 tests in 15 files. Historical evidence keeps its original runtime attribution.
+
+```sh
+bun --version
+bun test ./tests
+bun run scripts/music_receipt.mjs
+bun run scripts/containment_endurance.mjs
+uv run --no-project python -m unittest discover -s tests
+uv run --no-project python scripts/verify_vendor.py
+```
+
+There are no JavaScript package dependencies to install. The music utility writes `.evidence/machine-score.json`; endurance writes `.evidence/containment/` unless `SECLUSION_LAB_OUT` selects a separate evidence directory. Preserve earlier evidence before rerunning. Python Playwright and real Chromium still verify the native browser application; see [SEC-009](docs/SEC-009.md) and the applicable milestone browser commands. Bun's JavaScriptCore results do not establish Chromium/V8 or native GPU performance. The permanent tooling rule is in [AGENTS.md](AGENTS.md#3a-bun-001--permanent-javascript-tooling-contract).
 
 ## Build and play
 

@@ -10,18 +10,18 @@ export function trackFor(s){
 export function planTick(before,after){
  const track=trackFor(after),effects=[];
  if(after.weapon.shots>before.weapon.shots)effects.push('shot');
- if(after.annex.guardHP<before.annex.guardHP||after.patrols?.some((p,i)=>p.hp<before.patrols?.[i]?.hp))effects.push('hit');
+ if(after.annex.guardHP<before.annex.guardHP||after.patrols?.some((p,i)=>p.hp<before.patrols?.[i]?.hp)||after.encounters?.some((p,i)=>p.id!=='escort-hauler'&&p.hp<before.encounters?.[i]?.hp))effects.push('hit');
  if(after.health<before.health)effects.push('hurt');
  if(after.weapon.mag>before.weapon.mag&&after.weapon.reserve<before.weapon.reserve)effects.push('reload');
  if(after.annex.doorOpen&&!before.annex.doorOpen)effects.push('door');
  if(after.vehicle.hull<before.vehicle.hull||after.aircraft.hull<before.aircraft.hull)effects.push('impact');
  if(after.mode!==before.mode)effects.push('transfer');
- if(after.story.logs!==before.story.logs||after.story.decoded&&!before.story.decoded||after.story.ending!==before.story.ending||after.mission.status==='delivered'&&before.mission.status!=='delivered'||after.aircraft.mission!==before.aircraft.mission)effects.push('mission');
+ if(after.story.logs!==before.story.logs||after.story.decoded&&!before.story.decoded||after.story.ending!==before.story.ending||after.mission.status==='delivered'&&before.mission.status!=='delivered'||after.aircraft.mission!==before.aircraft.mission||after.freeCity?.contracts.some((c,i)=>c.status!==before.freeCity?.contracts[i]?.status||c.stage!==before.freeCity?.contracts[i]?.stage))effects.push('mission');
  if(after.economy.earned!==before.economy.earned||after.economy.spent!==before.economy.spent)effects.push('trade');
  if(after.story.failures>before.story.failures)effects.push('error');
  else if(after.story.progress>before.story.progress)effects.push('carrier');
  if(after.mode==='ground'&&before.mode==='ground'&&after.tick%16===0&&Math.hypot(after.position[0]-before.position[0],after.position[1]-before.position[1])>.001)effects.push('step');
- if(after.phase!=='running'&&before.phase==='running')effects.push('death');
+ if(after.phase!=='running'&&before.phase==='running'&&(!after.freeCity||['dead','crashed'].includes(after.phase)))effects.push('death');
  const engine=after.mode==='ground'?null:after.mode;
  const speed=engine==='air'?Math.abs(after.aircraft.speed):engine==='street'?Math.abs(after.vehicle.speed):0;
  return Object.freeze({track,offsetTicks:after.tick%TRACKS[track].loopTicks,effects:Object.freeze(effects),engine,rate:engine==='air'?1+speed/36:.75+speed/12});

@@ -114,11 +114,12 @@ function cockpit(g,w,h,s){
 export class CityInstruments {
  constructor(canvas){this.canvas=canvas;this.g=canvas.getContext('2d');this.reset();}
  equip(tick,prior){this.swap=tick;this.prior=prior;}
- reset(){this.swap=-100;this.prior=null;this.shot=-100;this.reload=-100;this.damage=-100;this.ready=0;this.phase=0;this.sway=0;this.focus=0;this.tick=-1;}
+ reset(){this.swap=-100;this.prior=null;this.shot=-100;this.reload=-100;this.damage=-100;this.hit=-100;this.ready=0;this.phase=0;this.sway=0;this.focus=0;this.tick=-1;}
  observe(a,b,precision){
   if(b.weapon.shots>a.weapon.shots)this.shot=b.tick;
   if((!b.gear&&b.notice==='reloaded')||b.notice==='reload-start')this.reload=b.tick;
   if(b.health<a.health)this.damage=b.tick;
+  if(b.encounters?.some((n,i)=>n.id!=='escort-hauler'&&n.hp<a.encounters?.[i]?.hp))this.hit=b.tick;
   if(a.mode!==b.mode||b.notice==='equipped')this.ready=b.tick;
   this.phase+=Math.min(.25,Math.hypot(b.position[0]-a.position[0],b.position[1]-a.position[1])*2.4);
   this.sway=this.sway*.72+Math.sin(b.yaw-a.yaw)*.28;
@@ -140,6 +141,7 @@ export class CityInstruments {
   g.save();g.translate(w*(.655-.155*this.focus)+h*(Math.sin(this.phase)*.012+this.sway*.13)*motion,
    h*(.85+motion*(.26*holster+.10*reload+.075*ready-.032*kick+Math.cos(this.phase*2)*.008+Math.sin(s.tick*.031)*.002)));
   g.scale(h*.265,h*.265);g.rotate(motion*(reload*.42-kick*.055));instrument(g,{...loadout,yaw:.055+this.focus*.46,reload:reload*motion,flash:age>=0&&age<3&&!reduced?1-age/3:0});g.restore();
+  if(s.tick-this.hit>=0&&s.tick-this.hit<10){g.strokeStyle='#91edcf';g.lineWidth=2;g.beginPath();for(const [x,y] of [[-1,-1],[-1,1],[1,-1],[1,1]]){g.moveTo(w/2+x*7,h/2+y*7);g.lineTo(w/2+x*12,h/2+y*12);}g.stroke();}
   if(s.tick-this.damage<8){g.strokeStyle='rgba(241,122,86,.65)';g.lineWidth=5;g.strokeRect(2,2,w-4,h-4);}
  }
 }
