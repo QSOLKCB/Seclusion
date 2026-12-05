@@ -23,10 +23,10 @@ void main(){
  gl_FragColor=vec4(mix(vec3(.045,.070,.105),base,exp(-max(0.,depth)*.010)),1.);
 }`;
 export class DistrictSurfaces {
- constructor(renderer,base,enhanced,includeCity=true){
+ constructor(renderer,base,enhanced,includeCity=true,genesis=false){
   this.r=renderer;this.detail=enhanced?1:0;const gl=renderer.gl;
   try{
-   const {data,uv}=cityGeometry(base,includeCity);
+   const {data,uv}=cityGeometry(base,includeCity,genesis);
    this.mesh=renderer.mesh(data);this.program=link(renderer,vertex,fragment);
    this.attr=gl.getAttribLocation(this.program,'materialUV');
    this.vp=gl.getUniformLocation(this.program,'vp');this.detailUniform=gl.getUniformLocation(this.program,'detail');
