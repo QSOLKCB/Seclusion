@@ -28,6 +28,7 @@ export async function sourceAnchor(text) {
   const input=readDocument(text,FREE_CITY_SAVE_LIMIT),save=input?.format===SAVE_FORMAT;
   if(!save&&!editions.includes(input?.rules))throw Error('Choose an official completed city replay or save.');
   const source=save?decodeSave(text):restoreRun(text),s=source.state;
+  if(s.genesis)throw Error('Genesis world progress cannot depart for Long Night yet. Keep this save; load a completed historical city or Playability save for that campaign.');
   requireNightDeparture(s);
   const record=JSON.parse(encodeSave(source)),canonical=JSON.stringify(record);
   const gear=s.gear??initialGear(),machines=s.machines??initialMachines();

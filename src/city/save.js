@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
-import {Seclusion,restoreRun,MAX_BYTES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES,PLAYABILITY_RULES,RULES,FREE_CITY_MAX_BYTES} from './state.js';
+import {Seclusion,restoreRun,MAX_BYTES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES,PLAYABILITY_RULES,GENESIS_RULES,RULES,FREE_CITY_MAX_BYTES} from './state.js';
 import {importCampaign as importSignal,SLOT as LEGACY_SLOT,BACKUP as LEGACY_BACKUP} from '../signal/save.js';
 import {SignalLost,restoreRun as restoreSignal} from '../signal/state.js';
 export {LEGACY_SLOT,LEGACY_BACKUP};
 export const SAVE_FORMAT='seclusion.campaign', SAVE_VERSION=3, SAVE_LIMIT=MAX_BYTES+256;
 export const SLOT='seclusion.campaign.v3', BACKUP=SLOT+'.backup', QUARANTINE=SLOT+'.damaged';
-export const ARMOURY_SLOT='seclusion.campaign.v4',PATROL_SLOT='seclusion.campaign.v5',FREE_CITY_SLOT='seclusion.campaign.v6',MACHINE_SLOT='seclusion.campaign.v7',PLAYABILITY_SLOT='seclusion.campaign.v9';
-const editions=Object.freeze({3:RULES,4:ARMOURY_RULES,5:PATROL_RULES,6:FREE_CITY_RULES,7:MACHINE_RULES,9:PLAYABILITY_RULES});
-const slotFor=edition=>edition===PLAYABILITY_RULES?PLAYABILITY_SLOT:edition===MACHINE_RULES?MACHINE_SLOT:edition===FREE_CITY_RULES?FREE_CITY_SLOT:edition===PATROL_RULES?PATROL_SLOT:edition===ARMOURY_RULES?ARMOURY_SLOT:SLOT;
+export const ARMOURY_SLOT='seclusion.campaign.v4',PATROL_SLOT='seclusion.campaign.v5',FREE_CITY_SLOT='seclusion.campaign.v6',MACHINE_SLOT='seclusion.campaign.v7',PLAYABILITY_SLOT='seclusion.campaign.v9',GENESIS_SLOT='seclusion.campaign.v11';
+const editions=Object.freeze({3:RULES,4:ARMOURY_RULES,5:PATROL_RULES,6:FREE_CITY_RULES,7:MACHINE_RULES,9:PLAYABILITY_RULES,11:GENESIS_RULES});
+const slotFor=edition=>edition===GENESIS_RULES?GENESIS_SLOT:edition===PLAYABILITY_RULES?PLAYABILITY_SLOT:edition===MACHINE_RULES?MACHINE_SLOT:edition===FREE_CITY_RULES?FREE_CITY_SLOT:edition===PATROL_RULES?PATROL_SLOT:edition===ARMOURY_RULES?ARMOURY_SLOT:SLOT;
 export const FREE_CITY_SAVE_LIMIT=FREE_CITY_MAX_BYTES+256;
 const bounded=(text,limit)=>{if(typeof text!=='string'||text.length>limit||new TextEncoder().encode(text).length>limit)throw RangeError('Save byte limit');return JSON.parse(text);};
 export function encodeSave(run){
@@ -38,8 +38,8 @@ function migrateRun(legacy){
 }
 export function importCampaign(text){
  const value=bounded(text,FREE_CITY_SAVE_LIMIT);
- if(value?.format===SAVE_FORMAT&&[3,4,5,6,7,9].includes(value.version))return decodeSave(text);
- if([PLAYABILITY_RULES,MACHINE_RULES,FREE_CITY_RULES,PATROL_RULES,ARMOURY_RULES,RULES].includes(value?.rules))return restoreRun(text);
+ if(value?.format===SAVE_FORMAT&&[3,4,5,6,7,9,11].includes(value.version))return decodeSave(text);
+ if([GENESIS_RULES,PLAYABILITY_RULES,MACHINE_RULES,FREE_CITY_RULES,PATROL_RULES,ARMOURY_RULES,RULES].includes(value?.rules))return restoreRun(text);
  if(value?.rules==='seclusion.signal.v1')return migrateRun(restoreSignal(text));
  return migrateRun(importSignal(text));
 }

@@ -40,7 +40,7 @@ export function flightStep(a,{forward,steer,lift,brake},car,geometry=world,math=
  else if(forward)speed=clamp(speed+forward*(profile?.acceleration??.3),-8,profile?.maxSpeed??18);
  else speed=Math.sign(speed)*Math.max(0,Math.abs(speed)-.25);
  if(math)speed=math.scalar(speed);
- const rawAltitude=clamp(a.altitude+lift*(profile?.lift??8)/60,PAD_HEIGHT,AIR_CEILING),altitude=math?math.scalar(rawAltitude):rawAltitude;
+ const rawAltitude=clamp(a.altitude+lift*(profile?.lift??8)/60,PAD_HEIGHT,layout?.ceiling??AIR_CEILING),altitude=math?math.scalar(rawAltitude):rawAltitude;
  const rawPosition=[a.position[0]-Math.sin(yaw)*speed/60,a.position[1]-Math.cos(yaw)*speed/60],position=math?math.point(rawPosition):rawPosition;
  const from=pose(a),to=[position[0],altitude,position[1]];
  if(!clearFlight(from,to,car,geometry,layout)){

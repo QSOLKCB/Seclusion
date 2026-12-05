@@ -6,6 +6,7 @@ import {AIR_RADIUS} from './flight.js';
 export const CAR_RADIUS=2, FOOT_RADIUS=.3;
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 export function createSpatial(world,math=null){
+if(world.spatial)return world.spatial;
 const solids=world.boxes.filter(b=>b.max[1]>0&&b.min[1]<1.8).map(b=>[b.min[0],b.min[2],b.max[0],b.max[2]]);
 const bounds=CITY_BOUNDS;
 const rect=(p,r)=>[p[0]-r,p[1]-r,p[0]+r,p[1]+r];
