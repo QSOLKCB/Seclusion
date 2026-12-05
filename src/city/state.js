@@ -18,7 +18,7 @@ import {stepRoad} from './road.js';
 import {initialMachines,machineStats,machineCapacity,reduceMachineAction,assertMachines,MACHINE_ACTION_FORMAT} from '../machines/domain.js';
 export const MACHINE_RULES='seclusion.machine-garage.v1', PLAYABILITY_RULES='seclusion.playability.v1';
 import {initialPlayability,collectSupply,mountedTick,assertPlayability} from '../playability/resources.js';
-import {actorBodies,playerBody,groundClear,sweepClear,advanceSolidPatrols,solidEncounterClear,selectHostile,overlaps,assertSolidActors} from '../playability/actors.js';
+import {actorBodies,playerBody,groundClear,sweepClear,advanceSolidPatrols,solidEncounterClear,selectHostile,overlaps,assertSolidActors,solidConflict,encounterNavigation} from '../playability/actors.js';
 const machineEdition=edition=>edition===MACHINE_RULES||edition===PLAYABILITY_RULES;
 const PREVIOUS_MACHINE_CONTENT='free-city.machine-garage.sorties.v1';
 const MACHINE_CONTENT='free-city.machine-garage.sorties.v2';
@@ -82,7 +82,7 @@ export class Seclusion {
   run.#segment=cityEdition(previous.#edition)?previous.#segment+1:0;
   run.#segmentStart=s.tick;run.#anchor=previous.exportRun();run.#anchorBytes=bytes(run.#anchor);
   run.#state=freeze({...s,gear:s.gear??initialGear(),patrols:s.patrols??initialPatrols(),freeCity:s.freeCity??initialFreeCity(previous.#seed),encounters:s.encounters??initialEncounters(),phase:'running',notice:'city-continued',...(machineEdition(edition)?{machines:s.machines??initialMachines(),sorties:s.sorties??initialSorties()}:{}),...(edition===PLAYABILITY_RULES?{playability:s.playability??Object.freeze({...initialPlayability(s.tick),initialRounds:18})}:{})});
-  if(edition===PLAYABILITY_RULES&&actorBodies(run.#state).some(b=>overlaps(playerBody(run.#state),b)))throw Error('Move away from an active opponent before continuing.');
+  if(edition===PLAYABILITY_RULES&&solidConflict(run.#state))throw Error('Move the courier and parked machines away from active opponents before continuing. Original history is unchanged.');
   const {clear}=run.#space,a=s.aircraft;
   if(!clear(s.vehicle.position,s.vehicle.position,CAR_RADIUS,null,s.annex.doorOpen,s.annex.guardHP>0,true)||
    s.mode==='ground'&&!clear(s.position,s.position,FOOT_RADIUS,s.vehicle.position,s.annex.doorOpen,s.annex.guardHP>0,true)||
@@ -114,7 +114,7 @@ export class Seclusion {
   if(this.#transactions>=4096)return {ok:false,reason:'Segment transaction budget reached; save and continue.'};
   const result=reduceCityAction(this.#state,raw,this.cityContext);if(!result.ok)return result;
   const next=freeze({...result.state,encounters:reconcileEncounters(this.#state.encounters,activeMissionActors(result.state.freeCity),this.#world)});
-  if(next.playability&&actorBodies(next).some(b=>overlaps(playerBody(next),b)))return {ok:false,reason:'Move away from the deployment position before accepting this encounter.'};
+  if(next.playability&&solidConflict(next))return {ok:false,reason:'Clear the deployment position of opponents and parked machines before accepting this encounter.'};
   try{assertFreeCity(this.#state,next,this.cityContext);assertEncounters(this.#state.encounters,next.encounters,this.#world);}catch(error){this.#fault=error;throw error;}
   this.#budget(result.record,next);this.#append(result.record);this.#transactions++;this.#state=next;
   return {ok:true,reason:result.reason??'City transaction accepted.'};
@@ -176,7 +176,7 @@ export class Seclusion {
   weapon={...weapon,cooldown:Math.max(0,weapon.cooldown-1)};
   // Interaction is resolved before movement and consumes the tick on a handoff.
   const terminalReach=(p,car,door,guard)=>distance(p,PAD_EXIT)<=2&&clear(p,PAD_EXIT,FOOT_RADIUS,car.position,door,guard,true);
-  if(supply){({weapon,health,vehicle,playability,notice}=supply);}
+  if(supply&&supply.playability!==s.playability){({weapon,health,vehicle,playability,notice}=supply);}
   else if(action>=8){
    const result=storyAction(s,action,terminalReach(position,vehicle,annex.doorOpen,annex.guardHP>0));
    ({story,economy,credits,notice}=result);
@@ -230,6 +230,7 @@ export class Seclusion {
    vehicle=result.vehicle;notice=result.notice;position=vehicle.position;yaw=vehicle.yaw;pitch=0;
   }
   if(solid&&mode!=='ground'){const kind=mode==='air'?'air':'road';if(s.mode!==mode)playability={...playability,mounted:{...playability.mounted,[kind]:{...playability.mounted[kind],yaw:mode==='air'?aircraft.yaw:vehicle.yaw,pitch:0}}};}
+  if(supply&&supply.playability===s.playability&&notice==='out-of-reach')notice=supply.notice;
   if(math)pitch=math.angle(pitch);
   if(s.freeCity&&use&&['out-of-reach','landing-rejected'].includes(notice))interactedSite=resolveCityInteraction(s,this.cityContext);
   // Interaction consumes the tick before weapon actions. Mounted combat is versioned in v7.
@@ -301,7 +302,7 @@ export class Seclusion {
    health=Math.max(0,health-8);annex.guardCooldown=90;if(notice==='none')notice='guard-attack';
   }
   if(encounters){
-   const result=stepEncounters(encounters,{tick:s.tick+1,mode,position,door:annex.doorOpen,car:vehicle.position,activeActors:activeMissionActors(s.freeCity),hit:encounterHit,damage:encounterDamage,world:this.#world,...(solid?{dynamicClear:solidEncounterClear({...s,mode,position,vehicle,aircraft,patrols,encounters,annex,sorties,playability},this.#world)}:{})});
+   const result=stepEncounters(encounters,{tick:s.tick+1,mode,position,door:annex.doorOpen,car:vehicle.position,activeActors:activeMissionActors(s.freeCity),hit:encounterHit,damage:encounterDamage,world:this.#world,...(solid?{dynamicClear:solidEncounterClear({...s,mode,position,vehicle,aircraft,patrols,encounters,annex,sorties,playability},this.#world),navigate:encounterNavigation({...s,vehicle,annex},this.#world,staticClear)}:{})});
    encounters=result.encounters;health=Math.max(0,health-result.hurt);
    if(result.notice!=='none'&&['none','shot','encounter-hit'].includes(notice))notice=result.notice;
   }
@@ -311,7 +312,13 @@ export class Seclusion {
 
   const tick=s.tick+1,phase=health===0?'dead':aircraft.hull===0?'crashed':!s.freeCity&&finale==='resolved'?'complete':tick===this.#segmentStart+MAX_TICKS?(s.freeCity?'checkpoint':'timeout'):'running';
   let candidate={...s,...(solid?{playability:Object.freeze({...playability,mounted:Object.freeze(playability.mounted),patrolPositions:Object.freeze(playability.patrolPositions)})}:{}),...(sorties?{sorties}:{}),tick,mode,district:districtAt(position),position,yaw,pitch,vehicle,inventory,mission,credits,health,annex,weapon,aircraft,economy,story,finale,notice,phase,...(gear?{gear}:{}),...(patrols?{patrols}:{}),...(encounters?{encounters}:{})};
-  if(s.freeCity){candidate=advanceCity(s,candidate,{interactedSite},this.cityContext);candidate.encounters=reconcileEncounters(candidate.encounters,activeMissionActors(candidate.freeCity),this.#world);}
+  if(s.freeCity){
+   const beforeInteraction=candidate;candidate=advanceCity(s,candidate,{interactedSite},this.cityContext);candidate.encounters=reconcileEncounters(candidate.encounters,activeMissionActors(candidate.freeCity),this.#world);
+   if(solid&&candidate.encounters.some((a,i)=>a.status==='active'&&encounters[i].status!=='active')&&solidConflict(candidate)){
+    // Retry the tick's passive progress without committing the obstructed dispatch.
+    candidate=advanceCity(s,beforeInteraction,{interactedSite:null},this.cityContext);candidate.encounters=reconcileEncounters(candidate.encounters,activeMissionActors(candidate.freeCity),this.#world);candidate.notice='deployment-obstructed';
+   }
+  }
   const next=freeze(candidate);
   try{
    if(solid){assertPlayability(s,next);assertSolidActors(next);}

@@ -1,12 +1,14 @@
 import {test} from 'bun:test';
 import assert from 'node:assert/strict';
-import {Seclusion,PLAYABILITY_RULES,PATROL_RULES,restoreRun} from '../src/city/state.js';
+import {Seclusion,PLAYABILITY_RULES,PATROL_RULES,MACHINE_RULES,restoreRun} from '../src/city/state.js';
 import {PICKUPS,RESUPPLY,weaponStatus,collectSupply,mountedTick} from '../src/playability/resources.js';
-import {actorBodies,playerBody,overlaps,sweepClear,patrolPose,selectHostile,solidEncounterClear} from '../src/playability/actors.js';
+import {actorBodies,playerBody,overlaps,sweepClear,patrolPose,selectHostile,solidEncounterClear,encounterNavigation} from '../src/playability/actors.js';
 import {initialEncounters,stepEncounters} from '../src/free-city/encounters.js';
+import {createSpatial} from '../src/city/spatial.js';
+import {FREE_CITY_MATH} from '../src/free-city/math.js';
 import {FREE_CITY_WORLD} from '../src/free-city/world.js';
 import {C} from '../src/lab/fixture.js';
-import {walkTo,boardCar,completedCampaign,visit,cityAction} from '../src/lab/free-city-fixtures.js';
+import {walkTo,boardCar,completedCampaign,visit,cityAction,driveTo,job} from '../src/lab/free-city-fixtures.js';
 const idle=C.idle, fire=C.fire;
 const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
 function aim(s,target){const yaw=Math.atan2(s.position[0]-target[0],s.position[1]-target[2]);return [0,0,Math.max(-127,Math.min(127,Math.round(wrap(yaw-s.yaw)/.004))),Math.max(-127,Math.min(127,Math.round(-s.pitch/.004))),0,0,0,0,0,0];}
@@ -73,4 +75,28 @@ test('paid current-edition resupply respects the new reserve capacity and never 
  const run=Seclusion.continuePlayability(completedCampaign());visit(run,'garage09');
  while(run.state.weapon.reserve<=90){const before=run.state.weapon.reserve;cityAction(run,{op:'service',siteId:'garage09',service:'ammo',expectedTotal:24});assert.equal(run.state.weapon.reserve,before+6);}
  const before=run.exportRun();const result=run.cityAction({format:'seclusion.city-action.v1',seq:run.state.freeCity.nextSequence,op:'service',siteId:'garage09',service:'ammo',expectedTotal:24});assert.equal(result.ok,false);assert.equal(run.exportRun(),before);assert.ok(run.state.weapon.reserve<=96);assert.equal(restoreRun(before).exportRun(),before);
+});
+
+test('overlapping legacy parked machines reject continuation before exposing a faulted current run',()=>{
+ const old=new Seclusion(1,MACHINE_RULES);boardCar(old);driveTo(old,[-2.8,23.5],2);old.step(C.use);
+ const previous=old.exportRun();assert.throws(()=>Seclusion.continuePlayability(old),/parked machines/);assert.equal(old.exportRun(),previous);assert.equal(old.fault,null);assert.equal(restoreRun(previous).exportRun(),previous);
+});
+test('a parked car at the convoy spawn rejects dispatch without a partial actor or contract activation',()=>{
+ const old=completedCampaign();boardCar(old);driveTo(old,[0,32],2);old.step(C.use);
+ const run=Seclusion.continuePlayability(old);visit(run,'guild-office');cityAction(run,{op:'accept',contractId:job(run,'escort').id});run.step(C.use);
+ assert.equal(run.state.notice,'deployment-obstructed');assert.equal(job(run,'escort').status,'ACCEPTED');assert.equal(run.state.encounters.find(n=>n.id==='escort-hauler').status,'dormant');assert.equal(run.fault,null);assert.equal(restoreRun(run.exportRun()).exportRun(),run.exportRun());
+});
+
+test('a full nearby medical case does not consume the vehicle boarding interaction',()=>{
+ const r=new Seclusion(2096,PLAYABILITY_RULES);for(let i=0;i<60&&r.state.patrols[0].hp;i++){face(r,patrolPose(r.state,0));r.step(fire);}walkTo(r,[-2.6,20.5]);assert.equal(r.state.health,100);r.step(C.use);assert.equal(r.state.mode,'street');assert.ok(!r.state.playability.collected.includes('garage-medical'));
+});
+test('an active interceptor takes a bounded, collision-clear detour around a parked road machine',()=>{
+ const base=new Seclusion(2096,PLAYABILITY_RULES).state,car=[27,44],world=FREE_CITY_WORLD,clear=createSpatial(world).clear;
+ let s={...base,position:[0,23],vehicle:{...base.vehicle,position:car},encounters:initialEncounters()};const observed=[];
+ for(let tick=1;tick<=650;tick++){const result=stepEncounters(s.encounters,{tick,mode:'ground',position:s.position,door:false,car,activeActors:['intercept-unit'],world,dynamicClear:solidEncounterClear(s,world),navigate:encounterNavigation(s,world,clear)});s={...s,tick,encounters:result.encounters};const p=s.encounters[2].position;observed.push(p);assert.ok(clear(p,p,.46,car,false,false,true));}
+ assert.ok(observed.some(p=>Math.abs(p[1]-44)>2.4),'detour clears the full vehicle footprint');assert.ok(observed.some(p=>p[0]<24),'actor reaches the far side instead of waiting at the obstacle');
+ assert.ok(observed.every(p=>p[0]>=18&&p[0]<=44&&p[1]>=41&&p[1]<=47));
+});
+test('mounted aim is canonical under the declared Free City numerical identity',()=>{
+ let w=new Seclusion(2096,PLAYABILITY_RULES).state.playability.mounted.road;for(let i=0;i<1000;i++){w=mountedTick(w,{turn:i%2?127:-3,look:i%3?11:-127}).weapon;assert.equal(w.yaw,FREE_CITY_MATH.angle(w.yaw));assert.equal(w.pitch,FREE_CITY_MATH.angle(w.pitch));}
 });

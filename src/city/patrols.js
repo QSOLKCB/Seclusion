@@ -47,7 +47,7 @@ export function advancePatrols(before,{tick,mode,position,yaw,pitch,door,car,dam
   let cooldown=Math.max(0,s.cooldown-1);
   if(mode==='ground'&&!complete&&!cooldown){
    const o=positions?.[i]??patrolCenter(i,tick),dx=position[0]-o[0],dz=position[1]-o[2],n=Math.hypot(dx,dz),spec=PATROLS[i];
-   if(n>0&&n<=spec.range&&!blocked(o,[dx/n,0,dz/n],n,door,car,geometry)){
+   if(n>0&&(!positions||n>=.8)&&n<=spec.range&&!blocked(o,[dx/n,0,dz/n],n,door,car,geometry)){
     hurt+=spec.damage;cooldown=75;
    }
   }

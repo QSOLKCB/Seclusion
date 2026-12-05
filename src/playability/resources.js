@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {invariant} from '../city/invariants.js';
+import {FREE_CITY_MATH as math} from '../free-city/math.js';
 import {patrolCenter} from '../city/patrols.js';
 export const RESOURCE_RULES='seclusion.field-supplies.v1';
 export const PICKUPS=Object.freeze([
@@ -60,7 +61,7 @@ export function collectSupply(s,canReach){
  return null;
 }
 export function mountedTick(before,{fire,reload,turn=0,look=0}){
- let w={...before,cooldown:Math.max(0,before.cooldown-1),heat:Math.max(0,before.heat-1),reloadLeft:Math.max(0,before.reloadLeft-1),yaw:Math.atan2(Math.sin(before.yaw+turn*.004),Math.cos(before.yaw+turn*.004)),pitch:Math.max(-1.35,Math.min(1.35,before.pitch+look*.004))},notice='none';
+ let w={...before,cooldown:Math.max(0,before.cooldown-1),heat:Math.max(0,before.heat-1),reloadLeft:Math.max(0,before.reloadLeft-1),yaw:math.wrap(before.yaw+turn*.004),pitch:math.angle(Math.max(-1.35,Math.min(1.35,before.pitch+look*.004)))},notice='none';
  if(before.reloadLeft){if(!w.reloadLeft){const n=Math.min(12-w.mag,w.reserve);w.mag+=n;w.reserve-=n;notice='reloaded';}else if(fire)notice='reloading';}
  else if(reload){if(w.mag===12)notice='magazine-full';else if(!w.reserve)notice='no-reserve';else{w.reloadLeft=36;notice='reload-start';}}
  else if(fire){if(w.cooldown)notice='cooling';else if(!w.mag)notice=w.reserve?'empty':'no-reserve';else if(w.heat+12>100)notice='cooling';else{w.mag--;w.shots++;w.cooldown=10;w.heat+=12;notice='shot';}}

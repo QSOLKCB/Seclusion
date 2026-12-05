@@ -6,7 +6,7 @@ import {hitDistance} from '../city/combat.js';
 import {patrolCenter,PATROLS} from '../city/patrols.js';
 import {ENCOUNTERS} from '../free-city/encounters.js';
 import {SORTIE_TARGETS} from '../machines/sorties.js';
-import {DOOR_BOX,GUARD} from '../city/scene.js';
+import {DOOR_BOX,GUARD,PAD} from '../city/scene.js';
 import {FREE_CITY_MATH as math} from '../free-city/math.js';
 
 export const patrolPose=(s,i)=>s.playability?.patrolPositions[i]??patrolCenter(i,s.tick);
@@ -74,9 +74,42 @@ export function selectHostile(s,world,origin,yaw,pitch,range=36){
  return target?.group==='neutral'?null:target;
 }
 
+export function solidConflict(s){
+ const bodies=actorBodies(s),v=s.vehicle,a=s.aircraft;
+ const occupants=[playerBody(s),body('owned-road',[v.position[0],.735,v.position[1]],[2,.735,2]),body('owned-air',[a.position[0],a.altitude,a.position[1]],[1.45,.55,1.45])];
+ for(let i=0;i<bodies.length;i++)if(occupants.some(p=>overlaps(p,bodies[i]))||bodies.slice(i+1).some(b=>overlaps(b,bodies[i])))return bodies[i].id;
+ return null;
+}
 export function assertSolidActors(s){
  const bodies=actorBodies(s),player=playerBody(s);
  invariant(s.playability.patrolPositions.length===PATROLS.length&&s.playability.patrolPositions.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)),'INV-SOLID-001','Bounded canonical actor poses');
  invariant(bodies.every(b=>!overlaps(player,b)),'INV-SOLID-002','Player and active opponents remain separate');
- invariant(bodies.every((b,i)=>bodies.slice(i+1).every(a=>!overlaps(a,b))),'INV-SOLID-003','Active opponents remain separate');
+ invariant(solidConflict(s)===null,'INV-SOLID-003','Active opponents and owned machines remain separate');
+}
+
+// A finite original encounter policy, not a general navigation engine: when a
+// segment meets one rectangular obstruction, qualify both corners of each edge.
+// At most eight intersected obstacles and sixteen routes per obstacle are tried.
+export function encounterNavigation(s,world,clear){
+ const rects=world.boxes.filter(b=>b.max[1]>0&&b.min[1]<1.8).map(b=>[b.min[0],b.min[2],b.max[0],b.max[2]]);
+ if(!s.annex.doorOpen)rects.push(DOOR_BOX);
+ const car=s.vehicle.position;rects.push([car[0]-2,car[1]-2,car[0]+2,car[1]+2],[PAD[0]-1.45,PAD[1]-1.45,PAD[0]+1.45,PAD[1]+1.45]);
+ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ return (from,target,d)=>{
+  const open=(a,b)=>clear(a,b,d.radius,car,s.annex.doorOpen,false,true);
+  if(open(from,target))return target;
+  const inside=p=>p[0]>=d.bounds[0]&&p[0]<=d.bounds[2]&&p[1]>=d.bounds[1]&&p[1]<=d.bounds[3];
+  let best=null,cost=Infinity,tried=0;
+  for(const r of rects){
+   if(!sweepAABB([from[0],.9,from[1]],[target[0]-from[0],0,target[1]-from[1]],[d.radius,.9,d.radius],{min:[r[0],0,r[1]],max:[r[2],1.8,r[3]]}))continue;
+   if(++tried>8)break;
+   const margin=d.radius+.000002,corners=[[r[0]-margin,r[1]-margin],[r[2]+margin,r[1]-margin],[r[2]+margin,r[3]+margin],[r[0]-margin,r[3]+margin]].map(math.point);
+   for(const a of corners)for(const b of corners){
+    if(!inside(a)||!inside(b)||!open(from,a)||!open(a,b)||!open(b,target))continue;
+    const length=distance(from,a)+distance(a,b)+distance(b,target);
+    if(length<cost){best=[a,b,target].find(p=>distance(from,p)>.000001)??target;cost=length;}
+   }
+  }
+  return best??target;
+ };
 }

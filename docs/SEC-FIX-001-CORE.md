@@ -74,3 +74,21 @@ separation, mounted ordinary-opponent damage, replay tampering, exit/re-entry,
 fast and altitude-separated sweeps, and 1,000 resource/reload lifecycle cycles.
 Browser acceptance, full integrated qualification and owner enjoyment remain
 separate gates in the recovery record.
+
+Review corrections additionally reject continuation when an existing parked
+machine intersects an active opponent. Dispatch activation uses the same whole
+occupancy check: if a convoy or hostile spawn is occupied, passive tick progress
+continues but the dispatch stays accepted and retryable, with no partial actor
+activation. A full or otherwise unavailable supply case falls through to normal
+interaction, so it cannot consume vehicle boarding or a required contact.
+
+Current mission actors can detour around one intersecting rectangular obstacle
+by qualifying up to two corners and all three swept route segments. The search
+is limited to eight intersecting boxes and sixteen corner pairs per box, uses
+real world/parked-machine clearance and stays within that actor's authored
+bounds. It is a finite application policy; complex multi-obstacle pathfinding
+is not claimed. Historical actor kernels retain their straight/axis-slide policy.
+Hostile shots in corrected rules require at least 0.8 metres of engagement
+distance, greater than the foot/body contact envelope. Patrols retain their
+bounded lanes. Mounted aim is canonicalized with the declared Free City
+`wrap`/`angle` arithmetic before it enters state or replay.
