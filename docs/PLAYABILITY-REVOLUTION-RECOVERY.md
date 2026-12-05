@@ -373,3 +373,13 @@ admission, with original kernels selected unchanged. Next: complete public-comma
 ground-to-road-to-air mission, qualify actual navigation/occlusion/resource
 recovery, fix observed defects, and bind browser/CI/review to coherent commits.
 No owner acceptance, merge, tag or release is claimed.
+
+## Hostile City player controls integration
+
+Branch `codex/sec-combat-001-hostile-city`; predecessor `dfb55b6d47595d6e1442e285be98bba0672d8c3b`, tree `1d7bd21f8e5a3d84cf4854ac689cc2d588109c1b`. Added current-game root entry, v12 local-slot priority, explicit validated continuation, actual weapon statistics/readiness, matching v2 practice, contextual faction terminal, quoted mounted equipment controls, defeat recovery, current operation map/compass and automatic same-edition segment continuation. No historical save migration is implicit.
+
+Changed app/index/package, generated-map presentation and new hostile UI adapter; range/workbench changes were already committed separately. Eight Bun tests across three files passed (756 ms), including actual current heat thresholds, historic label delegation and range/profile/replay behavior. Syntax traversal also succeeded; no bundle is shipped.
+
+Exploratory dirty-source packaged Chromium smoke reached the physical terminal, but a transient notice could disappear during multiple fixed ticks before opening its dialog. That failure is retained at `.evidence/sec-combat-001/ui-smoke-1/log.txt`; UI now records the interaction edge during the tick. Final browser verification is pending the enemy-view/audio integration. No gameplay acceptance or green final qualification is claimed.
+
+Genesis draft PR #28 is open at `6e19b0196e52b931b0f861bff3c6a1c4f49d71d5` after Playability #27. Its CI is pending; main remains `f0aebdab95b5c8f64ac6580a8e6fadd090a5ad7c`. Next: rerun packaged current UI, complete mixed-domain mission, audit collisions/resources/recovery, bind final browser/replay evidence and exact-head CI.
