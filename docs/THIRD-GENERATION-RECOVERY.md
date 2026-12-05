@@ -1,5 +1,16 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## SEC-206 independent review of the first published candidate
+
+[Machine Garage PR #24](https://github.com/QSOLKCB/Seclusion/pull/24) starts at Free City `956c7a9`. Its first published candidate was `ee7b9a42415c73101ffcedf205938b2d12a63a26`, tree `de469d30b27efe88b79b5754fd93f4ec8ac5cb8b`. The detached `seclusion-sec206-review` checkout retains these results.
+
+| Gate | Result at this revision |
+| --- | --- |
+| Bun, Python, vendor | 139 Bun tests, 11 Python tests and 25 selected vendor files passed. |
+| Machine lifecycle | 500 road and 500 aircraft lifecycles completed, including 3,000 expected transaction refusals. The endurance receipt has SHA-256 `8e6f30cd15437a4c81c8d011864221d7a7a1b1ac88fc8f09ad10ce6a276bf343`. |
+| Packaged browser and GPU | The workshop, practice courses and standalone Armoury path passed. The workshop qualification register has SHA-256 `0ea80ff3959a1a8f8f0ac5ddc4742d75028a9b3d488040b07b914dc774afcc27` and links the 16 SwiftShader and 16 native RTX 5060 Ti trials. |
+| Independent review | The reviewer found that normal mounted fire was masked at input admission, and that leaving the workshop expanded while entering the Armoury range could interrupt the HUD. Prior raw-command sortie tests and separate workshop/Armoury runs missed these player paths. The corrective boundary requires both packaged mounted engagements and round-trip range use with the workshop expanded. |
+
 ## SEC-206 machine domain boundary
 
 Core commit `f8e7650d8a3613e372aa6048b9420113cd27692b`, tree `a1f62b5dee2334f3be2a89f10dd0c812562fe017`, contains the machine domain, v7 vault, replay dispatch and shared movement kernels. For the exact file inventory run `git diff --name-status 956c7a9 f8e7650`. The detached `seclusion-sec206-core` checkout passed the eight machine-domain/gameplay tests and a two-cycle end-to-end ownership probe with real road and VTOL controls. The independent integration audit exercised 21 rejection cases and preserved v3–v6 receipts. Its local SHA-256 is `66be20b34202f4d506dc59d4f739ddc751838af92dc08b47da5a210e9b6f0a96`.

@@ -34,8 +34,12 @@ export function bindMachineWorkshop({getRun,pause,transact,continueRun}) {
   }
   function redraw(){drawMachinePreview(canvas,mesh,Number(angle.value));}
   function refresh(force=false) {
+    const run=getRun();
+    panel.inert=!run;
+    $('workshop-link').setAttribute('aria-disabled',String(!run));
+    if(!run){quotes={};quoteState=null;return;}
     if(!panel.open)return;
-    const s=getRun().state,now=performance.now();
+    const s=run.state,now=performance.now();
     if(!force&&(quoteState===s||now-lastSample<250))return;
     quoteState=s;lastSample=now;
     const fleet=s.machines,kind=body(selected.frame).kind;
@@ -107,7 +111,14 @@ export function bindMachineWorkshop({getRun,pause,transact,continueRun}) {
   on(course,'change',()=>{$('machine-course-instructions').textContent=COURSES.find(c=>c.id===course.value).instructions;});
   on($('machine-test'),'click',()=>show(()=>{pause();const seed=$('machine-seed');if(!seed.checkValidity()||seed.value==='')throw Error('Enter a seed from 0 to 4294967295.');practice.start(selected,course.value,Number(seed.value));}));
   on($('machine-continue'),'click',()=>show(()=>{pause();const result=continueRun();refresh(true);return result;}));
-  on($('workshop-link'),'click',()=>{pause();panel.open=true;refresh(true);});
+  on($('workshop-link'),'click',event=>{
+    if(!getRun()){
+      event.preventDefault();
+      $('range-return').focus();
+      return;
+    }
+    pause();panel.open=true;refresh(true);
+  });
   on(panel,'toggle',()=>{if(panel.open){pause();refresh(true);}else practice.stop();});
   choose(defaultBuild('courier'));
   if(location.hash==='#workshop')panel.open=true;
