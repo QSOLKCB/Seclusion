@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from hostile_browser import aim_stick_fraction, observed_aim_pulse, dispatch_combat, WalkProgress, clear_target_ray, direction_for, next_shot_ray
+from hostile_browser import aim_stick_fraction, observed_aim_pulse, dispatch_combat, walk_waypoint_radius, WalkProgress, clear_target_ray, direction_for, next_shot_ray
 
 
 class HostileBrowserAimTests(unittest.TestCase):
@@ -74,6 +74,11 @@ class HostileBrowserAimTests(unittest.TestCase):
 
 
 class HostileBrowserMovementTests(unittest.TestCase):
+    def test_intermediate_turns_are_reached_more_precisely_than_destination(self):
+        self.assertEqual(walk_waypoint_radius(0, 1), .55)
+        self.assertEqual(walk_waypoint_radius(0, 2), .2)
+        self.assertEqual(walk_waypoint_radius(1, 2), .55)
+
     def test_empty_combat_probe_preserves_held_movement(self):
         held = {"w"}
         state = {"tick": "24466", "mode": "ground"}

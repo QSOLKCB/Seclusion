@@ -35,6 +35,11 @@ def dispatch_combat(state, target_list, engage):
     return True
 
 
+def walk_waypoint_radius(index, count):
+    """Keep intermediate turns precise without changing destination admission."""
+    return .55 if index == count - 1 else .2
+
+
 class WalkProgress:
     """Bound active movement by simulated ticks and observable progress."""
     def __init__(self, distance, tick):
@@ -170,7 +175,7 @@ def main():
                 finally:keys()
             def pos(d):return [float(d['x']),float(d['z'])]
             def wrap(v):return math.atan2(math.sin(v),math.cos(v))
-            def walk_direct(target):
+            def walk_direct(target, arrival_radius):
                 d=state();distance=math.dist(pos(d),target)
                 progress=WalkProgress(distance,int(d['tick']))
                 # A long waypoint is not equivalent to a short one. Keep an
@@ -179,13 +184,13 @@ def main():
                 try:
                     while time.monotonic()<deadline:
                         d=state();check(d);distance=math.dist(pos(d),target)
-                        if distance<.55:return True
+                        if distance<arrival_radius:return True
                         if not progress.observe(distance,int(d['tick'])):
                             mark('Walk progress stalled or tick budget exhausted',target=target,remainingMetres=distance,movementTicks=progress.used)
                             return False
                         if fight(d):
                             d=state();check(d);progress.resume(int(d['tick']))
-                            if math.dist(pos(d),target)<.55:return True
+                            if math.dist(pos(d),target)<arrival_radius:return True
                         dx,dz=target[0]-float(d['x']),target[1]-float(d['z']);yaw=float(d['yaw'])
                         f=-math.sin(yaw)*dx-math.cos(yaw)*dz;side=math.cos(yaw)*dx-math.sin(yaw)*dz
                         # Use the nearest of eight public movement directions.
@@ -338,29 +343,12 @@ def main():
                 finally:keys();fighting=False
             def foot_path(target):
                 return p.evaluate("""async target=>{
-                  const {genesisWorld}=await import('./src/genesis/integration.js'),{sweepClear}=await import('./src/playability/actors.js');
+                  const {genesisWorld}=await import('./src/genesis/integration.js'),{hostileFootPath}=await import('./src/lab/hostile-foot-route.js');
                   const world=genesisWorld({seed:2096}),d=document.querySelector('#state').dataset,from=[+d.x,+d.z],e=+d.elevation;
                   const body=(id,x,y,z,half)=>({id,min:[x-half[0],y-half[1],z-half[2]],max:[x+half[0],y+half[1],z+half[2]]});
                   const bodies=JSON.parse(document.querySelector('#map').dataset.contacts),extra=[body('road',+d.carX,.735,+d.carZ,[2,.735,2]),body('air',+d.airX,+d.altitude,+d.airZ,[1.45,.55,1.45])];
                   if(d.annex==='locked'){const {DOOR_BOX}=await import('./src/city/scene.js');extra.push({id:'door',min:[DOOR_BOX[0],0,DOOR_BOX[1]],max:[DOOR_BOX[2],2.5,DOOR_BOX[3]]});}
-                  const legal=(a,b)=>world.queries.clearGround(a,b,.35,e)&&sweepClear([a[0],e+.9,a[1]],[b[0],e+.9,b[1]],[.35,.9,.35],[...bodies,...extra]),distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-                  if(legal(from,target))return [target];
-                  const open=[],known=new Map(),key=p=>p.join(',');
-                  for(let x=Math.floor(from[0])-1;x<=Math.ceil(from[0])+1;x++)for(let z=Math.floor(from[1])-1;z<=Math.ceil(from[1])+1;z++){
-                    const p=[x,z];if(distance(from,p)>1.5||!legal(from,p))continue;const n={p,g:distance(from,p),f:distance(from,p)+distance(p,target),previous:null};open.push(n);known.set(key(p),n);
-                  }
-                  let end=null;
-                  for(let count=0;open.length&&count<20000;count++){
-                    let best=0;for(let i=1;i<open.length;i++)if(open[i].f<open[best].f)best=i;const n=open.splice(best,1)[0];if(n.done)continue;n.done=true;
-                    if(distance(n.p,target)<=1.5&&legal(n.p,target)){end=n;break;}
-                    for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
-                      const p=[n.p[0]+dx,n.p[1]+dz],old=known.get(key(p)),g=n.g+Math.hypot(dx,dz);if(old?.done||old&&old.g<=g||!legal(n.p,p))continue;
-                      const next={p,g,f:g+distance(p,target),previous:n};known.set(key(p),next);open.push(next);
-                    }
-                  }
-                  if(!end)throw Error('No bounded read-only foot route to '+target);
-                  const path=[target];for(let n=end;n;n=n.previous)path.unshift(n.p);
-                  const compact=[];let at=from,index=0;while(index<path.length){let last=index;for(let i=index;i<path.length&&legal(at,path[i]);i++)last=i;compact.push(path[last]);at=path[last];index=last+1;}return compact;
+                  return hostileFootPath(world,from,target,e,[...bodies,...extra]);
                 }""",target)
             def walk(target):
                 fight()
@@ -369,7 +357,7 @@ def main():
                 # on bounded failure; never skip a waypoint or teleport.
                 for attempt in range(4):
                     path=foot_path(target)
-                    if all(walk_direct(point) for point in path):return
+                    if all(walk_direct(point,walk_waypoint_radius(i,len(path))) for i,point in enumerate(path)):return
                     mark('Replan foot route',target=target,attempt=attempt+1)
                 controller_failure('Walk route exhausted '+str(target))
             def road_path(target,foot=False):
