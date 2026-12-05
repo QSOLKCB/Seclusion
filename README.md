@@ -27,6 +27,16 @@
 
 **v1.4.0 · THE FREE CITY candidate:** eight playable optional contracts, accessible faction/Works interiors, finite commodity trading, services, mission encounters and a separate v6 campaign vault. Start or explicitly continue a verified campaign using the **Free City** controls at the game root. BUN-001 is locally and CI qualified; SEC-205 cumulative candidate gates passed on PR #23. [Player guide, limits and evidence](docs/SEC-205.md).
 
+## Playability correction · v1.7.1 candidate
+
+Choose **New Game** at the root page to begin with Free City, the Armoury and Machine Garage enabled. Your service carbine has **6 loaded / 48 reserve**; the parked car has its own **12 / 48** mounted pulse rig. Use WASD, mouse aim, LMB fire, RMB focus, R reload and E interact. Lit supply cases near Garage 09 contain ammunition, medicine and repairs. The emergency station behind the dispatch terminal supplies a completely depleted courier without credits or combat.
+
+Enemies now occupy solid volumes, and mounted weapons can hit ordinary hostile units. Supplies, spent rounds and defeated opponents survive a verified save/reload. Old saves retain their recorded rules. Use **Load Game → Continue this verified save with current gameplay** to adopt corrections explicitly. Current departures also carry corrected controls, collision and mounted resources into Long Night.
+
+[Player guide and limits](docs/SEC-FIX-001.md) · [Reproduced defects](docs/SEC-FIX-001-REPRODUCTION.md) · [Owner playthrough checklist](docs/GAMEPLAY-001.md) · [Recovery](docs/PLAYABILITY-REVOLUTION-RECOVERY.md)
+
+This correction does not enlarge the city. Genesis and Hostile City remain the next work; enhanced presentation is [blocked on engine prerequisites](docs/PLAYABILITY-UPSTREAM.md). Owner gameplay acceptance is outstanding.
+
 ## The city is your prison.
 
 In the proposed setting of 2096, an automated containment system has sealed a futuristic metropolis from the outside world. Its infrastructure still operates, but corporate remnants, autonomous machines, mercenaries and independent settlements compete for control.

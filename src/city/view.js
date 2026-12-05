@@ -71,7 +71,7 @@ export class StreetView {
    this.roadBuild=null;this.airBuild=null;
   }
   const q=orientation(s.yaw+camera[0],s.pitch+camera[1]);invariant(unitQuaternion(q),'INV-MATH-001','Camera orientation');
-  const eye=[s.position[0],air?a.altitude+.2:street?1.38:1.59,s.position[1]],fov=precision&&!street&&!air?.76:1.12;
+  const eye=[s.position[0],s.playability?(air?a.altitude:1.59):(air?a.altitude+.2:street?1.38:1.59),s.position[1]],fov=precision&&!street&&!air?.76:1.12;
   r.begin(eye,q,{fog:.012,fov});this.surfaces.draw(eye,q,fov);if(a.mission==='ready')r.draw(this.ring);
   if(!air)this.craft.draw(a.position[0],a.altitude,a.position[1],a.yaw);
   if(!s.annex.doorOpen)r.draw(this.door);if(s.annex.guardHP>0)r.draw(this.guard);else if(s.annex.status==='breach')r.draw(this.loot);

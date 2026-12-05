@@ -34,7 +34,7 @@ export function supplyGuide(s){
  if(!s.playability||s.mode!=='ground')return '';
  const remaining=PICKUPS.filter(p=>!s.playability.collected.includes(p.id));
  const empty=s.weapon.mag+s.weapon.reserve===0;
- const choices=empty?[...remaining.filter(p=>p.kind==='ammo'),RESUPPLY]:remaining;
+ const choices=empty?[...remaining.filter(p=>p.kind==='ammo'&&!p.owner),RESUPPLY]:remaining;
  const nearest=choices.map(p=>({p,d:Math.hypot(p.position[0]-s.position[0],p.position[1]-s.position[1])})).sort((a,b)=>a.d-b.d)[0];
  if(!nearest)return empty?'Emergency supplies at Garage 09 · return on foot':'';
  const {p,d}=nearest;if(d>12&&!empty)return '';
