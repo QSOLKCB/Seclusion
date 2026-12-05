@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {bindPreviewRotation} from '../armoury/workbench.js';
 import {FRAMES,SLOTS,MACHINE_ACTION_FORMAT,admitBuild,buildId,defaultBuild,machineQuote,machineStats,options} from './domain.js';
 import {drawMachinePreview,machineModel} from './models.js';
 import {bindPractice,COURSES} from './practice-ui.js';
@@ -25,7 +26,7 @@ export function bindMachineWorkshop({getRun,pause,transact,continueRun}) {
   const listeners=new AbortController();
   const on=(el,event,handler)=>el.addEventListener(event,handler,{signal:listeners.signal});
   const slots={},buttons={};
-  let selected,mesh,quoteState=null,lastSample=-Infinity,quotes={},pointer=null;
+  let selected,mesh,quoteState=null,lastSample=-Infinity,quotes={};
 
   function show(action) {
     try { const result=action(); if(result)message.textContent=result.reason??result; }
@@ -99,10 +100,7 @@ export function bindMachineWorkshop({getRun,pause,transact,continueRun}) {
   on(frame,'change',()=>choose(defaultBuild(frame.value)));
   on(builds,'change',()=>{const choice=getRun().state.machines?.assets[selected.frame]?.builds.find(b=>buildId(b)===builds.value);if(choice)choose(choice);});
   on($('machine-deployed'),'click',()=>{const s=getRun().state.machines;const kind=body(selected.frame).kind;choose(s?s.assets[s.active[kind]].equipped:defaultBuild(kind==='road'?'courier':'shuttle'));});
-  on(angle,'input',redraw);
-  on(canvas,'pointerdown',e=>{pointer={id:e.pointerId,x:e.clientX,angle:Number(angle.value)};canvas.setPointerCapture(e.pointerId);});
-  on(canvas,'pointermove',e=>{if(pointer?.id!==e.pointerId)return;angle.value=String(((pointer.angle+Math.round(e.clientX-pointer.x))%360+360)%360);redraw();});
-  on(canvas,'lostpointercapture',()=>{pointer=null;});
+  bindPreviewRotation(canvas,angle,redraw,listeners.signal);
   const presetKey=()=>'seclusion.machine-build.v1.'+$('machine-preset').value;
   on($('machine-preset-save'),'click',()=>show(()=>{localStorage.setItem(presetKey(),JSON.stringify(selected));return 'Preset saved.';}));
   on($('machine-preset-load'),'click',()=>show(()=>{const text=localStorage.getItem(presetKey());if(!text)throw Error('Preset is empty.');if(text.length>2048)throw Error('Preset size limit.');choose(JSON.parse(text));return 'Preset loaded for inspection.';}));

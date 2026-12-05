@@ -63,7 +63,10 @@ def main():
                             assert row['remainingBuffers'] == 0
                             assert row['pixelSha256'] == keys.setdefault((frame,width),row['pixelSha256'])
                             expected = report['samples']
-                            assert 0 < row['uploadsDuringTrials'] < expected if retain else row['uploadsDuringTrials'] == expected
+                            if retain:
+                                assert 0 < row['uploadsDuringTrials'] < expected
+                            else:
+                                assert row['uploadsDuringTrials'] == expected
                             report['trials'].append(row)
                             save()
             # Profile allocation separately from timing. Retain V8's sampled call tree.
