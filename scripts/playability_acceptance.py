@@ -74,16 +74,32 @@ def main():
             def wrap(v):return math.atan2(math.sin(v),math.cos(v))
             def aim(yaw=0,pitch=0):
                 for axis,target,positive,negative in [('yaw',yaw,'ArrowLeft','ArrowRight'),('pitch',pitch,'i','k')]:
-                    for attempt in range(12):
+                    trace=[]
+                    for attempt in range(48):
                         current=float(s()[axis]);delta=wrap(target-current) if axis=='yaw' else target-current
                         if abs(delta)<.04:break
                         direction=1 if delta>0 else -1
-                        p.keyboard.down(positive if direction>0 else negative)
-                        try:p.wait_for_function("""([axis,target,direction])=>{const d=document.querySelector('#state').dataset;
-                          let delta=target-Number(d[axis]);if(axis==='yaw')delta=Math.atan2(Math.sin(delta),Math.cos(delta));
-                          return delta*direction<.02;}""",arg=[axis,target,direction],timeout=5000)
-                        finally:p.keyboard.up(positive if direction>0 else negative)
-                    else:raise AssertionError('Aim did not settle '+axis)
+                        code=positive if direction>0 else negative
+                        if abs(delta)>.24:
+                            p.keyboard.down(code)
+                            try:p.wait_for_function("""([axis,target,direction])=>{const d=document.querySelector('#state').dataset;
+                              let delta=target-Number(d[axis]);if(axis==='yaw')delta=Math.atan2(Math.sin(delta),Math.cos(delta));
+                              return delta*direction<.10;}""",arg=[axis,target,direction],timeout=5000)
+                            finally:p.keyboard.up(code)
+                            method='coarse hold'
+                        else:
+                            # Native short taps avoid holding through extra
+                            # catch-up ticks while the automation round trip
+                            # returns. Vary the finite durations so a tap is
+                            # not permanently phase-locked between RAFs.
+                            delay=(2,4,8,12,18,26)[attempt%6]
+                            p.keyboard.press(code,delay=delay);ticks(1)
+                            method=f'native {delay} ms tap'
+                        trace.append({'attempt':attempt,'before':current,'after':float(s()[axis]),'method':method})
+                    else:
+                        mark('Aim convergence failure',axis=axis,target=target,tolerance=.04,attempts=trace)
+                        screenshot('aim-failure.png');raise AssertionError('Aim did not settle '+axis)
+                    report.setdefault('aimConvergence',[]).append({'axis':axis,'target':target,'tolerance':.04,'settled':float(s()[axis]),'attempts':trace})
             def move(axis,target):
                 aim();value=float(s()[axis]);delta=target-value
                 if abs(delta)<.11:return
