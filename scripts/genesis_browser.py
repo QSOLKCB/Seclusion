@@ -96,9 +96,11 @@ def main():
             assert p.evaluate('localStorage.length')==0
             p.click('#new-game');press('Escape');p.locator('#play').press('Enter')
             assert state()['edition']=='seclusion.genesis.v1';assert state()['mag']=='6' and state()['reserve']=='48'
-            world=p.evaluate("async()=>{const g=await import('./src/genesis/generator.js');return g.generateCity({seed:2096})}")
+            generated=p.evaluate("async()=>{const g=await import('./src/genesis/generator.js'),start=performance.now(),world=g.generateCity({seed:2096});return {world,generationMs:performance.now()-start}}")
+            world=generated['world'];assert state()['world']==world['contentId']
+            report['generatedWorld']={'bounds':world['bounds'],'districts':world['districts'],'boxes':len(world['boxes']),'sites':len(world['sites']),'interiors':len(world['interiors']),'generationMs':generated['generationMs'],'generationScope':'Separate warmed generator call in the actual browser; initial application load is recorded independently.'}
             mark('Fresh generated city');snapshot('start.png')
-            walk([3,23]);walk([3,19]);press('e');assert state()['mode']=='street'
+            walk([3,23]);walk([2.6,19]);press('e');assert state()['mode']=='street'
             for target in [[0,54],[0,80],[0,128],[84,128],[84,172]]:road(target)
             assert state()['genesisStage']=='1';snapshot('district-road.png');press('e');assert state()['mode']=='ground'
             exit_state=state();around=float(exit_state['carZ'])+4;walk([float(exit_state['x']),around]);walk([88,around]);walk([88,128])
@@ -140,7 +142,12 @@ def main():
             p.locator('#vault').evaluate('e=>e.open=true')
             with p.expect_download() as dl:p.click('#export')
             before=Path(dl.value.path()).read_bytes();(out/'before-save.json').write_bytes(before)
-            p.click('#save-local');p.reload();p.wait_for_function("!document.querySelector('#play').disabled");p.click('#continue-game')
+            storage_start=time.monotonic();p.click('#save-local',timeout=120000)
+            p.wait_for_function("document.querySelector('#status').textContent.includes('saved')",timeout=120000)
+            report['saveWallSeconds']=time.monotonic()-storage_start
+            p.reload();p.wait_for_function("!document.querySelector('#play').disabled");storage_start=time.monotonic();p.click('#continue-game',timeout=120000)
+            p.wait_for_function("document.querySelector('#status').textContent.includes('Saved campaign loaded')",timeout=120000)
+            report['restoreWallSeconds']=time.monotonic()-storage_start
             p.locator('#vault').evaluate('e=>e.open=true')
             with p.expect_download() as dl:p.click('#export')
             after=Path(dl.value.path()).read_bytes();(out/'after-load.json').write_bytes(after);assert before==after
