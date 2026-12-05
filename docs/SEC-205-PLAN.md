@@ -1,6 +1,6 @@
 # SEC-205 — Free City implementation plan
 
-**PROPOSED — architecture inspection only. No SEC-205 gameplay is implemented or verified by this document.** BUN-001 remains the prerequisite. The owner resolved the exact official setup-action policy exception under SEC-AUTH-001; successful CI execution remains required. See the mission recovery record for current evidence and authorization status. This plan does not authorize bypassing that gate.
+**IN IMPLEMENTATION — gameplay acceptance outstanding.** BUN-001 is locally and CI qualified at `986ec4bbe74fa91499105fb5de55e055212fea00`; the official setup-action exception is resolved. SEC-205 work has started with shared spatial context and collision/flight/combat integration, alongside contract/economy, world-content and NPC work. The architecture below remains proposed until implemented and tested. No completed SEC-205 feature, gameplay acceptance or release is claimed by this plan. See [mission recovery](THIRD-GENERATION-RECOVERY.md) for exact source identities and evidence.
 
 Inspection baseline: `4518ddb69209004ec83a8e7d210a4874b1c1e7fa`, tree `671fa1bb5fea400176971ae7aebadc9411c73b27`. Reconcile against the actual implementation branch before coding. Existing source facts below were inspected; proposed APIs, limits, locations and acceptance fixtures have not been executed.
 
@@ -104,7 +104,7 @@ Agree context and state interfaces before parallel edits. `state.js`, `app.js` a
 
 ## Acceptance checklist
 
-- [ ] BUN-001 qualified and committed independently before gameplay implementation; all inherited Bun/Python gates retained.
+- [x] BUN-001 independently committed and locally/CI qualified before gameplay implementation at `986ec4b`; all inherited Bun/Python gates retained. SEC-205 changes still require fresh cumulative qualification.
 - [ ] Each of the eight contract types completed through actual playable objectives and debrief; cancellation/failure and duplicate reward attempts verified independently.
 - [ ] Deterministic identities, prerequisites, bounded faction progression, cargo conservation, finite stock, prices, services and rejected transaction atomicity verified.
 - [ ] Garage, Guild, Circuit, Works, Exchange and VTOL locations have reachable functional content; collision, render, interaction and navigation agree.

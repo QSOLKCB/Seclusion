@@ -2,10 +2,10 @@
 
 ## Recovery boundary
 
-Current milestone: BUN-001 prerequisite to SEC-205. Branch:
+Current milestone: SEC-205 in implementation after BUN-001 local/CI qualification. Branch:
 `codex/sec-205-free-city`. Draft [PR #23](https://github.com/QSOLKCB/Seclusion/pull/23)
-targets main. SEC-205 through SEC-208
-remain planned, not implemented, accepted or released.
+targets main. SEC-205 gameplay implementation and all its acceptance gates remain
+incomplete. SEC-206 through SEC-208 remain planned. None is owner accepted or released.
 
 Base commit: `4518ddb69209004ec83a8e7d210a4874b1c1e7fa`.
 Base tree: `671fa1bb5fea400176971ae7aebadc9411c73b27`.
@@ -78,7 +78,7 @@ initial sandbox socket denial and insufficient Node-worker report are retained
 as failed/insufficient execution attempts. Approved execution outside that
 sandbox supplied the actual browser and named baseline evidence.
 
-## SEC-AUTH-001 — resolved; CI execution required
+## SEC-AUTH-001 — resolved; BUN-001 CI verified
 
 Verification runs **47119942338** (push) and **47120055680** (PR) failed at
 startup before any job ran. The exact annotation states:
@@ -88,7 +88,7 @@ startup before any job ran. The exact annotation states:
 The owner confirmed that the QSOL enterprise policy now allows that exact
 revision and that propagation to QSOLKCB is complete (SEC-AUTH-001). All other
 Actions settings remain unchanged. No further administrative changes are
-authorized. This resolves the permission exception, not the CI acceptance gate.
+authorized. Successful fresh execution subsequently qualified the CI gate below.
 
 On resumption, local and remote PR #23 HEAD both remained
 `b2fad383a4dc52540443513632f51307ec59c012`, tree
@@ -96,10 +96,62 @@ On resumption, local and remote PR #23 HEAD both remained
 the base recorded above. Its PR Pages run 47122014949 and Observatory run
 47122014801 had both succeeded. Verification run 47122017355 had failed at
 startup. An authorized `gh run rerun 47122017355 -R QSOLKCB/Seclusion` attempt
-reported that this startup-failed run cannot be rerun. This documentation
-commit therefore triggers fresh unchanged verification jobs against a new
-exact candidate. Observe action admission and all job results before declaring
-BUN-001 CI qualification complete or introducing gameplay changes.
+reported that this startup-failed run cannot be rerun. Documentation commit
+`986ec4bbe74fa91499105fb5de55e055212fea00` therefore triggered fresh unchanged
+verification jobs. The failed attempts remain historical evidence.
+
+## Qualified 986ec4b boundary
+
+Commit: `986ec4bbe74fa91499105fb5de55e055212fea00`.
+Tree: `bb8a320a863ed0bd3745255462f3465df3da1fac`.
+The worktree was clean for fresh local qualification; all original 81 test
+bodies/names remained preserved, 82 Bun tests and five Python tests passed,
+and music/endurance/city/anchor evidence matched with Node/npm absent from PATH.
+
+| Workflow | PR run | Push run | Observed result |
+| --- | --- | --- | --- |
+| Seclusion verification | [47123891128](https://github.com/QSOLKCB/Seclusion/actions/runs/47123891128) | [47123876553](https://github.com/QSOLKCB/Seclusion/actions/runs/47123876553) | Foundation, containment and release-candidate all passed |
+| City Observatory | [47123891172](https://github.com/QSOLKCB/Seclusion/actions/runs/47123891172) | [47123876622](https://github.com/QSOLKCB/Seclusion/actions/runs/47123876622) | City, art and Armoury all passed |
+| Pages | [47123891270](https://github.com/QSOLKCB/Seclusion/actions/runs/47123891270) | Not triggered for this branch | Validation passed; deployment skipped |
+
+The exact official Bun setup action succeeded in both foundation and containment
+jobs for both verification runs. Foundation logs show 82 passes, zero failures,
+16 JavaScript files and five Python passes. Push foundation and both
+containment/release-candidate jobs used exact `986ec4b`. PR foundation used
+synthetic merge `ffa97ae4816af8f162aa3304087ce2577a80a110`; this is recorded
+separately and is not substituted for exact-head evidence.
+
+PR artifacts: foundation **15731093928**, containment **15731603488**,
+release-candidate **15732351597**. Push artifacts: foundation **15730788892**,
+containment **15729418986**, release-candidate **15732225466**.
+
+| Local receipt under `.evidence/bun-001/` | SHA-256 |
+| --- | --- |
+| `exact-986ec4b/manifest.json` | `dce3e7912122e07d8561e97ec8211b386a96501b3703316c4d5f1cf0f46b270f` |
+| `ci-986ec4b.json` | `e6971b83a74b8ede119d8a12580767b14a6a49977ea2cbbd781727458b9dd715` |
+
+The CI receipt preserves raw logs, job/step results, artifact identities, the
+earlier rejected rerun and passing independent delegated review of the
+documentation-only `b2fad38 → 986ec4b` change. Its Observatory snapshot preceded
+completion; the final successful observations above supersede it. External
+GitHub approval and owner acceptance remain separate and outstanding.
+
+## SEC-205 working boundary
+
+Implementation began after the qualified `986ec4b` boundary. At this recovery
+snapshot, the root spatial/context work modified `src/city/state.js`,
+`src/city/combat.js`, `src/city/flight.js` and `src/city/patrols.js`, and added
+`src/city/spatial.js`. World-content work added `src/free-city/world.js`.
+Parallel work continues on the contract/economy domain, world content and NPC
+behavior. Concurrent files and verification may advance after this snapshot;
+inspect actual Git status before resuming. The ignored
+`.evidence/third-generation/RECOVERY.json` records the sampled modified-file list.
+
+These working changes are uncommitted and are not covered by the clean
+`986ec4b` receipts. Historical parity, new-edition correctness, browser routes,
+contracts/economy/NPC faults, 1,000-cycle endurance and all other SEC-205
+acceptance gates remain outstanding. No SEC-205 completed-feature claim follows
+from BUN-001 qualification.
 
 The local OAuth push initially lacked `workflow` scope. The connected GitHub
 integration published the exact already-uploaded commit successfully; PR #23
@@ -114,9 +166,9 @@ points to the verified implementation. No force push, main write, merge or tag.
    corrected to explicit `./` paths and rejected empty inventories. Baseline
    hash/identity admission added to the qualification wrapper. Both corrections
    passed exact-head review and local verification.
-3. Execute official Bun CI after resolved SEC-AUTH-001 and verify actual HEAD. External GitHub
+3. BUN-001 local and CI qualification at `986ec4b` is complete. External GitHub
    exact-head review remains outstanding; delegated review is recorded above.
-4. Implement and qualify SEC-205, then dependent SEC-206, SEC-207 and SEC-208
+4. Continue and qualify SEC-205, then dependent SEC-206, SEC-207 and SEC-208
    on separate branches/PRs with their cumulative acceptance gates.
 
 Implementation authorization includes commits, branch pushes, PR creation and

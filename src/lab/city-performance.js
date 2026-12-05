@@ -66,7 +66,9 @@ async function sound(){
  try{const ready=await audio.enable(),after=now();const pcm=effect('shot').renderAll();return {ready,initializeMs:after-start,synthesisMs:now()-after,samples:pcm.length};}
  finally{audio.dispose();}
 }
-window.cityLab=Object.freeze({trial,records,sound});
+// Lazy, separately versioned Free City workloads cannot alter historical trials.
+const freeModule=()=>import('./free-city-performance.js');
+window.cityLab=Object.freeze({trial,records,sound,freeRecords:async()=> (await freeModule()).freeRecords(),freeTrial:async args=> (await freeModule()).freeTrial(args)});
 const status=document.querySelector('#result');
 status.textContent='Ready';
 document.querySelector('#measure').onclick=async()=>{try{const t=await trial({work:'ground',width:960,retain:false,method:'sync'});status.textContent=t.samples.length+' samples · '+t.renderer;}catch(e){status.textContent=e.message;}};

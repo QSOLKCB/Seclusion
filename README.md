@@ -19,6 +19,8 @@
 
 **v1.3.1 combat-feedback candidate:** distinctive original weapon frames, quick/chorded mouse fire and five optional hostile security patrols in new city campaigns. See [SEC-204](docs/SEC-204.md#v131--combat-feedback-correction).
 
+**v1.4.0 · THE FREE CITY candidate:** eight playable optional contracts, accessible faction/Works interiors, finite commodity trading, services, mission encounters and a separate v6 campaign vault. Start or explicitly continue a verified campaign using the **Free City** controls at the game root. BUN-001 is locally and CI qualified; SEC-205 cumulative candidate gates remain in progress. [Player guide, limits and evidence](docs/SEC-205.md).
+
 ## The city is your prison.
 
 In the proposed setting of 2096, an automated containment system has sealed a futuristic metropolis from the outside world. Its infrastructure still operates, but corporate remnants, autonomous machines, mercenaries and independent settlements compete for control.

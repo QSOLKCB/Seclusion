@@ -15,12 +15,12 @@ Released foundation: v1.0.0 at `dd80b7f305f0187c24d6c12cdf81fe9d3ff14c1d`. The f
 
 ### Third-generation prerequisite: BUN-001
 
-The owner-authorized migration selects Bun **1.4.5** for JavaScript regression and compatible evidence scripts. BUN-001 is **in implementation**; qualification is outstanding. Before SEC-205 gameplay work, reconcile the [81-test baseline inventory](docs/BUN-001-inventory.json), preserve every assertion and negative regression, compare deterministic replay/audio/endurance evidence, qualify retained compatibility APIs and commit the tooling migration as an isolated change. Use `bun test ./tests`, `bun run scripts/music_receipt.mjs`, and `bun run scripts/containment_endurance.mjs`. Retain Python standard library/uv and actual Chromium acceptance. No npm dependencies, dependency-install step or required Bun production runtime. Historical Node receipts remain historical Node receipts. The permanent rule is in [AGENTS.md](AGENTS.md#3a-bun-001--permanent-javascript-tooling-contract).
+The owner-authorized migration selects Bun **1.4.5** for JavaScript regression and compatible evidence scripts. BUN-001 is **locally and CI verified at `986ec4b`**, with all 81 original tests preserved and 82 migrated tests passing; the exact official action exception SEC-AUTH-001 is resolved. [Evidence](docs/BUN-001.md). Before SEC-205 gameplay work, reconcile the [81-test baseline inventory](docs/BUN-001-inventory.json), preserve every assertion and negative regression, compare deterministic replay/audio/endurance evidence, qualify retained compatibility APIs and commit the tooling migration as an isolated change. Use `bun test ./tests`, `bun run scripts/music_receipt.mjs`, and `bun run scripts/containment_endurance.mjs`. Retain Python standard library/uv and actual Chromium acceptance. No npm dependencies, dependency-install step or required Bun production runtime. Historical Node receipts remain historical Node receipts. The permanent rule is in [AGENTS.md](AGENTS.md#3a-bun-001--permanent-javascript-tooling-contract).
 
 | Milestone | Current status | Outstanding promotion gates |
 | --- | --- | --- |
-| BUN-001 | In implementation | Baseline parity, exact-head local/CI qualification and independent review |
-| SEC-205 · v1.4.0 | Planned; tooling prerequisite in implementation | Gameplay implementation and all milestone acceptance gates |
+| BUN-001 | Implemented; exact-head local/CI verified; delegated review recorded | External GitHub review and owner acceptance |
+| SEC-205 · v1.4.0 | Implemented; local exploratory qualification in progress | Exact-head endurance/browser/performance, cumulative CI, independent review and owner acceptance |
 | SEC-206 · v1.5.0 | Planned | Qualified SEC-205 predecessor and all milestone acceptance gates |
 | SEC-207 · v1.6.0 | Planned | Qualified city/machine systems and creator acceptance |
 | SEC-208 · v1.7.0 | Planned | Qualified Foundry II authoring and campaign/integration acceptance |
@@ -134,6 +134,8 @@ Original fictional weapon archetypes with game-only attributes (damage score, ac
 Gate: invalid/duplicate attachments and unaffordable loadouts reject atomically; capacity and economy conserved; target scoring and command replay deterministic; range cannot generate campaign rewards. Compare loadouts on the same seeded fixtures.
 
 ### SEC-205 — THE FREE CITY
+
+The implementation candidate and its eight playable activities, v6 compatibility and bounded continuation are documented in [SEC-205](docs/SEC-205.md). Candidate status is not release status.
 Expand the courier economy into a network of faction contacts, delivery, salvage, escort, reconnaissance, recovery and fictional bounty contracts. Add bounded local inventories, supply/demand rules, price variation, risk/reward, equipment dealers, garages and hangars. Multiple routes and mission choices, coherent faction consequences and local job board. Reuse the same player, persistent assets, district graph and economy; no forced campaign reset. Provide meaningful optional activities without grind.
 Gate: transaction conservation, repeat reward idempotency, deterministic generated contract IDs, reachable objectives, no impossible softlocks, explicit cancellation/failure/retry behavior and branch persistence.
 
