@@ -148,9 +148,12 @@ def main():
             mark('Physical garage ammunition collected with E');screenshot('supplies-collected.png')
             reserve=s()['reserve'];p.keyboard.press('e');ticks(2);assert s()['reserve']==reserve
             p.keyboard.press('r');p.wait_for_function(f"Number({live}.mag)===6")
-            move('z',27);aim();approach_tick=int(s()['tick']);p.keyboard.down('a')
+            move('z',26);aim();approach_tick=int(s()['tick']);p.keyboard.down('a')
             try:p.wait_for_function("""tick=>Number(document.querySelector('#state').dataset.x)<=-4.57||
               playabilityContacts.some(row=>row.tick>=tick&&row.id==='garage-watch'&&row.gap<.08)""",arg=approach_tick)
+            except BaseException:
+                mark('Approach failure diagnostic',contacts=contacts(),sampledContacts=p.evaluate('playabilityContacts'))
+                screenshot('approach-failure.png');raise
             finally:p.keyboard.up('a')
             # A solid patrolling body may already stop the lateral approach.
             # Keep walking toward it, then inspect actual occupied volumes;
