@@ -10,6 +10,8 @@ import {FREE_CITY_MATH as math} from '../free-city/math.js';
 import {admitBuild,FRAMES,machineStats} from '../machines/domain.js';
 import {fields,loadout as equipment,stats,initialGear,weaponTick,aimAngles} from '../armoury/equipment.js';
 
+import {LINKED_RULES,LINKED_SEGMENTS,admitLink} from './linked-data.js';
+import {spawnOpponent,stepOpponent} from './opposition.js';
 import {ChapterDurationError,CHAPTER_TICK_LIMIT} from './chapter-duration.js';
 const historicalPlayback=Symbol('standalone v2 playback'),archivedRuns=new WeakSet();
 export const CHAPTER_RULES='seclusion.chapter-run.v2', CHAPTER_TICKS=CHAPTER_TICK_LIMIT, CHAPTER_RUN_BYTES=1024*1024;
@@ -50,25 +52,27 @@ function targetHit(s,target,compiled,spec){
  }
  return true;
 }
-function checkState(before,after,node){
- invariant(after.tick===before.tick+1&&after.tick<=CHAPTER_TICKS,'INV-TIME-CHAPTER-001','Bounded accepted tick');
+function checkState(before,after,node,startTick,initialCredits,totalRounds){
+ invariant(after.tick===before.tick+1&&after.tick<=startTick+CHAPTER_TICKS,'INV-TIME-CHAPTER-001','Bounded accepted tick');
  invariant(after.road.driver===(after.mode==='road'?'courier':null)&&after.air.pilot===(after.mode==='air'?'courier':null)&&
   (after.mode==='road'||after.road.speed===0)&&(after.mode==='air'||after.air.speed===0),'INV-STATE-CHAPTER-001','Exclusive machine control');
  invariant([after.yaw,after.pitch,...after.position,...after.road.position,...after.air.position,after.air.altitude].every(Number.isFinite)&&
   (after.mode==='ground'||distance(after.position,after[after.mode].position)===0),'INV-SPACE-CHAPTER-001','Finite owned pose');
  invariant(after.health>=0&&after.health<=100&&after.road.hull>=0&&after.road.hull<=100&&after.air.hull>=0&&after.air.hull<=100&&
-  after.weapon.mag+after.weapon.reserve+after.weapon.shots===18,'INV-LIFE-CHAPTER-001','Health, hull and ammunition');
- invariant(after.credits===(after.phase==='clear'?node.reward:0)&&after.visited.length<=before.visited.length+1&&
+  after.weapon.mag+after.weapon.reserve+after.weapon.shots===totalRounds,'INV-LIFE-CHAPTER-001','Health, hull and ammunition');
+ invariant(after.credits===initialCredits+(after.phase==='clear'?node.reward:0)&&after.visited.length<=before.visited.length+1&&
   after.inheritedFaction===before.inheritedFaction,'INV-STATE-CHAPTER-002','Single objective, ending and reward');
 }
 
 export class ChapterRun {
+ #link=null;#origin=null;#index=0;#startTick=0;#opponents=new Map();#totalRounds=18;
  #compiled;#dispatch;#initialFaction;#loadout;#builds;#layout;#profiles;#spec;#state;#commands=[];#checkpoint=null;#fault=null;
- constructor(raw,faction='neutral',loadout=null,dispatch=null,playback=null){
+ constructor(raw,faction='neutral',loadout=null,dispatch=null,playback=null,linked=null){
   if(!factions.includes(faction))throw TypeError('Unknown initial chapter faction');
   this.#dispatch=admitDispatch(dispatch);
   const compiled=playback===historicalPlayback&&!this.#dispatch?compileRecordedChapter(raw):compileChapter(raw);
-  this.#compiled=this.#dispatch?scopeDistricts(compiled,this.#dispatch.districts):compiled;this.#initialFaction=faction;this.#loadout=admitLoadout(loadout);
+  if(linked&&(!fields(linked,['operationId','districts','carry','encounters'])||dispatch||playback||!loadout||faction==='neutral'))throw TypeError('Invalid linked chapter departure');
+  this.#compiled=this.#dispatch||linked?scopeDistricts(compiled,(this.#dispatch??linked).districts):compiled;this.#initialFaction=faction;this.#loadout=admitLoadout(loadout);
   const {chapter,sites,assets}=this.#compiled;
   const site=kind=>Object.values(sites).find(s=>s.kind===kind);
   const builds={},yaw={};
@@ -87,6 +91,34 @@ export class ChapterRun {
    item:null,encounterHits:0,health:100,weapon:{mag:6,reserve:12,cooldown:0,shots:0},
    gear:Object.freeze({...initialGear(),owned:Object.freeze([this.#builds.equipment]),equipped:this.#builds.equipment}),
    credits:0,checkpoint:null,debrief:'',notice:''});
+  if(linked){
+   this.#link=admitLink(linked,this.#compiled,this.#builds.equipment);
+   const carry=this.#link.carry,s=this.#state;
+   this.#totalRounds=carry.weapon.mag+carry.weapon.reserve+carry.weapon.shots;
+   this.#opponents=new Map(this.#link.encounters.map(row=>[row.node,row.kind]));
+   this.#state=freezeState({...s,health:carry.health,credits:carry.credits,gear:carry.gear,weapon:carry.weapon,
+    road:{...s.road,hull:carry.roadHull},air:{...s.air,hull:carry.airHull},actor:this.#opponent(s.node)});
+  }
+ }
+ #opponent(id){
+  const kind=this.#opponents.get(id);if(!kind)return null;
+  const node=this.#compiled.nodes[id];return spawnOpponent(node,this.#compiled.sites[node.site],kind);
+ }
+ get link(){return this.#link;}
+ get segment(){return Object.freeze({index:this.#index,startTick:this.#startTick,ticks:this.#commands.length});}
+ get commands(){return this.#commands.map(row=>row.slice());}
+ get earned(){return this.#state.credits-(this.#link?.carry.credits??0);}
+ get carry(){
+  const s=this.#state;
+  return Object.freeze({credits:s.credits,health:s.health,roadHull:s.road.hull,airHull:s.air.hull,weapon:s.weapon,gear:s.gear});
+ }
+ static continueLinked(before){
+  if(!(before instanceof ChapterRun)||!before.#link||before.#fault||before.#state.phase!=='checkpoint'||
+   before.#commands.length!==CHAPTER_TICKS||before.#index+1>=LINKED_SEGMENTS)throw Error('A verified closed linked segment is required');
+  const run=new ChapterRun(before.chapter,before.initialFaction,before.loadout,null,null,before.#link);
+  run.#origin=before;run.#index=before.#index+1;run.#startTick=before.state.tick;
+  run.#state=freezeState({...before.state,phase:'running'});run.#checkpoint=before.#checkpoint;
+  return run;
  }
  get dispatch(){return this.#dispatch;}
  get chapter(){return this.#compiled.chapter;}
@@ -139,6 +171,11 @@ export class ChapterRun {
     break;
    }
    case 'defeat':
+    if(this.#link){
+     if(s.health>0&&(s.mode==='ground'||s[s.mode].hull>0)&&
+      stepOpponent(s,site,compiled.world,shot.notice==='shot',this.#spec,this.#profiles))next=node.next;
+     break;
+    }
     if(shot.notice==='shot'&&targetHit(s,site,compiled,this.#spec)){
      s.encounterHits+=this.#spec.damage;s.notice='Signal sentry hit.';
      if(s.encounterHits>=node.hits){s.encounterHits=0;next=node.next;s.notice='Signal sentry offline.';}
@@ -151,19 +188,32 @@ export class ChapterRun {
     if(node.op==='deliver'){if(s.item!==node.item)break;s.item=null;}
     if(node.op==='interact')s.notice=node.dialogue;
     if(node.op==='checkpoint')s.checkpoint=node.id;
-    if(node.op==='complete'){s.phase='clear';s.credits=node.reward;s.debrief=node.label;}
+    if(node.op==='complete'){s.phase='clear';s.credits=(this.#link?.carry.credits??0)+node.reward;s.debrief=node.label;}
     else next=node.next;
   }
   if(next||s.phase==='clear'){s.visited=[...s.visited,node.id];if(next)s.node=next;}
-  if(s.health===0||s.road.hull===0||s.air.hull===0)s.phase='failed';
-  else if(s.phase==='running'&&tick===CHAPTER_TICKS)s.phase='timeout';
-  checkState(before,s,node);
+  if(this.#link&&next)s.actor=this.#opponent(next);
+  const wrecked=this.#link?s.mode!=='ground'&&s[s.mode].hull===0:s.road.hull===0||s.air.hull===0;
+  if(s.health===0||wrecked)s.phase='failed';
+  else if(s.phase==='running'&&tick===this.#startTick+CHAPTER_TICKS)
+   s.phase=this.#link&&this.#index+1<LINKED_SEGMENTS?'checkpoint':'timeout';
+  checkState(before,s,node,this.#startTick,this.#link?.carry.credits??0,this.#totalRounds);
   const candidate=freezeState(s);
   this.#commands.push(c);this.#state=candidate;
   if(next&&node.op==='checkpoint')this.#checkpoint=candidate;
   return candidate;
  }
  #serialize(state){
+  if(this.#link){
+   const segments=[];
+   for(let run=this;run;run=run.#origin){
+    if(state.tick>run.#startTick||!run.#index)segments.unshift(run.#commands.slice(0,Math.max(0,state.tick-run.#startTick)));
+   }
+   // The first state of a continued segment can share the previous tick.
+   if(state===this.#state&&this.#index&&this.#commands.length===0)segments.push([]);
+   return JSON.stringify({rules:LINKED_RULES,math:math.id,chapter:this.chapter,initialFaction:this.initialFaction,
+    loadout:this.loadout,link:this.#link,segments,result:state});
+  }
   return JSON.stringify({rules:this.#dispatch?DISPATCHED_RULES:CHAPTER_RULES,...(this.#dispatch?{dispatch:this.#dispatch}:{}),math:math.id,chapter:this.chapter,initialFaction:this.initialFaction,
    loadout:this.loadout,commands:this.#commands.slice(0,state.tick),result:state});
  }

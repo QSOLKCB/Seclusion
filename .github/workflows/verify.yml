@@ -204,3 +204,42 @@ jobs:
           name: foundry-studio-${{ github.event.pull_request.head.sha || github.sha }}
           path: .evidence/sec-207/
           include-hidden-files: true
+
+  long-night:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun run scripts/long_night_campaign.mjs
+      - run: bun run scripts/long_night_endurance.mjs
+      - run: bun run scripts/long_night_capacity.mjs events
+      - run: bun run scripts/long_night_capacity.mjs bytes
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/package_offline.py --out .evidence/sec-208/long-night.zip --extract .evidence/night-site
+      - run: python scripts/long_night_author.py --out .evidence/sec-208/authorship
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/night-site
+      - run: python scripts/long_night_smoke.py
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/night-site
+      - run: python scripts/long_night_feedback.py --campaign .evidence/sec-208/campaign --out .evidence/sec-208/feedback
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/night-site
+      - run: python scripts/long_night_observatory.py
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/night-site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: long-night-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .evidence/sec-208/
+          include-hidden-files: true

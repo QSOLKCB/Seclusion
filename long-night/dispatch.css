@@ -1,0 +1,16 @@
+body.night{margin:0;background:#0e1a21;color:#e5e6d8;font-family:system-ui,sans-serif}
+.night main{max-width:68rem;padding:1.3rem clamp(1rem,4vw,3rem) 5rem;margin:auto}
+.night nav,.night .actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem}
+.night nav{justify-content:space-between}.night a{color:#b1d8d0}
+.night header{padding:clamp(2rem,6vw,4rem) 0 1.3rem;border-bottom:2px solid #dfb270}
+.night header p:first-child,.night h2{color:#e1bc82}.night h1{color:#f0e6cf;font-size:clamp(3.1rem,9vw,6rem);line-height:1;margin:.15em 0}
+.night header p,.night section p{max-width:65ch;line-height:1.65}
+.night section{padding:1.15rem 0;border-bottom:1px solid #56646b}.night h2,.night h3{margin:.3rem 0}
+.night button,.night input::file-selector-button{font:inherit;border:1px solid #879998;background:#21363b;color:#eee9d8;padding:.54rem .82rem;cursor:pointer}
+.night button:disabled{opacity:.5;cursor:default}.night :focus-visible{outline:2px solid #efbe79;outline-offset:3px}
+.night .actions{margin:.7rem 0}.night label{display:grid;gap:.4rem}.night input{max-width:100%}
+.night dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:.6rem;margin:.9rem 0}
+.night dl div{border-left:2px solid #8faba4;padding-left:.7rem}.night dd{font-size:1.12rem;margin:0}.night dt,.night article small{color:#abc1ba}
+.night article{border-left:3px solid #bb955f;margin:1rem 0;padding:.3rem 1rem}
+.night #notice{min-height:1.3em;color:#bed8c5}.night #notice[data-error="true"]{color:#ffc09c}
+.night [hidden]{display:none}

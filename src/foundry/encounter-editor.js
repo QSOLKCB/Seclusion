@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 import {ENCOUNTER_BYTES,ENCOUNTER_FORMAT,ENCOUNTER_KINDS,admitEncounterBindings,parseEncounterBindings,serializeEncounterBindings} from './encounter-bindings.js';
+import {startEncounterPreview,verifyEncounterPreview} from './encounter-preview.js';
 import {field,button,element,choices} from './scene-controls.js';
 
 // Keep compatible choices across local edits. Replacing a campaign explicitly
 // clears its sidecar. Each import/export validates against the complete pack.
-export function bindEncounterEditor(host,{getRevision,getCampaign,download,status}){
+export function bindEncounterEditor(host,{getRevision,getCampaign,download,status,preview,getFaction}){
   const details=element('details'),body=element('div');body.className='property-grid';
   details.append(element('summary','Encounter actors'),body);host.append(details);
   let pack=null,revision=-1,bindings=new Map();
@@ -47,6 +48,22 @@ export function bindEncounterEditor(host,{getRevision,getCampaign,download,statu
     const result=serializeEncounterBindings({format:ENCOUNTER_FORMAT,campaign:pack.id,operations},pack);
     download(pack.id+'-encounters.json',result);status('Exported validated encounter actors.');
   }));
+  function previewStart(){
+    load();return startEncounterPreview(pack,op.value,bindings.get(op.value),getFaction());
+  }
+  button(body,'Playtest selected assignment','encounter-play',()=>guarded(()=>preview(previewStart())));
+  const recording=field(body,'Verify actor playtest recording','encounter-replay',{type:'file'});
+  recording.accept='.json,application/json';
+  recording.onchange=async()=>{
+    const file=recording.files[0];recording.value='';if(!file)return;
+    try{
+      if(file.size>8*1024*1024)throw Error('Encounter replay exceeds file limit.');
+      const start=getRevision(),chosen=op.value,source=await file.text();
+      if(start!==getRevision()||chosen!==op.value)throw Error('The selected assignment changed.');
+      const verified=verifyEncounterPreview(source,previewStart());preview(verified);
+      status('Verified actor playtest · '+verified.state.tick+' ticks.');
+    }catch(e){status(e.message,true);}
+  };
   function install(raw){
     load();const parsed=admitEncounterBindings(raw,pack);
     bindings=new Map(parsed.operations.map(o=>[o.id,new Map(o.encounters.map(a=>[a.node,a.kind]))]));showOp();

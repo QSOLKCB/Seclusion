@@ -124,10 +124,29 @@ def check_edit_link(page,base,folder):
     choose('encounter-op','printed-shift');choose('encounter-kind','patrol')
     edited=download('encounter-export','edited-actors.json')
     assert sha(edited)!=sha(original)
+    page.click('#encounter-play')
+    dialog=page.locator('dialog.chapter-player[open]');dialog.wait_for()
+    with page.expect_download() as recording:dialog.locator('[data-save]').click()
+    partial=folder/'custom-actor-prefix.json';recording.value.save_as(partial)
+    dialog.locator('[data-return]').click()
+    completed=page.evaluate('''async text=>{
+      const {restoreLinkedChapter}=await import('../src/foundry/linked-chapter.js');
+      const {finishNightOperation}=await import('../src/lab/long-night-route.js');
+      const run=restoreLinkedChapter(text);let kind=null;
+      finishNightOperation(run,'guild',(n,r,stage)=>{if(stage==='engaged')kind=r.state.actor.kind;});
+      if(kind!=='patrol'||run.state.phase!=='clear')throw Error('Authored actor was not playable.');
+      return run.exportRun();
+    }''',partial.read_text())
+    finished=folder/'custom-actor-complete.json';finished.write_text(completed)
+    page.click('[data-tab="campaign"]');page.set_input_files('#encounter-replay',finished)
+    dialog.wait_for()
+    assert dialog.get_attribute('data-phase')=='clear'
+    dialog.locator('[data-return]').click();page.click('[data-tab="campaign"]')
+    assert not page.evaluate("Object.keys(localStorage).some(k=>k.startsWith('seclusion.campaign.v8'))")
     page.set_input_files('#encounter-import',original)
     page.wait_for_function("document.querySelector('#status').textContent.startsWith('Imported validated encounter actors')")
     check_actors();page.locator('#encounter-editor').screenshot(path=folder/'opened-actor-editor.png')
-    return {'downloadedCampaign':sha(pack),'downloadedActors':sha(original),'editedActors':sha(edited),'restored':len(ENCOUNTERS)}
+    return {'downloadedCampaign':sha(pack),'downloadedActors':sha(original),'editedActors':sha(edited),'restored':len(ENCOUNTERS),'customPatrolPlaytest':sha(finished)}
 
 def run():
     parser=argparse.ArgumentParser(description=__doc__)

@@ -99,7 +99,7 @@ const player=bindChapterPlayer($('chapter-player'),{
     status(operation.debrief+' · '+state.credits+' CR');await session.save(localStorage);
   }),
   onSave:(text,run)=>guard(async()=>{
-    if(!activeOperation||!progress){download(run.chapter.id+'-playtest.json',text);status('Exported local playtest.');return;}
+    if(!activeOperation||!progress){download(run.chapter.id+'-playtest.json',text??run.exportRun());status('Exported local playtest.');return;}
     const session=progress;await session.checkpoint(activeOperation,text);await session.save(localStorage);if(progress===session){dispatch();status('Verified assignment saved.');}
   })
 });
@@ -108,7 +108,8 @@ scenePanel=mountSceneEditor($('scene-editor'),{getChapter:()=>editor.chapter,get
   onSelect:selection=>{editor.select(selection);scenePanel?.refresh();},
   onChange:(label,modify)=>{editor.editChapter(modify);refresh();status(label);}
 });
-const encounterPanel=bindEncounterEditor($('campaign'),{getRevision:()=>editor.revision,getCampaign:()=>editor.validate(),download,status});
+const encounterPanel=bindEncounterEditor($('campaign'),{getRevision:()=>editor.revision,getCampaign:()=>editor.validate(),download,status,
+  getFaction:()=>$('faction').value,preview:run=>{activeOperation=null;selectTab('play');player.openRun(run);status('Local actor playtest. Save progress to export the verified recording.');}});
 storyPanel=bindStoryEditor({editor,refresh,guard});
 for(const t of document.querySelectorAll('[data-tab]'))t.onclick=()=>selectTab(t.dataset.tab);
 $('chapters').onchange=()=>guard(()=>{editor.selectChapter($('chapters').value);refresh();});

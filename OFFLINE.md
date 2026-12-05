@@ -28,3 +28,6 @@ Free City v1.4.0 candidate adds locally served interiors, contracts, markets and
 Machine Garage uses the same local server and project-relative root. Its v7 save, backup and damaged archive use separate local storage keys. The workshop and six practice courses work from the extracted static package. [Machine Garage guide](docs/SEC-206.md)
 
 Open `foundry/studio.html` on the local server to edit, validate, export and play custom campaigns. Browser storage is origin-specific. Export your campaign and progress before changing servers or clearing site storage.
+
+
+The v1.7.0 candidate places Night Dispatch and both official content files under `long-night/`. Serve the extracted package as a local directory or beneath a Pages project path. Enter from the main campaign, continue a saved v8 journey, or import a city recording. The city-to-dispatch handoff uses same-origin IndexedDB and keeps the previous city vault. If the browser denies temporary storage, export the city recording and import it on Night Dispatch. Browser storage can run out before a portable recording reaches its 32 MiB limit. [Long Night](docs/SEC-208.md)

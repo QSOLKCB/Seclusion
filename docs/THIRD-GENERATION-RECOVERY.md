@@ -1,5 +1,11 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## SEC-208 integration boundary
+
+The isolated authored content revision `85b69a37d3a9041a47e298d90d419e90056fad2a`, tree `a78f528dc7fb61ed016a2b6d5f55652393238f6d`, passed its two content regressions in a clean worktree and reproduced both pinned byte hashes. The successor wires the linked simulation, v8 vault, public arrivals and returns, chapter preview, field services, three actor types and cumulative qualification drivers through the actual game.
+
+Pre-freeze browser and Bun runs completed six mandatory and two optional assignments for each original faction. Independent review found a stranded zero-ammunition dispatch, partial backup replacement on a failed quota write, and loss of the current city view on ineligible and return navigation. Preserve all before/after evidence in `.evidence/sec-208/independent/`. The corrections add eligibility checks, explicit journaled withdrawal, atomic vault rotation, and verified round trips between the live city and expansion. The corrected actor playtest verifies custom exported tapes. The final PR and its clean-checkout register identify which gates passed on the complete revision.
+
 ## SEC-208 authored campaign boundary
 
 The dependent Long Night branch starts from Foundry II `0e638eee5962433516b35fe3768f6f69bf8e1443`, tree `7019c577c9a40d38e9d1fa7a5944c27ec5d9c4d4`. Foundry II passed 177 Bun and 11 Python tests, all 25 vendor checks, both packaged GPU backends, archive import/download, player, creator and 1,000 editor cycles. The local `seclusion-sec207-archive/.evidence/local/0e638ee-checkpoint.json` register has SHA-256 `30874eb096bcb1dbbdc2a26640728a2967de32227e6e5f3d1e85cf8d77325891`. [Independent GitHub review](https://github.com/QSOLKCB/Seclusion/pull/25#issuecomment-7432389659)
