@@ -1,0 +1,46 @@
+{
+  "format": "seclusion.foundry-ii.research.v1",
+  "repository": "QSOLKCB/FPSJS",
+  "commit": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+  "tree": "7c4f84b6f368af0b7de52ef162b44dcf80e48c688f9b94c069898da8277bea00",
+  "license": "Apache-2.0",
+  "worktreeStatus": "Clean before and after read-only inspection",
+  "files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "1cadc42ae52cb677f340f32855541740628bc2774c5fd6fdc9b3526e2da12f46",
+    "vendor/vanillajs/NOTICE": "3e00b198d9b7e8cf9aba1b6095caf815dd276bd7cff6c3e517927bf690c2c302",
+    "docs/SDK.md": "8360db8f74cbd329f59be1315ddb798502af46be6ceb385184e445a181891758",
+    "foundry/document.js": "486c51257bdfdc9db20bcbcbc3a6d8adf73a37d20b57bbbcb0632d64def2bd33",
+    "foundry/plan.js": "e6e5aa03458cb06ff4c7a5ad09ed9ac30edefe47f83a9f83d8c57220916d9ab3",
+    "foundry/app.js": "93541f4bfa9133168e8acf535bfbc709d04af76a59e1f90368bf5c3d9170b87e",
+    "modules/sdk/index.js": "247ad87f3dd32e949b8506b8799f38366af97989426a5fe664cea050d6032bda",
+    "modules/hybrid/scene.js": "4bdd43bd9e9c182343b9d49d71366e5781f1091cb7ae07a89a351218cfd56420",
+    "modules/hybrid/world.js": "5a5b7dc61d16813b218e0238a15e426943fb0cfe36481ece7eb9704384a9e656",
+    "modules/hybrid/floor.js": "c103b4e8574481b5ce8a19093ee399a979f1be2a879dfb3f38e39b02197771df",
+    "tests/sdk.test.js": "7838ec3b0c1679fd44a8773e1fccb233dd234c9d8df5644303ed5dbf3a9b205d"
+  },
+  "directReuse": [
+    "Existing vendored SDK admission, compilation, floor routing and transforms through modules/sdk/index.js"
+  ],
+  "originalImplementations": [
+    "Chapter registries, typed objectives, generation-independent loader, authoring operation history, projected player edits, physically reachable surface/road/air handoffs"
+  ],
+  "decisions": {
+    "FoundryDocument": "Inspected bounded undo (depth and byte counts) and compile-before-replace. The source editor owns a scene and supports undo only, while the new document owns a chapter, selection, undo/redo, separate validated promotion and explicit state storage. Preserve the SDK and implement original chapter history.",
+    "FloorPlan": "Inspected cell/world conversion and top-down rendering. Its hard DPR clamp, canvas-only click operations and simpler floor graph do not establish high-DPI or input-accessibility coverage for an authored chapter. Keep target rendering and controls native to Seclusion.",
+    "Foundry UI": "Inspected local scene file import, editing, strict preview creation and scoped orbit. Do not import app/HTML, splat files or demo data; Foundry II limits local assets to inert typed templates and primitive boxes.",
+    "Provenance": "No donor code or assets imported; existing selected byte-identical closure and licensing are retained. No mutable or opaque external resource references admitted."
+  },
+  "donorTestsRun": [],
+  "newDependencies": [],
+  "newSourceImports": [],
+  "newAssetImports": [],
+  "targetPredecessor": "2b723246ee85d69d90f0d8fe3c4a19fa36760c2f",
+  "targetMilestone": "SEC-207",
+  "inspectionMethod": "Read-only local git object inspection at the existing selected FPSJS pin. Licenses and notices are retained in the current selected vendor closure.",
+  "targetQualification": [
+    "tests/foundry.test.js",
+    "tests/chapter.test.js",
+    "scripts/chapter_capacity.mjs"
+  ]
+}

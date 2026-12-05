@@ -1,0 +1,9 @@
+.chapter-player{width:min(840px,92vw);max-height:88vh;overflow:auto;margin:auto;padding:1rem;color:#ecf2ed;background:#14222a;border:1px solid #6e9296;border-radius:.4rem}
+.chapter-player::backdrop{background:#061019cc}
+.chapter-player h2,.chapter-player p{margin:.3rem 0 .6rem}
+.chapter-display{position:relative;background:#0e1820}
+.chapter-display canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:47vh}
+.chapter-display span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#d2e9dd;pointer-events:none}
+.chapter-player-actions,.chapter-player [data-buttons]{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.chapter-player [data-key]{touch-action:none}
+.chapter-player [data-message]{min-height:1.3em;color:#ffdc8b}

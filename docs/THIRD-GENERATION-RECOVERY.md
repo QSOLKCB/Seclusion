@@ -1,5 +1,11 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## SEC-207 chapter and campaign boundary
+
+The isolated core at `b5d4f05d0796841091e22360e8e54a1a40f1ff4e`, tree `887d065979031b0412cb51cd2973669136426d6e`, admits mixed-domain chapters, cargo and faction branches, custom pack identities and v2 replay progress. In the detached `seclusion-sec207-core` worktree 17 targeted tests passed, the historical semantic file retained SHA-256 `4c1b0c9af510783e8d2e2d809a6b031830a82010618a6e350da34d65a378e50e`, and 1,000 real draft/edit/reject/undo/redo/import cycles passed. Their receipt is `.evidence/sec-207/editor-endurance/receipt.json`, SHA-256 `7acd6edb5d24f4396d5ac98285c87c07a5f718fa0f1a4cd40366d8657b023f36`.
+
+The studio candidate adds the browser editor, creator workflow, original asset/scene tools and packaged playtest. Its exact-head gates are separate from the core results above.
+
 ## SEC-206 technical qualification and SEC-207 base
 
 [Machine Garage PR #24](https://github.com/QSOLKCB/Seclusion/pull/24) qualified on `2b723246ee85d69d90f0d8fe3c4a19fa36760c2f`, tree `39683f2142787e40fe47d648561ccec130fc8e32`. The three PR workflows passed and external Codex reviewed this exact commit. All three inline findings have tested fixes. Sourcery's full-diff size limit applied to this PR. The owner playthrough and release decision remain outstanding.

@@ -74,7 +74,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
-      - run: python scripts/package_offline.py --out .evidence/seclusion-1.5.0.zip --extract .evidence/offline-city
+      - run: python scripts/package_offline.py --out .evidence/seclusion-1.6.0.zip --extract .evidence/offline-city
       - run: python scripts/input_smoke.py
         env:
           SECLUSION_PACKAGE_ROOT: .evidence/offline-city
@@ -92,7 +92,7 @@ jobs:
         with:
           name: seclusion-release-candidate-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
-            .evidence/seclusion-1.5.0.zip
+            .evidence/seclusion-1.6.0.zip
             .evidence/city-*.json
             .evidence/city-*.png
           include-hidden-files: true
@@ -169,4 +169,38 @@ jobs:
         with:
           name: machine-garage-${{ github.event.pull_request.head.sha || github.sha }}
           path: .evidence/sec-206/
+          include-hidden-files: true
+
+  foundry-studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun run scripts/chapter_capacity.mjs
+      - run: bun run scripts/foundry_studio_endurance.mjs
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/package_offline.py --out .evidence/sec-207/studio.zip --extract .evidence/studio-site
+      - run: python scripts/foundry_scene_smoke.py
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/studio-site
+      - run: python scripts/foundry_creator_smoke.py
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/studio-site
+      - run: python scripts/foundry_chapter_smoke.py
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/studio-site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundry-studio-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .evidence/sec-207/
           include-hidden-files: true

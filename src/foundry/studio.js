@@ -1,0 +1,115 @@
+// SPDX-License-Identifier: Apache-2.0
+import {CAMPAIGN_BYTES,starterCampaign,serializeCampaign} from './campaign.js';
+import {CampaignEditor,promoteCampaign,promotedCampaign,promotedIds} from './editor.js';
+import {CampaignProgress,PROGRESS_BYTES,restoreCampaignProgress} from './campaign-run.js';
+import {bindStoryEditor} from './story-editor.js';
+import {mountSceneEditor} from './scene-editor.js';
+import {bindChapterPlayer} from './chapter-player.js';
+
+const $=id=>document.getElementById(id);
+const editor=new CampaignEditor();
+let tab='scene',readGeneration=0,progress=null,activeOperation=null,scenePanel=null,storyPanel=null;
+function status(message,error=false){$('status').textContent=message;$('status').dataset.error=String(error);}
+function guard(fn){try{return fn();}catch(error){status(error.message,true);return false;}}
+function updateLibrary(){
+  const old=$('library').value,ids=promotedIds(localStorage);
+  $('library').replaceChildren(...ids.map(id=>new Option(id,id)));
+  if(ids.includes(old))$('library').value=old;
+  $('open-local').disabled=ids.length===0;
+}
+function dispatch(){
+  const list=$('dispatch-list');list.replaceChildren();
+  $('export-progress').disabled=!progress;
+  if(!progress){$('campaign-state').textContent='';return;}
+  $('campaign-state').textContent=progress.pack.title+' · '+progress.faction+' · '+progress.completed.length+' assignments complete · '+progress.credits+' CR'+(progress.ending?' · '+progress.ending:'');
+  const pending=progress.pending;
+  for(const op of progress.available){
+    const item=document.createElement('article'),title=document.createElement('h3'),brief=document.createElement('p'),button=document.createElement('button');
+    title.textContent=op.title+(op.optional?' · optional':'');
+    const contact=progress.pack.characters.find(p=>p.id===op.contact),chapter=progress.pack.chapters.find(c=>c.id===op.chapter);
+    const districts=chapter.city.districts.filter(d=>op.access.includes(d.id)).map(d=>d.name);
+    brief.textContent=contact.name+' · '+contact.role+' · '+districts.join(', ')+' — '+op.briefing;
+    const resume=pending?.operation===op.id;
+    button.textContent=resume?'Resume saved assignment':'Start assignment';button.dataset.operation=op.id;
+    button.onclick=()=>guard(()=>{
+      if(resume)player.restore(JSON.stringify(pending.replay),chapter);
+      else player.start(chapter,progress.faction);
+      activeOperation=op.id;
+    });item.append(title,brief,button);list.append(item);
+  }
+}
+function refresh(){
+  $('pack-title').textContent=editor.draft.title;
+  $('chapters').replaceChildren(...editor.draft.chapters.map(c=>new Option(c.title,c.id)));$('chapters').value=editor.chapter.id;
+  $('undo').disabled=!editor.canUndo;$('redo').disabled=!editor.canRedo;
+  $('history').textContent=editor.history.undo+' undo · '+editor.history.redo+' redo';
+  if(tab==='scene')scenePanel?.refresh();if(tab==='mission')storyPanel?.mission();if(tab==='campaign')storyPanel?.campaign();
+}
+function selectTab(next){
+  if(tab==='play'&&next!==tab){player.stop();activeOperation=null;}
+  tab=next;
+  document.querySelectorAll('.studio-pane').forEach(p=>p.hidden=p.id!==tab);
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+  $('chapter-bar').hidden=tab==='play';
+  refresh();if(tab==='play')dispatch();
+}
+function abandonPlay(){player.stop();activeOperation=null;progress=null;readGeneration++;}
+function download(name,text){
+  const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function changeHistory(action,message){
+  guard(()=>{if(action()){abandonPlay();refresh();status(message);}});
+}
+function loadFile(input,limit,read){
+  input.onchange=async()=>{
+    const version=++readGeneration,revision=editor.revision,file=input.files[0];input.value='';if(!file)return;
+    try{
+      if(file.size>limit)throw Error('File exceeds its byte budget.');
+      const text=await file.text();
+      if(version!==readGeneration||revision!==editor.revision)return;
+      read(text);
+    }catch(error){if(version===readGeneration)status(error.message,true);}
+  };
+}
+function samePromoted(){
+  const current=editor.validate(),pack=promotedCampaign(localStorage,current.id);
+  if(serializeCampaign(pack)!==serializeCampaign(current))throw Error('Promote the current revision under its own ID before playing it.');
+  return pack;
+}
+const player=bindChapterPlayer($('chapter-player'),{
+  onComplete:(state,run)=>guard(()=>{
+    if(!progress||!activeOperation){status('Chapter complete · '+state.credits+' local credits.');return;}
+    const {operation}=progress.assignment(activeOperation);
+    progress.complete(activeOperation,run.exportRun());activeOperation=null;dispatch();
+    status(operation.debrief+' · '+state.credits+' CR');progress.save(localStorage);
+  }),
+  onSave:(text,run)=>guard(()=>{
+    if(!activeOperation||!progress){download(run.chapter.id+'-playtest.json',text);status('Exported local playtest.');return;}
+    progress.checkpoint(activeOperation,text);progress.save(localStorage);dispatch();status('Verified assignment saved.');
+  })
+});
+scenePanel=mountSceneEditor($('scene-editor'),{getChapter:()=>editor.chapter,getSelection:()=>editor.selection,
+  onSelect:selection=>{editor.select(selection);scenePanel?.refresh();},
+  onChange:(label,modify)=>{editor.editChapter(modify);refresh();status(label);}
+});
+storyPanel=bindStoryEditor({editor,refresh,guard});
+for(const t of document.querySelectorAll('[data-tab]'))t.onclick=()=>selectTab(t.dataset.tab);
+$('chapters').onchange=()=>guard(()=>{editor.selectChapter($('chapters').value);refresh();});
+$('undo').onclick=()=>changeHistory(()=>editor.undo(),'Edit undone.');
+$('redo').onclick=()=>changeHistory(()=>editor.redo(),'Edit restored.');
+$('revert').onclick=()=>guard(()=>{editor.revert();abandonPlay();refresh();status('Restored last accepted draft.');});
+$('new-pack').onclick=()=>guard(()=>{editor.import(serializeCampaign(starterCampaign()));abandonPlay();selectTab('campaign');status('New campaign draft. Undo restores the previous draft.');});
+$('validate').onclick=()=>guard(()=>{const p=editor.validate();status('Validated '+p.title+' · '+p.chapters.length+' chapters · '+p.operations.length+' operations.');});
+$('export-pack').onclick=()=>guard(()=>{download(editor.draft.id+'.json',editor.export());status('Exported validated campaign.');});
+loadFile($('import-pack'),CAMPAIGN_BYTES,text=>{editor.import(text);abandonPlay();selectTab('scene');status('Imported and validated '+editor.draft.title+'.');});
+$('promote').onclick=()=>guard(()=>{promoteCampaign(localStorage,editor.validate());updateLibrary();status('Promoted to the local custom campaign library.');});
+$('open-local').onclick=()=>guard(()=>{editor.import(serializeCampaign(promotedCampaign(localStorage,$('library').value)));abandonPlay();selectTab('campaign');status('Opened local campaign.');});
+$('test-chapter').onclick=()=>guard(()=>{const p=editor.validate();activeOperation=null;player.start(p.chapters.find(c=>c.id===editor.chapter.id),$('faction').value);status('Chapter preview. Return to editor to revise this draft.');});
+$('back-editor').onclick=()=>selectTab('scene');
+$('start-campaign').onclick=()=>guard(()=>{const candidate=new CampaignProgress(samePromoted(),$('faction').value);abandonPlay();progress=candidate;dispatch();status('Select an available assignment.');});
+$('resume-campaign').onclick=()=>guard(()=>{const candidate=CampaignProgress.load(localStorage,samePromoted(),$('faction').value);abandonPlay();progress=candidate;dispatch();status('Verified saved campaign.');});
+$('export-progress').onclick=()=>guard(()=>download(progress.pack.id+'-progress.json',progress.export()));
+loadFile($('import-progress'),PROGRESS_BYTES,text=>{const candidate=restoreCampaignProgress(text,samePromoted(),$('faction').value);abandonPlay();progress=candidate;dispatch();status('Verified imported custom campaign.');});
+window.addEventListener('pagehide',e=>{if(!e.persisted){readGeneration++;scenePanel.dispose();player.dispose();}});
+guard(updateLibrary);refresh();status('Edit the scene or mission graph, then validate your draft.');

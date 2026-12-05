@@ -2,7 +2,7 @@
 import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {admitChapter,compileChapter,parseChapter,serializeChapter,starterChapter,makeNode,makeSite,makeAsset,parseAsset,CHAPTER_LIMITS,NODE_OPS,PROP_PRESETS} from '../src/foundry/chapter.js';
-import {maximumChapterSource} from '../src/lab/chapter-capacity.js';
+import {maximumChapterSource,blockedAirChapterSource} from '../src/lab/chapter-capacity.js';
 import {serializePack,parsePack} from '../src/foundry/pack.js';
 import {FRAMES,defaultBuild} from '../src/machines/domain.js';
 import {standard} from '../src/armoury/equipment.js';
@@ -118,4 +118,15 @@ test('Foundry II accepts exact inherited and chapter maxima and rejects the next
   for(const key of ['sites','assets','nodes','placements']){const v=structuredClone(c);v[key].push({...v[key][0],id:'over-quota'});assert.throws(()=>admitChapter(v),/count/);}
   c.assets.find(a=>a.id==='single-lamp').boxes.push(solid([0,2,0],[1,1,1]));
   assert.throws(()=>admitChapter(c),/Instanced geometry budget/);
+});
+
+
+test('Foundry II near-budget skyline rejects clear isolated goals after bounded shared 3D edge queries',()=>{
+  assert.throws(()=>compileChapter(blockedAirChapterSource()),error=>{
+    assert.equal(error.message,'Unreachable airborne waypoint');
+    const {states,expanded,levels,edgesTested,queueBytes}=error.cause;
+    assert.equal(levels,30);assert.equal(states,122880);assert.equal(queueBytes,614400);
+    assert.ok(expanded>states*.8&&expanded<=states);assert.ok(edgesTested<=states*6);
+    return true;
+  });
 });
