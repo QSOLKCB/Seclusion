@@ -19,7 +19,7 @@ def main():
     sha=lambda b:hashlib.sha256(b).hexdigest()
     report={'format':'seclusion.playability-browser.v1','status':'running','source':source_identity(),
             'driverSha256':sha(Path(__file__).read_bytes()),'packageManifestSha256':sha((args.package/'PACKAGE-MANIFEST.json').read_bytes()),
-            'playwright':importlib.metadata.version('playwright'),'route':[],
+            'playwright':importlib.metadata.version('playwright'),'viewport':{'width':960,'height':800},'route':[],
             'limitations':['Software rendering is not owner hardware performance.','Automated direct route is not owner acceptance.']}
     package_manifest=json.loads((args.package/'PACKAGE-MANIFEST.json').read_text())
     runtime=[r for r in package_manifest['files'] if r['path'].startswith(('src/','vendor/')) or r['path'] in ('index.html','style.css')]
@@ -30,8 +30,11 @@ def main():
     def write():(out/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     write()
     try:
-        with campaign_browser(args.package,viewport={'width':1280,'height':900},accept_downloads=True,
-                              record_video_dir=str(out/'video'),record_video_size={'width':1280,'height':900}) as (p,base):
+        # The software-rendered CI workload uses an explicit smaller desktop
+        # viewport so native keyboard correction is not routinely batched into
+        # six catch-up ticks. The earlier 1280x900 evidence remains separate.
+        with campaign_browser(args.package,viewport=report['viewport'],accept_downloads=True,
+                              record_video_dir=str(out/'video'),record_video_size=report['viewport']) as (p,base):
             p.set_default_timeout(12000)
             report['chromium']=p.context.browser.version
             p.add_init_script("""(()=>{let prev=0;window.playabilityFrames=[];window.playabilityContacts=[];window.playabilityActorTrace=[];
@@ -74,16 +77,35 @@ def main():
             def wrap(v):return math.atan2(math.sin(v),math.cos(v))
             def aim(yaw=0,pitch=0):
                 for axis,target,positive,negative in [('yaw',yaw,'ArrowLeft','ArrowRight'),('pitch',pitch,'i','k')]:
-                    for attempt in range(12):
+                    trace=[]
+                    for attempt in range(48):
                         current=float(s()[axis]);delta=wrap(target-current) if axis=='yaw' else target-current
                         if abs(delta)<.04:break
                         direction=1 if delta>0 else -1
-                        p.keyboard.down(positive if direction>0 else negative)
-                        try:p.wait_for_function("""([axis,target,direction])=>{const d=document.querySelector('#state').dataset;
-                          let delta=target-Number(d[axis]);if(axis==='yaw')delta=Math.atan2(Math.sin(delta),Math.cos(delta));
-                          return delta*direction<.02;}""",arg=[axis,target,direction],timeout=5000)
-                        finally:p.keyboard.up(positive if direction>0 else negative)
-                    else:raise AssertionError('Aim did not settle '+axis)
+                        code=positive if direction>0 else negative
+                        if abs(delta)>.24:
+                            p.keyboard.down(code)
+                            try:p.wait_for_function("""([axis,target,direction])=>{const d=document.querySelector('#state').dataset;
+                              let delta=target-Number(d[axis]);if(axis==='yaw')delta=Math.atan2(Math.sin(delta),Math.cos(delta));
+                              return delta*direction<.10;}""",arg=[axis,target,direction],timeout=5000)
+                            finally:p.keyboard.up(code)
+                            method='coarse hold'
+                        else:
+                            # Native short taps avoid holding through extra
+                            # catch-up ticks while the automation round trip
+                            # returns. Vary the finite durations so a tap is
+                            # not permanently phase-locked between RAFs.
+                            delay=(2,4,8,12,18,26)[attempt%6]
+                            p.keyboard.press(code,delay=delay);ticks(1)
+                            method=f'native {delay} ms tap'
+                        trace.append({'attempt':attempt,'before':current,'after':float(s()[axis]),'method':method})
+                    else:
+                        # The final bounded tap may itself have settled.
+                        actual=float(s()[axis]);remaining=wrap(target-actual) if axis=='yaw' else target-actual
+                        if abs(remaining)>=.04:
+                            mark('Aim convergence failure',axis=axis,target=target,tolerance=.04,attempts=trace)
+                            screenshot('aim-failure.png');raise AssertionError('Aim did not settle '+axis)
+                    report.setdefault('aimConvergence',[]).append({'axis':axis,'target':target,'tolerance':.04,'settled':float(s()[axis]),'attempts':trace})
             def move(axis,target):
                 aim();value=float(s()[axis]);delta=target-value
                 if abs(delta)<.11:return
@@ -164,7 +186,10 @@ def main():
             mark('Attempted walking through a live patrol: occupied volumes remain separate',minimumGap=min(v['gap'] for v in near))
             screenshot('solid-live-enemy.png');kill('garage-watch');assert not any(b['id']=='garage-watch' for b in contacts())
             mark('Handheld combat disables hostile and removes active collision body')
-            move('z',25);move('x',2.8);move('z',19);p.keyboard.press('e');ticks(2)
+            move('z',25);move('x',2.8);move('z',19)
+            # An admitted approximate heading can drift laterally during the
+            # approach. Align beside the actual car before its normal E range.
+            move('x',2.65);p.keyboard.press('e');ticks(2)
             assert s()['mode']=='street',s();assert (s()['mountedMag'],s()['mountedReserve'])==('12','48')
             mark('Starter road vehicle has its own loaded pulse weapon');screenshot('mounted-weapon.png')
             handheld=(s()['mag'],s()['reserve'],s()['shots'])

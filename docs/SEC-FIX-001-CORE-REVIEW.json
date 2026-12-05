@@ -1,0 +1,44 @@
+{
+  "format": "seclusion.independent-core-review.v1",
+  "runtime": "1.4.5",
+  "reviewedCommit": "b611375",
+  "checks": [
+    {
+      "name": "pickup custody survives eight segments and repeated restore/use",
+      "status": "pass",
+      "segments": 8,
+      "totalRounds": 72
+    },
+    {
+      "name": "resource records cannot be externally mutated through public state",
+      "status": "pass"
+    },
+    {
+      "name": "forged resource, custody, health and encounter result records are rejected without changing live run",
+      "status": "pass",
+      "rejectedMutations": 18
+    },
+    {
+      "name": "forged continuation ancestry and mismatched save envelope rejected",
+      "status": "pass",
+      "rejectedMutations": 2
+    },
+    {
+      "name": "damaged local slot and archive policy preserve bytes before explicit recovery",
+      "status": "pass"
+    },
+    {
+      "name": "independent every-tick root replay actor and static separation",
+      "status": "pass",
+      "ticks": 2530,
+      "pairs": 1500515,
+      "sha256": "5ebdb365a914dcd29cf30c8038066f9e59f26e280a43dd98a40006bb4e6e9946"
+    },
+    {
+      "name": "ordinary hostile hit selection, wall occlusion and defeated filtering",
+      "status": "pass",
+      "scope": "Pure helper fixtures for defeated filtering and world occlusion; actual combat is separately covered by the public browser replay."
+    }
+  ],
+  "status": "pass"
+}

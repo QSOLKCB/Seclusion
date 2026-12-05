@@ -234,6 +234,37 @@ into `codex/sec-world-001-genesis`. That separate worktree currently contains
 finite graph-first generation work; authoritative world integration and visual
 working sets are in progress. No world qualification is claimed yet.
 
+## Independent core review and CI driver correction
+
+Predecessor `1c13c0f499599a962fa7b3638e139a74610d51a7`, tree
+`dfaf0e37e96ab3e11d8300d8aa3ddf9ae10de03d`, remains on
+`codex/sec-fix-001-playability`. Independent authority review at `b611375`
+found no blocking defect in its declared city resource/collision/save scope;
+seven focused probes passed, including twenty malformed histories and every
+root replay tick against actor/static geometry. The review excludes the
+reviewer's own browser tooling and is recorded in SEC-FIX-001-CORE-REVIEW.md.
+
+PR #27 runs 47491769492 and 47491879937 failed at old driver pitch convergence.
+The latter completed all Bun/Python/vendor and historical kernel jobs successfully;
+Pages package validation also passed. These do not turn the failed browser job
+green. Its original artifact and decoded logs remain locally preserved.
+
+Changed: scripts/playability_acceptance.py now bounds native aim correction with
+short taps, logs failure poses, aligns its final car approach and explicitly uses
+960×800 desktop viewport. The 0.04 rad aim tolerance and all gameplay assertions
+remain. No runtime authority, collision, resource or world files changed.
+A failed local approach attempt is retained; subsequent full local runs at both
+1280×900 and 960×800 passed. The final smaller-viewport run and all four exact
+Bun peers are recorded in SEC-FIX-001-CI-BROWSER.json and SEC-FIX-001-CI-PEER.json:
+SHA-256 `267dcd03762914aba5d1ded26df9c73cdb2eaa6e95b8eb38ec828268e3e05d3c`
+and `eab621114b4ffbaa2063a701091e05861d17c56f0e7ee76c7fa1d0215df6b3cd`.
+Final chapter browser qualification also passed all fourteen checks and both
+Night faction peers; its current receipt is SEC-FIX-001-CHAPTER-BROWSER.json.
+
+Next: push the coherent correction and inspect fresh exact-head PR CI. Owner
+acceptance, physical mouse feel, world scale and later programme work remain
+outstanding. No merge, tag, release or donor modification has occurred.
+
 ## GENESIS generator boundary
 
 Branch `codex/sec-world-001-genesis`, sampled predecessor
