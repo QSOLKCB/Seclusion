@@ -1,0 +1,842 @@
+{
+  "format": "seclusion.hostile-independent-authority-review.v1",
+  "initialCommit": "23bc2eb8dc4fc4051195648e45b350effa4498a6",
+  "initialTree": "93c98299d291edba5e33bb3dc85dfd04365937c4",
+  "reviewedCommit": "4e5c7d1e853355af006710b6573b2650060241f4",
+  "reviewedTree": "679f3a8e10cae777c838208dbe17c6e213f537c7",
+  "runtime": "Bun 1.4.5",
+  "sourceSnapshots": "git archive of exact commits, src and vendor only; no authority mutations",
+  "evidence": {
+    "navigation-probe.mjs": {
+      "sha256": "388e851ab941439836a451ad2e6df231a3408cf5215da320270c92394158e05e",
+      "bytes": 1226
+    },
+    "navigation-before.json": {
+      "sha256": "862fcefec21a5a1721b6187f48260dcf63a31daba0d54e49e289abf923c74333",
+      "bytes": 2335
+    },
+    "navigation-current.json": {
+      "sha256": "9878abf7eaad594771712da98886843f023845866b3ed858048a4f352bd93bba",
+      "bytes": 2334
+    },
+    "continuation-probe.mjs": {
+      "sha256": "d568376401f09575848a3b579dfab132a2a4fc04250360781ff4876b2545ba48",
+      "bytes": 884
+    },
+    "continuation-before.json": {
+      "sha256": "783d7949995d8725f42d4682b8c024fdc4cb375854d9e320da1cc0e56692fc12",
+      "bytes": 407
+    },
+    "continuation-current.mjs": {
+      "sha256": "deab10254f4fd75c9ee27620892817a69a7c3d7e2bbe3cde82e78b6bba82db8c",
+      "bytes": 882
+    },
+    "continuation-after.json": {
+      "sha256": "ac81d553c0bdc5b2b1c8c4f7c3e5a861cb56c09fd98e0121db851f106b34d1a8",
+      "bytes": 402
+    },
+    "negative-probe.mjs": {
+      "sha256": "0b088797c291f18c80642035ae45c9e0b3531cd84e661bb76b474139c342ea7c",
+      "bytes": 3288
+    },
+    "negative-receipt.json": {
+      "sha256": "32db32c35a27f7ada09e38284efe5814cf11f992feab6c955a97bc01deaaa45d",
+      "bytes": 2043
+    },
+    "negative-current.mjs": {
+      "sha256": "1b7e37525b83d60548dcbfb547c65290616b1b02bcd1fbe263c59a13e60e44c0",
+      "bytes": 3284
+    },
+    "negative-current-receipt.json": {
+      "sha256": "b2642c1c9b44907c05506e9054155250d7405a076a941f327915413f07e3f920",
+      "bytes": 2043
+    },
+    "patrol-current.mjs": {
+      "sha256": "7c75dcf4b343c8c630b46b432cca9acc0e7ae03199293281518d5a76d0a5baa6",
+      "bytes": 866
+    },
+    "patrol-current.json": {
+      "sha256": "3f05db936f77f8ef6249775422d58a8fe29b8c6705cc87224ca4fa2d673608a0",
+      "bytes": 504
+    }
+  },
+  "negativeChecks": [
+    {
+      "name": "repeated faction request rejects without history mutation",
+      "status": "pass"
+    },
+    {
+      "name": "unknown action fields reject before publication",
+      "status": "pass"
+    },
+    {
+      "name": "recovery unavailable to live campaign",
+      "status": "pass"
+    },
+    {
+      "name": "forged actor HP rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged actor pose rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged defeat counter rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged drop custody rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged mission stage rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged mission branch rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged unearned reward rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged owned rig rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged mounted mag rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged recovery count rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged next sequence rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged ammo reserve rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged generator seed rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged missing command rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged forged command rejected",
+      "status": "pass"
+    },
+    {
+      "name": "forged unexpected field rejected",
+      "status": "pass"
+    },
+    {
+      "name": "wrong save envelope version rejected",
+      "status": "pass"
+    },
+    {
+      "name": "nested actor and resource state are immutable",
+      "status": "pass"
+    },
+    {
+      "name": "damaged v12 save remains preserved on ordinary write",
+      "status": "pass"
+    }
+  ],
+  "heavyContinuationBefore": {
+    "initial": {
+      "credits": 336,
+      "weapon": {
+        "mag": 3,
+        "reserve": 18,
+        "cooldown": 0,
+        "shots": 3
+      },
+      "position": [
+        3.1994,
+        24.031486
+      ],
+      "edition": "seclusion.free-city.v1"
+    },
+    "purchase": {
+      "ok": true,
+      "reason": "Purchased."
+    },
+    "equip": {
+      "ok": true,
+      "reason": "Equipped."
+    },
+    "weapon": {
+      "mag": 6,
+      "reserve": 15,
+      "cooldown": 0,
+      "shots": 3
+    },
+    "outcome": {
+      "ok": false,
+      "error": "INV-STATE-FC-010: Shared ammunition conservation"
+    },
+    "sourceUnchanged": true,
+    "fault": null
+  },
+  "heavyContinuationAfter": {
+    "initial": {
+      "credits": 336,
+      "weapon": {
+        "mag": 3,
+        "reserve": 18,
+        "cooldown": 0,
+        "shots": 3
+      },
+      "position": [
+        3.1994,
+        24.031486
+      ],
+      "edition": "seclusion.free-city.v1"
+    },
+    "purchase": {
+      "ok": true,
+      "reason": "Purchased."
+    },
+    "equip": {
+      "ok": true,
+      "reason": "Equipped."
+    },
+    "weapon": {
+      "mag": 6,
+      "reserve": 15,
+      "cooldown": 0,
+      "shots": 3
+    },
+    "outcome": {
+      "ok": true,
+      "weapon": {
+        "mag": 4,
+        "reserve": 17,
+        "cooldown": 0,
+        "shots": 3
+      }
+    },
+    "sourceUnchanged": true,
+    "fault": null
+  },
+  "navigation": {
+    "before": [
+      {
+        "tick": 0,
+        "queries": 9,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 1,
+        "queries": 9,
+        "navTick": 46,
+        "route": 0
+      },
+      {
+        "tick": 2,
+        "queries": 9,
+        "navTick": 47,
+        "route": 0
+      },
+      {
+        "tick": 3,
+        "queries": 9,
+        "navTick": 48,
+        "route": 0
+      },
+      {
+        "tick": 4,
+        "queries": 9,
+        "navTick": 49,
+        "route": 0
+      },
+      {
+        "tick": 5,
+        "queries": 9,
+        "navTick": 50,
+        "route": 0
+      },
+      {
+        "tick": 6,
+        "queries": 9,
+        "navTick": 51,
+        "route": 0
+      },
+      {
+        "tick": 7,
+        "queries": 9,
+        "navTick": 52,
+        "route": 0
+      },
+      {
+        "tick": 8,
+        "queries": 9,
+        "navTick": 53,
+        "route": 0
+      },
+      {
+        "tick": 9,
+        "queries": 9,
+        "navTick": 54,
+        "route": 0
+      },
+      {
+        "tick": 10,
+        "queries": 9,
+        "navTick": 55,
+        "route": 0
+      },
+      {
+        "tick": 11,
+        "queries": 9,
+        "navTick": 56,
+        "route": 0
+      },
+      {
+        "tick": 12,
+        "queries": 9,
+        "navTick": 57,
+        "route": 0
+      },
+      {
+        "tick": 13,
+        "queries": 9,
+        "navTick": 58,
+        "route": 0
+      },
+      {
+        "tick": 14,
+        "queries": 9,
+        "navTick": 59,
+        "route": 0
+      },
+      {
+        "tick": 15,
+        "queries": 9,
+        "navTick": 60,
+        "route": 0
+      },
+      {
+        "tick": 16,
+        "queries": 9,
+        "navTick": 61,
+        "route": 0
+      },
+      {
+        "tick": 17,
+        "queries": 9,
+        "navTick": 62,
+        "route": 0
+      },
+      {
+        "tick": 18,
+        "queries": 9,
+        "navTick": 63,
+        "route": 0
+      },
+      {
+        "tick": 19,
+        "queries": 9,
+        "navTick": 64,
+        "route": 0
+      },
+      {
+        "tick": 20,
+        "queries": 9,
+        "navTick": 65,
+        "route": 0
+      },
+      {
+        "tick": 21,
+        "queries": 9,
+        "navTick": 66,
+        "route": 0
+      },
+      {
+        "tick": 22,
+        "queries": 9,
+        "navTick": 67,
+        "route": 0
+      },
+      {
+        "tick": 23,
+        "queries": 9,
+        "navTick": 68,
+        "route": 0
+      },
+      {
+        "tick": 24,
+        "queries": 9,
+        "navTick": 69,
+        "route": 0
+      },
+      {
+        "tick": 25,
+        "queries": 9,
+        "navTick": 70,
+        "route": 0
+      },
+      {
+        "tick": 26,
+        "queries": 9,
+        "navTick": 71,
+        "route": 0
+      },
+      {
+        "tick": 27,
+        "queries": 9,
+        "navTick": 72,
+        "route": 0
+      },
+      {
+        "tick": 28,
+        "queries": 9,
+        "navTick": 73,
+        "route": 0
+      },
+      {
+        "tick": 29,
+        "queries": 9,
+        "navTick": 74,
+        "route": 0
+      },
+      {
+        "tick": 30,
+        "queries": 9,
+        "navTick": 75,
+        "route": 0
+      },
+      {
+        "tick": 31,
+        "queries": 9,
+        "navTick": 76,
+        "route": 0
+      },
+      {
+        "tick": 32,
+        "queries": 9,
+        "navTick": 77,
+        "route": 0
+      },
+      {
+        "tick": 33,
+        "queries": 9,
+        "navTick": 78,
+        "route": 0
+      },
+      {
+        "tick": 34,
+        "queries": 9,
+        "navTick": 79,
+        "route": 0
+      },
+      {
+        "tick": 35,
+        "queries": 9,
+        "navTick": 80,
+        "route": 0
+      },
+      {
+        "tick": 36,
+        "queries": 9,
+        "navTick": 81,
+        "route": 0
+      },
+      {
+        "tick": 37,
+        "queries": 9,
+        "navTick": 82,
+        "route": 0
+      },
+      {
+        "tick": 38,
+        "queries": 9,
+        "navTick": 83,
+        "route": 0
+      },
+      {
+        "tick": 39,
+        "queries": 9,
+        "navTick": 84,
+        "route": 0
+      },
+      {
+        "tick": 40,
+        "queries": 9,
+        "navTick": 85,
+        "route": 0
+      },
+      {
+        "tick": 41,
+        "queries": 9,
+        "navTick": 86,
+        "route": 0
+      },
+      {
+        "tick": 42,
+        "queries": 9,
+        "navTick": 87,
+        "route": 0
+      },
+      {
+        "tick": 43,
+        "queries": 9,
+        "navTick": 88,
+        "route": 0
+      },
+      {
+        "tick": 44,
+        "queries": 9,
+        "navTick": 89,
+        "route": 0
+      },
+      {
+        "tick": 45,
+        "queries": 9,
+        "navTick": 90,
+        "route": 0
+      },
+      {
+        "tick": 46,
+        "queries": 9,
+        "navTick": 91,
+        "route": 0
+      }
+    ],
+    "after": [
+      {
+        "tick": 0,
+        "queries": 9,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 1,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 2,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 3,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 4,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 5,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 6,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 7,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 8,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 9,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 10,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 11,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 12,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 13,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 14,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 15,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 16,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 17,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 18,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 19,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 20,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 21,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 22,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 23,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 24,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 25,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 26,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 27,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 28,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 29,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 30,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 31,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 32,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 33,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 34,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 35,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 36,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 37,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 38,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 39,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 40,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 41,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 42,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 43,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 44,
+        "queries": 1,
+        "navTick": 45,
+        "route": 0
+      },
+      {
+        "tick": 45,
+        "queries": 9,
+        "navTick": 90,
+        "route": 0
+      },
+      {
+        "tick": 46,
+        "queries": 1,
+        "navTick": 90,
+        "route": 0
+      }
+    ]
+  },
+  "unawarePatrol": {
+    "source": "4e5c7d1e853355af006710b6573b2650060241f4",
+    "player": [
+      -317,
+      -362
+    ],
+    "before": {
+      "id": "hostile-district-0-building-0-patrol",
+      "classId": "drone",
+      "position": [
+        -352,
+        1.6,
+        -362
+      ],
+      "route": [],
+      "navTick": 0,
+      "hp": 6,
+      "status": "dormant",
+      "cooldown": 0,
+      "alertTicks": 0,
+      "searchTicks": 0,
+      "waypoint": 0
+    },
+    "after": {
+      "id": "hostile-district-0-building-0-patrol",
+      "classId": "drone",
+      "position": [
+        -351.96,
+        1.6,
+        -362
+      ],
+      "route": [],
+      "navTick": 0,
+      "hp": 6,
+      "status": "patrol",
+      "cooldown": 0,
+      "alertTicks": 0,
+      "searchTicks": 0,
+      "waypoint": 0
+    },
+    "status": "pass"
+  }
+}
