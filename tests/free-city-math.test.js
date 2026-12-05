@@ -43,8 +43,8 @@ test('grid admission rejects nonfinite, out-of-range and malformed vectors witho
 test('Free City vehicle exit rounds the candidate before collision while historical arithmetic remains unchanged',async()=>{
  const {createSpatial}=await import('../src/city/spatial.js');
  const {FREE_CITY_WORLD}=await import('../src/free-city/world.js');
- const vehicle={position:[-43.779638,44],yaw:0};
- assert.deepEqual(createSpatial(FREE_CITY_WORLD,q).exitPose(vehicle,true,false),[-41.179638,44]);
- assert.deepEqual(createSpatial(FREE_CITY_WORLD).exitPose(vehicle,true,false),[-43.779638+2.6,44]);
- assert.notEqual(-43.779638+2.6,-41.179638);
+ const vehicle={position:[-43.779633,44],yaw:0};
+ assert.deepEqual(createSpatial(FREE_CITY_WORLD,q).exitPose(vehicle,true,false),[-41.179633,44]);
+ assert.deepEqual(createSpatial(FREE_CITY_WORLD).exitPose(vehicle,true,false),[-43.779633+2.6,44]);
+ assert.notEqual(-43.779633+2.6,-41.179633);
 });

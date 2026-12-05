@@ -17,6 +17,13 @@ try:
     with campaign_browser(viewport={"width": 1280, "height": 960}, accept_downloads=True) as (page, url):
         page.goto(url)
         page.wait_for_function("!document.querySelector('#play').disabled")
+        vault = page.locator('#vault')
+        vault.evaluate('el => el.open = true')
+        # Retain both historical slots while the new edition plays and saves.
+        page.click('#save-local')
+        page.click('#save-local')
+        assert page.evaluate("localStorage.getItem('seclusion.campaign.v5.backup') !== null")
+        vault.evaluate('el => el.open = false')
         page.click("#city-start")
         page.wait_for_function(f"{s}.city === 'true'")
         assert page.locator(".city-contract").count() == 8
@@ -24,7 +31,7 @@ try:
         assert courier.get_attribute("data-status") == "AVAILABLE"
         assert courier.locator('button').is_disabled(), 'remote acceptance unavailable'
         started = time.monotonic()
-    
+
         def wait(predicate):
             try:
                 page.wait_for_function(f"() => {{const s={s}; return {predicate};}}", timeout=45000)
@@ -32,12 +39,12 @@ try:
                 observation = page.evaluate("({...document.querySelector('#state').dataset,status:document.querySelector('#status').textContent})")
                 (OUT / "free-city-browser-failure.json").write_text(json.dumps({"predicate": predicate, "observation": observation}, indent=2))
                 raise
-    
+
         def resume():
             if not page.locator('#state').inner_text().startswith('Live'):
                 page.locator('#play').press('Enter')
                 page.wait_for_function("document.querySelector('#state').textContent.startsWith('Live')")
-    
+
         def move(key, predicate):
             resume()
             page.keyboard.down(key)
@@ -45,17 +52,17 @@ try:
                 wait(predicate)
             finally:
                 page.keyboard.up(key)
-    
+
         def pause():
             page.keyboard.press('Escape')
             page.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
-    
+
         def interact():
             resume()
             previous = int(page.locator('#state').get_attribute('data-tick'))
             page.keyboard.press('e')
             wait(f"Number(s.tick)>{previous}")
-    
+
         move('d', 'Number(s.x)>=3.15')
         pause()
         page.locator('#free-city').evaluate('el=>el.open=true')
@@ -125,6 +132,13 @@ try:
                   "trade": "buy/sell conserved stock; spread charged", "save": "v6 restored", "replay": "verified",
                   "wallSeconds": time.monotonic()-started, "ownerPlaythrough": False,
                   "state": page.locator('#state').evaluate('el=>({...el.dataset})')}
+        vault.evaluate('el => el.open = true')
+        for key in ('seclusion.campaign.v5', 'seclusion.campaign.v5.backup', 'seclusion.campaign.v6'):
+            page.select_option('#stored-slot', key)
+            page.click('#load-stored')
+            assert page.locator('#status').inner_text().startswith('Campaign restored')
+            assert page.locator('#state').get_attribute('data-city') == ('true' if key.endswith('v6') else 'false')
+        result['slotSelection'] = 'Patrol primary and backup and Free City primary loaded with both editions present'
         assert source_identity() == source, "Source changed during browser execution"
         report.update(result, status='pass')
         print(json.dumps(result))

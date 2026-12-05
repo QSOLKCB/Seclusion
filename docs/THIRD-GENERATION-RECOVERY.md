@@ -1,5 +1,36 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## Resumption checkpoint · 5 December 2026
+
+The existing PR #23 branch and its published head matched at `986ec4bbe74fa91499105fb5de55e055212fea00`.
+The primary checkout held 23 modified tracked files and 22 untracked files. The index was empty.
+The detached BUN-001 worktree at `96697a0` was clean. The complete recovered working files were committed as
+`ec5f5aafa38a608bb04dfd087966f9633e6c4c0e`, tree `dd09de47316c080a83c96dc614f359169f178e67`.
+Use `git diff --name-status 986ec4b ec5f5aa` for the full inventory. The original ignored evidence, including failed observations, remains in place.
+
+This checkout already implemented the edition-specific spatial world, eight contracts, shared economy,
+bounded mission actors, playable interiors, panel, v6 save and replay continuation, independent lab workloads
+and workflow wiring. The BUN-001 qualification remains attributed to its original revisions.
+The exact recovered commit was exercised in the detached `seclusion-sec205-recovery` worktree.
+
+| Command or workload on ec5f5aa | Observed result |
+| --- | --- |
+| `bun test ./tests` | 120 passed, one failed. The angle seam passed. The exit-pose fixture used a floating-point sum identical to its rounded value. |
+| `python3 -m unittest discover -s tests`, `python3 scripts/verify_vendor.py` | Five tests passed and 25 pinned files verified. |
+| `bun run scripts/runtime_semantics.mjs` | All ten historical replay and ten save hashes matched the qualified historical receipt. |
+| `bun run scripts/free_city_endurance.mjs` | 1,000 completed public cancellation/trade/reload cycles, including 1,000 duplicate and 1,000 insufficient-credit rejections. |
+| `bun run scripts/free_city_history_stress.mjs` | 202,514 admitted ticks and 24,576 transactions, full replay restored at actual byte saturation. |
+| Packaged Chromium under `/Seclusion/` | Both factions completed all eight jobs. The courier, both ending replays and hostile encounter replay reconstructed byte-for-byte in Bun. |
+
+Independent browser review reproduced an expected replay-budget refusal disabling local saves, and found the
+vault lacked a direct way to load an older edition with multiple local slots present. The next boundary is a
+corrected exact candidate with these defects exercised through the browser, cumulative CI, and independent review.
+The machine, editor and story branches depend on predecessor qualification. Owner playthrough and release authorization remain outstanding.
+
+Local receipt `.evidence/third-generation/ec5f5aa-recovery.json` records per-artifact hashes,
+file inventory and source identity. SHA-256 `8a9099e161f067be9f75bff826b2eb4d7d38142968060599cbbdb1c0dbfe6ece`.
+The following sections preserve earlier observations at their recorded revisions.
+
 ## Recovery boundary
 
 Current milestone: SEC-205 in implementation after BUN-001 local/CI qualification. Branch:

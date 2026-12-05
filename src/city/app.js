@@ -8,7 +8,7 @@ import {verifyUnderworld} from '../underworld/state.js';
 import {LOGS,DECODED,ENDINGS} from '../signal/story.js';
 import {verifyAir} from '../air/state.js';
 import {CAPACITY,rank,repairPrice} from '../underworld/economy.js';
-import {encodeSave,importCampaign,loadLegacy,saveLocal,loadLocal,SLOT,BACKUP,QUARANTINE,ARMOURY_SLOT,PATROL_SLOT,FREE_CITY_SLOT,FREE_CITY_SAVE_LIMIT} from './save.js';
+import {encodeSave,decodeSave,importCampaign,loadLegacy,saveLocal,loadLocal,SLOT,ARMOURY_SLOT,PATROL_SLOT,FREE_CITY_SLOT,FREE_CITY_SAVE_LIMIT} from './save.js';
 import {GARAGE,DROP,DOOR,GUARD,PAD,SURVEY,HUB} from './scene.js';
 import {CityInstruments} from './presentation.js';
 import {StreetView} from './view.js';
@@ -147,7 +147,17 @@ $('migrate-local').onclick=()=>storageAction(()=>install(loadLegacy(localStorage
 $('migrate-backup').onclick=()=>storageAction(()=>install(loadLegacy(localStorage,true)));
 $('replace-damaged').onclick=()=>storageAction(()=>{if(faulted)throw Error('Faulted run: restore or restart before writing.');if(!confirm('Archive a damaged stored slot and save the current campaign?'))return;saveLocal(localStorage,run,{recover:true});report('Campaign saved. Any damaged slot was archived.');});
 $('export-save').onclick=()=>storageAction(()=>download('seclusion-campaign.json',encodeSave(run)));
-$('export-stored').onclick=()=>storageAction(()=>{const key=$('stored-slot').value;if(![FREE_CITY_SLOT,FREE_CITY_SLOT+'.backup',FREE_CITY_SLOT+'.damaged',SLOT,BACKUP,QUARANTINE,ARMOURY_SLOT,ARMOURY_SLOT+'.backup',ARMOURY_SLOT+'.damaged',PATROL_SLOT,PATROL_SLOT+'.backup',PATROL_SLOT+'.damaged'].includes(key))throw Error('Invalid slot');const raw=localStorage.getItem(key);if(raw===null)throw Error('Slot empty');download('seclusion-stored-slot.json',raw);});
+function readSelectedSlot(){
+ const key=$('stored-slot').value;
+ const known=[FREE_CITY_SLOT,PATROL_SLOT,ARMOURY_SLOT,SLOT].some(slot=>
+  key===slot||key===slot+'.backup'||key===slot+'.damaged');
+ if(!known)throw Error('Invalid slot');
+ const raw=localStorage.getItem(key);
+ if(raw===null)throw Error('Slot empty');
+ return raw;
+}
+$('load-stored').onclick=()=>storageAction(()=>install(decodeSave(readSelectedSlot())));
+$('export-stored').onclick=()=>storageAction(()=>download('seclusion-stored-slot.json',readSelectedSlot()));
 $('load-save').onchange=async e=>{pause();const token=++importId,f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>FREE_CITY_SAVE_LIMIT)throw RangeError('Save byte limit');const raw=await f.text();if(token!==importId)return;install(importCampaign(raw));}catch(error){if(token===importId)report(error.message);}};
 $('audio-enable').onclick=async()=>{await audio.enable();audioHUD();};
 $('audio-disable').onclick=()=>{audio.disable();audioHUD();};

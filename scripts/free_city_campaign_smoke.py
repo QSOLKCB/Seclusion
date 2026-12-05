@@ -4,9 +4,18 @@ The full routes use the production Seclusion API; the final encounter uses the
 player UI and trusted fire input from an independently verified checkpoint.
 """
 import json
-import time
+import hashlib
+import subprocess
 from city_browser import OUT, campaign_browser
 from evidence_identity import source_identity, environment
+
+def bun_peer(*args, replay=None):
+    return subprocess.run(
+        ["bun", "run", "scripts/free_city_replay_peer.mjs", *args],
+        cwd=OUT.parent, input=replay, text=True, stdout=subprocess.PIPE,
+        check=True, timeout=180,
+    ).stdout
+
 
 report = {"format": "seclusion.free-city.browser-campaign.v1", "status": "running", "source":source_identity(), "environment":environment(), "workload":"sec-205-browser-public-campaign.v1", "routes": [],
           "ownerPlaythrough": False, "renderer": "SwiftShader", "controlQualification": "Separate native courier UI gate; full routes admit public simulation commands in Chromium V8"}
@@ -27,6 +36,14 @@ try:
             replay = result.pop("replay")
             replay_path = OUT / f"free-city-{faction}-campaign-replay.json"
             replay_path.write_text(replay)
+            result["chromiumToBun"] = json.loads(bun_peer("verify", replay=replay))
+            bun_replay = bun_peer("generate", faction)
+            (OUT / f"free-city-{faction}-bun-replay.json").write_text(bun_replay)
+            page.evaluate("""async replay => {
+                const {restoreRun} = await import('./src/city/state.js');
+                if (restoreRun(replay).exportRun() !== replay) throw Error('Bun to Chromium replay divergence');
+            }""", bun_replay)
+            result["bunToChromiumSha256"] = hashlib.sha256(bun_replay.encode()).hexdigest()
             assert result["state"]["story"]["ending"] == faction
             assert all(c["status"] == "COMPLETED" for c in result["state"]["freeCity"]["contracts"])
             page.locator('#load-save').set_input_files({"name": "verified-route.json", "mimeType": "application/json", "buffer": replay.encode()})
@@ -66,6 +83,9 @@ try:
             page.click('#export')
         download.value.save_as(OUT / 'free-city-combat-replay.json')
         combat = json.loads((OUT / 'free-city-combat-replay.json').read_text())
+        report['nativeCombatToBun'] = json.loads(bun_peer(
+            "verify", replay=(OUT / 'free-city-combat-replay.json').read_text()
+        ))
         assert combat['result']['encounters'][0]['status'] == 'defeated'
         assert combat['result']['encounters'][0]['hp'] == 0
         assert combat['result']['weapon']['shots'] > json.loads(fixture)['result']['weapon']['shots']
