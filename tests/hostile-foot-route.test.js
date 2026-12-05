@@ -20,6 +20,9 @@ test('recorded extraction pose can route around the parked car at actual clearan
  for(const point of path){assert.equal(legal(previous,point,.3),true);previous=point;}
 });
 
+// This fixture isolates the movement geometry. The production Python walk_route
+// dispatch (including its actual radius arguments) is exercised in
+// test_hostile_browser_aim.py, so a driver using .55 for every point fails there.
 test('precise intermediate arrival allows the native movement controller to turn around the car',()=>{
  const path=hostileFootPath(world,from,target,0,[car]);
  const space=createGenesisSpatial(world,()=>null);

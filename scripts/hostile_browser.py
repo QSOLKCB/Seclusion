@@ -1,6 +1,7 @@
 """Packaged Hostile City operation through the public controls, with no pose injection."""
 import argparse, hashlib, importlib.metadata, json, math, time
 from pathlib import Path
+from functools import partial
 # The public keyboard commands are 8 yaw / 6 pitch units per tick. The
 # public look stick supplies finer units, including under batched RAF ticks.
 def aim_stick_fraction(error, scale):
@@ -35,9 +36,18 @@ def dispatch_combat(state, target_list, engage):
     return True
 
 
-def walk_waypoint_radius(index, count):
-    """Keep intermediate turns precise without changing destination admission."""
-    return .55 if index == count - 1 else .2
+def walk_route(target, *, fight, foot_path, walk_direct, mark, controller_failure):
+    """Walk the live route, requiring precise intermediate turns before arrival."""
+    fight()
+    # The original route is read-only and can become stale when a live
+    # opponent moves. Replan from the current pose on bounded failure only.
+    for attempt in range(4):
+        path = foot_path(target)
+        if all(walk_direct(point, .55 if i == len(path) - 1 else .2)
+               for i, point in enumerate(path)):
+            return
+        mark('Replan foot route', target=target, attempt=attempt+1)
+    controller_failure('Walk route exhausted '+str(target))
 
 
 class WalkProgress:
@@ -350,16 +360,9 @@ def main():
                   if(d.annex==='locked'){const {DOOR_BOX}=await import('./src/city/scene.js');extra.push({id:'door',min:[DOOR_BOX[0],0,DOOR_BOX[1]],max:[DOOR_BOX[2],2.5,DOOR_BOX[3]]});}
                   return hostileFootPath(world,from,target,e,[...bodies,...extra]);
                 }""",target)
-            def walk(target):
-                fight()
-                # The original route is read-only and can become stale when a
-                # live opponent moves. Replan from the actual current pose only
-                # on bounded failure; never skip a waypoint or teleport.
-                for attempt in range(4):
-                    path=foot_path(target)
-                    if all(walk_direct(point,walk_waypoint_radius(i,len(path))) for i,point in enumerate(path)):return
-                    mark('Replan foot route',target=target,attempt=attempt+1)
-                controller_failure('Walk route exhausted '+str(target))
+            walk = partial(walk_route, fight=fight, foot_path=foot_path,
+                           walk_direct=walk_direct, mark=mark,
+                           controller_failure=controller_failure)
             def road_path(target,foot=False):
                 d=state();position=pos(d) if foot else [float(d['carX']),float(d['carZ'])]
                 return p.evaluate("async({position,target})=>{const {genesisWorld}=await import('./src/genesis/integration.js'),{genesisRoadPath}=await import('./src/lab/genesis-route.js');const world=genesisWorld({seed:2096});return genesisRoadPath({state:{vehicle:{position}},world,generatedWorld:world.generated},target)}",{'position':position,'target':target})
