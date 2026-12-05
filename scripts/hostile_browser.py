@@ -57,6 +57,51 @@ class WalkProgress:
         self.last_tick = tick
 
 
+def rayhit(origin,direction,body,limit):
+    lo,hi=0.0,limit
+    for j in range(3):
+        if abs(direction[j])<1e-12:
+            if origin[j]<body['min'][j] or origin[j]>body['max'][j]:return math.inf
+        else:
+            a=(body['min'][j]-origin[j])/direction[j];b=(body['max'][j]-origin[j])/direction[j]
+            lo=max(lo,min(a,b));hi=min(hi,max(a,b))
+            if lo>hi:return math.inf
+    return lo
+
+def clear_target_ray(origin, direction, body, obstacles, bodies, limit):
+    """A target is shootable only if it is the first finite intersection.
+
+    Match selectHostile's strict nearest-hit admission: an obstacle at the
+    same distance also blocks a shot. Keep physical bodies unchanged.
+    """
+    hit = rayhit(origin, direction, body, limit)
+    if not hit < limit:
+        return False
+    if any(rayhit(origin, direction, box, hit) <= hit for box in obstacles):
+        return False
+    return not any(other['id'] != body['id'] and
+                   rayhit(origin, direction, other, hit) <= hit
+                   for other in bodies)
+
+
+def direction_for(yaw, pitch):
+    cos = math.cos(pitch)
+    return [-math.sin(yaw)*cos, math.sin(pitch), -math.cos(yaw)*cos]
+
+
+def next_shot_ray(d):
+    # The native route starts with the standard service/road-pulse/air-pulse
+    # loadouts and never reconfigures them. Mirror aimAngles for those profiles
+    # (seed 2096), including unsigned 32-bit JS multiplication/wrap.
+    mode = d['mode']
+    shot = int(d['shots'] if mode == 'ground' else d['mountedShots']) + 1
+    spread, limit = {'ground': (1, 55), 'street': (1, 80), 'air': (2, 135)}[mode]
+    bits = ((2096 ^ ((shot * 2654435761) & 0xffffffff)) * 1664525 + 1013904223) & 0xffffffff
+    yaw = float(d['yaw']) + ((bits & 255) / 127.5 - 1) * spread * .003
+    pitch = float(d['pitch']) + (((bits >> 8) & 255) / 127.5 - 1) * spread * .003
+    return direction_for(yaw, pitch), limit
+
+
 def main():
     from city_browser import campaign_browser, ROOT
     from evidence_identity import source_identity
@@ -184,23 +229,18 @@ def main():
                 until(lambda d:math.dist(pos(d),target)<.65,pilot,180,'flight '+str(target));stop();mark('Air destination',target=target)
             def snapshot(name):p.locator('#game').screenshot(path=out/name)
             def contacts():return p.locator('#map').evaluate("e=>JSON.parse(e.dataset.contacts||'[]')")
-            def rayhit(origin,direction,body,limit):
-                lo,hi=0.0,limit
-                for j in range(3):
-                    if abs(direction[j])<1e-12:
-                        if origin[j]<body['min'][j] or origin[j]>body['max'][j]:return math.inf
-                    else:
-                        a=(body['min'][j]-origin[j])/direction[j];b=(body['max'][j]-origin[j])/direction[j]
-                        lo=max(lo,min(a,b));hi=min(hi,max(a,b))
-                        if lo>hi:return math.inf
-                return lo
-            def target_list(d):
-                origin=[float(d['x']),float(d['altitude']) if d['mode']=='air' else float(d['elevation'])+1.59,float(d['z'])]
-                classes={a['id']:a['classId'] for a in json.loads(d['hostileActors'])};bodies=contacts();result=[]
+            def aim_origin(d):
+                return [float(d['x']),float(d['altitude']) if d['mode']=='air' else float(d['elevation'])+1.59,float(d['z'])]
+            def shot_obstacles(d):
                 obstacles=list(info['boxes'])
                 for mode,x,z,y,half in [('street',float(d['carX']),float(d['carZ']),.735,[2,.735,2]),('air',float(d['airX']),float(d['airZ']),float(d['altitude']),[1.45,.55,1.45])]:
                     if d['mode']!=mode:obstacles.append({'min':[x-half[0],y-half[1],z-half[2]],'max':[x+half[0],y+half[1],z+half[2]]})
                 if d['annex']=='locked':obstacles.append(info['door'])
+                return obstacles
+            def target_list(d):
+                origin=aim_origin(d)
+                classes={a['id']:a['classId'] for a in json.loads(d['hostileActors'])};bodies=contacts();result=[]
+                obstacles=shot_obstacles(d)
                 for body in bodies:
                     if body['group']=='neutral' or d['mode']!='air' and classes.get(body['id'])=='air-interceptor':continue
                     delta=[body['position'][j]-origin[j] for j in range(3)];distance=math.sqrt(sum(v*v for v in delta))
@@ -210,25 +250,23 @@ def main():
                     if distance>reach or distance<.01:continue
                     direction=[v/distance for v in delta];pitch=math.asin(direction[1])
                     if abs(pitch)>1.3:continue
-                    nearest=rayhit(origin,direction,body,distance+1)
-                    if any(rayhit(origin,direction,b,nearest)<nearest for b in obstacles):continue
-                    if any(b['id']!=body['id'] and rayhit(origin,direction,b,nearest)<nearest for b in bodies):continue
+                    if not clear_target_ray(origin,direction,body,obstacles,bodies,distance+1):continue
                     result.append((distance,body,math.atan2(-delta[0],-delta[2]),pitch))
                 return sorted(result,key=lambda row:row[0])
             def aim_target(identifier):
                 trace=[]
                 for attempt in range(100):
-                    d=state();body=next((b for b in contacts() if b['id']==identifier),None)
+                    d=state();bodies=contacts();body=next((b for b in bodies if b['id']==identifier),None)
                     if body is None:return False
-                    origin=[float(d['x']),float(d['altitude']) if d['mode']=='air' else float(d['elevation'])+1.59,float(d['z'])]
+                    origin=aim_origin(d)
                     delta=[body['position'][i]-origin[i] for i in range(3)];length=math.sqrt(sum(n*n for n in delta))
+                    if length<.01:return False
                     yaw=math.atan2(-delta[0],-delta[2]);pitch=math.asin(delta[1]/length)
-                    actual_yaw=float(d['yaw']);actual_pitch=float(d['pitch']);cos=math.cos(actual_pitch)
-                    direction=[-math.sin(actual_yaw)*cos,math.sin(actual_pitch),-math.cos(actual_yaw)*cos]
-                    # Admit the actual ray against the unmodified physical body.
-                    # A moving nearby drone need not have its centre stationary
-                    # for a legitimate shot to intersect it.
-                    if rayhit(origin,direction,body,length+5)!=math.inf:return True
+                    direction,limit=next_shot_ray(d);obstacles=shot_obstacles(d)
+                    # The actual spread-adjusted ray must reach the target
+                    # before any wall or other actor, not merely intersect it.
+                    if clear_target_ray(origin,direction,body,obstacles,bodies,limit):return True
+                    if not clear_target_ray(origin,direction_for(yaw,pitch),body,obstacles,bodies,limit):return False
                     dy=wrap(yaw-float(d['yaw']));dp=pitch-float(d['pitch'])
                     yaw_axis=abs(dy)/.032>=abs(dp)/.024
                     axis='yaw' if yaw_axis else 'pitch'
@@ -280,14 +318,22 @@ def main():
                         keys()
                         if d['mode']!='ground':stop()
                         identifier=targets[0][1]['id'];before=d
-                        if not aim_target(identifier):continue
+                        if not aim_target(identifier):return
                         d=state();mag=int(d['mag'] if d['mode']=='ground' else d['mountedMag']);reserve=int(d['reserve'] if d['mode']=='ground' else d['mountedReserve'])
                         if not mag:
                             if not reserve:controller_failure('Combat resources depleted',target=identifier)
                             press('r');p.wait_for_function("()=>{const d=document.querySelector('#state').dataset;return +(d.mode==='ground'?d.mag:d.mountedMag)>0}",timeout=10000);continue
-                        tick=int(d['tick']);keys(['f'])
-                        p.wait_for_function("tick=>Number(document.querySelector('#state').dataset.tick)>=tick+14",arg=tick,timeout=10000);keys()
-                        after=state();report.setdefault('combat',[]).append({'target':identifier,'tick':int(after['tick']),'mode':after['mode'],'health':after['health'],'mag':after['mag'],'mountedMag':after['mountedMag'],'kills':after['hostileKills'],'targetRemains':any(b['id']==identifier for b in contacts())});write()
+                        # Revalidate immediately before firing: aiming can take
+                        # multiple frames and live contacts may have moved.
+                        bodies=contacts();body=next((b for b in bodies if b['id']==identifier),None)
+                        direction,limit=next_shot_ray(d)
+                        if body is None or not clear_target_ray(aim_origin(d),direction,body,shot_obstacles(d),bodies,limit):continue
+                        counter='shots' if d['mode']=='ground' else 'mountedShots'
+                        before_shots=int(d[counter]);keys(['f'])
+                        try:
+                            p.wait_for_function("([counter,shots])=>Number(document.querySelector('#state').dataset[counter])>shots",arg=[counter,before_shots],timeout=10000)
+                        finally:keys()
+                        after=state();report.setdefault('combat',[]).append({'target':identifier,'tick':int(after['tick']),'mode':after['mode'],'health':after['health'],'mag':after['mag'],'mountedMag':after['mountedMag'],'kills':after['hostileKills'],'shotsSpent':int(after[counter])-before_shots,'targetRemains':any(b['id']==identifier for b in contacts())});write()
                     controller_failure('Combat volley budget exhausted')
                 finally:keys();fighting=False
             def foot_path(target):

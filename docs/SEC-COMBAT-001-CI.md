@@ -34,3 +34,21 @@ is duplicated for isolation rather than reusing unqualified artifacts.
 More runners and charged minutes may be required. No achieved speedup is
 claimed until exact-head CI completes; record per-job elapsed time and
 total span separately. No historical evidence is rewritten.
+
+
+## Subsequent exact replay diagnosis
+
+Head 2cfcc138d858743cabed5029e079bb866ba0e002, run 47504698900,
+job 145626227404, artifact 15926272330. The failed run stopped at
+stage 2 with zero handheld ammunition. Its packaged command history was
+executed locally under Node 22.16.0 (diagnostic only, not the qualified
+Bun gate); the complete resulting state matched the exported result
+byte-for-byte as JSON. 56 handheld shots at the guardian left its HP at
+20. At tick 6271 the spread-adjusted ray reached a partition at 3.212 m
+before intersecting the guardian at 13.737 m. The center ray was clear.
+The driver accepted a body-only intersection and held fire for 14 ticks.
+The new driver checks nearest physical intersection, includes the existing
+starter loadout spread, revalidates before firing and releases on an observed
+shot counter increment instead of firing an unconditional timed volley.
+The recorded coordinates are a regression fixture; no game runtime rules,
+resources, collision geometry, objectives or CI gates are changed.

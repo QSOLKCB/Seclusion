@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from hostile_browser import aim_stick_fraction, observed_aim_pulse, dispatch_combat, WalkProgress
+from hostile_browser import aim_stick_fraction, observed_aim_pulse, dispatch_combat, WalkProgress, clear_target_ray, direction_for, next_shot_ray
 
 
 class HostileBrowserAimTests(unittest.TestCase):
@@ -107,3 +107,40 @@ class HostileBrowserMovementTests(unittest.TestCase):
         for tick in range(60, walk.budget, 60):
             self.assertTrue(walk.observe(10 - tick / 100, tick))
         self.assertFalse(walk.observe(-10, walk.budget + 1))
+
+
+class HostileBrowserOcclusionTests(unittest.TestCase):
+    def test_recorded_guardian_wall_blocks_actual_ray_not_center(self):
+        # Exact-head 2cfcc138 replay, shot 5 at tick 6271. All 56
+        # guardian shots missed; a real partition intercepted them first.
+        origin = [175.445604, 1.59, 168.611039]
+        body = {'id': 'breaker-guardian',
+                'min': [172.53333333333333, 0, 182.25],
+                'max': [174.13333333333335, 2.3, 183.75]}
+        wall = {'min': [175.03333333333333, 0, 171.8],
+                'max': [182.29999999999998, 3.6, 172.2]}
+        d = {'mode': 'ground', 'shots': '4', 'yaw': '3.019672653', 'pitch': '0'}
+        ray, limit = next_shot_ray(d)
+        self.assertEqual(limit, 55)
+        self.assertTrue(clear_target_ray(origin, ray, body, [], [body], limit))
+        self.assertFalse(clear_target_ray(origin, ray, body, [wall], [body], limit))
+        delta = [173.33333333333334-origin[0], 1.15-origin[1], 183-origin[2]]
+        center = direction_for(math.atan2(-delta[0], -delta[2]),
+                               math.asin(delta[1]/math.sqrt(sum(v*v for v in delta))))
+        self.assertTrue(clear_target_ray(origin, center, body, [wall], [body], limit))
+
+    def test_nearer_actor_and_tied_wall_are_not_clear_shots(self):
+        target = {'id': 'target', 'min': [-1,-1,5], 'max': [1,1,6]}
+        other = {'id': 'other', 'min': [-1,-1,2], 'max': [1,1,3]}
+        origin, ray = [0,0,0], [0,0,1]
+        self.assertFalse(clear_target_ray(origin, ray, target, [], [target,other], 10))
+        self.assertFalse(clear_target_ray(origin, ray, target, [target], [target], 10))
+        self.assertFalse(clear_target_ray(origin, ray, target, [], [target], 5))
+        self.assertTrue(clear_target_ray(origin, ray, target, [], [target], 10))
+
+    def test_shot_spread_matches_recorded_engine_angles(self):
+        d = {'mode': 'ground', 'shots': '4', 'yaw': '3.019672653', 'pitch': '0'}
+        ray, _ = next_shot_ray(d)
+        expected = direction_for(3.0219432412352942, .001423529411764706)
+        for actual, wanted in zip(ray, expected):
+            self.assertAlmostEqual(actual, wanted, places=12)
