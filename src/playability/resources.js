@@ -2,6 +2,7 @@
 import {invariant} from '../city/invariants.js';
 import {FREE_CITY_MATH as math} from '../free-city/math.js';
 import {patrolCenter} from '../city/patrols.js';
+import {stats} from '../armoury/equipment.js';
 export const RESOURCE_RULES='seclusion.field-supplies.v1';
 export const PICKUPS=Object.freeze([
  {id:'garage-ammo',kind:'ammo',position:[2.8,21.7],amount:18,label:'Ammunition · 18 rounds'},
@@ -23,7 +24,9 @@ export function weaponStatus(s){
  if(!w)return 'Weapon unavailable';
  if(g?.reloadLeft)return 'Reloading';
  if(w.cooldown)return 'Cooling';
- if((g?.heat??0)>86)return 'Overheated';
+ const heatPerShot=s.mode!=='ground'&&own?12:s.gear?stats(s.gear.equipped).heat:14;
+ // Both weapon kernels cool once before admitting the next fire command.
+ if(Math.max(0,(g?.heat??0)-1)+heatPerShot>100)return 'Overheated';
  if(!w.mag)return w.reserve?'Empty magazine · R to reload':'No reserve ammunition · find supplies';
  return 'Ready';
 }

@@ -7,12 +7,37 @@ import {initialEncounters,stepEncounters} from '../src/free-city/encounters.js';
 import {createSpatial} from '../src/city/spatial.js';
 import {FREE_CITY_MATH} from '../src/free-city/math.js';
 import {FREE_CITY_WORLD} from '../src/free-city/world.js';
+import {FRAMES,available,loadout,initialGear,stats,weaponTick} from '../src/armoury/equipment.js';
 import {C} from '../src/lab/fixture.js';
 import {walkTo,boardCar,completedCampaign,visit,cityAction,driveTo,job} from '../src/lab/free-city-fixtures.js';
 const idle=C.idle, fire=C.fire;
 const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
 function aim(s,target){const yaw=Math.atan2(s.position[0]-target[0],s.position[1]-target[2]);return [0,0,Math.max(-127,Math.min(127,Math.round(wrap(yaw-s.yaw)/.004))),Math.max(-127,Math.min(127,Math.round(-s.pitch/.004))),0,0,0,0,0,0];}
 function face(run,target){for(let i=0;i<16;i++){const c=aim(run.state,target);if(!c[2]&&!c[3])break;run.step(c);}}
+
+test('readiness follows each actual handheld heat profile and the mounted firing boundary',()=>{
+ let observedHeatBlock=false;
+ for(const frame of FRAMES){
+  const power=available(frame,'power').includes('boost')?'boost':'standard';
+  const equipped=loadout({format:'seclusion.loadout.v1',frame,mods:['open','stock',power,'balanced']});
+  let gear={...initialGear(),equipped},weapon={mag:6,reserve:12,shots:0,cooldown:0};
+  for(let i=0;i<400&&weapon.mag;i++){
+   const status=weaponStatus({mode:'ground',gear,weapon});
+   const next=weaponTick(weapon,gear,{fire:true},stats(equipped));
+   if(status==='Ready')assert.equal(next.notice,'shot',frame+' ready means the next fire command is admitted');
+   if(status==='Overheated'){assert.equal(next.notice,'cooling');observedHeatBlock=true;}
+   ({gear,weapon}=next);
+  }
+ }
+ assert.ok(observedHeatBlock,'the boosted heavy instrument exercises the former false-ready condition');
+ const s=new Seclusion(2096,PLAYABILITY_RULES).state;
+ for(const [heat,expected] of [[89,'Ready'],[90,'Overheated']]){
+  const w={...s.playability.mounted.road,mag:3,cooldown:0,heat};
+  const mounted={...s,mode:'street',playability:{...s.playability,mounted:{...s.playability.mounted,road:w}}};
+  assert.equal(weaponStatus(mounted),expected);
+  assert.equal(mountedTick(w,{fire:true}).notice,expected==='Ready'?'shot':'cooling');
+ }
+});
 
 test('new rules issue capacity-valid ready carbine, finite field pickup and preserve their verified replay',()=>{
  const r=new Seclusion(2096,PLAYABILITY_RULES);assert.equal(r.state.weapon.mag,6);assert.equal(r.state.weapon.reserve,48);assert.equal(weaponStatus(r.state),'Ready');
