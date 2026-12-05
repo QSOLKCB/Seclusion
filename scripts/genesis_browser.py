@@ -39,7 +39,7 @@ def main():
                 for k in desired-held:p.keyboard.down(k)
                 held=desired
             def wait():p.wait_for_timeout(45)
-            def mark(label,**extra):report['route'].append({'action':label,'state':state(),'wallSeconds':time.monotonic()-start,'travelMetres':dict(travel),**extra});write()
+            def mark(event,**extra):report['route'].append({'action':event,'state':state(),'wallSeconds':time.monotonic()-start,'travelMetres':dict(travel),**extra});write()
             def press(k):
                 keys();before=state();started=time.monotonic();p.keyboard.press(k);dispatched=state()
                 if k=='Escape':p.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
