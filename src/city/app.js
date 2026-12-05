@@ -7,6 +7,8 @@ import {invariant,InvariantError} from './invariants.js';
 import {verifyUnderworld} from '../underworld/state.js';
 import {LOGS,DECODED,ENDINGS} from '../signal/story.js';
 import {verifyAir} from '../air/state.js';
+import {stageDeparture,readDeparture} from '../long-night/transfer.js';
+import {requireNightDeparture} from '../long-night/source.js';
 import {bindMachineWorkshop} from '../machines/workshop.js';
 import {machineCapacity} from '../machines/domain.js';
 import {rank,repairPrice} from '../underworld/economy.js';
@@ -160,6 +162,17 @@ $('migrate-v3backup').onclick=()=>storageAction(()=>install(loadLocal(localStora
 $('migrate-local').onclick=()=>storageAction(()=>install(loadLegacy(localStorage)));
 $('migrate-backup').onclick=()=>storageAction(()=>install(loadLegacy(localStorage,true)));
 $('replace-damaged').onclick=()=>storageAction(()=>{if(faulted)throw Error('Faulted run: restore or restart before writing.');if(!confirm('Archive a damaged stored slot and save the current campaign?'))return;saveLocal(localStorage,run,{recover:true});report('Campaign saved. Any damaged slot was archived.');});
+$('night-depart').onclick=async()=>{
+ pause();const source=run,button=$('night-depart');button.disabled=true;
+ try{
+  if(range||workshop?.practiceActive)throw Error('Return to your campaign before departing.');
+  if(faulted||source.fault)throw Error('Restore a verified city checkpoint before departure.');
+  requireNightDeparture(source.state);
+  const ticket=await stageDeparture(source.exportRun());
+  if(source!==run)throw Error('Campaign changed. Select your departure again.');
+  location.assign('./long-night/?departure='+encodeURIComponent(ticket));
+ }catch(e){report(e.message);}finally{button.disabled=false;}
+};
 $('export-save').onclick=()=>storageAction(()=>download('seclusion-campaign.json',encodeSave(run)));
 function readSelectedSlot(){
  const key=$('stored-slot').value;
@@ -220,3 +233,14 @@ workshop=bindMachineWorkshop({
  }
 });
 graphics();
+
+const nightReturn=new URL(location.href).searchParams.get('nightReturn');
+if(nightReturn){
+ const generation=++importId;
+ readDeparture(nightReturn).then(text=>{
+  if(generation!==importId)return;
+  install(importCampaign(text));
+  const back=$('night-journal');back.href='./long-night/?resumeTicket='+encodeURIComponent(nightReturn);
+  back.textContent='Return to your Long Night journal';
+ }).catch(error=>{if(generation===importId)report(error.message);});
+}

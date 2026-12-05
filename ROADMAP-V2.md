@@ -148,6 +148,9 @@ Extend SEC-008 rather than discard it. Visual grid/3D level editor with select/m
 Gate: round trips, undo/redo, invalid edit rejection preserving last accepted state, reachability per supported domain, stable IDs, safe inert data and quotas; author a mixed-domain chapter and play/export/replay it without manually editing source. Custom content cannot grant base-campaign progress.
 
 ### SEC-208 — LONG NIGHT
+
+Candidate implementation includes eight authored assignments, physical on-foot, road and flight objectives, verified continuation from both original endings and versioned campaign checkpoints. An owner playthrough remains necessary to assess the timing targets below. [Long Night guide](docs/SEC-208.md)
+
 Expand v1.0.0's story and locations with original districts, mission chains, contacts, faction-specific consequences, interior encounters and optional jobs. Revisit short early objectives: turn each into a coherent multi-stage mission where appropriate (briefing, traversal, encounter, objective, return/debrief), with checkpoints and pacing, not simply larger maps or timers. Extend campaign budgets using versioned segmented recordings/checkpoints rather than removing resource limits. Preserve historical replays; never silently reinterpret old save timing or reward logic.
 Proposed planning targets (tune after real playthroughs): short optional jobs 5–15 min; standard story operations 15–30 min; longer set-piece operations 30–45 min with checkpoints. Initial expansion target 6–10 substantial story operations plus optional contracts; no hours-of-content marketing claim until measured. Keep fast access to short practice modes.
 Gate: owner-recorded completion times, no mandatory filler, solvable branches and recovery from interrupted sessions; entire expanded campaign replay/segment verification. Mission duration and world scale must remain within measured device/resource budgets.

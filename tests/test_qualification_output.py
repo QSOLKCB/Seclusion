@@ -13,6 +13,14 @@ from qualify_bun import MAX_JUNIT_BYTES, execute_step, read_junit, reserve_outpu
 
 
 class QualificationOutputTests(unittest.TestCase):
+    def test_project_regressions_use_the_qualified_bun_registrar(self):
+        directory = Path(__file__).parent
+        for source in sorted(directory.rglob("*.test.js")):
+            with self.subTest(file=source.name):
+                text = source.read_text(encoding="utf-8")
+                self.assertRegex(text, r"""['"]bun:test['"]""")
+                self.assertNotRegex(text, r"""['"]node:test['"]""")
+
     def test_simultaneous_empty_observations_have_one_owner(self):
         with TemporaryDirectory() as tmp:
             out = Path(tmp)

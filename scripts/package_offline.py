@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = ("index.html", "style.css", "README.md", "ROADMAP.md", "ROADMAP-V2.md", "AGENTS.md", "DONORS.md", "LICENSE", "NOTICE", "OFFLINE.md")
-DIRECTORIES = ("assets", "src", "vendor", "foundation", "streets", "boots", "air", "underworld", "signal", "music", "foundry", "lab", "docs")
+DIRECTORIES = ("assets", "src", "vendor", "foundation", "streets", "boots", "air", "underworld", "signal", "music", "foundry", "long-night", "lab", "docs")
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 def collect():

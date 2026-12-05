@@ -15,9 +15,11 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-> **Development status:** SEC-204 · The Armoury, candidate v1.3.0. Four fictional frames, a modification laboratory, isolated seeded practice, replayed service transactions and a v4 campaign vault. [Implementation and acceptance](docs/SEC-204.md).
+> **The Armoury · v1.3.0 candidate.** Four fictional frames, a modification laboratory, isolated seeded practice, replayed service transactions and a v4 campaign vault. [Implementation and acceptance](docs/SEC-204.md).
 
 **v1.3.1 combat-feedback candidate:** distinctive original weapon frames, quick/chorded mouse fire and five optional hostile security patrols in new city campaigns. See [SEC-204](docs/SEC-204.md#v131--combat-feedback-correction).
+
+**Long Night · v1.7.0 candidate.** Continue from either Northern Exchange ending with your courier, credits, weapon and machines. Work the night shift across six story assignments and two optional contracts. [Night dispatch](long-night/) · [Player and creator guide](docs/SEC-208.md) · [Third-generation handoff](docs/THIRD-GENERATION-HANDOFF.md)
 
 **Foundry II · v1.6.0 candidate.** Design districts, configure assets and build a campaign with the visual editor. Local campaigns have their own playtests, saves and verified replays. [Open the editor](foundry/studio.html) · [Creator manual](docs/SEC-207.md)
 

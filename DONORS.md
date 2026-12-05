@@ -110,3 +110,8 @@ OPT's ID-001, ENV-001, LIFE-001, OBS-001 and TRUST-001 distinguish exact work id
 **EXECUTED source-integrity check:** `python3 scripts/verify_vendor.py` verified all 25 selected files. A separate Python standard-library loop compared every `vendor/LOCK.json` entry byte-for-byte with `git show <exact-pin>:<sourcePath>` in the matching local donor; 25 comparisons, zero mismatches. The recorded repetition ran from a dirty implementation worktree rooted at `4518ddb69209004ec83a8e7d210a4874b1c1e7fa`, with the vendor closure unchanged. The manifest records runtime and lock identity. This is source-integrity evidence, not clean exact-head acceptance or new browser compatibility evidence. No donor tests were executed.
 
 Proposed upstream work, not implemented: a general FPSJS bounded encounter/navigation interface independent of the relay-drill arena; clearer VANILLAJS adapter requirements for consumers with a different fixed-step or ownership contract. Other third-generation donor candidates remain uninspected in this pass; historical screening is not promoted to new qualification.
+
+
+## Machine Garage, Foundry II and Long Night
+
+The Machine Garage register records the inspected vehicle candidates, exact file identities, licenses and the decision to defer the walker. Foundry II uses the approved FPSJS scene contract with an original editor and content format. Long Night uses the same verified engine files and original Foundry-authored districts, characters, encounter models and fiction. Its local development and qualification introduced no new external runtime, assets or upstream changes. [Machine Garage register](docs/SEC-206-DONORS.json) · [Foundry II register](docs/SEC-207-DONORS.json) · [Long Night content and authoring](docs/SEC-208.md)

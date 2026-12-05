@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Long Night · Seclusion</title>
+  <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../src/foundry/chapter-player.css"><link rel="stylesheet" href="./dispatch.css">
+</head>
+<body class="night">
+<main>
+  <nav aria-label="Game navigation"><a id="return-city" href="../">← Stillwater City</a><a href="../foundry/studio.html#long-night">Edit this campaign in Foundry II</a></nav>
+  <header><p>Stillwater City / Night dispatch</p><h1>Long Night</h1>
+    <p id="introduction">The Northern Exchange has reopened. Across the eastern districts, pumps and freight doors still follow yesterday’s orders. Carry Rook’s service clock into the night shift.</p>
+  </header>
+  <p id="notice" role="status" aria-live="polite">Continue from a completed Guild or Black Circuit campaign.</p>
+  <section id="entry"><h2>Courier records</h2>
+    <div class="actions"><label>Original campaign or replay <input type="file" id="source-file" accept=".json,application/json"></label>
+    <label>Long Night recording <input type="file" id="night-file" accept=".json,application/json"></label></div>
+    <div class="actions"><button id="resume">Resume saved Long Night</button><button id="backup">Open backup</button></div>
+  </section>
+  <div id="dispatch" hidden>
+    <section><h2>Night ledger</h2><p id="standing"></p><dl id="ledger"></dl><details><summary>Loadout and cargo</summary><ul id="hold"></ul></details></section>
+    <section id="active" hidden><h2 id="current"></h2><p id="instructions"></p><div class="actions"><button id="play">Open assignment</button><button id="advance">Continue dispatch</button><button id="retry">Recover from checkpoint</button><button id="withdraw">Withdraw to dispatch</button></div></section>
+    <section id="board"><h2>Dispatch board</h2><div id="missions"></div></section>
+    <section><h2>Field services</h2><p>Services draw from the courier’s current balance. Each assignment lists its briefing supplies.</p><div id="services" class="actions"></div></section>
+    <section><h2>Field journal</h2><ol id="history"></ol><p id="ending"></p>
+      <div class="actions"><button id="save">Save verified progress</button><button id="export">Export recording</button><button id="original">Export original city</button><button id="recover" hidden>Archive damaged slot and save</button></div></section>
+  </div>
+  <div id="player"></div>
+</main>
+<script type="module" src="../src/long-night/app.js"></script>
+</body></html>
