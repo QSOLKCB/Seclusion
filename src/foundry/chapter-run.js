@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-import {compileChapter,admitChapter} from './chapter.js';
-import {readDocument} from './chapter-data.js';
+import {compileChapter,admitChapter,scopeDistricts} from './chapter.js';
+import {readDocument,identifier,rows} from './chapter-data.js';
 import {atSite,distance,move,transfer} from './chapter-movement.js';
 import {admitCityCommand} from '../city/state.js';
 import {hitDistance} from '../city/combat.js';
@@ -11,6 +11,14 @@ import {admitBuild,FRAMES,machineStats} from '../machines/domain.js';
 import {fields,loadout as equipment,stats,initialGear,weaponTick,aimAngles} from '../armoury/equipment.js';
 
 export const CHAPTER_RULES='seclusion.chapter-run.v2', CHAPTER_TICKS=18000, CHAPTER_RUN_BYTES=1024*1024;
+const DISPATCHED_RULES='seclusion.dispatched-chapter.v1';
+function admitDispatch(value){
+ if(value===null)return null;
+ if(!fields(value,['campaign','operation','prior','districts'])||typeof value.prior!=='string'||!/^[a-f0-9]{64}$/.test(value.prior))throw TypeError('Invalid assignment identity.');
+ const districts=rows(value.districts,16,'district access',1).map(identifier).sort();
+ if(new Set(districts).size!==districts.length)throw Error('Duplicate access district.');
+ return Object.freeze({campaign:identifier(value.campaign),operation:identifier(value.operation),prior:value.prior,districts:Object.freeze(districts)});
+}
 const factions=['neutral','guild','circuit'];
 const body=build=>FRAMES.find(f=>f.id===build.frame);
 function admitLoadout(raw) {
@@ -53,10 +61,12 @@ function checkState(before,after,node){
 }
 
 export class ChapterRun {
- #compiled;#initialFaction;#loadout;#builds;#layout;#profiles;#spec;#state;#commands=[];#checkpoint=null;#fault=null;
- constructor(raw,faction='neutral',loadout=null){
+ #compiled;#dispatch;#initialFaction;#loadout;#builds;#layout;#profiles;#spec;#state;#commands=[];#checkpoint=null;#fault=null;
+ constructor(raw,faction='neutral',loadout=null,dispatch=null){
   if(!factions.includes(faction))throw TypeError('Unknown initial chapter faction');
-  this.#compiled=compileChapter(raw);this.#initialFaction=faction;this.#loadout=admitLoadout(loadout);
+  this.#dispatch=admitDispatch(dispatch);
+  const compiled=compileChapter(raw);
+  this.#compiled=this.#dispatch?scopeDistricts(compiled,this.#dispatch.districts):compiled;this.#initialFaction=faction;this.#loadout=admitLoadout(loadout);
   const {chapter,sites,assets}=this.#compiled;
   const site=kind=>Object.values(sites).find(s=>s.kind===kind);
   const builds={},yaw={};
@@ -76,6 +86,7 @@ export class ChapterRun {
    gear:Object.freeze({...initialGear(),owned:Object.freeze([this.#builds.equipment]),equipped:this.#builds.equipment}),
    credits:0,checkpoint:null,debrief:'',notice:''});
  }
+ get dispatch(){return this.#dispatch;}
  get chapter(){return this.#compiled.chapter;}
  get compiled(){return this.#compiled;}
  get state(){return this.#state;}
@@ -150,7 +161,7 @@ export class ChapterRun {
   return candidate;
  }
  #serialize(state){
-  return JSON.stringify({rules:CHAPTER_RULES,math:math.id,chapter:this.chapter,initialFaction:this.initialFaction,
+  return JSON.stringify({rules:this.#dispatch?DISPATCHED_RULES:CHAPTER_RULES,...(this.#dispatch?{dispatch:this.#dispatch}:{}),math:math.id,chapter:this.chapter,initialFaction:this.initialFaction,
    loadout:this.loadout,commands:this.#commands.slice(0,state.tick),result:state});
  }
  exportRun(){return this.#serialize(this.#state);}
@@ -158,9 +169,10 @@ export class ChapterRun {
 }
 export function restoreChapter(text,expectedChapter=null){
  const r=readDocument(text,CHAPTER_RUN_BYTES);
- if(!fields(r,['rules','math','chapter','initialFaction','loadout','commands','result'])||
-  r.rules!==CHAPTER_RULES||r.math!==math.id||!Array.isArray(r.commands)||r.commands.length>CHAPTER_TICKS)throw TypeError('Invalid chapter replay');
- const run=new ChapterRun(r.chapter,r.initialFaction,r.loadout);
+ const dispatched=r?.rules===DISPATCHED_RULES;
+ if(!fields(r,['rules','math','chapter','initialFaction','loadout','commands','result',...(dispatched?['dispatch']:[])])||
+  (!dispatched&&r.rules!==CHAPTER_RULES)||(dispatched&&!r.dispatch)||r.math!==math.id||!Array.isArray(r.commands)||r.commands.length>CHAPTER_TICKS)throw TypeError('Invalid chapter replay');
+ const run=new ChapterRun(r.chapter,r.initialFaction,r.loadout,dispatched?r.dispatch:null);
  if(expectedChapter&&JSON.stringify(run.chapter)!==JSON.stringify(admitChapter(expectedChapter)))throw Error('Replay belongs to a different chapter');
  for(const c of r.commands)run.step(c);
  if(JSON.stringify(r.result)!==JSON.stringify(run.state))throw Error('Chapter replay result mismatch');

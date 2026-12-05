@@ -4,7 +4,7 @@ import {FRAMES} from '../machines/domain.js';
 import {admitPack,compilePack} from './pack.js';
 import {CHAPTER_FORMAT,CHAPTER_LIMITS,admitAsset,admitSite,caption,identifier,integer,readDocument,record,rows} from './chapter-data.js';
 import {admitNode,validateGraph} from './chapter-graph.js';
-import {chapterGeometry,checkRoutes,worldPoint} from './chapter-geometry.js';
+import {chapterGeometry,checkRoutes,districtGeometry,worldPoint} from './chapter-geometry.js';
 import {starterSource} from './chapter-starter.js';
 export {CHAPTER_FORMAT,CHAPTER_LIMITS,SITE_KINDS,NODE_OPS,PROP_PRESETS,makeAsset,admitAsset,parseAsset,makeSite,makeNode} from './chapter-data.js';
 
@@ -86,6 +86,32 @@ function compile(raw) {
   return result;
 }
 export function compileChapter(raw) {return cache.get(raw)??compile(raw);}
+const districtScopes=new WeakMap();
+export function scopeDistricts(compiled,access) {
+  const base=compileChapter(compiled.chapter),c=base.chapter;
+  const ids=rows(access,c.city.districts.length,'District access',1).map(identifier).sort();
+  const allowed=new Set(ids),known=c.city.districts;
+  if(allowed.size!==ids.length||ids.some(id=>!known.some(d=>d.id===id)))throw new Error('Invalid district access');
+  if(allowed.size===known.length)return base;
+  const key=ids.join('/');
+  const cached=districtScopes.get(base);
+  if(cached?.has(key))return cached.get(key);
+  const excluded=known.filter(d=>!allowed.has(d.id)),geometry=districtGeometry(base.geometry,excluded);
+  const required=new Set(c.nodes.filter(n=>n.site).map(n=>n.site));
+  const road=c.nodes.some(n=>n.mode==='road'),air=c.nodes.some(n=>n.mode==='air'||n.op==='air-waypoint');
+  for(const s of c.sites) {
+    if(s.kind==='spawn'||(road&&s.kind==='garage')||(air&&s.kind==='pad'))required.add(s.id);
+    if(required.has(s.id)&&excluded.some(d=>s.x>=d.x&&s.x<d.x+d.w&&s.z>=d.z&&s.z<d.z+d.h))
+      throw new Error('Objective or deployment outside district access: '+s.id);
+  }
+  checkRoutes(c,base.sites,geometry,{ids:required,road,air});
+  const result=Object.freeze({...base,geometry}),entries=cached??new Map();
+  // A campaign admits at most sixteen operation scopes. Keep newer live
+  // scopes bounded even when multiple authoring documents reuse this chapter.
+  if(entries.size>=16)entries.delete(entries.keys().next().value);
+  entries.set(key,result);districtScopes.set(base,entries);
+  return result;
+}
 export function admitChapter(raw) {return compileChapter(raw).chapter;}
 export function parseChapter(text) {return admitChapter(readDocument(text,CHAPTER_LIMITS.bytes));}
 export function serializeChapter(raw) {return JSON.stringify(admitChapter(raw),null,2)+'\n';}

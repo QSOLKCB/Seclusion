@@ -2,7 +2,7 @@
 import {fields} from '../armoury/equipment.js';
 import {rows,identifier,caption,readDocument} from './chapter-data.js';
 export {identifier};
-import {admitChapter,starterChapter} from './chapter.js';
+import {admitChapter,compileChapter,scopeDistricts,starterChapter} from './chapter.js';
 
 export const CAMPAIGN_FORMAT='seclusion.campaign-content.v2';
 export const CAMPAIGN_BYTES=2*1024*1024;
@@ -45,7 +45,7 @@ export function admitCampaign(raw){
     const id=identifier(o.id),chapter=chaptersById.get(identifier(o.chapter)),contact=identifier(o.contact);
     if(prior.has(id)||!chapter||!characters.some(c=>c.id===contact))throw Error('Duplicate operation or missing chapter/contact: '+id);
     const requires=links(o.requires,15,'dependency'),access=links(o.access,16,'district',1),factions=links(o.factions,2,'faction',1);
-    if(access.some(k=>!chapter.city.districts.some(d=>d.id===k)))throw Error('Unknown district for '+id);
+    scopeDistricts(compileChapter(chapter),access);
     if(factions.some(f=>!GROUPS.includes(f)))throw Error('Unknown operation faction.');
     for(const k of requires){
       const before=prior.get(k);

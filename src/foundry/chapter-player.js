@@ -4,6 +4,7 @@ import {boxVertices} from '../../vendor/fpsjs/vendor/vanillajs/modules/render-we
 import {Input,parseProfile,PROFILE_SLOT} from '../city/input.js';
 import {RigidMesh} from '../city/rigid-mesh.js';
 import {machineModel} from '../machines/models.js';
+import {finishVertices} from './material-finishes.js';
 import {createRoadMesh} from './render.js';
 import {ChapterRun,restoreChapter} from './chapter-run.js';
 
@@ -16,7 +17,9 @@ const prompts={
 function createScene(canvas,run){
  const view=new HybridView(canvas,run.compiled.scene);
  try{
-  const road=createRoadMesh(view,run.chapter.city);
+  const road=createRoadMesh(view,run.chapter.city),decals=[];
+  for(const box of run.compiled.world.boxes)finishVertices(decals,box,box.material);
+  const finishes=view.renderer.mesh(decals);
   const meshes=Object.fromEntries(['road','air'].map(k=>[k,new RigidMesh(view.renderer,machineModel(run.builds[k]),{retain:true})]));
   const beacon=[],enemy=[];
   boxVertices([0,.12,0],[1,.24,1],[.95,.70,.26],beacon);
@@ -27,7 +30,7 @@ function createScene(canvas,run){
   return {dispose:()=>view.dispose(),draw(s,camera){
    const y=s.mode==='air'?s.air.altitude:s.mode==='road'?1.45:1.59;
    view.draw([s.position[0],y,s.position[1]],orientation(s.yaw+camera[0],s.pitch+camera[1]),'mesh',{markers:false});
-   view.renderer.draw(road);
+   view.renderer.draw(road);view.renderer.draw(finishes);
    for(const kind of ['road','air'])if(s.mode!==kind){
     const m=s[kind];meshes[kind].draw(m.position[0],kind==='air'?m.altitude:0,m.position[1],m.yaw);
    }
@@ -116,10 +119,12 @@ export function bindChapterPlayer(host,{onComplete,onSave}={}){
   pause();scene?.dispose();scene=null;run=null;input=null;
   if(dialog.open)dialog.close();if(opener?.isConnected)opener.focus();opener=null;
  }
- function save(checkpoint){
+ async function save(checkpoint){
   pause();try{
-   const text=checkpoint?run.exportCheckpoint():run.exportRun();
-   if(onSave){if(onSave(text,run,checkpoint?'checkpoint':'current')===false)throw Error('Save failed. Check the campaign status.');}else download(run.chapter.id+(checkpoint?'-checkpoint':'-progress')+'.json',text);
+   const current=run,text=checkpoint?run.exportCheckpoint():run.exportRun();
+   el('message').textContent='Verifying progress…';
+   if(onSave){if(await onSave(text,run,checkpoint?'checkpoint':'current')===false)throw Error('Save failed. Check the campaign status.');}else download(run.chapter.id+(checkpoint?'-checkpoint':'-progress')+'.json',text);
+   if(run!==current)return;
    el('message').textContent=checkpoint?'Checkpoint saved.':'Progress saved.';
   }catch(e){el('message').textContent=e.message;}
  }
@@ -158,7 +163,8 @@ export function bindChapterPlayer(host,{onComplete,onSave}={}){
   on(b,'pointerup',e=>{input?.release(e.pointerId);held.delete(e.pointerId);buttonsDown.delete(e.pointerId);});
   on(b,'lostpointercapture',e=>{held.delete(e.pointerId);if(buttonsDown.delete(e.pointerId))input?.cancelTouch(e.pointerId);});
  }
- return {start:(chapter,faction='neutral',loadout=null)=>install(new ChapterRun(chapter,faction,loadout)),
+ return {openRun(candidate){if(!(candidate instanceof ChapterRun))throw Error('Verified chapter required.');return install(candidate);},
+  start:(chapter,faction='neutral',loadout=null)=>install(new ChapterRun(chapter,faction,loadout)),
   restore:(text,expectedChapter)=>install(restoreChapter(text,expectedChapter)),get run(){return run;},stop,
   dispose(){stop();listeners.abort();dialog.remove();}};
 }

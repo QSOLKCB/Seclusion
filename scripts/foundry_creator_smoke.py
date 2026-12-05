@@ -64,10 +64,10 @@ def run():
               const {CampaignProgress}=await import('../src/foundry/campaign-run.js');
               const pack=JSON.parse(raw), chapter=pack.chapters[0], rows=[];
               for(const faction of ['guild','circuit']){
-                const run=new ChapterRun(chapter,faction),m=new CampaignProgress(pack,faction);
+                const m=new CampaignProgress(pack,faction),run=await m.start(pack.operations[0].id);
                 const phases=new Set();finishChapter(run,faction,(node,r)=>phases.add(r.state.mode));
                 const tape=run.exportRun();if(restoreChapter(tape,chapter).exportRun()!==tape)throw Error('Replay mismatch');
-                m.complete(pack.operations[0].id,tape);m.save(localStorage);
+                await m.complete(pack.operations[0].id,tape);await m.save(localStorage);
                 rows.push({faction,credits:m.credits,ending:m.ending,ticks:run.state.tick,domains:[...phases]});
               }return rows;}""",raw)
             assert [r['credits'] for r in outcomes]==[37,42]

@@ -10,7 +10,8 @@ const $=id=>document.getElementById(id);
 const editor=new CampaignEditor();
 let tab='scene',readGeneration=0,progress=null,activeOperation=null,scenePanel=null,storyPanel=null;
 function status(message,error=false){$('status').textContent=message;$('status').dataset.error=String(error);}
-function guard(fn){try{return fn();}catch(error){status(error.message,true);return false;}}
+function failed(error){status(error.message,true);return false;}
+function guard(fn){try{const result=fn();return result instanceof Promise?result.catch(failed):result;}catch(error){return failed(error);}}
 function updateLibrary(){
   const old=$('library').value,ids=promotedIds(localStorage);
   $('library').replaceChildren(...ids.map(id=>new Option(id,id)));
@@ -31,9 +32,10 @@ function dispatch(){
     brief.textContent=contact.name+' · '+contact.role+' · '+districts.join(', ')+' — '+op.briefing;
     const resume=pending?.operation===op.id;
     button.textContent=resume?'Resume saved assignment':'Start assignment';button.dataset.operation=op.id;
-    button.onclick=()=>guard(()=>{
+    button.onclick=()=>guard(async()=>{
+      const session=progress,generation=readGeneration;
       if(resume)player.restore(JSON.stringify(pending.replay),chapter);
-      else player.start(chapter,progress.faction);
+      else {const run=await session.start(op.id);if(progress!==session||generation!==readGeneration)return;player.openRun(run);}
       activeOperation=op.id;
     });item.append(title,brief,button);list.append(item);
   }
@@ -46,6 +48,7 @@ function refresh(){
   if(tab==='scene')scenePanel?.refresh();if(tab==='mission')storyPanel?.mission();if(tab==='campaign')storyPanel?.campaign();
 }
 function selectTab(next){
+  if(next!==tab)readGeneration++;
   if(tab==='play'&&next!==tab){player.stop();activeOperation=null;}
   tab=next;
   document.querySelectorAll('.studio-pane').forEach(p=>p.hidden=p.id!==tab);
@@ -68,7 +71,7 @@ function loadFile(input,limit,read){
       if(file.size>limit)throw Error('File exceeds its byte budget.');
       const text=await file.text();
       if(version!==readGeneration||revision!==editor.revision)return;
-      read(text);
+      await read(text);
     }catch(error){if(version===readGeneration)status(error.message,true);}
   };
 }
@@ -78,18 +81,19 @@ function samePromoted(){
   return pack;
 }
 const player=bindChapterPlayer($('chapter-player'),{
-  onComplete:(state,run)=>guard(()=>{
+  onComplete:(state,run)=>guard(async()=>{
     if(!progress||!activeOperation){status('Chapter complete · '+state.credits+' local credits.');return;}
     const {operation}=progress.assignment(activeOperation);
-    progress.complete(activeOperation,run.exportRun());activeOperation=null;dispatch();
-    status(operation.debrief+' · '+state.credits+' CR');progress.save(localStorage);
+    const session=progress;await session.complete(activeOperation,run.exportRun());if(progress!==session)return;activeOperation=null;dispatch();
+    status(operation.debrief+' · '+state.credits+' CR');await session.save(localStorage);
   }),
-  onSave:(text,run)=>guard(()=>{
+  onSave:(text,run)=>guard(async()=>{
     if(!activeOperation||!progress){download(run.chapter.id+'-playtest.json',text);status('Exported local playtest.');return;}
-    progress.checkpoint(activeOperation,text);progress.save(localStorage);dispatch();status('Verified assignment saved.');
+    const session=progress;await session.checkpoint(activeOperation,text);await session.save(localStorage);if(progress===session){dispatch();status('Verified assignment saved.');}
   })
 });
 scenePanel=mountSceneEditor($('scene-editor'),{getChapter:()=>editor.chapter,getSelection:()=>editor.selection,
+  onDistrictChange:(label,modify)=>{const id=editor.chapter.id;editor.edit(d=>modify(d.chapters.find(c=>c.id===id),d.operations));refresh();status(label);},
   onSelect:selection=>{editor.select(selection);scenePanel?.refresh();},
   onChange:(label,modify)=>{editor.editChapter(modify);refresh();status(label);}
 });
@@ -108,8 +112,8 @@ $('open-local').onclick=()=>guard(()=>{editor.import(serializeCampaign(promotedC
 $('test-chapter').onclick=()=>guard(()=>{const p=editor.validate();activeOperation=null;player.start(p.chapters.find(c=>c.id===editor.chapter.id),$('faction').value);status('Chapter preview. Return to editor to revise this draft.');});
 $('back-editor').onclick=()=>selectTab('scene');
 $('start-campaign').onclick=()=>guard(()=>{const candidate=new CampaignProgress(samePromoted(),$('faction').value);abandonPlay();progress=candidate;dispatch();status('Select an available assignment.');});
-$('resume-campaign').onclick=()=>guard(()=>{const candidate=CampaignProgress.load(localStorage,samePromoted(),$('faction').value);abandonPlay();progress=candidate;dispatch();status('Verified saved campaign.');});
+$('resume-campaign').onclick=()=>guard(async()=>{const generation=readGeneration,candidate=await CampaignProgress.load(localStorage,samePromoted(),$('faction').value);if(generation!==readGeneration)return;abandonPlay();progress=candidate;dispatch();status('Verified saved campaign.');});
 $('export-progress').onclick=()=>guard(()=>download(progress.pack.id+'-progress.json',progress.export()));
-loadFile($('import-progress'),PROGRESS_BYTES,text=>{const candidate=restoreCampaignProgress(text,samePromoted(),$('faction').value);abandonPlay();progress=candidate;dispatch();status('Verified imported custom campaign.');});
+loadFile($('import-progress'),PROGRESS_BYTES,async text=>{const generation=readGeneration,candidate=await restoreCampaignProgress(text,samePromoted(),$('faction').value);if(generation!==readGeneration)return;abandonPlay();progress=candidate;dispatch();status('Verified imported custom campaign.');});
 window.addEventListener('pagehide',e=>{if(!e.persisted){readGeneration++;scenePanel.dispose();player.dispose();}});
 guard(updateLibrary);refresh();status('Edit the scene or mission graph, then validate your draft.');

@@ -94,7 +94,7 @@ def main():
             act('save-shift')
             act('board-flight')
             dialog.locator('[data-checkpoint]').click()
-            assert 'Checkpoint saved' in dialog.locator('[data-message]').inner_text()
+            dialog.locator('[data-message]').filter(has_text='Checkpoint saved').wait_for()
             dialog.locator('[data-return]').click()
             with page.expect_download() as capture:page.click('#export-progress')
             progress=folder/'checkpoint-progress.json'
@@ -105,7 +105,7 @@ def main():
             page.reload()
             page.click('[data-tab="play"]')
             page.click('#resume-campaign')
-            assert button.inner_text()=='Resume saved assignment'
+            button.filter(has_text='Resume saved assignment').wait_for()
             button.click()
             wait("d.node==='board-flight' && d.mode==='ground'")
             stage('launch and scan mast')
@@ -139,7 +139,7 @@ def main():
             peer=subprocess.run(['bun','run','scripts/foundry_chapter_peer.mjs','verify',str(recording)],cwd=ROOT,check=True,capture_output=True,text=True)
             report['interop'].append({'from':'V8','to':'JSC','file':recording.name,**json.loads(peer.stdout)})
             dialog.locator('[data-return]').click()
-            assert '45 CR' in page.locator('#campaign-state').inner_text()
+            page.locator('#campaign-state').filter(has_text='45 CR').wait_for()
             report['completed']=page.locator('#campaign-state').inner_text()
         report['status']='pass'
     except BaseException as exc:

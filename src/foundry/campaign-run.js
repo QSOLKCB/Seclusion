@@ -2,17 +2,20 @@
 import {fields} from '../armoury/equipment.js';
 import {readDocument} from './chapter-data.js';
 import {admitCampaign,availableOperations,GROUPS,serializeCampaign} from './campaign.js';
-import {serializeChapter} from './chapter.js';
-import {restoreChapter} from './chapter-run.js';
+import {ChapterRun,restoreChapter} from './chapter-run.js';
 
-export const CUSTOM_PROGRESS='seclusion.foundry-progress.v2',PROGRESS_BYTES=16*1024*1024;
+export const CUSTOM_PROGRESS='seclusion.foundry-progress.v3',PROGRESS_BYTES=16*1024*1024;
 const saveKey=(id,faction)=>'seclusion.foundry.v2.progress.'+id+'.'+faction;
+async function sha(text){
+  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+}
 export class CampaignProgress{
-  #pack;#faction;#finished=[];#pending=null;#credits=0;
+  #pack;#faction;#finished=[];#pending=null;#credits=0;#prior;#stored=null;#generation=0;
   constructor(pack,faction){
     this.#pack=admitCampaign(pack);
     if(!GROUPS.includes(faction))throw Error('Choose an admitted starting faction.');
-    this.#faction=faction;
+    this.#faction=faction;this.#prior=sha(JSON.stringify([CUSTOM_PROGRESS,faction,serializeCampaign(this.#pack)]));
   }
   get pack(){return this.#pack;}
   get faction(){return this.#faction;}
@@ -29,10 +32,18 @@ export class CampaignProgress{
     if(!operation)throw Error('Operation unavailable or already completed.');
     return {operation,chapter:this.pack.chapters.find(c=>c.id===operation.chapter)};
   }
-  #verify(id,text){
-    const {chapter}=this.assignment(id),run=restoreChapter(text);
-    if(serializeChapter(run.chapter)!==serializeChapter(chapter)||run.initialFaction!==this.faction||run.loadout!==null)
-      throw Error('Operation replay belongs to different content, faction or equipment.');
+  async #dispatch(id){
+    const {operation}=this.assignment(id);
+    return {campaign:this.pack.id,operation:id,prior:await this.#prior,districts:operation.access};
+  }
+  async start(id){
+    const {chapter}=this.assignment(id);
+    return new ChapterRun(chapter,this.faction,null,await this.#dispatch(id));
+  }
+  async #verify(id,text){
+    const {chapter}=this.assignment(id),run=restoreChapter(text,chapter);
+    if(run.initialFaction!==this.faction||run.loadout!==null||JSON.stringify(run.dispatch)!==JSON.stringify(await this.#dispatch(id)))
+      throw Error('Operation replay belongs to different dispatch, progress, faction or equipment.');
     return run;
   }
   #record(finished,pending){
@@ -40,49 +51,67 @@ export class CampaignProgress{
     if(new TextEncoder().encode(text).length>PROGRESS_BYTES)throw RangeError('Campaign progress byte limit.');
     return text;
   }
-  checkpoint(id,text){
-    const run=this.#verify(id,text);
+  async checkpoint(id,text){
+    const generation=this.#generation,run=await this.#verify(id,text);
     if(run.state.phase!=='running')throw Error('Save a running operation or return to the last checkpoint.');
     const pending={operation:id,replay:JSON.parse(run.exportRun())};
     this.#record(this.#finished,pending);
-    this.#pending=pending;
+    if(this.#generation!==generation)throw Error('Campaign changed during checkpoint verification.');
+    this.#pending=pending;this.#generation++;
   }
-  complete(id,text){
-    const run=this.#verify(id,text);
+  async complete(id,text){
+    const generation=this.#generation,run=await this.#verify(id,text);
     if(run.state.phase!=='clear'||!Number.isSafeInteger(run.state.credits)||run.state.credits<0)throw Error('Operation has no verified completion.');
     const finished=[...this.#finished,{operation:id,replay:JSON.parse(run.exportRun())}];
     this.#record(finished,null);
+    const prior=await sha(JSON.stringify(finished.at(-1)));
+    if(this.#generation!==generation)throw Error('Campaign changed during completion verification.');
+    this.#generation++;this.#prior=prior;
     this.#credits+=run.state.credits;this.#finished=finished;this.#pending=null;
     return this.#credits;
   }
   export(){return this.#record(this.#finished,this.#pending);}
-  save(storage){
-    const key=saveKey(this.pack.id,this.faction),prior=storage.getItem(key);
-    if(prior!==null){
-      const trusted=restoreCampaignProgress(prior,this.pack,this.faction);
-      const old=trusted.#finished;
-      if(old.length>this.#finished.length||old.some((v,i)=>JSON.stringify(v)!==JSON.stringify(this.#finished[i])))throw Error('A different local campaign history is already stored. Export before replacing it.');
-    }
-    const text=this.export();storage.setItem(key,text);
+  async save(storage){
+    const key=saveKey(this.pack.id,this.faction);
+    const write=()=>{
+      const text=this.export(),previous=storage.getItem(key);
+      if(previous!==text&&previous!==this.#stored)throw Error('The local campaign changed. Export your progress or resume the saved history.');
+      if(previous!==text)storage.setItem(key,text);
+      this.#stored=text;
+    };
+    if(globalThis.navigator?.locks)await navigator.locks.request(key,write);else write();
   }
-  static load(storage,pack,faction){
+  static async load(storage,pack,faction){
     const text=storage.getItem(saveKey(pack.id,faction));if(text===null)throw Error('No saved progress for this pack and faction.');
-    return restoreCampaignProgress(text,pack,faction);
+    const run=await restoreCampaignProgress(text,pack,faction);run.#stored=text;return run;
   }
+
 }
-export function restoreCampaignProgress(text,pack,faction){
+export async function restoreCampaignProgress(text,pack,faction){
   const r=readDocument(text,PROGRESS_BYTES);
-  if(!fields(r,['format','pack','faction','finished','pending'])||r.format!==CUSTOM_PROGRESS||
+  if(!fields(r,['format','pack','faction','finished','pending'])||![CUSTOM_PROGRESS,'seclusion.foundry-progress.v2'].includes(r.format)||
     !Array.isArray(r.finished)||r.finished.length>16)throw Error('Unsupported custom progress record.');
   if(serializeCampaign(r.pack)!==serializeCampaign(pack)||r.faction!==faction)throw Error('This progress belongs to another campaign or faction.');
   const result=new CampaignProgress(pack,faction);
+  const archived=new Set();
+  async function admittedText(row){
+    const text=JSON.stringify(row.replay);
+    if(r.format===CUSTOM_PROGRESS)return text;
+    if(archived.has(text))throw Error('Old history reuses a completed recording. Original bytes retained.');
+    archived.add(text);
+    const {chapter}=result.assignment(row.operation),historical=restoreChapter(text,chapter),scoped=await result.start(row.operation);
+    if(historical.dispatch||historical.initialFaction!==faction||historical.loadout!==null)throw Error('Invalid old assignment.');
+    for(const c of row.replay.commands)scoped.step(c);
+    if(JSON.stringify(historical.state)!==JSON.stringify(scoped.state))throw Error('Historical assignment used an inaccessible district.');
+    return scoped.exportRun();
+  }
   for(const row of r.finished){
     if(!fields(row,['operation','replay']))throw Error('Invalid completion segment.');
-    result.complete(row.operation,JSON.stringify(row.replay));
+    await result.complete(row.operation,await admittedText(row));
   }
   if(r.pending!==null){
     if(!fields(r.pending,['operation','replay']))throw Error('Invalid checkpoint segment.');
-    result.checkpoint(r.pending.operation,JSON.stringify(r.pending.replay));
+    await result.checkpoint(r.pending.operation,await admittedText(r.pending));
   }
   return result;
 }

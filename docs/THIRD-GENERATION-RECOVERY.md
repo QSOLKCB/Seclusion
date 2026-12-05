@@ -1,5 +1,11 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## SEC-207 first published studio candidate
+
+[Foundry II PR #25](https://github.com/QSOLKCB/Seclusion/pull/25) starts at Machine Garage `2b72324`. Its first published candidate `32a26c1ba223c556666dfee4d144e5fffcc4344e`, tree `b6caf943166e4c5f3f89e764c0633119d37db0af`, passed 163 Bun tests, 11 Python tests, the 1,000-cycle editor workload and packaged player and creator scenarios. The 12-objective Bridge Service pack exported by the creator test paid 37/42 credits over its two 1,612-tick routes. Native/software visual qualification is recorded under `.evidence/sec-207/scene-qualification.json` in the detached `seclusion-sec207-studio` checkout, SHA-256 `da947c61f7523e1470a620f47f5d5e0bb224fe8fdb24ca3b5c67d7d619fa02af`.
+
+Independent review demonstrated unbound reused assignment recordings, stale pending saves, district permissions that only affected the briefing, an overly long authored flight route and a lost editor WebGL context. The following boundary adds scoped dispatch identities, physical district permissions, guarded storage writes and corrections to creator controls, route checks and viewport recovery. The first candidate and its observations remain available for reproduction.
+
 ## SEC-207 chapter and campaign boundary
 
 The isolated core at `b5d4f05d0796841091e22360e8e54a1a40f1ff4e`, tree `887d065979031b0412cb51cd2973669136426d6e`, admits mixed-domain chapters, cargo and faction branches, custom pack identities and v2 replay progress. In the detached `seclusion-sec207-core` worktree 17 targeted tests passed, the historical semantic file retained SHA-256 `4c1b0c9af510783e8d2e2d809a6b031830a82010618a6e350da34d65a378e50e`, and 1,000 real draft/edit/reject/undo/redo/import cycles passed. Their receipt is `.evidence/sec-207/editor-endurance/receipt.json`, SHA-256 `7acd6edb5d24f4396d5ac98285c87c07a5f718fa0f1a4cd40366d8657b023f36`.

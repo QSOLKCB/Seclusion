@@ -30,17 +30,49 @@ test('editor rejects imports atomically and promotes canonical bytes into a sepa
  editor.edit(d=>{d.title='Conflicting edition';});assert.throws(()=>promoteCampaign(store,editor.validate()),/different bytes/);
  assert.deepEqual([...store.map],before);assert.equal(serializeCampaign(promotedCampaign(store,pack.id)),raw);
 });
-test('both custom campaign paths verify checkpoints and pay once through chapter replay',()=>{
+test('both custom campaign paths verify checkpoints and pay once through chapter replay',async()=>{
  const pack=starterCampaign(),op=pack.operations[0],chapter=pack.chapters[0];
  for(const faction of ['guild','circuit']){
-  const p=new CampaignProgress(pack,faction),run=new ChapterRun(chapter,faction),store=storage();
-  run.step([0,0,0,0,0,0,0,0,0,0]);p.checkpoint(op.id,run.exportRun());p.save(store);
-  const again=CampaignProgress.load(store,pack,faction);assert.deepEqual(again.pending,p.pending);
+  const p=new CampaignProgress(pack,faction),run=await p.start(op.id),store=storage();
+  run.step([0,0,0,0,0,0,0,0,0,0]);await p.checkpoint(op.id,run.exportRun());await p.save(store);
+  const again=await CampaignProgress.load(store,pack,faction);assert.deepEqual(again.pending,p.pending);
   const detached=p.pending;detached.replay.initialFaction='other';assert.equal(p.pending.replay.initialFaction,faction);
-  finishChapter(run,faction);p.complete(op.id,run.exportRun());const complete=p.export();
-  assert.equal(p.credits,run.state.credits);assert.ok(p.ending);assert.throws(()=>p.complete(op.id,run.exportRun()));
-  assert.equal(p.export(),complete);p.save(store);assert.throws(()=>again.save(store));
-  assert.equal(restoreCampaignProgress(complete,pack,faction).export(),complete);assert.throws(()=>importCampaign(complete));
-  const forged=JSON.parse(complete);forged.finished[0].replay.result.credits++;assert.throws(()=>restoreCampaignProgress(JSON.stringify(forged),pack,faction));
+  finishChapter(run,faction);await p.complete(op.id,run.exportRun());const complete=p.export();
+  assert.equal(p.credits,run.state.credits);assert.ok(p.ending);await assert.rejects(()=>p.complete(op.id,run.exportRun()));
+  assert.equal(p.export(),complete);await p.save(store);await assert.rejects(()=>again.save(store));
+  assert.equal((await restoreCampaignProgress(complete,pack,faction)).export(),complete);assert.throws(()=>importCampaign(complete));
+  const forged=JSON.parse(complete);forged.finished[0].replay.result.credits++;await assert.rejects(()=>restoreCampaignProgress(JSON.stringify(forged),pack,faction));
  }
 },30000);
+
+test('two dispatches sharing a chapter cannot reuse its completed recording',async()=>{
+ const draft=structuredClone(starterCampaign()),first=draft.operations[0],second={...structuredClone(first),id:'evening',requires:[first.id]};
+ first.endings={guild:'',circuit:''};draft.operations.push(second);
+ const p=new CampaignProgress(admitCampaign(draft),'guild'),run=await p.start(first.id);
+ finishChapter(run,'guild');await p.complete(first.id,run.exportRun());
+ const baseline=p.export();
+ await assert.rejects(()=>p.complete(second.id,run.exportRun()),/dispatch/);
+ assert.equal(p.export(),baseline);
+ const next=await p.start(second.id);assert.notEqual(next.dispatch.prior,run.dispatch.prior);
+ finishChapter(next,'guild');await p.complete(second.id,next.exportRun());assert.equal(p.credits,90);
+});
+
+test('older browser session cannot overwrite a newer unfinished checkpoint',async()=>{
+ const p=new CampaignProgress(starterCampaign(),'guild'),op=p.available[0].id,store=storage(),run=await p.start(op);
+ const idle=[0,0,0,0,0,0,0,0,0,0];
+ run.step(idle);await p.checkpoint(op,run.exportRun());await p.save(store);
+ const stale=await CampaignProgress.load(store,p.pack,p.faction);
+ for(let i=0;i<19;i++)run.step(idle);
+ await p.checkpoint(op,run.exportRun());await p.save(store);
+ await assert.rejects(()=>stale.save(store),/changed/);
+ assert.equal((await CampaignProgress.load(store,p.pack,p.faction)).pending.replay.result.tick,20);
+});
+
+test('valid original Foundry II progress can be scoped by replaying it',async()=>{
+ const pack=starterCampaign(),faction='guild',legacy=new ChapterRun(pack.chapters[0],faction);
+ finishChapter(legacy,faction);
+ const original={format:'seclusion.foundry-progress.v2',pack,faction,finished:[{operation:pack.operations[0].id,replay:JSON.parse(legacy.exportRun())}],pending:null};
+ const restored=await restoreCampaignProgress(JSON.stringify(original),pack,faction);
+ assert.equal(restored.credits,45);
+ assert.notEqual(JSON.parse(restored.export()).format,original.format);
+});

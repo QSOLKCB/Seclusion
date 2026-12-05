@@ -64,6 +64,17 @@ export function chapterGeometry(city,world) {
   return Object.freeze({bounds,clearGround,clearAir,onRoad});
 }
 
+// Excluded districts occupy their whole vertical column. Clip the entire
+// swept footprint, including diagonal corner crossings between allowed cells.
+export function districtGeometry(base,excluded) {
+  const walls=excluded.map(d=>({min:[d.x*CELL,d.z*CELL],max:[(d.x+d.w)*CELL,(d.z+d.h)*CELL]}));
+  const open=(a,b,r)=>!walls.some(w=>hit(a,b,w.min,w.max,[r,r]));
+  return Object.freeze({bounds:base.bounds,
+    onRoad:p=>base.onRoad(p)&&open(p,p,0),
+    clearGround:(a,b,r,parked=[])=>base.clearGround(a,b,r,parked)&&open(a,b,r),
+    clearAir:(a,b,parked=null)=>base.clearAir(a,b,parked)&&open([a[0],a[2]],[b[0],b[2]],AIR_RADIUS)});
+}
+
 // The finite lattice uses the same edge queries as live movement. Vertical
 // levels additionally include each authored waypoint's exact altitude.
 function reachable(grid,start,levels,edge,valid,targets,metrics=null) {
@@ -90,17 +101,19 @@ function reachable(grid,start,levels,edge,valid,targets,metrics=null) {
   }
   return seen;
 }
-export function checkRoutes(chapter,sites,geometry) {
+export function checkRoutes(chapter,sites,geometry,scope=null) {
   const {width,height}=chapter.city.grid;
   const unique=kind=>Object.values(sites).find(s=>s.kind===kind);
   const spawn=unique('spawn'),garage=unique('garage'),pad=unique('pad');
   const car={position:garage.position,radius:CAR_RADIUS},craft={position:pad.position,radius:AIR_RADIUS};
   const cell=s=>s.z*width+s.x;
-  const footTargets=chapter.sites.filter(s=>!['waypoint','garage','pad'].includes(s.kind));
+  const required=scope?chapter.sites.filter(s=>scope.ids.has(s.id)):chapter.sites;
+  const needRoad=scope?scope.road:true,needAir=scope?scope.air:true;
+  const footTargets=required.filter(s=>!['waypoint','garage','pad'].includes(s.kind));
   const footEdge=(a,b)=>geometry.clearGround(a,b,FOOT_RADIUS,[car,craft]);
   // Check that a person can actually stand next to each parked vehicle and
   // get there from the spawn without walking through its collision volume.
-  const approaches=[garage,pad].map(site=>{
+  const approaches=[garage,pad].filter(s=>!scope||scope.ids.has(s.id)).map(site=>{
     const adjacent=new Set();
     const offset=(site===pad?AIR_RADIUS:CAR_RADIUS)+FOOT_RADIUS+.3;
     for(const [dx,dz] of [[offset,0],[-offset,0],[0,offset],[0,-offset]]) {
@@ -115,11 +128,12 @@ export function checkRoutes(chapter,sites,geometry) {
   });
   const foot=reachable(chapter.city.grid,spawn,[0],footEdge,()=>true,[...footTargets.map(cell),...approaches.flat()]);
   if(footTargets.some(s=>!foot[cell(s)])||approaches.some(group=>!group.some(k=>foot[k])))throw new Error('Unreachable ground site or machine boarding position');
-  const roadTargets=chapter.sites.filter(s=>s.kind==='road'||s.kind==='garage');
+  const roadTargets=needRoad?required.filter(s=>s.kind==='road'||s.kind==='garage'):[];
   const roadEdge=(a,b)=>geometry.clearGround(a,b,CAR_RADIUS,[craft]);
   const road=reachable(chapter.city.grid,garage,[0],roadEdge,geometry.onRoad,roadTargets.map(cell));
   if(roadTargets.some(s=>!road[cell(s)]))throw new Error('Unreachable road site or blocked garage');
-  const waypoints=chapter.sites.filter(s=>s.kind==='waypoint');
+  if(!needAir)return;
+  const waypoints=required.filter(s=>s.kind==='waypoint');
   const levels=[...new Set([PAD_HEIGHT,4,8,12,16,20,24,28,AIR_CEILING,...waypoints.map(s=>s.altitude)])].sort((a,b)=>a-b);
   const start=[pad.position[0],PAD_HEIGHT,pad.position[1]],above=[start[0],PAD_HEIGHT+.5,start[2]];
   const airEdge=(a,b)=>geometry.clearAir(a,b,car.position);
