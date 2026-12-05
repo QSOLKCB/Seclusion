@@ -347,6 +347,129 @@ acceptance remain pending in this record. Next: bind subsequent runtime changes
 to new qualification, update the final acceptance inventory and open the stacked
 review PR. No merge, tag or release occurred.
 
+
+## GENESIS authoritative route and runtime freeze
+
+Branch: `codex/sec-world-001-genesis`. Runtime commit:
+`809473758782fd65e2b4b060b5634006ab852705`; tree:
+`a8ff3e676be41e2a664b12681e4eea7e846a7f71`.
+Core integration was committed at `b91f050`, resource/route corrections at
+`39725f9`, conservative patrol queries at `f327ca5`, and the bounded immutable
+static-pose memo at `8094737`. This record adds only evidence/documentation.
+
+Completed: versioned Genesis/v11 saves and explicit continuation, the connected
+1,024-metre generated city and core gateway, indexed collision, ground/road/air
+handoffs, immediate owned aircraft access, explicit underground lifts, finite
+physical supplies/salvage, portable repair kits, local depletion recovery depots,
+and four resource-conserving operations. No existing edition is silently moved.
+Genesis-to-Long-Night departure is explicitly unsupported rather than dropping
+generated-world history. Expanded generated opposition remains SEC-COMBAT-001.
+
+The public-command route completed all four operations in 73,363 ticks, or
+20 minutes 22.717 simulated seconds, with two actual segment continuations.
+It traversed 1,041.4 m on foot, 4,649.4 m by road and 3,006.0 m by air. Final
+credits were 1,125 with no retained mission cargo. These direct controller
+figures do not represent human pacing or enjoyment. Stage saves and full output
+are in `.evidence/genesis-route-2`; the route and replay hashes are in
+`SEC-WORLD-001-CORE.md`. An earlier route failure exposed an aerial layer check
+and was retained under `.evidence/genesis-route`; the corrected full route passed.
+The independently reproduced basement boarding fault was fixed in `39725f9`.
+
+Executed for the final collision optimization: 16 targeted Bun tests passed;
+6,000 per-tick canonical state hashes equal the pre-optimization baseline;
+the entire 1,640,613-byte full route replay remains byte-identical. Measured
+restore observations were 85.571 seconds before optimization, 51.883 seconds
+after conservative candidate selection and 24.285 seconds after the bounded
+static-pose memo. Restore remains a visible limitation. Profiles/receipts and
+complete identity implications are in `SEC-WORLD-001-OPT.md` and the tracked
+`docs/evidence/SEC-WORLD-001-OPT.json`; concurrent CPU qualification is not a
+native-hardware speed or Chromium frame-rate claim.
+
+Changed final-runtime files: `src/genesis/integration.js` and
+`tests/genesis-spatial-parity.test.js`; prior core/route ownership is committed.
+This author's worktree contains no remaining runtime change. The earlier
+409471b Chromium workbench result remains evidence for that earlier runtime;
+final optimized-runtime browser traversal, peer replay, current CI and owner
+playthrough acceptance are pending. Next: package the frozen runtime, retain
+actual browser/performance evidence, and advance the separately stacked combat
+implementation. No merge, tag or release is authorized or performed.
+
+## Final GENESIS workbench and optimization review
+
+The immutable `809473758782fd65e2b4b060b5634006ab852705` runtime (tree
+`a8ff3e676be41e2a664b12681e4eea7e846a7f71`) passed all eleven packaged
+Chromium workbench checks in 11.693 seconds. The final run includes edited-world
+Restart, exact v11 save verification in Bun, all three complete V8/Bun generated
+world comparisons, import ordering and actual movement/fire. All 173 served
+runtime files matched both the commit and source at execution start. Independent
+packaging reproduced the same ZIP hash:
+`c180e8c85e3efe9d1527572d3d4fde630729f1b5b83f90e7b8717b197b330272`.
+Full local receipt `.evidence/sec-world-001/workbench-final-8094737/manifest.json`
+has SHA-256 `0e1efeb8588240bad2ca09967518e33cd2338c74780e85e877b2870dee9d0d79`.
+The tracked receipt/screenshots now reflect 8094737; the earlier 409471b receipt
+is retained separately. Garage 09's HUD label and edited-world restart identity
+are corrected.
+
+Independent review of the final spatial changes found no remaining issue in
+scope. The gateway vector immutability gap found during development is closed;
+all core vectors reject mutation, the static cache requires an owned immutable
+world and complete stationary data key, dynamic inputs bypass it, and retained
+entries are bounded to 256. Three targeted spatial/cache tests were independently
+rerun: three passed, zero failed, 2.07 seconds. Log SHA-256:
+`b22e5f7924f051fa76ef8e7dd09341681029479788b695bf92497ec7fa240720`.
+The generator itself remains excluded from this author's independence claim.
+
+This documentation boundary changes the review, receipt, screenshots and this
+recovery record only. Whole-city native browser observations are being recorded
+separately by the browser agent; CI/PR publication and owner acceptance remain
+the lead agent's next steps. No merge, tag, release or donor modification occurred.
+
+## Genesis packaged route and review boundary
+
+Branch `codex/sec-world-001-genesis` is stacked after Playability PR #27, whose
+review head is `0c0e89b8a92b54711dc2a33789e85e5f47b7bfee`. Its verification
+47492819154 and Pages PR-validation 47492819191 passed; no merge, tag or release
+occurred. The sampled Genesis documentary boundary is
+`3986d07eef5a59020728eb02234d966b235bbd9c`, tree
+`aa2534601f2c9e074ad979a582bf933218c4009b`. The actual tested runtime remains
+`809473758782fd65e2b4b060b5634006ab852705`, tree
+`a8ff3e676be41e2a664b12681e4eea7e846a7f71`. All later changes are drivers/evidence.
+
+Completed: finite four-district city, physical generation admission, connected
+interiors/maintenance lifts, road/air facilities, four operations, finite supplies,
+portable repairs, salvage, depot recovery, v11 history, bounded visual/collision
+working sets, Foundry editing/import/export/playtest, current navigation and sound.
+The final package SHA-256 is
+`c180e8c85e3efe9d1527572d3d4fde630729f1b5b83f90e7b8717b197b330272`.
+Both browser producers checked its bytes against the served runtime.
+
+The full native-input browser route passed 414.25 simulated / 430.489 wall seconds,
+covering interior/underground recovery, multiple road districts, two airborne
+surveys, remote landing and exact save/Continue. Two 557,039-byte exports matched
+Bun byte for byte. The 11-check Foundry route, edited-world restart, import races
+and three complete generator peer comparisons also passed. Exact receipts,
+images, video paths, environment and hashes are in SEC-WORLD-001-BROWSER.md and
+SEC-WORLD-001-REVIEW.md. Independent review closed the reported interaction and
+immutability findings; author and independent scopes remain distinguished.
+
+Frozen source `409471b` passed 232 Bun tests / 44 files, 12 Python tests and
+25 vendor files. Later targeted spatial/cache, basement, audio and browser results
+are separately recorded. The complete four-operation public-command route covers
+73,363 ticks and two explicit continuations, about 20 min 23 s, with exact replay.
+Measured conservative queries and a private bounded immutable static-pose cache
+retain 6,000 canonical per-tick hashes and that complete replay; final local
+reconstruction was 24.285 s versus the measured 85.571 s reference. Concurrent
+load limits timing comparisons. This is still a material long-save cost.
+
+This documentation increment adds the regression inventory and current acceptance
+status. CI for the stacked Genesis PR is pending. Known limits: simple native
+visuals, open spaces, small map labels at the tested viewport, explicit 36,000-tick
+segment continuation, long-history loading cost, and unaccepted owner experience.
+Next: publish the stacked review PR, inspect actual CI and correct failures.
+Hostile City work is isolated in `codex/sec-combat-001-hostile-city` at a separate
+worktree rooted at the frozen runtime. No donor edits or unfinished-user-work
+discard occurred. Reconstruction remains blocked on the audited upstream releases.
+
 ## HOSTILE CITY first authoritative integration
 
 Branch `codex/sec-combat-001-hostile-city` starts from frozen WORLD runtime

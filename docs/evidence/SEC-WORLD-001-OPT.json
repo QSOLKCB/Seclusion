@@ -1,0 +1,53 @@
+{
+  "format": "seclusion.genesis.optimization.evidence.v1",
+  "runtimeCommit": "809473758782fd65e2b4b060b5634006ab852705",
+  "runtimeTree": "a8ff3e676be41e2a664b12681e4eea7e846a7f71",
+  "baselineCommit": "409471b45b82ecb72425b377afc54faa2d3a3e59",
+  "engine": "Bun 1.4.5 / JavaScriptCore",
+  "environment": "Linux 7.0.0-44-generic x86_64; concurrent qualification workload",
+  "sources": {
+    "src/genesis/integration.js": "999f7fe42ce7e7f278a38d47b820a3b1f23cb29b039fbbeaf70a2fe4a32dfd06",
+    "src/playability/actors.js": "b4dc6d451bc6e395c70e7d2adf77519946ba0ff0db5c799e0ed47d3884cd040e",
+    "tests/genesis-spatial-parity.test.js": "c584c6ccafd8b99d33f2f6dac9d2a892efb82f7871aab402a87c733c2382458d"
+  },
+  "route": {
+    "ticks": 73363,
+    "bytes": 1640613,
+    "sha256": "c6d68f7182c869adbe8b0924c635d36f90fc887453fbabdea0db733f0c300099",
+    "byteIdentical": true,
+    "baselineRestoreMs": 85570.863,
+    "indexedRestoreMs": 51883.3869,
+    "staticMemoRestoreMs": 24285.252538
+  },
+  "perTick": {
+    "count": 6000,
+    "baselineInventorySha256": "72725a408b6b4b003704c127562f259071501dca97ef37077af3c8f95b36a87c",
+    "identical": true
+  },
+  "targetedTests": {
+    "command": "bun test tests/genesis-spatial-parity.test.js tests/playability.test.js",
+    "passed": 16,
+    "failed": 0,
+    "seconds": 5.09
+  },
+  "profiles": {
+    "prefixTicks": 6000,
+    "baselineMs": 6659.1805,
+    "indexedMs": 5452.45,
+    "staticMemoMs": 2280.655618
+  },
+  "artifacts": {
+    "genesis-profile/genesis-before": "251d474fd8a421dd7a0e3cd239f63ee746ac80f5f3296e3a58a6a05cc9b422c4",
+    "genesis-profile/genesis-after": "6975233fcac2b81de4f9c302b2680bcbd40b1e1a815772a9d371f512a472b9de",
+    "genesis-profile/genesis-static-cache": "21fb878732199d79e322681424f68d7e985775f2c9c1cc241a42fa6351aaa62a",
+    "genesis-route-2/committed-restore.json": "7bc75ff267022f3b901f12a613b25299fdcb49ff898f5fcccb53d6d97b138999",
+    "genesis-route-2/optimized-restore.json": "00f685a205b94b626a3ce935e4bc03a606d1299b05b870bb72aff21a0941741c",
+    "genesis-route-2/optimized-static-restore.json": "d1dba04bc154dcf523806fb1ef439f2a7585fbe28dfaa8ecfac466072f41a802"
+  },
+  "limitations": [
+    "Individual CPU observations under concurrent workload, not a controlled hardware speedup or browser frame-rate claim.",
+    "Full history load still takes tens of seconds.",
+    "Final optimized-runtime Chromium qualification and exact-head CI are separate pending work.",
+    "No owner gameplay acceptance claimed."
+  ]
+}

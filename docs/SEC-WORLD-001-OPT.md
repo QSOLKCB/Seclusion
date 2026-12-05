@@ -28,7 +28,11 @@ checkpoint trust, collision tolerance or gameplay rule changes are introduced.
 
 This implication relies on the already admitted conservative index, not on test
 names or an assumption that neighboring chunks are sufficient. Both boundary
-contact and source overlap remain in the candidate set.
+contact and source overlap remain in the candidate set. The old Genesis reference
+used the retained core boxes, whereas the index also includes generated geometry.
+Admitted core patrol lanes and bounded approach/fallback motion keep these actors
+inside the original core envelope, which generation excludes; generated boxes
+cannot introduce a new contact in that reachable domain.
 
 Executed evidence for the working candidate:
 
@@ -59,3 +63,48 @@ Receipts live under `.evidence/genesis-profile/` and `.evidence/genesis-route-2/
 The remaining restore cost is still substantial. Browser qualification of the
 optimized runtime is separate and pending at this record; no generalized
 invariant-evidence reuse or native-device performance acceptance is claimed.
+
+
+## Measured candidate: immutable static pose memo
+
+Runtime commit `809473758782fd65e2b4b060b5634006ab852705`, tree
+`a8ff3e676be41e2a664b12681e4eea7e846a7f71`, adds a per-spatial-instance FIFO
+cache of at most 256 exact static pose results. Eligibility requires an adapter
+owned admitted world, ordinary frozen point arrays with finite own data values,
+zero displacement, admitted finite radius/elevation, and every dynamic blocker
+disabled. Foreign world objects, mutable/malformed points, translations, parked
+machines, closed doors and live guards all retain the reference path.
+
+The complete key is `(x,z,radius,elevation)` within that immutable world instance.
+These are all scalar inputs to the eligible static predicate. Both successful
+and blocked results are cached; no failure or assertion is suppressed. Core
+geometry vectors, including both gate segments, are owned copies and frozen;
+generated geometry and its query/spec records are already immutable. Cache
+entries cannot cross a world, edited spec or spatial instance. State-dependent
+ground elevation is evaluated before deriving the key. No result survives a
+geometry mutation because such mutation is excluded at this admission boundary.
+
+The first 6,000 canonical state hashes remain identical. The complete 73,363-tick
+replay remains byte-identical, including all four mission rewards, cargo ledger
+and two historical continuations. Observed full verification time is 24.285
+seconds; the 6,000-tick profile took 2.281 seconds. The load remains slow enough
+to require candid UI feedback. These observations share the concurrency and
+hardware limitations stated above.
+
+Executed `bun test tests/genesis-spatial-parity.test.js tests/playability.test.js`:
+16 passed, zero failed, 5.09 seconds. In addition to candidate-one comparisons,
+the new tests cover every retained core vector's immutability, bounded eviction,
+true/false cache results, invalid inputs, dynamic door/guard/car/aircraft bypass,
+underground elevation and world-instance isolation. Historical Playability tests
+exercise their unchanged reference path. No historical browser experiment was
+rerun as part of this optimization.
+
+| File | SHA-256 |
+| --- | --- |
+| `genesis-profile/genesis-static-cache` | `21fb878732199d79e322681424f68d7e985775f2c9c1cc241a42fa6351aaa62a` |
+| `genesis-route-2/optimized-static-restore.json` | `d1dba04bc154dcf523806fb1ef439f2a7585fbe28dfaa8ecfac466072f41a802` |
+
+The tracked compact receipt [SEC-WORLD-001-OPT.json](evidence/SEC-WORLD-001-OPT.json)
+binds the runtime files, tests and local execution artifacts. Runtime is frozen
+after these two measured candidates. Further optimization is deferred; final
+packaged Chromium results and exact-head CI must bind this runtime separately.

@@ -1,0 +1,31 @@
+{
+  "format": "seclusion.genesis-regression.v1",
+  "source": "409471b45b82ecb72425b377afc54faa2d3a3e59",
+  "tree": "641dda20a95c6945284e3dfe95462e5c781a0d73",
+  "runtime": {
+    "bun": "1.4.5",
+    "python": "3.14.4"
+  },
+  "results": [
+    {
+      "path": ".evidence/sec-world-001/final/bun.log",
+      "sha256": "65024773360b567b63b8981cf9c23e792cea0eb6041f17ef4df918650ad664ee",
+      "bytes": 25938,
+      "status": "pass"
+    },
+    {
+      "path": ".evidence/sec-world-001/final/python.log",
+      "sha256": "c80c0137da397d5400425be8ec43e7e74f425ee793fb4592653faa447252b3a5",
+      "bytes": 111,
+      "status": "pass"
+    },
+    {
+      "path": ".evidence/sec-world-001/final/vendor.log",
+      "sha256": "434a24c05edd859d598cccd05549453b77562525b8f9bbcb03c205cd72ebda51",
+      "bytes": 34,
+      "status": "pass"
+    }
+  ],
+  "laterChecks": "Spatial/cache, basement, audio and final browser checks are separately bound in their receipts. No full-suite execution at later head is implied.",
+  "historicalBrowsers": "Not rerun at Genesis head. Previous qualified-source receipts remain archival."
+}

@@ -65,13 +65,17 @@ do not cancel a pending import.
 
 ## Packaged workbench execution
 
-The clean package at commit `409471b45b82ecb72425b377afc54faa2d3a3e59`, tree
-`641dda20a95c6945284e3dfe95462e5c781a0d73`, passed ten checks in 10.575 seconds
+The final clean package at commit `809473758782fd65e2b4b060b5634006ab852705`, tree
+`a8ff3e676be41e2a664b12681e4eea7e846a7f71`, passed eleven checks in 11.693 seconds
 using Chromium 141.0.7390.37 / Playwright 1.56.0 / SwiftShader. The run exercised
 generation settings, map/perspective controls, position/size/colour edits,
 blocked edits, malformed imports, Revert, export/import, import ordering,
-launching the edited world, actual keyboard movement/fire and local save/Continue.
-The edited v11 save also verified byte-for-byte in Bun 1.4.5.
+launching the edited world, actual keyboard movement/fire, local save/Continue
+and Restart. Restart retains the complete seed/settings/edits, resets tick and
+supplies, and preserves the previous explicit local save. This closes the
+separately reported default-seed restart defect corrected in `e42c403`.
+The edited v11 save also verified byte-for-byte in Bun 1.4.5. The retained-core
+HUD now correctly shows Stillwater Garage (`3958d56`).
 
 Three full generated worlds (seeds 0, 2096 and 4,294,967,295, varying densities)
 were independently serialized in Chromium and Bun with identical bytes.
@@ -79,13 +83,17 @@ Rendering and preview selection only consume state. Reading the accepted
 campaign after preview/edit work showed tick zero and original 6/48 readiness;
 only actual playtest input advanced it.
 
-[The tracked receipt](evidence/SEC-WORLD-001-WORKBENCH.json) records the ten
+[The tracked receipt](evidence/SEC-WORLD-001-WORKBENCH.json) records the eleven
 checks, exact package and evidence hashes. Every served runtime file was
-independently matched to `git show 409471b:path`. The checkout had concurrent
-later edits, so the raw receipt truthfully reports that the then-current
-checkout was not the served package. The raw receipt is
-`.evidence/sec-world-001/workbench-final-409471b-attempt-3/manifest.json`, SHA-256
-`92bc3a8fe29c98aa871ee4cf1a2e927acaea92fa93ef60d02243540c866b4959`.
+independently matched to `git show 8094737:path`; all 173 runtime files also
+matched the working source at execution start. Independently packaging the
+archived commit produced the same ZIP bytes as the lead agent's package:
+`c180e8c85e3efe9d1527572d3d4fde630729f1b5b83f90e7b8717b197b330272`.
+The raw receipt is
+`.evidence/sec-world-001/workbench-final-8094737/manifest.json`, SHA-256
+`0e1efeb8588240bad2ca09967518e33cd2338c74780e85e877b2870dee9d0d79`.
+The earlier successful 409471b execution is retained separately in
+[its archived tracked receipt](evidence/SEC-WORLD-001-WORKBENCH-409471b.json).
 
 ![Actual dense-city workbench preview](evidence/sec-world-001-workbench-preview.png)
 
@@ -100,15 +108,32 @@ input contract and was not replaced by this keyboard check.
 
 ## Limits and remaining work
 
-The 409471b screenshot also exposes a minor HUD mismatch: the retained Garage
-09 core is labelled with its generated quadrant name. The authoritative
-`district-09` state and original signage are correct; presentation correction
-is pending in this receipt.
+The final optimization was independently inspected and its three targeted
+spatial/cache tests were rerun: three passed, zero failed, 2.07 seconds. Log
+SHA-256 `b22e5f7924f051fa76ef8e7dd09341681029479788b695bf92497ec7fa240720`.
+Swept candidate selection includes both complete endpoint bodies and retains
+inclusive contact. Existing patrol movement stays within its admitted core
+lane envelope, so querying additional generated geometry does not introduce
+a new contact outside the original reference domain. Dynamic bodies and
+movement-candidate ordering remain unchanged.
+
+Review caught an immutability gap while the static-pose cache was still a
+working candidate: the two opened gateway boxes had mutable vector arrays.
+`8094737` copies/freezes every retained core and gateway geometry vector. The
+cache is scoped to an owned immutable world, with complete x/z/radius/elevation
+keys, frozen plain data points, zero movement and no dynamic blockers. Foreign
+worlds, moving queries, malformed inputs and door/guard/parked-machine queries
+take the reference path. Entries are bounded to 256, including false results.
+The executed tests attempt mutation of every exposed core vector and compare
+accepted/rejected, boundary, dynamic, layer and world-isolation cases. The
+author's separate full replay and per-tick evidence is recorded in
+[SEC-WORLD-001-OPT.md](SEC-WORLD-001-OPT.md); this review does not relabel that
+author execution as independently rerun.
 
 The generated districts remain visually simple with open space between
 intersections. This receipt is a workbench and short playtest observation, not
 city-scale traversal, live mission duration, native GPU performance or owner
 enjoyment. Whole-city native-input traversal, exact-head CI and final owner
-feedback remain separate requirements. Later measured collision optimizations
-must be qualified and bound to their own source; this browser receipt names
-409471b explicitly and does not claim execution of a later head.
+feedback remain separate requirements. No open defect remains in the reviewed
+integration scope at 8094737. The review does not claim a later head was executed
+or establish final owner acceptance.

@@ -12,11 +12,12 @@ const files=JSON.parse(readFileSync(join(site,'PACKAGE-MANIFEST.json'),'utf8')).
 for(const f of files)assert.equal(hash(readFileSync(join(site,f.path))),f.sha256,'Package byte mismatch '+f.path);
 const {restoreRun}=await import(pathToFileURL(join(site,'src/city/state.js')).href),records=[];
 for(const name of ['before-save.json','after-load.json']){
- const bytes=readFileSync(join(browser,name)),wire=bytes.toString(),run=restoreRun(wire);
+ const bytes=readFileSync(join(browser,name)),wire=bytes.toString(),start=performance.now(),run=restoreRun(wire),restoreMs=performance.now()-start;
  assert.equal(run.exportRun(),wire,name+' differs between Chromium and Bun');
- records.push({name,bytes:bytes.length,sha256:hash(bytes),rules:run.edition,tick:run.state.tick,world:run.state.genesis.contentId});
+ records.push({name,bytes:bytes.length,sha256:hash(bytes),rules:run.edition,tick:run.state.tick,world:run.state.genesis.contentId,restoreMs});
 }
 assert.equal(records[0].sha256,records[1].sha256,'Save/Continue changed the history');
 const report={format:'seclusion.genesis-peer.v1',status:'pass',runtime:'Bun '+Bun.version,
+ driverSha256:hash(readFileSync(import.meta.path)),
  packageManifestSha256:hash(readFileSync(join(site,'PACKAGE-MANIFEST.json'))),browserReceiptSha256:hash(readFileSync(join(browser,'manifest.json'))),records};
 await Bun.write(out,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
