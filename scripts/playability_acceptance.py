@@ -34,11 +34,13 @@ def main():
                               record_video_dir=str(out/'video'),record_video_size={'width':1280,'height':900}) as (p,base):
             p.set_default_timeout(12000)
             report['chromium']=p.context.browser.version
-            p.add_init_script("""(()=>{let prev=0;window.playabilityFrames=[];window.playabilityContacts=[];
+            p.add_init_script("""(()=>{let prev=0;window.playabilityFrames=[];window.playabilityContacts=[];window.playabilityActorTrace=[];
               function sample(t){const d=document.querySelector('#state')?.dataset;
                 if(d&&document.querySelector('#state').textContent.startsWith('Live')){
                   if(prev&&playabilityFrames.length<12000)playabilityFrames.push(t-prev);prev=t;
                   const contacts=JSON.parse(document.querySelector('#map')?.dataset.contacts||'[]');
+                  const actor=contacts.find(b=>b.id==='intercept-unit');
+                  if(actor&&playabilityActorTrace.length<3000)playabilityActorTrace.push({tick:+d.tick,player:[+d.x,+d.z],position:actor.position});
                   const pos=[+d.x,d.mode==='ground'?.9:d.mode==='street'?.735:+d.altitude,+d.z];
                   const half=d.mode==='ground'?[.3,.9,.3]:d.mode==='street'?[2,.735,2]:[1.45,.55,1.45];
                   for(const b of contacts){const gap=Math.max(...pos.map((v,i)=>Math.abs(v-b.position[i])-half[i]-b.half[i]));
@@ -194,8 +196,29 @@ def main():
             report['finalReplaySha256']=sha(after_path.read_bytes())
             report['simulatedSeconds']=json.loads(after_path.read_text())['result']['tick']/60
             report['wallSeconds']=time.monotonic()-start_time
-            # Page reload starts a new observer; earlier contact samples are already
-            # preserved in route records. The replay remains authoritative evidence.
+            # A separate optional encounter is staged exclusively through the
+            # repository's public-command replay fixture. The played courier's
+            # save above remains intact; no accepted state is injected.
+            fixture=p.evaluate("async()=> (await import('./src/lab/playability-detour-fixture.js')).playabilityDetourFixture().exportRun()")
+            (out/'detour-setup-replay.json').write_text(fixture)
+            p.locator('#load-save').set_input_files({'name':'detour-setup.json','mimeType':'application/json','buffer':fixture.encode()})
+            p.wait_for_function("document.querySelector('#status').textContent.startsWith('Campaign restored')")
+            resume();tick=int(s()['tick']);screenshot('opponent-detour-start.png')
+            p.wait_for_function(f"Number({live}.tick)>={tick+1000}",timeout=30000)
+            trace=p.evaluate('playabilityActorTrace');assert trace
+            car=[float(s()['x']),float(s()['z'])]
+            assert min(row['position'][2] for row in trace)<car[1]-2.3 and max(row['position'][2] for row in trace)>car[1]+2.3
+            near=p.evaluate('playabilityContacts.filter(x=>x.id==="intercept-unit")')
+            assert all(row['gap']>=-1e-6 for row in near)
+            report['opponentNavigation']={'setup':'Imported public-command fixture with explicit historical continuation; separate optional encounter.',
+              'ticksObserved':int(s()['tick'])-tick,'samples':len(trace),'car':car,'minX':min(r['position'][0] for r in trace),
+              'maxX':max(r['position'][0] for r in trace),'minZ':min(r['position'][2] for r in trace),'maxZ':max(r['position'][2] for r in trace),
+              'minimumPlayerContactGap':min((r['gap'] for r in near),default=None)}
+            (out/'opponent-detour-trace.json').write_text(json.dumps(trace)+'\n')
+            target=next(b for b in contacts() if b['id']=='intercept-unit')['position']
+            aim(math.atan2(car[0]-target[0],car[1]-target[2]),0);screenshot('opponent-detour-observed.png');pause()
+            with p.expect_download() as event:p.click('#export')
+            event.value.save_as(out/'detour-observed-replay.json')
             report['status']='pass'
     except BaseException as e:report.update(status='failed',error=repr(e));raise
     finally:
