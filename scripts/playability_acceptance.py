@@ -105,6 +105,14 @@ def main():
             assert p.evaluate('localStorage.length')==0
             p.click('#continue-game');assert 'No saved campaign' in p.locator('#status').inner_text()
             mark('Continue Game with no save reports the missing save')
+            # Malformed external storage is an explicit negative-input fixture;
+            # it never installs or mutates an accepted gameplay state.
+            p.evaluate("localStorage.setItem('seclusion.campaign.v9','invalid external save')")
+            p.click('#continue-game')
+            assert 'Saved campaign loaded' not in p.locator('#status').inner_text()
+            assert s()['tick']=='0' and p.evaluate("localStorage.getItem('seclusion.campaign.v9')")== 'invalid external save'
+            mark('Continue Game rejects a corrupt save without false success or replacing its bytes')
+            p.evaluate("localStorage.removeItem('seclusion.campaign.v9')")
             p.locator('#new-game').press('Enter');ticks(2)
             state=s();assert state['edition']=='seclusion.playability.v1',state
             assert (state['mag'],state['reserve'])==('6','48'),state
