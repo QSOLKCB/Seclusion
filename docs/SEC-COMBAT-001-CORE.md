@@ -42,7 +42,7 @@ visits the security facility. Their final faction consequences use the existing
 `guild`/`syndicate` ledger. Rewards and the Guild medical restoration occur once.
 The four existing generated-city operations remain available.
 
-Explicit death/crash recovery searches a bounded set of core poses for the
+Explicit death/crash recovery, also available when the road hull is zero, searches a bounded set of core poses for the
 courier and both owned machines against static and living actor bodies. It never
 moves or revives opponents, rewinds cargo, or clears collection/reward custody.
 Recovery raises health to at least 75 and each hull to at least 50; only empty
@@ -55,6 +55,70 @@ handheld/mounted resource cycles and 32 generated placement seeds; twenty-one
 integrated equipment/FIX/GENESIS tests; and three new Hostile state tests,
 including a public faction/reload/v12 round trip, 1,000 labeled reducer-fixture
 defeat/pickup cycles and blocked recovery placement. Fixture tests are not human
-or browser traversal claims. The full combined mission route, navigation and
-occlusion endurance, packaged Chromium, independent review, current CI and owner
-acceptance remain unfinished and mandatory.
+or browser traversal claims. The completed route and navigation qualification are recorded below. Packaged
+Chromium, final independent review, current CI and owner acceptance remain
+separate mandatory gates.
+
+
+## Complete mixed-domain operation qualification
+
+Both faction branches completed using only public movement, aiming, firing,
+reload, interaction, faction choice and same-edition continuation commands.
+Each route defeats the facility guardian, road and airborne interceptors,
+collects the guardian's physical ammunition cache, explores a remote interior,
+uses its underground lift and returns the operation cargo. Eight new opponents
+were disabled per route; inherited core opposition was also engaged. No state or
+pose injection, hidden resource refill or artificial wait was used by the route.
+
+| Route | Accepted ticks | Direct simulated duration | Foot / road / air distance | Reward |
+| --- | ---: | ---: | --- | ---: |
+| Guild clinic relief | 36,383 | 606.383 s | 1,810.930 / 468.078 / 1,094.548 m | 350 |
+| Circuit security disclosure | 37,021 | 617.017 s | 1,859.081 / 468.078 / 1,094.548 m | 400 |
+
+Each crosses the real 36,000-tick segment boundary once, completes all ten
+operation stages and returns with empty mission cargo. These direct controller
+timings are shorter than the intended 15–30-minute standard human-operation
+guidance. They establish traversable connected play, not representative human
+pacing or entertainment acceptance.
+
+The committed driver is `scripts/hostile_route_receipt.mjs` at `877e5de`.
+Reproduce each branch with:
+
+```sh
+SECLUSION_HOSTILE_BRANCH=guild SECLUSION_HOSTILE_ROUTE_OUT=.evidence/hostile-route-guild bun scripts/hostile_route_receipt.mjs
+SECLUSION_HOSTILE_BRANCH=circuit SECLUSION_HOSTILE_ROUTE_OUT=.evidence/hostile-route-circuit bun scripts/hostile_route_receipt.mjs
+```
+
+Full histories are 829,123 / 844,647 bytes. Both reconstruct byte-for-byte under
+final authoritative source `b0c670c9c6d3ebe70beac1df82ee2eddba5dfd3b`, tree
+`c17b8a8d6b0ccf563e5422f425d97aceb025fae9`. Final rechecks took 27.326 / 26.111
+seconds on the shared Bun environment while other qualification ran. Slow full
+history loading remains a limitation. These CPU observations are not browser
+frame-rate measurements or owner-hardware results.
+
+The tracked [route receipt](evidence/SEC-COMBAT-001-ROUTES.json) binds source files,
+commands, route measurements and local evidence hashes. Full files and genuine
+stage saves are under `.evidence/hostile-route-final-{guild,circuit}`. Earlier
+failed driver attempts are retained: an already-advanced stage was incorrectly
+used as a car destination, and two direct long foot searches exceeded their
+bounded driver search. The corrected driver follows admitted road graph edges
+for long pedestrian journeys. No failed attempt is counted as a pass.
+
+Separate executed correctness coverage includes 1,000 weapon/mounted kernel
+cycles, 1,000 defeat/physical-drop reducer fixtures, and 1,000 admitted nearby
+opponent cases comprising 4,000 movement/occlusion checks. The latter checks
+include separation, static geometry, pursuit/movement limits and no attack
+through environment occlusion. These are explicitly fixture tests, not 1,000
+complete public missions. A distinct public save/resource endurance belongs to
+the final acceptance inventory.
+
+Independent review exposed an empty-route replan bypass and historical heavy
+magazine continuation overflow. Both are corrected and tested. New continuation
+moves excess loaded cells to reserve or rejects before mutation, and explicitly
+cancels a prior-edition reload while preserving all cells and its archived prefix.
+Disabled-road rescue remains available after finite repair supplies are spent.
+If recovery happens at the last tick of a segment, its result is a checkpoint
+ready for same-edition continuation rather than an inadmissible extra tick.
+The latest six state tests passed in 4.14s; earlier combined 13 core/model tests
+passed in 4.93s. These executions are individually recorded, not a claim that
+all final integration/CI/browser gates have finished.

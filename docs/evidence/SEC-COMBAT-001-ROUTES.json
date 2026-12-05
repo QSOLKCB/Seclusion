@@ -1,0 +1,186 @@
+{
+  "format": "seclusion.hostile-route.evidence.v1",
+  "routeProducerCommit": "877e5de317a0aa607ea71373076947eb275c3be5",
+  "routeProducerTree": "1430d09d4908be5cf147fe51966532474d70b3aa",
+  "finalReplaySourceCommit": "b0c670c9c6d3ebe70beac1df82ee2eddba5dfd3b",
+  "finalReplaySourceTree": "c17b8a8d6b0ccf563e5422f425d97aceb025fae9",
+  "environment": {
+    "runtime": "Bun 1.4.5 / JavaScriptCore",
+    "os": "Linux x86_64",
+    "concurrentWorkload": true
+  },
+  "sources": {
+    "src/city/state.js": "ec9be01163f45a57208f0843a447d280b8825298f1f4444e67dc14706a585a0e",
+    "src/city/save.js": "73bba5c09b1072367f2fb30c4705af5c3339ef9b0a93f939192bb74f98a0f994",
+    "src/city/invariants.js": "a7c1d772e0cc4a6a5221daafd63397f8d1a1dfd295e6d9471d331bdf914e7baa",
+    "src/free-city/domain.js": "f748f0344607ceb5c5681f5b383e11aa70513e13da9f6c5a6804edcd381f3536",
+    "src/playability/actors.js": "3a64c0d189c6212659ce8fa394008adc65781f7f201e07529e2c018c72d69f71",
+    "src/hostile/catalogue.js": "3d4c2f0dffe503df1954858539ea3d7af38dd12002d3cd17add3cb5712966e8a",
+    "src/hostile/equipment.js": "4dd6a76ada00b040f2759dc3a6ddf4b79ae16d3a91d368a9c1c03afee1d3d7f0",
+    "src/hostile/geometry.js": "c2f20d25b0955bdfc46185ed66eb10193143f1c3d03b2707ab994a2985202f6d",
+    "src/hostile/combat.js": "6f1b54a30069909c07f547befb40e20acae8751323429e5683cec26edec3184c",
+    "src/hostile/missions.js": "d0c73f1ba5315d58dbd768698ba9aabaf523ce979ab9bf7b97530a78d00e3c94",
+    "src/hostile/actions.js": "4ab0b29a2abafcaaeaefb1da398e426647ebbe5cde8069096403faa4bf50d02f",
+    "scripts/hostile_route_receipt.mjs": "3e6a50297a897b84df2c778ab49434b6f89afdfc9129135914ded6e6e4d77480"
+  },
+  "routes": {
+    "guild": {
+      "ticks": 36383,
+      "simulatedSeconds": 606.3833333333333,
+      "replayBytes": 829123,
+      "replayMs": 24594.274389000002,
+      "combatTicks": 954,
+      "continuations": 1,
+      "travel": {
+        "ground": 1810.9299895046972,
+        "street": 468.07764151118334,
+        "air": 1094.5476072513566
+      },
+      "rows": [
+        {
+          "label": "road-facility",
+          "ticks": 10684,
+          "simulatedSeconds": 178.06666666666666,
+          "distance": {
+            "ground": 350.02529481613306,
+            "street": 468.07764151118334,
+            "air": 0
+          }
+        },
+        {
+          "label": "aerial-interception",
+          "ticks": 5056,
+          "simulatedSeconds": 84.26666666666667,
+          "distance": {
+            "ground": 47.850037835881665,
+            "street": 0,
+            "air": 921.4484632118254
+          }
+        },
+        {
+          "label": "remote-recovery",
+          "ticks": 11168,
+          "simulatedSeconds": 186.13333333333333,
+          "distance": {
+            "ground": 814.0288603295085,
+            "street": 0,
+            "air": 0
+          }
+        },
+        {
+          "label": "extraction",
+          "ticks": 9387,
+          "simulatedSeconds": 156.45,
+          "distance": {
+            "ground": 595.7257826016996,
+            "street": 0,
+            "air": 173.0991440395312
+          }
+        }
+      ],
+      "completed": true,
+      "kills": 8,
+      "reward": 350,
+      "collectedDefeatDrops": [
+        "breaker-guardian"
+      ],
+      "finalCargo": [],
+      "finalSourceRecheck": {
+        "source": "b0c670c9c6d3ebe70beac1df82ee2eddba5dfd3b",
+        "branch": "guild",
+        "runtime": "Bun 1.4.5",
+        "ms": 27326.324725,
+        "byteIdentical": true,
+        "tick": 36383
+      },
+      "artifacts": {
+        "route.json": "e56609caaa9d1546f0ede86aa513d503d5fdcc8a7e27e7b783d21d6ac1a68f3f",
+        "replay.json": "33232d624ab4a5319f227caa7d570b5a238be76c0d5ba67a93b29ee3c7b3b96d",
+        "extraction.json": "21a4114cc5940497098b923e84e013ff60541f21289c249e47ed0ddfc3854b48",
+        "final-source-recheck.json": "62032bc79df216b35f5855a4fe1b7ba27ecdd225fc976ed6a90cc87ec67244c2"
+      }
+    },
+    "circuit": {
+      "ticks": 37021,
+      "simulatedSeconds": 617.0166666666667,
+      "replayBytes": 844647,
+      "replayMs": 24300.625473999997,
+      "combatTicks": 952,
+      "continuations": 1,
+      "travel": {
+        "ground": 1859.080600735625,
+        "street": 468.07764151118334,
+        "air": 1094.5476072513566
+      },
+      "rows": [
+        {
+          "label": "road-facility",
+          "ticks": 10684,
+          "simulatedSeconds": 178.06666666666666,
+          "distance": {
+            "ground": 350.02529481613306,
+            "street": 468.07764151118334,
+            "air": 0
+          }
+        },
+        {
+          "label": "aerial-interception",
+          "ticks": 5056,
+          "simulatedSeconds": 84.26666666666667,
+          "distance": {
+            "ground": 47.850037835881665,
+            "street": 0,
+            "air": 921.4484632118254
+          }
+        },
+        {
+          "label": "remote-recovery",
+          "ticks": 11594,
+          "simulatedSeconds": 193.23333333333332,
+          "distance": {
+            "ground": 862.1796083373042,
+            "street": 0,
+            "air": 0
+          }
+        },
+        {
+          "label": "extraction",
+          "ticks": 9599,
+          "simulatedSeconds": 159.98333333333332,
+          "distance": {
+            "ground": 595.7256458248316,
+            "street": 0,
+            "air": 173.0991440395312
+          }
+        }
+      ],
+      "completed": true,
+      "kills": 8,
+      "reward": 400,
+      "collectedDefeatDrops": [
+        "breaker-guardian"
+      ],
+      "finalCargo": [],
+      "finalSourceRecheck": {
+        "source": "b0c670c9c6d3ebe70beac1df82ee2eddba5dfd3b",
+        "branch": "circuit",
+        "runtime": "Bun 1.4.5",
+        "ms": 26111.217553999995,
+        "byteIdentical": true,
+        "tick": 37021
+      },
+      "artifacts": {
+        "route.json": "350a9894150882f7ef60d5735777ddd49254009593366203770411b006484c7c",
+        "replay.json": "a4d74c8f21dad822cac7bf04f4ab53896dac0fa734b1ba171a248127dd2ac855",
+        "extraction.json": "777b7cd0e3891ba9604472b731f7f35fef60e3378ceeb5927f9826b0a5c1a8f9",
+        "final-source-recheck.json": "ff9edc995947bb22a8eb2869f803c9715737ed2e9ffe986071a06dd85adbb573"
+      }
+    }
+  },
+  "limits": [
+    "Direct public-command automated execution, not human duration or enjoyment.",
+    "Original frame observations and current CI are separate evidence.",
+    "Each final replay takes tens of seconds on this shared machine; no owner hardware claim.",
+    "Owner gameplay acceptance remains outstanding."
+  ]
+}

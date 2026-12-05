@@ -542,3 +542,39 @@ The frozen package has 283 files and SHA-256 `c59aba33fe8dafd8d41c5e33f386174a14
 A later narrow authority fix (`b0c670c9c6d3ebe70beac1df82ee2eddba5dfd3b`) preserves the segment checkpoint when recovery occurs at the final allowed tick. Six state tests passed. This app increment makes that checkpoint resumable through the ordinary Continue journey button and automatic recovery flow, without clearing held inputs at an otherwise continuous same-edition segment handoff. It does not change old edition controls or migrate their saves. Final packaged verification will bind this later runtime separately.
 
 Genesis PR #28's first CI browser attempt failed at aircraft entry; the captured pose was inside range and admitted by geometry. The precise original cause remains unconfirmed. Driver `8c4ce8f` replaces a fixed120ms interaction assumption with observed-tick admission and retains the mandatory mode assertion plus failure evidence. CI47497273194 is running. No gameplay reach or historical oracle was loosened. Next: close this CI failure, finish native current combat playthrough, bind final evidence and open the third stacked review PR. Owner acceptance and Reconstruction upstream dependencies remain outstanding.
+
+
+## HOSTILE CITY complete route and recovery boundary
+
+Branch remains `codex/sec-combat-001-hostile-city`. Runtime authority is committed
+through `b0c670c9c6d3ebe70beac1df82ee2eddba5dfd3b`, tree
+`c17b8a8d6b0ccf563e5422f425d97aceb025fae9`; route driver `877e5de` and prior
+fixes `f984898` are coherent commits. WORLD evidence ancestry was merged locally
+by the coordinator, preserving both recovery histories. This author's remaining
+changes are documentation and the compact route receipt, not runtime code.
+
+Completed public Guild and Circuit operations: 36,383 / 37,021 ticks, one actual
+segment continuation each, eight new opponents disabled each, physical guardian
+ammunition collected, distinct remote faction interior, underground return and
+final extraction. Full histories remain byte-identical when freshly reconstructed
+under b0c670c. The tracked `docs/evidence/SEC-COMBAT-001-ROUTES.json` binds exact
+source/producer identities and artifact hashes. Genuine reached stage saves are
+in `.evidence/hostile-route-final-guild` and `-circuit` for browser import.
+
+Corrective source included bounded empty-route replanning, mobile patrol motion,
+capacity-safe historical heavy continuation, pickup fallback on blocked ground,
+rescue for disabled road machines and recovery exactly at a segment boundary.
+Tests distinguish 1,000 kernel weapon cycles, 1,000 defeat/drop fixtures, 1,000
+admitted near-opponent cycles (4,000 ticks), and complete public route execution.
+Thirteen combined core/model tests passed; subsequent six state tests including
+new continuation/recovery edge cases passed. Full runtime integration, public
+1,000-history endurance, browser peer verification and CI are coordinated
+separately; they are not inferred from these narrower results.
+
+Known limits: full replay load still takes tens of seconds on this shared machine;
+direct mission routes take about ten minutes and do not establish human pacing;
+original native geometry remains visually modest; generated-world Night departure
+is unsupported explicitly; owner acceptance is outstanding. Failed driver attempts
+and independent before-fix probes remain preserved. Next: bind final packaged
+browser, review and CI results, complete the stacked review PR, and assess the
+precise upstream presentation dependency. No merge, tag or release occurred.
