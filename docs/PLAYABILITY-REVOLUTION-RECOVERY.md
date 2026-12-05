@@ -617,3 +617,26 @@ and SwiftShader limit natural-control/performance conclusions. Enhanced engine
 presentation readiness is unchanged and is not inferred from these native
 assets. Next: finalize the stacked combat PR and apply any actual owner or CI
 findings without merging, tagging or publishing a release.
+
+## Reproducible UI fixtures and checkpoint review closure
+
+On `codex/sec-combat-001-hostile-city`, the public fixture producer was committed
+at `fc3dec3` and executed with actual HEAD `1285a2198e2c66cb0e4cd73c3ba0d10d535b7ba7`,
+tree `05ccf4aa01231160fbd14e1bd1edd0924ab4af0b`. It created verified historical
+heavy-loaded/reloading, explicit current continuation, and real 36,000-tick
+checkpoint saves in 50.138s. Every save matched the original local fixture bytes;
+existing-output rejection preserved evidence. Source/environment/command/hash
+inventory is tracked in `SEC-COMBAT-001-UI-FIXTURES.json`.
+
+Independent root-app checkpoint review covered automatic and paused continuation,
+input admission and recovery callback flow. Two presentation inconsistencies were
+corrected and read back at `b3a733788e9d9e1bc62e789776579225593ee2f9`, tree
+`76b05cae533220b9a8f6a30d1b22850ed057f5aa`: current disabled machines now receive
+rescue guidance, and checkpoint mode offers continuation before road rescue.
+No authority semantics changed in that closure. The author excludes their own
+kernel from the independent review claim. Detailed scope and actual browser
+identity limits are in `SEC-COMBAT-001-CHECKPOINT-REVIEW.md`.
+
+No runtime edits remain from this author. Final whole-mission browser, current CI,
+PR review and owner acceptance remain coordinated separately. No merge, tag or
+release is performed by this record.
