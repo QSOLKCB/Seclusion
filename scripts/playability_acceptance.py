@@ -97,8 +97,11 @@ def main():
                             method=f'native {delay} ms tap'
                         trace.append({'attempt':attempt,'before':current,'after':float(s()[axis]),'method':method})
                     else:
-                        mark('Aim convergence failure',axis=axis,target=target,tolerance=.04,attempts=trace)
-                        screenshot('aim-failure.png');raise AssertionError('Aim did not settle '+axis)
+                        # The final bounded tap may itself have settled.
+                        actual=float(s()[axis]);remaining=wrap(target-actual) if axis=='yaw' else target-actual
+                        if abs(remaining)>=.04:
+                            mark('Aim convergence failure',axis=axis,target=target,tolerance=.04,attempts=trace)
+                            screenshot('aim-failure.png');raise AssertionError('Aim did not settle '+axis)
                     report.setdefault('aimConvergence',[]).append({'axis':axis,'target':target,'tolerance':.04,'settled':float(s()[axis]),'attempts':trace})
             def move(axis,target):
                 aim();value=float(s()[axis]);delta=target-value
@@ -180,7 +183,10 @@ def main():
             mark('Attempted walking through a live patrol: occupied volumes remain separate',minimumGap=min(v['gap'] for v in near))
             screenshot('solid-live-enemy.png');kill('garage-watch');assert not any(b['id']=='garage-watch' for b in contacts())
             mark('Handheld combat disables hostile and removes active collision body')
-            move('z',25);move('x',2.8);move('z',19);p.keyboard.press('e');ticks(2)
+            move('z',25);move('x',2.8);move('z',19)
+            # An admitted approximate heading can drift laterally during the
+            # approach. Align beside the actual car before its normal E range.
+            move('x',2.65);p.keyboard.press('e');ticks(2)
             assert s()['mode']=='street',s();assert (s()['mountedMag'],s()['mountedReserve'])==('12','48')
             mark('Starter road vehicle has its own loaded pulse weapon');screenshot('mounted-weapon.png')
             handheld=(s()['mag'],s()['reserve'],s()['shots'])
