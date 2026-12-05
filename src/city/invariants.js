@@ -15,7 +15,7 @@ export function assertState(before,s,{maxTick=36000,continued=false,inventoryCap
  invariant((s.mode!=='street'||same(s.position,v.position))&&(s.mode!=='air'||same(s.position,a.position))&&(s.mode==='street'||v.speed===0)&&(s.mode==='air'||a.speed===0),'INV-STATE-002','Vehicle pose and parked speed');
  invariant([s.health,v.hull,a.hull].every(n=>count(n,100))&&count(s.annex.guardHP,3),'INV-STATE-003','Health bounds');
  invariant(count(e.earned,Number.MAX_SAFE_INTEGER)&&count(e.spent,e.earned)&&s.credits===e.earned-e.spent,'INV-STATE-004','Credit conservation');
- invariant(count(w.mag,6)&&count(w.reserve,24)&&count(w.shots,Number.MAX_SAFE_INTEGER)&&w.mag+w.reserve+w.shots===18+e.ammoBought,'INV-STATE-005','Ammo conservation');
+ invariant(count(w.mag,6)&&count(w.reserve,s.playability?96:24)&&count(w.shots,Number.MAX_SAFE_INTEGER)&&w.mag+w.reserve+w.shots===(s.playability?s.playability.initialRounds+s.playability.ammoGranted:18)+e.ammoBought,'INV-STATE-005','Ammo conservation');
  invariant(s.inventory.length<=inventoryCapacity&&new Set(s.inventory).size===s.inventory.length,'INV-STATE-006','Inventory');
  invariant(Object.values(e.factions).every(n=>Number.isInteger(n)&&n>=-10&&n<=10)&&(!before.story.ending||s.story.ending===before.story.ending)&&(!s.story.connected||s.mode==='ground'),'INV-STATE-007','Faction and terminal');
  invariant(s.player===before.player&&v.id===before.vehicle.id&&a.id===before.aircraft.id,'INV-LIFE-001','Stable entity identity');
