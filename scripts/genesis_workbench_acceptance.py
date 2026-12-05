@@ -124,7 +124,7 @@ def main():
             page.locator('#heading').focus();page.keyboard.press('ArrowRight')
             page.evaluate('async()=>{await releaseImport();window.releaseImport=null}')
             page.wait_for_function('(expected)=>document.querySelector("#identity").textContent===expected',arg=baseline_id)
-            page.evaluate('File.prototype.text=window.originalFileText')
+            page.evaluate('()=>{File.prototype.text=window.originalFileText;}')
             page.locator('#import').set_input_files(out/'edited-spec.json')
             page.wait_for_function('(expected)=>document.querySelector("#identity").textContent===expected',arg=edited_id)
             check('controlled delayed import rejects stale publication while camera controls remain independent')
