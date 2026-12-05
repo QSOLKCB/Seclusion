@@ -578,3 +578,42 @@ is unsupported explicitly; owner acceptance is outstanding. Failed driver attemp
 and independent before-fix probes remain preserved. Next: bind final packaged
 browser, review and CI results, complete the stacked review PR, and assess the
 precise upstream presentation dependency. No merge, tag or release occurred.
+
+## HOSTILE CITY final equipment, Foundry and checkpoint UI qualification
+
+Branch `codex/sec-combat-001-hostile-city`; predecessor sampled for this
+record is `bdaeba7e454051d3673f996d07ee0f7557158387`, tree `31e0c15ef3fd06d9d438bcf212c138460a04c1ab`.
+Qualified runtime is `4e5c7d1e853355af006710b6573b2650060241f4`, tree
+`679f3a8e10cae777c838208dbe17c6e213f537c7`. Final offline ZIP SHA-256:
+`1f65957e93c01f682e3497f53e8509f1d39e2fd1d7d36b495d67d278341bf782`.
+All 176 served runtime files match that commit. Runtime inventory SHA-256:
+`6091d5dc24712ebdd8f3baddbd84ecec6af546c64d4235f92b991debbdb02fbe`.
+
+Completed: seven original native enemy silhouettes, bounded all-actor retained
+presentation, finite drop visibility, four mounted equipment presentations,
+current hit/defeat/reload feedback and original profile cues. Independent UI
+review found missing current practice audio/readiness updates; root corrected
+them before qualification. New files at this boundary are browser drivers and
+tracked receipts/screenshots, plus SEC-COMBAT-001-UI documentation. Existing
+model/audio tests and prior frozen browser receipts remain separate evidence.
+
+Executed final packaged Chromium: 12 equipment/UI checks in 97.133 seconds;
+four current Foundry playtest/save/Restart checks in 8.586 seconds; two direct
+checkpoint import/Continue checks in 62.725 seconds. Equipment used actual
+native inputs and verified public-command fixtures. Three WebGL loss/rebuild
+cycles released all view-owned buffers and returned to 49 buffers each time.
+No campaign history changed during practice or graphics recovery. Bun replay
+confirmed profile firing/reload timings and exact historical/checkpoint prefixes.
+Raw receipts: equipment `a8e8e6a0ef90b9f2d2e36ec15fe208945758937562670841cbeb3a455f127ec8`;
+Foundry `b234a2fc86d8a1c6114b02329ab29ce8f579e39d38083a17c6c5807cdc125fdf`;
+checkpoint `f4592917e66fecb1639cfe7feb45f338c23cba0171e2f926ab993970b8f883ca`.
+Actual screenshots and recording hashes are under docs/evidence/sec-combat-001;
+local videos/failed driver attempts remain in .evidence/sec-combat-001.
+
+No runtime edits are pending from this author. Other authors' workflow changes
+are preserved. Pending: root's complete combat browser route, final CI and
+owner playthrough; no owner acceptance is claimed. Headless pointer-lock warp
+and SwiftShader limit natural-control/performance conclusions. Enhanced engine
+presentation readiness is unchanged and is not inferred from these native
+assets. Next: finalize the stacked combat PR and apply any actual owner or CI
+findings without merging, tagging or publishing a release.

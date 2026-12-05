@@ -6,7 +6,7 @@
     "system": "Linux",
     "architecture": "x86_64"
   },
-  "packageManifestSha256": "3e69460916c248a79746e443103b6b29d5bc3819bc7d07032d927bc243ab4f54",
+  "packageManifestSha256": "ec96755c418f994e771dea6f9b948554c67f1ca670afcd3cf6759b24cb740ea2",
   "driverSha256": "9901c2c68f498f87426a7ad9abb04290a03dd3218dd96c35650d1fda3d65fd08",
   "checks": [
     {
@@ -261,7 +261,7 @@
     "SwiftShader and automated correctness do not establish owner hardware performance or enjoyment."
   ],
   "chromium": "141.0.7390.37",
-  "seconds": 8.824,
+  "seconds": 8.586,
   "files": [
     {
       "path": "edited-current-save.json",
@@ -282,15 +282,16 @@
   ],
   "source": {
     "repository": "QSOLKCB/Seclusion",
-    "commit": "7b7535000e235b72d47a4dcd510394084f3e103e",
-    "tree": "4c52ad0814e132ea5267915b391fe285d5077115",
-    "worktreeStatus": "M src/city/app.js\n?? scripts/hostile_foundry_acceptance.py\n?? scripts/hostile_ui_acceptance.py"
+    "commit": "fad7709122f4607e8fd44ddcf9aff6bdb7c1549b",
+    "tree": "e71f822d4f4c6ea4211eb50b44bdfb357b8ee88f",
+    "worktreeStatus": ""
   },
-  "rawReceiptSha256": "852b4ed156ed681b05fe4ee1def78d6b5dad57dc40ead9c8cded52d72cb11574",
-  "qualifiedRuntimeCommit": "3bced16deeac05acfd3acbe71ea1ae98d6b906bb",
+  "rawReceiptSha256": "b234a2fc86d8a1c6114b02329ab29ce8f579e39d38083a17c6c5807cdc125fdf",
+  "qualifiedRuntimeCommit": "4e5c7d1e853355af006710b6573b2650060241f4",
   "runtimeMatchesQualifiedCommit": {
     "files": 176,
     "mismatches": [],
-    "inventorySha256": "dc3650a2fe956b7cd4d08a8267c66deb65e35ef1a61268a029388899b07c3350"
-  }
+    "inventorySha256": "6091d5dc24712ebdd8f3baddbd84ecec6af546c64d4235f92b991debbdb02fbe"
+  },
+  "executionDirectory": ".evidence/sec-combat-001/foundry-final-4e5c7d1"
 }

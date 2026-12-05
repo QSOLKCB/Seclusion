@@ -7,7 +7,7 @@
     "architecture": "x86_64"
   },
   "playwright": "1.56.0",
-  "packageManifestSha256": "3e69460916c248a79746e443103b6b29d5bc3819bc7d07032d927bc243ab4f54",
+  "packageManifestSha256": "ec96755c418f994e771dea6f9b948554c67f1ca670afcd3cf6759b24cb740ea2",
   "driverSha256": "df0cd78c14e409988e12aadd566c9e7ca5226aa26492e17f2e0e10d85c80b895",
   "fixtures": {
     "funded": {
@@ -140,22 +140,22 @@
         ]
       ],
       "shots": [
-        11,
-        30,
-        42
+        12,
+        31,
+        43
       ],
       "reload": [
         {
-          "start": 50,
+          "start": 51,
           "duration": 36
         }
       ],
       "after": {
         "range": "true",
-        "tick": "202",
+        "tick": "192",
         "mode": "ground",
         "yaw": "-0.066370614",
-        "pitch": "0.006",
+        "pitch": "0.078",
         "speed": "0",
         "z": "23",
         "contract": "available",
@@ -265,22 +265,22 @@
         ]
       ],
       "shots": [
-        12,
-        40,
-        44
+        11,
+        34,
+        38
       ],
       "reload": [
         {
-          "start": 51,
+          "start": 44,
           "duration": 48
         }
       ],
       "after": {
         "range": "true",
-        "tick": "200",
+        "tick": "192",
         "mode": "ground",
-        "yaw": "-0.034370614",
-        "pitch": "0.102",
+        "yaw": "-0.130370614",
+        "pitch": "0.078",
         "speed": "0",
         "z": "23",
         "contract": "available",
@@ -390,21 +390,21 @@
         ]
       ],
       "shots": [
-        12,
-        61,
-        89
+        7,
+        42,
+        70
       ],
       "reload": [
         {
-          "start": 99,
+          "start": 74,
           "duration": 72
         }
       ],
       "after": {
         "range": "true",
-        "tick": "276",
+        "tick": "287",
         "mode": "ground",
-        "yaw": "-0.034370614",
+        "yaw": "0.072814693",
         "pitch": "0.102",
         "speed": "0",
         "z": "23",
@@ -515,22 +515,22 @@
         ]
       ],
       "shots": [
-        8,
-        62,
-        84
+        11,
+        55,
+        77
       ],
       "reload": [
         {
-          "start": 89,
+          "start": 80,
           "duration": 54
         }
       ],
       "after": {
         "range": "true",
-        "tick": "246",
+        "tick": "207",
         "mode": "ground",
-        "yaw": "-0.130370614",
-        "pitch": "0.03",
+        "yaw": "0.121629386",
+        "pitch": "0.054",
         "speed": "0",
         "z": "23",
         "contract": "available",
@@ -602,16 +602,16 @@
       "name": "remote mounted purchase rejects without spending",
       "state": {
         "range": "false",
-        "tick": "36533",
+        "tick": "36527",
         "mode": "ground",
-        "yaw": "-0.011185307",
+        "yaw": "-0.075185307",
         "pitch": "0",
         "speed": "0",
-        "z": "19.919633",
+        "z": "20.155175",
         "contract": "available",
         "credits": "350",
         "notice": "none",
-        "x": "3.242703",
+        "x": "3.484731",
         "carZ": "24.314447",
         "carX": "0.001727",
         "carYaw": "-0.021007347",
@@ -1002,7 +1002,7 @@
     "Explicit WEBGL_lose_context and buffer wrappers are device experiments, not gameplay-state changes."
   ],
   "chromium": "141.0.7390.37",
-  "seconds": 129.205,
+  "seconds": 97.133,
   "files": [
     {
       "path": "after-practice.json",
@@ -1046,11 +1046,11 @@
     },
     {
       "path": "heavy-practice.png",
-      "sha256": "971b434d0d5bb7a73b25f4bf1eceedae1b9833c129c3c261089084d66f04dab6"
+      "sha256": "031ef5b96ed4e07e7409ecded33d103861ee6583423255c3f2051f0cce2200fb"
     },
     {
       "path": "heavy-range.json",
-      "sha256": "19a44e5e5c171a23fa3e4494751c707560c8ab6d8cc5886dc56e0cf4dd60e584"
+      "sha256": "49414cd3871991f6972c5fed3f7cb5752a53e7583e7efa363bfb845ace6058a6"
     },
     {
       "path": "initial-current.json",
@@ -1062,44 +1062,45 @@
     },
     {
       "path": "pulse-practice.png",
-      "sha256": "838ef1a11614760e52b354f9228caa9196e084577df21f2fcb0fc9a8d52db957"
+      "sha256": "443c6c164a5b24fc33197bc37600b5983ddcd3f85550ced9d61f7559296371b2"
     },
     {
       "path": "pulse-range.json",
-      "sha256": "2d3586fada6e7de3db8a245117940b490dbcbf25fe58ece995451f4cbec9a233"
+      "sha256": "6f546f257b03baecfbada4a8891fb90b7c5f25af5ff46725e8d0c9b9f6d81900"
     },
     {
       "path": "service-practice.png",
-      "sha256": "b37cfd3ed3bb1b832b47aa720c1571a77ab4383c6a026d382d3d98a8941e857e"
+      "sha256": "40239ea43041e0b02f1d1b0c0d98cc49d3790b521298cbfeed42c39dbb50104a"
     },
     {
       "path": "service-range.json",
-      "sha256": "54ca366793e96a4861fb5335e4399f7096b7a4e5808a476aaa88c3d48676e640"
+      "sha256": "9a62739a52797905290a2aefc1b67ffe1c91541ac872eedcb430a280398c969a"
     },
     {
       "path": "signal-practice.png",
-      "sha256": "608f66adb901febde0f842992d6e9dfc6307dd026378bd953eb57e4d4f69b431"
+      "sha256": "9127c061c6253d7af1ae863ec96cd98092b07a928fb815e9fa10cd2ef02bae4b"
     },
     {
       "path": "signal-range.json",
-      "sha256": "f751611727ce246e9cd3995a3717e8a59d5ec33a136dc4548e28e44000e2496e"
+      "sha256": "c7bb972aa9b996d2237fd4f67b638eeffdf41fbd9f4c6d2e575944210cc3abbf"
     },
     {
-      "path": "video/b0b9ed3ce72edcf3e5d7e66fb06531b5.webm",
-      "sha256": "f036b824de3d3c2d7d8d340eb138a775910e1ccfc4c7ec088662793fb436623b"
+      "path": "video/128e30c203464e5bfcfdc748ab927946.webm",
+      "sha256": "e9921015320f59337c4c4d1a6bbf1af4946ccf737d183e7cc968620e7b8ed1d3"
     }
   ],
   "source": {
     "repository": "QSOLKCB/Seclusion",
-    "commit": "41fe4a875cb88f89a07d1336224711378fd61c08",
-    "tree": "82cb11ba494a1d7e8c24338f75a0e9d175cb3a3c",
-    "worktreeStatus": "?? scripts/hostile_ui_acceptance.py"
+    "commit": "fad7709122f4607e8fd44ddcf9aff6bdb7c1549b",
+    "tree": "e71f822d4f4c6ea4211eb50b44bdfb357b8ee88f",
+    "worktreeStatus": ""
   },
-  "rawReceiptSha256": "8521bf1dc8a57d5b64c2cf6a6311eb3a3b21b328c7cfba1159988da7876e2cfd",
-  "qualifiedRuntimeCommit": "3bced16deeac05acfd3acbe71ea1ae98d6b906bb",
+  "rawReceiptSha256": "a8e8e6a0ef90b9f2d2e36ec15fe208945758937562670841cbeb3a455f127ec8",
+  "qualifiedRuntimeCommit": "4e5c7d1e853355af006710b6573b2650060241f4",
   "runtimeMatchesQualifiedCommit": {
     "files": 176,
     "mismatches": [],
-    "inventorySha256": "dc3650a2fe956b7cd4d08a8267c66deb65e35ef1a61268a029388899b07c3350"
-  }
+    "inventorySha256": "6091d5dc24712ebdd8f3baddbd84ecec6af546c64d4235f92b991debbdb02fbe"
+  },
+  "executionDirectory": ".evidence/sec-combat-001/ui-equipment-final-4e5c7d1"
 }
