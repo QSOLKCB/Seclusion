@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Original finite opponent policy. Rendering never activates or updates actors.
-import {CLASSES,freeze} from './catalogue.js';
+import {CLASSES,freeze,queriesForCatalogue} from './catalogue.js';
 import {hostileBody} from './geometry.js';
 import {actorBodies,playerBody,staticBodies,sweepClear,overlaps} from '../playability/actors.js';
 import {hitDistance} from '../city/combat.js';
@@ -22,7 +22,7 @@ function safeMove(world,s,a,to,actors){
  return sweepClear(a.position,to,spec.half,dynamic,a.id);
 }
 // Replan at most every 45 ticks. Each plan expands at most 192 nodes in a finite
-// 48m square, with at most 24 retained waypoints. Only actual swept-clear edges
+// 48m pedestrian or 96m road square, with at most 24 retained waypoints. Only actual swept-clear edges
 // are admitted. This city-specific policy is not a second navigation engine.
 function pathAround(world,s,actor,target,actors,home){
  const spec=CLASSES[actor.classId],step=spec.mode==='road'?4:2,start=actor.position,origin=[math.scalar(start[0]),math.scalar(start[2])],key=(x,z)=>x+','+z;
@@ -55,7 +55,13 @@ export function stepHostiles(s,world,catalogue,hit=null){
   if(visible){a.alertTicks=240;a.searchTicks=180;}
   const homeTarget=distance(target,record.home)>spec.leash;
   let aim=null;
-  if(homeTarget||!visible&&!a.alertTicks){a.status=homeDistance>.25?'return':'guard';aim=record.home;}
+  if(homeTarget){a.status=homeDistance>.25?'return':'guard';aim=record.home;}
+  else if(!visible&&!a.alertTicks){
+   if(['drone','patrol','road-interceptor'].includes(a.classId)){
+    aim=[record.home[0]+(a.waypoint%2?-5:5),record.home[1],record.home[2]];
+    if(distance(a.position,aim)<.15){a.waypoint=(a.waypoint+1)%2;aim=[record.home[0]+(a.waypoint?-5:5),record.home[1],record.home[2]];}a.status='patrol';
+   }else{a.status=homeDistance>.25?'return':'guard';aim=record.home;}
+  }
   else if(visible&&d<=spec.range&&d>=spec.minRange){
    a.status='engage';a.route=[];
    if(!a.cooldown){
@@ -73,7 +79,7 @@ export function stepHostiles(s,world,catalogue,hit=null){
   const n=distance(a.position,aim);if(n<.1)continue;
   let destination=aim;
   if(!safeMove(world,s,a,aim,actors)){
-   if(s.tick>=a.navTick||!a.route.length){a.route=pathAround(world,s,a,aim,actors,record.home);a.navTick=s.tick+45;}
+   if(s.tick>=a.navTick){a.route=pathAround(world,s,a,aim,actors,record.home);a.navTick=s.tick+45;}
    while(a.route.length&&distance(a.position,a.route[0])<.15)a.route.shift();destination=a.route[0];
   }else a.route=[];
   if(!destination)continue;
@@ -88,7 +94,7 @@ export function hostileDrops(s,catalogue,world=null){
   if(a.hp||s.hostile.collected.includes(a.id))return [];
   const spec=CLASSES[a.classId],record=catalogue[i];let position=[...a.position];
   if(spec.mode==='air'){position=[...record.dropPosition];
-  }else position[1]=record.home[1]-spec.height+.35;
+  }else{position[1]=record.home[1]-spec.height+.35;const q=world?.queries??queriesForCatalogue(catalogue),p=[position[0],position[2]];if(!q||!q.clearGround(p,p,.3,position[1]-.35))position=[...record.dropPosition];}
   return [{id:a.id,kind:spec.drop,amount:spec.amount,position,owner:spec.drop==='mounted'?'road':null,layer:spec.mode==='air'?'surface':record.layer,label:spec.label+' supply cache'}];
  });
 }

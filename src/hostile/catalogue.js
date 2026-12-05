@@ -11,6 +11,8 @@ export const CLASSES=freeze({
  'air-interceptor':{label:'Airborne interceptor',half:[1.2,.45,1.2],height:40,hp:20,speed:8,damage:5,interval:80,range:85,perception:135,leash:170,minRange:24,mode:'air',drop:'salvage',amount:30},
  guardian:{label:'Facility guardian',half:[.8,1.15,.75],height:1.15,hp:20,speed:.8,damage:6,interval:120,range:26,perception:35,leash:20,minRange:8,mode:'ground',drop:'ammo',amount:24}
 });
+const catalogueQueries=new WeakMap();
+export const queriesForCatalogue=catalogue=>catalogueQueries.get(catalogue);
 export const CLASS_IDS=Object.freeze(Object.keys(CLASSES));
 export function hostileCatalogue(world){
  const out=[],generated=world.generated,space=world.queries;
@@ -20,8 +22,8 @@ export function hostileCatalogue(world){
   const offsets=[[0,0],[3,0],[-3,0],[0,3],[0,-3],[5,5],[-5,-5],[8,0],[0,8],[-8,0],[0,-8]];
   const home=offsets.map(([x,z])=>[base[0]+x,base[1],base[2]+z]).find(p=>clear(p,spec.half));
   if(!home)return null;
-  let dropPosition=[home[0],.35,home[2]];
-  if(spec.mode==='air'&&!space.clearGround([home[0],home[2]],[home[0],home[2]],.3,0)){const p=generated.sites.filter(q=>q.elevation===0).sort((a,b)=>Math.hypot(a.position[0]-home[0],a.position[1]-home[2])-Math.hypot(b.position[0]-home[0],b.position[1]-home[2]))[0];dropPosition=[p.position[0],.35,p.position[1]];}
+  const dropElevation=spec.mode==='air'?0:elevation;let dropPosition=[home[0],dropElevation+.35,home[2]];
+  if(!space.clearGround([home[0],home[2]],[home[0],home[2]],.3,dropElevation)){const p=generated.sites.filter(q=>q.elevation===dropElevation).sort((a,b)=>Math.hypot(a.position[0]-home[0],a.position[1]-home[2])-Math.hypot(b.position[0]-home[0],b.position[1]-home[2]))[0];if(!p)throw Error('No reachable hostile supply fallback.');dropPosition=[p.position[0],dropElevation+.35,p.position[1]];}
   const a={id,classId,home,dropPosition,half:spec.half,district:site.district,layer:spec.mode==='air'?'air':site.layer??'surface',...extra};out.push(a);return a;
  };
  for(let i=0;i<generated.encounters.length;i++){
@@ -42,7 +44,7 @@ export function hostileCatalogue(world){
  // mission whose required opponent could never be reached or defeated.
  for(const id of ['breaker-guardian','breaker-road','breaker-air'])if(!out.some(a=>a.id===id))throw Error('Hostile placement is blocked: '+id);
  if(out.length>35)throw Error('Hostile catalogue exceeds its admitted actor budget.');
- return freeze(out);
+ const admitted=freeze(out);catalogueQueries.set(admitted,space);return admitted;
 }
 export function initialHostile(world,catalogue=hostileCatalogue(world)){
  return freeze({rules:'seclusion.hostile-state.v1',actors:catalogue.map(a=>({id:a.id,classId:a.classId,position:[...a.home],route:[],navTick:0,hp:CLASSES[a.classId].hp,status:'dormant',cooldown:0,alertTicks:0,searchTicks:0,waypoint:0})),

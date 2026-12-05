@@ -98,6 +98,11 @@ export class Seclusion {
   run.#segment=cityEdition(previous.#edition)?previous.#segment+1:0;
   run.#segmentStart=s.tick;run.#anchor=previous.exportRun();run.#anchorBytes=bytes(run.#anchor);
   run.#state=freeze({...s,gear:s.gear??initialGear(),patrols:s.patrols??initialPatrols(),freeCity:s.freeCity??initialFreeCity(previous.#seed),encounters:s.encounters??initialEncounters(),phase:'running',notice:'city-continued',...(machineEdition(edition)?{machines:s.machines??initialMachines(),sorties:s.sorties??initialSorties()}:{}),...([PLAYABILITY_RULES,GENESIS_RULES,HOSTILE_RULES].includes(edition)?{playability:s.playability??Object.freeze({...initialPlayability(s.tick),initialRounds:18})}:{}),...(generatedEdition(edition)?{genesis:s.genesis??initialGenesis(run.#world)}:{}),...(edition===HOSTILE_RULES?{hostile:s.hostile??initialHostile(run.#world,run.#hostileCatalogue)}:{})});
+  if(edition===HOSTILE_RULES&&!s.hostile){
+   const fitted=reconfigureHandheld(run.#state,run.#state.gear);if(!fitted.ok)throw Error(fitted.reason+' The previous campaign is unchanged.');
+   const changed=fitted.weapon.mag!==s.weapon.mag||run.#state.gear.reloadLeft>0;
+   run.#state=freeze({...run.#state,weapon:fitted.weapon,gear:Object.freeze({...run.#state.gear,reloadLeft:0,reloadDuration:0}),notice:changed?'Hostile City continued. Excess loaded cells moved to reserve; press R to start a new reload.':run.#state.notice});
+  }
   if([PLAYABILITY_RULES,GENESIS_RULES,HOSTILE_RULES].includes(edition)&&solidConflict(run.#state))throw Error('Move the courier and parked machines away from active opponents before continuing. Original history is unchanged.');
   const {clear}=run.#space,a=s.aircraft;
   if(!clear(s.vehicle.position,s.vehicle.position,CAR_RADIUS,null,s.annex.doorOpen,s.annex.guardHP>0,true)||

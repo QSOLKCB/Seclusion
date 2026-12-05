@@ -3,7 +3,8 @@ import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import {Seclusion,HOSTILE_RULES,GENESIS_RULES,restoreRun} from '../src/city/state.js';
 import {encodeSave,decodeSave} from '../src/city/save.js';
-import {genesisWalk} from '../src/lab/genesis-route.js';
+import {fundedGarage} from '../src/lab/free-city-fixtures.js';
+import {genesisWalk,genesisDrive,boardCar} from '../src/lab/genesis-route.js';
 import {HOSTILE_ACTION_FORMAT,reduceHostileAction} from '../src/hostile/actions.js';
 import {CLASSES} from '../src/hostile/catalogue.js';
 import {stepHostiles,collectHostileDrop,hostileDrops,assertHostiles} from '../src/hostile/combat.js';
@@ -41,6 +42,34 @@ test('blocked fixed recovery poses choose collision-free alternatives while pres
   hostile:{...base.hostile,kills:base.hostile.actors.length,actors:base.hostile.actors.map(a=>({...a,hp:0,status:'disabled'})),collected:[base.hostile.actors[0].id]}};
  const result=reduceHostileAction(dead,action(dead,'recover','checkpoint','garage09'),run.world,run.hostileObjectives);assert.equal(result.ok,true);
  assert.notDeepEqual(result.state.vehicle.position,[0,19]);assert.equal(solidConflict(result.state),null);assert.equal(result.state.phase,'running');assert.equal(result.state.health,75);assert.equal(result.state.weapon.reserve,12);assert.equal(result.state.hostile.recoveries,1);
+ const disabled={...dead,phase:'running',health:100,aircraft:{...dead.aircraft,hull:100}};assert.equal(reduceHostileAction(disabled,action(disabled,'recover','checkpoint','garage09'),run.world,run.hostileObjectives).ok,true);
  assert.deepEqual(result.state.hostile.collected,dead.hostile.collected);assert.deepEqual(result.state.hostile.actors,dead.hostile.actors);assertPlayability(dead,result.state);
  assert.equal(reduceHostileAction(result.state,action(result.state,'recover','checkpoint','garage09'),run.world,run.hostileObjectives).ok,false);
+});
+
+test('explicit heavy continuation transfers excess historical loaded cells and cancels a carried reload without rewriting its source',()=>{
+ const prior=fundedGarage(),config={format:'seclusion.loadout.v1',frame:'heavy',mods:['open','stock','standard','balanced']};
+ assert.equal(prior.equipment('purchase',config).ok,true);assert.equal(prior.equipment('equip',config).ok,true);
+ prior.step(cmd({7:1}));for(let i=0;i<35;i++)prior.step(zero());assert.equal(prior.state.weapon.mag,6);
+ const wire=prior.exportRun(),total=prior.state.weapon.mag+prior.state.weapon.reserve,run=Seclusion.continueHostile(prior);
+ assert.equal(run.state.weapon.mag,4);assert.equal(run.state.weapon.mag+run.state.weapon.reserve,total);assert.equal(prior.exportRun(),wire);assert.equal(restoreRun(run.exportRun()).exportRun(),run.exportRun());
+ prior.step(cmd({6:1}));prior.step(cmd({7:1}));assert.ok(prior.state.gear.reloadLeft>0);
+ const pending=prior.exportRun(),continued=Seclusion.continueHostile(prior);assert.equal(continued.state.gear.reloadLeft,0);assert.equal(continued.state.weapon.mag+continued.state.weapon.reserve,prior.state.weapon.mag+prior.state.weapon.reserve);assert.equal(prior.exportRun(),pending);
+},30000);
+
+test('mounted workshop purchases and smaller magazines conserve their owned pool and reject remote air fitting',()=>{
+ const run=Seclusion.continueHostile(fundedGarage());genesisWalk(run,[run.state.vehicle.position[0]-2.6,run.state.vehicle.position[1]]);run.step(cmd({4:1}));assert.equal(run.state.mode,'street');genesisDrive(run,[0,24]);run.step(cmd({4:1}));genesisWalk(run,[3.2,24]);const before=run.state,road=before.playability.mounted.road;
+ assert.equal(run.hostileAction(action(run.state,'buy','road','road-projector',90)).ok,true);
+ assert.equal(run.hostileAction(action(run.state,'equip','road','road-projector')).ok,true);
+ assert.equal(run.state.hostile.rigs.road,'road-projector');assert.equal(run.state.playability.mounted.road.mag,6);assert.equal(run.state.playability.mounted.road.reserve,54);assert.equal(run.state.playability.mounted.road.granted,road.granted);assert.deepEqual(run.state.playability.mounted.air,before.playability.mounted.air);
+ const wire=run.exportRun();assert.equal(run.hostileAction(action(run.state,'buy','air','air-lance',115)).ok,false);assert.equal(run.exportRun(),wire);assert.equal(restoreRun(wire).exportRun(),wire);
+});
+
+test('a defeated hovering pose over blocked ground uses the same admitted pickup fallback in simulation and presentation',()=>{
+ const run=new Seclusion(2096,HOSTILE_RULES),i=run.hostileCatalogue.findIndex(a=>a.classId==='drone'),box=run.world.boxes.find(b=>b.solid&&b.min[1]===0&&b.max[1]>1);
+ // Adversarial disabled-pose fixture checks the fallback independently of the
+ // movement policy that normally keeps a living body outside this box.
+ const actors=run.state.hostile.actors.map((a,j)=>j===i?{...a,hp:0,status:'disabled',position:[box.center[0],1.6,box.center[2]]}:a),s={...run.state,hostile:{...run.state.hostile,actors}};
+ const a=hostileDrops(s,run.hostileCatalogue).find(d=>d.id===actors[i].id),b=hostileDrops(s,run.hostileCatalogue,run.world).find(d=>d.id===actors[i].id);
+ assert.deepEqual(a,b);assert.deepEqual(a.position,run.hostileCatalogue[i].dropPosition);const p=[a.position[0],a.position[2]];assert.equal(run.world.queries.clearGround(p,p,.3,a.position[1]-.35),true);
 });

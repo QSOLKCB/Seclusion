@@ -21,7 +21,7 @@ export function reduceHostileAction(s,raw,world,objectives){
   if(raw.kind!=='faction'||raw.expectedTotal!==0)return reject('Invalid faction action.');
   const result=chooseHostileBranch(s,raw.item,world,objectives);if(!result.ok)return result;next=result.state;reason=result.reason;
  }else if(raw.op==='recover'){
-  if(raw.kind!=='checkpoint'||raw.item!=='garage09'||raw.expectedTotal!==0||!['dead','crashed'].includes(s.phase))return reject('Checkpoint recovery is available after defeat or a crash.');
+  if(raw.kind!=='checkpoint'||raw.item!=='garage09'||raw.expectedTotal!==0||!(['dead','crashed'].includes(s.phase)||s.phase==='running'&&s.vehicle.hull===0))return reject('Checkpoint recovery is available after defeat, a crash or a disabled road machine.');
   const actors=actorBodies(s),door=s.annex.doorOpen?[]:[{id:'door',min:[DOOR_BOX[0],0,DOOR_BOX[1]],max:[DOOR_BOX[2],2.5,DOOR_BOX[3]]}];
   const obstacle=(id,p,half)=>({id,min:p.map((n,i)=>n-half[i]),max:p.map((n,i)=>n+half[i])});
   const open=(p,half,extra=[])=>world.queries.clear(p,p,half)&&sweepClear(p,p,half,[...actors,...door,...extra]);

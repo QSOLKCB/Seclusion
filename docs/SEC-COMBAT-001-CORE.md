@@ -21,7 +21,7 @@ remains available for one physical supply claim.
 Player, mounted and opponent damage share city health/hull and the nearest
 eligible actor hit boundary. Environment and actor AABBs derive from those same
 poses. Indexed static sweeps and reciprocal living bodies admit movement. The
-city-specific detour policy considers at most 192 nodes within a finite 48m
+city-specific detour policy considers at most 192 nodes within a finite 48m pedestrian or 96m road
 neighborhood, replans at most every 45 ticks, and retains at most 24 waypoints.
 This is a bounded Seclusion behavior adapter over pinned sweep/ray contracts.
 
