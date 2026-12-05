@@ -1,0 +1,10 @@
+{
+  "path": ".evidence/sec-world-001/final-native-8094737-air-excerpt.mp4",
+  "bytes": 5580662,
+  "sha256": "1083d838457dcd05be9f4743b8321d9beb0baf7dcf1762e13db63b7d66bf935d",
+  "source": "final-native-8094737/video/068c4704608897d52a6f4536523146fb.webm",
+  "sourceStartSeconds": 339,
+  "durationSeconds": 60,
+  "speed": 1,
+  "description": "Continuous actual recording excerpt, re-encoded with ffmpeg to H.264; no frame synthesis or gameplay alteration."
+}
