@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {drawMachineInstruments,machineTitle} from '../machines/instruments.js';
+import {mountedProfile} from '../hostile/equipment.js';
 // Original modular signal instrument. Coordinates are model-space game units.
 const chassis={service:['#637a7e','#e6b16a'],pulse:['#617e94','#71e9d4'],heavy:['#735c64','#ed8c6f'],signal:['#4c6661','#c3e184']};
 function tint(hex,n){const k=parseInt(hex.slice(1),16);return 'rgb('+[k>>16,(k>>8)&255,k&255].map(v=>Math.min(255,Math.round(v*n))).join(',')+')';}
@@ -118,12 +119,16 @@ export class CityInstruments {
  constructor(canvas){this.canvas=canvas;this.g=canvas.getContext('2d');this.reset();}
  restoreReload(s){if(s.gear?.reloadLeft)this.reload=s.tick-s.gear.reloadDuration+s.gear.reloadLeft;}
  equip(tick,prior){this.swap=tick;this.prior=prior;}
- reset(){this.swap=-100;this.prior=null;this.shot=-100;this.reload=-100;this.damage=-100;this.hit=-100;this.ready=0;this.phase=0;this.sway=0;this.focus=0;this.tick=-1;}
+ reset(){this.swap=-100;this.prior=null;this.shot=-100;this.reload=-100;this.damage=-100;this.hit=-100;this.defeat=-100;this.ready=0;this.phase=0;this.sway=0;this.focus=0;this.tick=-1;}
  observe(a,b,precision,{impact=false,hullDamage=false}={}){
   if(b.weapon.shots>a.weapon.shots||Object.entries(b.playability?.mounted??{}).some(([k,w])=>w.shots>(a.playability?.mounted[k]?.shots??w.shots)))this.shot=b.tick;
-  if((!b.gear&&b.notice==='reloaded')||b.notice==='reload-start'||b.gear?.reloadLeft>a.gear?.reloadLeft)this.reload=b.tick;
+  if((!b.hostile||b.mode==='ground')&&((!b.gear&&b.notice==='reloaded')||b.notice==='reload-start'||b.gear?.reloadLeft>a.gear?.reloadLeft))this.reload=b.tick;
   if(hullDamage||b.health<a.health||b.vehicle?.hull<a.vehicle?.hull||b.aircraft?.hull<a.aircraft?.hull)this.damage=b.tick;
   if(impact||b.encounters?.some((n,i)=>n.id!=='escort-hauler'&&n.hp<a.encounters?.[i]?.hp)||b.patrols?.some((n,i)=>n.hp<a.patrols?.[i]?.hp)||b.annex?.guardHP<a.annex?.guardHP||Object.entries(b.sorties??{}).some(([k,n])=>n.hp<a.sorties?.[k]?.hp))this.hit=b.tick;
+  if(b.hostile){
+   if(b.hostile.actors.some(n=>n.hp<(a.hostile?.actors.find(p=>p.id===n.id)?.hp??n.hp)))this.hit=b.tick;
+   if(b.hostile.kills>(a.hostile?.kills??b.hostile.kills))this.defeat=b.tick;
+  }
   if(a.mode!==b.mode||b.notice==='equipped')this.ready=b.tick;
   this.phase+=Math.min(.25,Math.hypot(b.position[0]-a.position[0],b.position[1]-a.position[1])*2.4);
   this.sway=this.sway*.72+Math.sin(b.yaw-a.yaw)*.28;
@@ -138,7 +143,7 @@ export class CityInstruments {
    cockpit(g,w,h,s,mount);
    if(mount||s.playability){
     const age=s.tick-this.shot;
-    if(s.playability){
+    if(s.hostile){drawHostileMount(g,w,h,s,age,reduced);}else if(s.playability){
      // The original pulse rig is visible from its operator seat; its aim is
      // exactly the authoritative camera aim, independent of chassis heading.
      g.save();g.translate(w*.5,h*.83);g.scale(h*.16,h*.16);
@@ -148,7 +153,7 @@ export class CityInstruments {
       polygon(g,[[-.18,-.9],[-.14,-1.10],[.12,-1.12],[.13,-.89]],'#89e9cf');g.restore();
      }g.restore();
     }
-    if(!reduced&&age>=0&&age<3){
+    if(!s.hostile&&!reduced&&age>=0&&age<3){
      g.strokeStyle='#ffd58f';g.lineWidth=2;g.beginPath();
      for(const side of [-1,1]){g.moveTo(w*(.5+.15*side),h*.77);g.lineTo(w*(.5+.024*side),h*.54);}
      g.stroke();
@@ -172,6 +177,35 @@ export class CityInstruments {
  markers(w,h,tick){
   const g=this.g;
   if(tick-this.hit>=0&&tick-this.hit<10){g.strokeStyle='#91edcf';g.lineWidth=2;g.beginPath();for(const [x,y] of [[-1,-1],[-1,1],[1,-1],[1,1]]){g.moveTo(w/2+x*7,h/2+y*7);g.lineTo(w/2+x*12,h/2+y*12);}g.stroke();}
+  if(tick-this.defeat>=0&&tick-this.defeat<18){g.strokeStyle='#ffd28b';g.lineWidth=2;g.strokeRect(w/2-16,h/2-16,32,32);}
   if(tick-this.damage<8){g.strokeStyle='rgba(241,122,86,.65)';g.lineWidth=5;g.strokeRect(2,2,w-4,h-4);}
  }
+}
+
+// Cosmetic cockpit feedback follows the selected rig, including a resumed reload.
+export function mountedReadout(s){
+ if(!s.hostile||s.mode==='ground')return null;
+ const kind=s.mode==='air'?'air':'road',profile=mountedProfile(s,kind),weapon=s.playability.mounted[kind];
+ const readiness=s.phase!=='running'||!(kind==='air'?s.aircraft:s.vehicle).hull?'UNAVAILABLE':weapon.reloadLeft?'RELOADING':weapon.cooldown?'COOLING':Math.max(0,weapon.heat-1)+profile.heat>100?'OVERHEATED':!weapon.mag?(weapon.reserve?'EMPTY · R RELOAD':'NO RESERVE'):'READY';
+ return {profile,weapon,readiness,progress:weapon.reloadLeft?1-weapon.reloadLeft/profile.reload:0};
+}
+function drawHostileMount(g,w,h,s,age,reduced){
+ const {profile:p,weapon,readiness,progress}=mountedReadout(s),heavy=p.id==='road-projector',lance=p.id==='air-lance',color=heavy?'#ffc678':lance?'#ccf092':'#83e7d4';
+ const reload=weapon.reloadLeft?Math.sin(Math.PI*progress):0,recoil=!reduced&&age>=0&&age<7?(1-age/7)*.22:0;
+ g.save();g.translate(w*.5,h*(.83+(reduced?0:reload*.06)+recoil*.08));g.scale(h*.16,h*.16);
+ if(heavy){
+  polygon(g,[[-.72,.8],[-.66,-.52],[-.40,-.80],[.40,-.80],[.66,-.52],[.72,.8]],'#826a4b','#e6c38b');
+  for(let i=0;i<3;i++)polygon(g,[[-.68,-.35+i*.30],[.68,-.35+i*.30],[.67,-.23+i*.30],[-.67,-.23+i*.30]],color);
+ }else for(const side of lance?[0]:[-1,1]){
+  g.save();g.translate(side*1.7,0);const width=lance?.16:.23;
+  polygon(g,[[-width,.7],[-width*.8,lance?-1.60:-.9],[width*.6,lance?-1.78:-1.12],[width*1.1,.7]],'#415c60',color);
+  polygon(g,[[-width*.8,lance?-1.60:-.9],[-width*.6,lance?-1.76:-1.10],[width*.6,lance?-1.78:-1.12],[width*.56,lance?-1.59:-.89]],color);g.restore();
+ }g.restore();
+ if(!reduced&&age>=0&&age<3){
+  g.strokeStyle=color;g.lineWidth=heavy?5:lance?1:2;g.beginPath();
+  for(const side of heavy||lance?[0]:[-1,1]){g.moveTo(w*(.5+.15*side),h*.76);g.lineTo(w*(.5+.024*side),h*.53);}g.stroke();
+ }
+ g.save();g.fillStyle='#10242ddd';g.fillRect(w*.025,h*.76,w*.30,59);g.font='12px monospace';g.fillStyle=color;
+ g.fillText(p.label,w*.035,h*.76+17);g.fillText(weapon.mag+'/'+p.capacity+' · '+weapon.reserve+' CELLS · '+readiness,w*.035,h*.76+34);
+ if(weapon.reloadLeft){g.fillStyle='#43575b';g.fillRect(w*.035,h*.76+43,w*.27,5);g.fillStyle=color;g.fillRect(w*.035,h*.76+43,w*.27*progress,5);}g.restore();
 }

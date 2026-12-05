@@ -4,7 +4,7 @@ import {instrument} from '../city/presentation.js';
 import {verifyRange} from './range.js';
 const $=id=>document.getElementById(id);
 function option(id,title=id){const o=document.createElement('option');o.value=id;o.textContent=title;return o;}
-const statNames={damage:'Damage score',spread:'Spread units',handling:'Discharge interval (ticks)',reload:'Reload (ticks)',heat:'Heat per shot',cost:'Price (CR)'};
+const statNames={capacity:'Magazine (rounds)',range:'Effective range (metres)',damage:'Damage score',spread:'Spread units',handling:'Discharge interval (ticks)',reload:'Reload (ticks)',heat:'Heat per shot',cost:'Price (CR)'};
 // One inspection gesture for both qualified equipment and machine previews.
 export function bindPreviewRotation(canvas,slider,draw,signal){
  let pointer=null;
@@ -20,23 +20,24 @@ export function bindPreviewRotation(canvas,slider,draw,signal){
  });
  on(canvas,'lostpointercapture',()=>{pointer=null;});
 }
-export function bindWorkbench({campaign,transact,enter,leave,replay,download}){
+export function bindWorkbench({campaign,transact,enter,leave,replay,download,statistics=stats,title=label}){
  const frame=$('gear-frame'),message=$('gear-message'),canvas=$('model-preview'),ctx=canvas.getContext('2d');
  let current=standard,generation=0,last=null,prior=null;
- frame.replaceChildren(...FRAMES.map(k=>option(k,label(k))));
+ frame.replaceChildren(...FRAMES.map(k=>option(k,title(k))));
  function preview(){
   const w=canvas.width,h=canvas.height;ctx.fillStyle='#14232c';ctx.fillRect(0,0,w,h);
   ctx.strokeStyle='#233b42';ctx.lineWidth=1;for(let x=0;x<w;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
   for(let y=0;y<h;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
   ctx.save();ctx.translate(w*.5,(h-32)*.5);instrument(ctx,{...appearance(current),yaw:Number($('model-rotation').value)*Math.PI/180,fit:[w-40,h-54]});ctx.restore();
-  ctx.fillStyle='#b7d7cd';ctx.font='bold 15px monospace';ctx.fillText(label(current.frame),12,h-14);
+  ctx.fillStyle='#b7d7cd';ctx.font='bold 15px monospace';ctx.fillText(title(current.frame),12,h-14);
  }
  function compare(){
-  const s=campaign(),gear=s.gear,base=gear?.equipped||standard,a=stats(base),b=stats(current);
+  const s=campaign(),gear=s.gear,base=gear?.equipped||standard,a=statistics(base,s),b=statistics(current,s);
+  for(const item of frame.options)item.textContent=title(item.value);
   const owned=gear?.owned.some(l=>identity(l)===identity(current));
-  $('gear-wallet').textContent=s.credits+' CR · '+(owned?'Owned':'Unowned')+' · Equipped: '+label(base.frame);
+  $('gear-wallet').textContent=s.credits+' CR · '+(owned?'Owned':'Unowned')+' · Equipped: '+title(base.frame);
   const body=$('gear-stats');body.replaceChildren();
-  for(const key of Object.keys(statNames)){const row=body.insertRow();row.insertCell().textContent=statNames[key];row.insertCell().textContent=a[key];row.insertCell().textContent=b[key];}
+  for(const key of Object.keys(statNames)){const row=body.insertRow();row.insertCell().textContent=statNames[key];row.insertCell().textContent=a[key]??(key==='capacity'?6:'—');row.insertCell().textContent=b[key]??(key==='capacity'?6:'—');}
  }
  function update(config){
   current=loadout(config);generation++;frame.value=current.frame;
@@ -67,7 +68,7 @@ export function bindWorkbench({campaign,transact,enter,leave,replay,download}){
  $('range-import').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>160000)throw Error('Range byte limit');const s=verifyRange(await f.text());message.textContent='Verified range · '+s.hits+' hits / '+s.shots+' shots · '+s.score+' points.';}catch(error){message.textContent=error.message;}};
  function remember(run){
   if(!run)return;prior=last;last={raw:run.exportRun(),card:run.scorecard};
-  const line=c=>label(c.frame)+' · '+c.hits+'/'+c.shots+' hits · '+c.accuracy+'% · '+c.score+' points · '+(c.clearTicks??c.ticks)+' ticks'+(c.clearTicks?' to clear':' elapsed')+' · '+c.remaining+' units left';
+  const line=c=>title(c.frame)+' · '+c.hits+'/'+c.shots+' hits · '+c.accuracy+'% · '+c.score+' points · '+(c.clearTicks??c.ticks)+' ticks'+(c.clearTicks?' to clear':' elapsed')+' · '+c.remaining+' units left';
   $('range-comparison').textContent='Latest: '+line(last.card)+(prior?' | Previous: '+line(prior.card):'');
  }
  $('armoury').addEventListener('toggle',()=>{if($('armoury').open)compare();});

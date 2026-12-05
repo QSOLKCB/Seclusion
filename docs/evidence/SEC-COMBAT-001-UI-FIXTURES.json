@@ -1,0 +1,1045 @@
+{
+  "format": "seclusion.hostile-ui-fixture-qualification.v1",
+  "producerScriptCommit": "fc3dec387dc866c1a3e89ca8fd5dd45eaa01bc49",
+  "producer": {
+    "commit": "1285a2198e2c66cb0e4cd73c3ba0d10d535b7ba7",
+    "tree": "05ccf4aa01231160fbd14e1bd1edd0924ab4af0b",
+    "status": "M .github/workflows/pages.yml\n M .github/workflows/verify.yml\n M docs/SEC-COMBAT-001-UI.md\n M docs/evidence/sec-combat-001/current-foundry.json\n M docs/evidence/sec-combat-001/equipment-ui.json\n M docs/evidence/sec-combat-001/heavy-practice.png\n M docs/evidence/sec-combat-001/signal-practice.png\n?? .github/workflows/genesis-browser.yml\n?? docs/evidence/sec-combat-001/current-foundry-3bced16.json\n?? docs/evidence/sec-combat-001/equipment-ui-3bced16.json\n?? scripts/hostile_checkpoint_acceptance.py",
+    "sourceFiles": [
+      {
+        "path": "scripts/hostile_ui_fixtures.mjs",
+        "sha256": "35a52ced9c24b1664cd7469fc94323c101fb093217cf49faefcf66ea8a850f70"
+      },
+      {
+        "path": "src/air/app.js",
+        "sha256": "66de877bc640640bc29efb08196e00bb0f3c042baeb276d8bdb75ef5319237ff"
+      },
+      {
+        "path": "src/air/combat.js",
+        "sha256": "ab168f851178e660efd13473bdba7b5f23c6c35e7d8ab085b0d4db1fad25b1de"
+      },
+      {
+        "path": "src/air/flight.js",
+        "sha256": "f02627edbc132fbf58ab032e59cc810185219c379e592ae5a46db8f52930d184"
+      },
+      {
+        "path": "src/air/scene.js",
+        "sha256": "790538dc1b0fad1c4964022e0df245172d5587d7307aa93437f57f190dbcf10b"
+      },
+      {
+        "path": "src/air/state.js",
+        "sha256": "10f8eb0760b8fb9036a2597af011645eb9d36e3c8173d746993879ac76ff82e8"
+      },
+      {
+        "path": "src/air/view.js",
+        "sha256": "7979d0d812ea0c89a580b32db3bc59504e0275072f27461519c506ccc27248b5"
+      },
+      {
+        "path": "src/app.js",
+        "sha256": "25849b4fed34a4aa5ad66e304a8043df48bbf4a71edfe79389cbb028b1736186"
+      },
+      {
+        "path": "src/armoury/equipment.js",
+        "sha256": "926e854ea4194d627b02dfb8eb3d9a04e7543829a0825190a24889dea2d323aa"
+      },
+      {
+        "path": "src/armoury/range-view.js",
+        "sha256": "216d7ab4a17fa6d95747ceab54c55313f63c34b1c9a72dbb63f667d51b2c2497"
+      },
+      {
+        "path": "src/armoury/range.js",
+        "sha256": "55605fff1f0509aae10d3bc6cb7671e18de28f5233d6d27bcab5359a6f8d0699"
+      },
+      {
+        "path": "src/armoury/workbench.js",
+        "sha256": "e5041d95da27a01393e929eefea9461d4eaa0845881db64f777ba6ab1b999e18"
+      },
+      {
+        "path": "src/boots/app.js",
+        "sha256": "f17f40602088f13f504338100c7307454ce30bc685acca9ce691c99a1b82db6b"
+      },
+      {
+        "path": "src/boots/combat.js",
+        "sha256": "a95a03e8ac9e25f01f3bad5b9df07afc4b7ff4a457fbcbe15ddadf6de6724886"
+      },
+      {
+        "path": "src/boots/scene.js",
+        "sha256": "85c19b1fdfb74794aa80c0286910b88a82eaa544492f2157d0e3a3afca545ffc"
+      },
+      {
+        "path": "src/boots/state.js",
+        "sha256": "3c5215999cefa42be84d5afc9a996ec2ec564391e1cd2c15b3f01b1a0c475bfa"
+      },
+      {
+        "path": "src/boots/view.js",
+        "sha256": "0ee82d1b8bd7cf8b36896cab136b1440c9260be243daadeb9bc1e2ea41b59c39"
+      },
+      {
+        "path": "src/city/app.js",
+        "sha256": "8b4b91dc5507af149da639a2dc3452423f5e724257e49f6e93ca495bf644fca1"
+      },
+      {
+        "path": "src/city/combat.js",
+        "sha256": "341f836ff05695f65bd80585bae058d16f63bf1ae91633d341ce5773f41e8151"
+      },
+      {
+        "path": "src/city/device.js",
+        "sha256": "000d41655a089a0f0181f44a2807ac6eeca0d5878935ff5229a82f020fccbffb"
+      },
+      {
+        "path": "src/city/district-art.js",
+        "sha256": "cbe77caa07a155f07fceed1db7fb03e87eaa94a520e45a639be8096dbeb299ab"
+      },
+      {
+        "path": "src/city/flight.js",
+        "sha256": "07391d0a513b65009937c2ade8de8542be7c3e7ee3b1cd1debd0ec2bf4fa8148"
+      },
+      {
+        "path": "src/city/input.js",
+        "sha256": "41fd94b0cfe0d6092200a59769ce1829908313d3d51678b0bdda8fdc334680c4"
+      },
+      {
+        "path": "src/city/invariants.js",
+        "sha256": "a7c1d772e0cc4a6a5221daafd63397f8d1a1dfd295e6d9471d331bdf914e7baa"
+      },
+      {
+        "path": "src/city/patrols.js",
+        "sha256": "65c95d323d16d7838fac2cdfea5b60d3559d093d9a17060cf62c4ad03d732c94"
+      },
+      {
+        "path": "src/city/pointer.js",
+        "sha256": "9cc50a5b30aafeacb368fc2c8bb7e03a03afa4f69cf59ca1edb28d8d1ef04940"
+      },
+      {
+        "path": "src/city/presentation.js",
+        "sha256": "baeb6a11dae4145e3c1fe8ee84df6d2e4975c7f565cacd5871f0dd957a0120aa"
+      },
+      {
+        "path": "src/city/rigid-mesh.js",
+        "sha256": "1e6f67ed9c2da00844df07b5d82d19e582c187d35b01f5df3aed9c492e0c0239"
+      },
+      {
+        "path": "src/city/road.js",
+        "sha256": "53a13efffe402e549a21bd65459a0887978288a09ff85b7cac051088c714fbf7"
+      },
+      {
+        "path": "src/city/save.js",
+        "sha256": "73bba5c09b1072367f2fb30c4705af5c3339ef9b0a93f939192bb74f98a0f994"
+      },
+      {
+        "path": "src/city/scene.js",
+        "sha256": "45e68e8e5caaf0c7ac21b6d3125a2d16ea43221cbb74a9cc770762afeca5366c"
+      },
+      {
+        "path": "src/city/spatial.js",
+        "sha256": "4d0912fa3f1a2406d1d0e04e17b875c6aa76e2c7329a70a4493f75a2758a0719"
+      },
+      {
+        "path": "src/city/state.js",
+        "sha256": "ec9be01163f45a57208f0843a447d280b8825298f1f4444e67dc14706a585a0e"
+      },
+      {
+        "path": "src/city/surfaces.js",
+        "sha256": "f3acc9b91c94678ec6c78d4360a5a7abe40f3b324062bb346ec59f09f87a960c"
+      },
+      {
+        "path": "src/city/vehicles.js",
+        "sha256": "0c8a6f1c675ddc7fc7de4945f6a68eaabed769b4d4f54a1573f3b3c720cad162"
+      },
+      {
+        "path": "src/city/view.js",
+        "sha256": "7cfc038a3a9f9f50ecb1dfbe4ffc52523d9d0afe437d4f17ffa002d5d237a381"
+      },
+      {
+        "path": "src/foundry/app.js",
+        "sha256": "1524d2f192978c43be501d421d55cd0cadaee915cf497f31ff09d58dc6e12ab1"
+      },
+      {
+        "path": "src/foundry/campaign-run.js",
+        "sha256": "b505803020ba508182ec017599fb2ee80b4b04d21a74c4aa689e7b6f0bc89919"
+      },
+      {
+        "path": "src/foundry/campaign.js",
+        "sha256": "93e451eaee34ea84b212e7aa5273e21e1e831224fe2e9ae7db13d80a5905151a"
+      },
+      {
+        "path": "src/foundry/chapter-data.js",
+        "sha256": "6ca2d8259584bc3f2d55cacd0a700624f9270096fe76fd1368427ce27957283c"
+      },
+      {
+        "path": "src/foundry/chapter-duration.js",
+        "sha256": "f5786eabe5b4176ceec74ea5048ae5e5bac1830779d3e09c736c51da4b8f04fa"
+      },
+      {
+        "path": "src/foundry/chapter-geometry.js",
+        "sha256": "7d95270d955f54a0f1c3df052678c03b046c753736702c0843674cf5daca3898"
+      },
+      {
+        "path": "src/foundry/chapter-graph.js",
+        "sha256": "a1b61c5b96e329443d0f6a8d4722185a34cdbefa331047cb2abace817028a6b4"
+      },
+      {
+        "path": "src/foundry/chapter-movement.js",
+        "sha256": "44dd670d83e6b4671333a623cd64471b5f152b85a577876adb53c48cb50cf5e7"
+      },
+      {
+        "path": "src/foundry/chapter-player.js",
+        "sha256": "5977191e663aa968a80cf068b7e9eb4ef5aeb70c23eb3b41a093f16981523873"
+      },
+      {
+        "path": "src/foundry/chapter-run.js",
+        "sha256": "15418967761a17097133113462d25fe4e9162bc22df4a09136712df8b3395b5b"
+      },
+      {
+        "path": "src/foundry/chapter-starter.js",
+        "sha256": "ef3937a0e9341a55936de80b52e9a297fbd1c88025cea6ea6b64e03e0de9fc9c"
+      },
+      {
+        "path": "src/foundry/chapter.js",
+        "sha256": "0cc435b5a28f228124b0eeb3ba96e1718e50c808d18049bc2a8856b67597af69"
+      },
+      {
+        "path": "src/foundry/district-editor.js",
+        "sha256": "2be0a23a93a512a771ec3e76f2662711a9e86a49dfa0b5777b08d272eff30e09"
+      },
+      {
+        "path": "src/foundry/editor.js",
+        "sha256": "89295b4f067cca6e166f9b8f3983d8635bafd6bbd9b127467b4d11f5767ae96e"
+      },
+      {
+        "path": "src/foundry/encounter-bindings.js",
+        "sha256": "8e4627c52b1e420e48a88b320b34c9459675aa9a2c4b10703876c7c68bfd3a3b"
+      },
+      {
+        "path": "src/foundry/encounter-editor.js",
+        "sha256": "b797dacfa6d63f67c22fcf3b9703d0eb85813031147ca1e58ec237f6f2aa73e8"
+      },
+      {
+        "path": "src/foundry/encounter-preview.js",
+        "sha256": "1bd644617a9daf7b8651b761b915f6bdfe7b9f7a2d6170566fca905406900aae"
+      },
+      {
+        "path": "src/foundry/linked-chapter.js",
+        "sha256": "fbeb77b471a80b6a8b0ce1571100b819dd63c9ab098d50f51616cd5748f62c43"
+      },
+      {
+        "path": "src/foundry/linked-data.js",
+        "sha256": "f138f2d567c3fd7ebd90fc471e7efb397c02401e0af8c7cce33dd25231dc9e86"
+      },
+      {
+        "path": "src/foundry/linked-models.js",
+        "sha256": "9950df9115c8becb91d720c51b95a044f03c3827735a6f5831d3d9c5bb5ba5cd"
+      },
+      {
+        "path": "src/foundry/material-finishes.js",
+        "sha256": "c115a7fb9ee9d29de3244a8e605882d9affbfc8e394d27b5810a1011f12ab6e6"
+      },
+      {
+        "path": "src/foundry/opponent-bodies.js",
+        "sha256": "22fc1b0483e5418d8dcd4668d2cd4224a98d75853cb1ca15435ebc6e1a113c00"
+      },
+      {
+        "path": "src/foundry/opposition.js",
+        "sha256": "6a98364bd0260ff9c56ad9670d1f48be1e7b65400bd536ae78ec3afc53558a25"
+      },
+      {
+        "path": "src/foundry/pack.js",
+        "sha256": "df5287672a759c2f57b1cc1f8e68eed372b60b4c27dfb9bad7f6d3a227c74738"
+      },
+      {
+        "path": "src/foundry/render.js",
+        "sha256": "d30405c3687f7243c25eb9c52af2a2a09885992ebe8398627e4d07abd0c58b76"
+      },
+      {
+        "path": "src/foundry/run.js",
+        "sha256": "fd5aa04e8f2ebba8e5027e5e789abd85514b0c17c9ab60aeb31c135152ab325c"
+      },
+      {
+        "path": "src/foundry/scene-assets.js",
+        "sha256": "d957b865d65cf2ca1a80941ea82d57386458378522361d32f84b9aedf5ca140a"
+      },
+      {
+        "path": "src/foundry/scene-controls.js",
+        "sha256": "0185e0c9069d96f356e4c02650295e155d1718c7b54498714e56d472c54c9b41"
+      },
+      {
+        "path": "src/foundry/scene-editor.js",
+        "sha256": "049458a2c383a32b08b0dee48bcf31e4478c9da789985da07e11b8c829347c89"
+      },
+      {
+        "path": "src/foundry/scene-viewport.js",
+        "sha256": "f4743b03fecadc7c45f44da57cee5f36ad9dbcfb40db5435770f202a82daa868"
+      },
+      {
+        "path": "src/foundry/solid-opposition.js",
+        "sha256": "f26ef795ffafa7968db4665062ff064c30659ef443d8b0a32bd215377aff723e"
+      },
+      {
+        "path": "src/foundry/story-editor.js",
+        "sha256": "f6f434e14f198e40006a9cfd8dcb49fc471f0a224c3f5a940d0255d8c05f5dd8"
+      },
+      {
+        "path": "src/foundry/studio.js",
+        "sha256": "63f9f2aaf1f90e0d8a1da4ed1beb5de4352678a5146ff627a48e556b41e35841"
+      },
+      {
+        "path": "src/free-city/domain.js",
+        "sha256": "f748f0344607ceb5c5681f5b383e11aa70513e13da9f6c5a6804edcd381f3536"
+      },
+      {
+        "path": "src/free-city/encounters.js",
+        "sha256": "9f96512c0d3f35e1d5eb53264646e761ddc4c18cb92b26624d27d28e77da78c0"
+      },
+      {
+        "path": "src/free-city/math.js",
+        "sha256": "93075123ba637e41fccfa140574df66c6f9154d9ad222b90ddcd68caf2e04777"
+      },
+      {
+        "path": "src/free-city/panel.js",
+        "sha256": "3ec01c5c7d2be30297c0a7d4fa36f50e218090b5a0b5d378fad0352b8f92ccf3"
+      },
+      {
+        "path": "src/free-city/presentation.js",
+        "sha256": "e9cbb5bf0977f93f2399ecda434d1b6aab6c23888a57f8f13105cab32b4f70eb"
+      },
+      {
+        "path": "src/free-city/world.js",
+        "sha256": "21a156e3723b5626216763bdb8c6cbe485b600bfeca31c737abbb0e8bc5ea73c"
+      },
+      {
+        "path": "src/genesis/generator.js",
+        "sha256": "c1e7082ae14a0ee02dd291eea2ce10ba40e0184b959b7e0bf3254746db9d8059"
+      },
+      {
+        "path": "src/genesis/integration.js",
+        "sha256": "999f7fe42ce7e7f278a38d47b820a3b1f23cb29b039fbbeaf70a2fe4a32dfd06"
+      },
+      {
+        "path": "src/genesis/presentation.js",
+        "sha256": "e3b11750cf48c5bc4cecbc3353f8d31d048916ae53b60d8775159e3ef8b8d32e"
+      },
+      {
+        "path": "src/genesis/progression.js",
+        "sha256": "0880f9b998b0ee67835a343e9f1fcdfe3206af1f3a9741a7ee56474c7a0101a0"
+      },
+      {
+        "path": "src/genesis/scene-adapter.js",
+        "sha256": "a9fafe3891efa413be246c1b77e6988a9e8063bbb6d72d34585f42d092732039"
+      },
+      {
+        "path": "src/genesis/workbench.js",
+        "sha256": "50e476cd40b4d4ec93da463d1757e422760c2be8823cd52b0a944cefbbb816ef"
+      },
+      {
+        "path": "src/genesis/world-admission.js",
+        "sha256": "31a700d4d3fd6aad06ca1671ce9f036a96396aab2d51add782cbe87caa622483"
+      },
+      {
+        "path": "src/hostile/actions.js",
+        "sha256": "4ab0b29a2abafcaaeaefb1da398e426647ebbe5cde8069096403faa4bf50d02f"
+      },
+      {
+        "path": "src/hostile/catalogue.js",
+        "sha256": "3d4c2f0dffe503df1954858539ea3d7af38dd12002d3cd17add3cb5712966e8a"
+      },
+      {
+        "path": "src/hostile/combat.js",
+        "sha256": "6f1b54a30069909c07f547befb40e20acae8751323429e5683cec26edec3184c"
+      },
+      {
+        "path": "src/hostile/equipment.js",
+        "sha256": "4dd6a76ada00b040f2759dc3a6ddf4b79ae16d3a91d368a9c1c03afee1d3d7f0"
+      },
+      {
+        "path": "src/hostile/geometry.js",
+        "sha256": "c2f20d25b0955bdfc46185ed66eb10193143f1c3d03b2707ab994a2985202f6d"
+      },
+      {
+        "path": "src/hostile/missions.js",
+        "sha256": "d0c73f1ba5315d58dbd768698ba9aabaf523ce979ab9bf7b97530a78d00e3c94"
+      },
+      {
+        "path": "src/hostile/models.js",
+        "sha256": "f54d2f15a47d8276f95682df41c317dfc331858862402fd73d6aaf6a9944addb"
+      },
+      {
+        "path": "src/hostile/presentation.js",
+        "sha256": "f12db493b557fb2bc12f2168f681a3e81eccb76a5d31dfb48b6ea1622f36b70e"
+      },
+      {
+        "path": "src/hostile/ui.js",
+        "sha256": "f529cc44062821a99824b8e2d0df2e26be8337c512544b822978754428ba3911"
+      },
+      {
+        "path": "src/lab/chapter-capacity.js",
+        "sha256": "2750b7c6b07c33a4f57b90ce18e0a3b9818272d82a07a39630bd9044796a9159"
+      },
+      {
+        "path": "src/lab/chapter-fixtures.js",
+        "sha256": "a2d24c937c6d01e07bc9ad15e3a05ffbf96b66ba69704ff5ba968b904985ee06"
+      },
+      {
+        "path": "src/lab/city-fixtures.js",
+        "sha256": "9cf7773217b60fcbab245002dafea7ce2645c6fa7d261fd9b42c6f3484d88695"
+      },
+      {
+        "path": "src/lab/city-performance.js",
+        "sha256": "672cd984f5be6031e3a58f2efa9fab0c972de10232c7c85cc0d9c2007d2f7f9a"
+      },
+      {
+        "path": "src/lab/fixture.js",
+        "sha256": "a4c1565a324c33e0d6951ac9ae520885345aee4b79391c6a764a8a60d0c61203"
+      },
+      {
+        "path": "src/lab/foundry-performance.js",
+        "sha256": "c6f30f8a7b14a885e70bbdda514dec0dbc7345b60679982e0f0f330b1306feba"
+      },
+      {
+        "path": "src/lab/free-city-fixtures.js",
+        "sha256": "b75507878c6e268eec71ebbea39fa7822df1a5d3abc9e9f04b36b23562c43bcc"
+      },
+      {
+        "path": "src/lab/free-city-performance.js",
+        "sha256": "e5e6d3fe4a18b80aea48f9043f8572a6e2e4c470ad7f760885beb8d78f5149f9"
+      },
+      {
+        "path": "src/lab/genesis-route.js",
+        "sha256": "3d8976c308475c8b5a65725e7269bc0095df2c0bd65c0c3fc15f83f16e2b1bb9"
+      },
+      {
+        "path": "src/lab/long-night-fixtures.js",
+        "sha256": "473745794261fa15e68c0a2fb19179e7aee86e3df71809333bb8b81c4e61eaba"
+      },
+      {
+        "path": "src/lab/long-night-performance.js",
+        "sha256": "af00fc4e7327aad05d018853adbb506c0d27105f6de8893da11c2c767301183a"
+      },
+      {
+        "path": "src/lab/long-night-route.js",
+        "sha256": "6e1e58220d8fba4f7c1903435e36872efda333beb0df09ee8a5f0e6a4f8ab911"
+      },
+      {
+        "path": "src/lab/long-night-sources.js",
+        "sha256": "5e27bbcdf6568f6fd474057cc592da6cc60ad99b6a777f2e047629eb1853baf4"
+      },
+      {
+        "path": "src/lab/machine-course-fixtures.js",
+        "sha256": "0ce883ab269701ba1408387e5244cf9d5edcf044893658de9fc3349005743a0c"
+      },
+      {
+        "path": "src/lab/machine-fixtures.js",
+        "sha256": "0393edfb02c9164c4ffe388cb4210964b66a85f87b1e62e020ce8d96e180f146"
+      },
+      {
+        "path": "src/lab/machine-performance.js",
+        "sha256": "640d85dc290f6e08bd1f7fcea2d0a6fd8f311689ee74eea65b7aadae241d2a48"
+      },
+      {
+        "path": "src/lab/night-departure.js",
+        "sha256": "e50c513d8284d75c98c75f19342299158519e2fa52f3294b765ac6c23a39071e"
+      },
+      {
+        "path": "src/lab/playability-detour-fixture.js",
+        "sha256": "25ea86ec36bd7f597d9ea6577fce06d2c947deb977ea852854121169d83808b0"
+      },
+      {
+        "path": "src/lab/playable-night-route.js",
+        "sha256": "f6781cbf18a42b1e6b3bb738529094fd91f78c8dc9e756431f009b4a1eb44d26"
+      },
+      {
+        "path": "src/lab/profiles.js",
+        "sha256": "c850f06e4d6ab211220da85553c7ed4619d0226c20bd46a8b2442ef0883885bc"
+      },
+      {
+        "path": "src/lab/render.js",
+        "sha256": "56e1bd4bfd7e75f5a1a701631dfd1199efe0c05429f9e918748d7c604f043061"
+      },
+      {
+        "path": "src/lab/trial-size.js",
+        "sha256": "44bfa702017b45c7c011c219ce935b55b6299781fb7a355208ef8c62a86a8a33"
+      },
+      {
+        "path": "src/long-night/app.js",
+        "sha256": "ea7d855f47d4d377643c29d24f24cca8f0715434bc4e3501c15bc44d0c36246f"
+      },
+      {
+        "path": "src/long-night/campaign.js",
+        "sha256": "5540f98b59fa7d14ffe114259cd0d3cbaef290b749857fb5c98dbc10fcffa691"
+      },
+      {
+        "path": "src/long-night/content.js",
+        "sha256": "ef2f9e63793e63f5290dd557e28132b54961b176da2babd0d4e3f3e15ef01da4"
+      },
+      {
+        "path": "src/long-night/journal.js",
+        "sha256": "1cf264ebc4ef1e74411b26e4f23c38f0c44cf5bf481190f63bcbee5ff289a406"
+      },
+      {
+        "path": "src/long-night/services.js",
+        "sha256": "b69ca7efdd873dceae04c92f0a366cd2f04e551a87fd10bb1a95a99d26d97ab2"
+      },
+      {
+        "path": "src/long-night/source.js",
+        "sha256": "63500dfc9d797c7385ed7efe9038ca5bc414f9356a2479e05d8067ca13f9450d"
+      },
+      {
+        "path": "src/long-night/transfer.js",
+        "sha256": "639e9561d8c02090e8880a471d208172f0a71659b2567066c8f18c424dca7e27"
+      },
+      {
+        "path": "src/machines/domain.js",
+        "sha256": "18ba0f52950c90b5f535c0edae00dcc19f5d70c07cb51cdd05750027e88ef6ae"
+      },
+      {
+        "path": "src/machines/instruments.js",
+        "sha256": "9fee24a8598544b1e64a5b5973458c0fc921e87ae4c839a563bc51b18bb3f08e"
+      },
+      {
+        "path": "src/machines/models.js",
+        "sha256": "05e57a803eec48834d85a9feb39c18f87f3fb44cfc840bfab2ada791595a13d3"
+      },
+      {
+        "path": "src/machines/practice-ui.js",
+        "sha256": "a1e3555763bb5fa576b13110de95d885ddd7f45383540ffdbe6b635f4dcd42c2"
+      },
+      {
+        "path": "src/machines/practice.js",
+        "sha256": "88ad3fb53a0bddf25e0095495b39958a219c8f172b623e28c0215b649e60cdbc"
+      },
+      {
+        "path": "src/machines/sorties.js",
+        "sha256": "301f27b566e81d1a93acc9695f780418c2f8e16c26cc8dfcc9d04951441f77cf"
+      },
+      {
+        "path": "src/machines/workshop.js",
+        "sha256": "141ba0baded1185b434fdb8fffb44ed8f798f422ff02eb63972ccf2c5bff4087"
+      },
+      {
+        "path": "src/music/app.js",
+        "sha256": "cad927d456b30b75bf16f76e1d34e70eee88bf6cf0589662696f20fb4ed17528"
+      },
+      {
+        "path": "src/music/events.js",
+        "sha256": "83d673c2d4527d9e22de17cee6d19fb1c2724a0aea39bb43b8391ace190cbae4"
+      },
+      {
+        "path": "src/music/player.js",
+        "sha256": "48424648a09fff344305612e2fa315302de1e24c1af7b4970393cec6042a4039"
+      },
+      {
+        "path": "src/music/score.js",
+        "sha256": "d94ed846523a4816e72d220f581432f7fdccb5e5e8d206d42921c25a469ae069"
+      },
+      {
+        "path": "src/playability/actors.js",
+        "sha256": "3a64c0d189c6212659ce8fa394008adc65781f7f201e07529e2c018c72d69f71"
+      },
+      {
+        "path": "src/playability/presentation.js",
+        "sha256": "62ec9cd7e38ed1d8031728c56c28c1b757334f7326a0e749abab8fa4323b3e60"
+      },
+      {
+        "path": "src/playability/resources.js",
+        "sha256": "fed50a5724c1fe16ee387dfded77b31fc8e8019d98ee2ffe122b9215302c337e"
+      },
+      {
+        "path": "src/scene.js",
+        "sha256": "4f3bbed9f1885b4fc081d72c2eb61df1ba35d6e76a2459c7aaef1921b961bf5a"
+      },
+      {
+        "path": "src/signal/app.js",
+        "sha256": "57ac3c4e08a63352b1dc059adb31af8b0db4a18f2b65e9bc44bf86b1f550cc58"
+      },
+      {
+        "path": "src/signal/save.js",
+        "sha256": "f7a1b98abe7693a0e9f803ef9eb986151a187597351bf573fb2bed7268a8a9ae"
+      },
+      {
+        "path": "src/signal/state.js",
+        "sha256": "794ba013f5f36293b91a2e4305a81fc8066415c6ca274ba18862f6298049be4f"
+      },
+      {
+        "path": "src/signal/story.js",
+        "sha256": "7a2e5c444c525808c120be4de58b557fda5a049935f8a1aef681d6c8658732c6"
+      },
+      {
+        "path": "src/state.js",
+        "sha256": "3f74c105e22b2b49cad40d975cf03ed6108d3dee10cc2b1831004d3c888e6271"
+      },
+      {
+        "path": "src/streets/app.js",
+        "sha256": "c56ec6e6a1793ebc19172d9f53bff04d8d099cad7e604bf341626909dfabced2"
+      },
+      {
+        "path": "src/streets/scene.js",
+        "sha256": "8bcd912854776bbab7b26fc4df616c1bb8b493822646f70becccc93265427058"
+      },
+      {
+        "path": "src/streets/state.js",
+        "sha256": "b2482145f657975fa58afd21e4669ae4442626a9f760a09d72a3413c4d5dd2a6"
+      },
+      {
+        "path": "src/streets/view.js",
+        "sha256": "708ec733296f380c3ecd65c75edd15463ed02fb0a611a7f5ae41e48448149171"
+      },
+      {
+        "path": "src/underworld/app.js",
+        "sha256": "267cd324b871eed2d7cd70fb17a4aeba554329a575d27238b0e864148676256c"
+      },
+      {
+        "path": "src/underworld/economy.js",
+        "sha256": "6549816d630659becd68529b20e8e145d9faac1033e115538ab241df3dd2e5ea"
+      },
+      {
+        "path": "src/underworld/save.js",
+        "sha256": "9194cb9e0de024517afe5efa6dccbab755086b70e4a44bda4a7b9ffe4b151f4c"
+      },
+      {
+        "path": "src/underworld/state.js",
+        "sha256": "b4d6d50d8563111c4be125b3237d2bf8c77c220fecbab3ed2ee2cacb6d179ce1"
+      },
+      {
+        "path": "vendor/LOCK.json",
+        "sha256": "c3317add65d769249ade51ac41725fae9e40b508b3f67997cb044472f732d56b"
+      },
+      {
+        "path": "vendor/fpsjs/modules/hybrid/floor.js",
+        "sha256": "c103b4e8574481b5ce8a19093ee399a979f1be2a879dfb3f38e39b02197771df"
+      },
+      {
+        "path": "vendor/fpsjs/modules/hybrid/scene.js",
+        "sha256": "4bdd43bd9e9c182343b9d49d71366e5781f1091cb7ae07a89a351218cfd56420"
+      },
+      {
+        "path": "vendor/fpsjs/modules/hybrid/station.js",
+        "sha256": "46504ada37c95294746fba8ac492bae3db3c34f5b7a3364a78ccd6fe0b161ae1"
+      },
+      {
+        "path": "vendor/fpsjs/modules/hybrid/view.js",
+        "sha256": "8bd4e8c0cbec24880562e4035c0b562576b30ea7047341ca6d3e9047d708af74"
+      },
+      {
+        "path": "vendor/fpsjs/modules/hybrid/world.js",
+        "sha256": "5a5b7dc61d16813b218e0238a15e426943fb0cfe36481ece7eb9704384a9e656"
+      },
+      {
+        "path": "vendor/fpsjs/modules/materials/program.js",
+        "sha256": "5ec051cc613129732a9cef293ec35eabf945d7a7ac2b3a1af9f202d3244d72b3"
+      },
+      {
+        "path": "vendor/fpsjs/modules/proving-ground/clock.js",
+        "sha256": "64a204e9473b975f35d6c344a1e516dbdb483a58f49a31635dce1162b3f1c118"
+      },
+      {
+        "path": "vendor/fpsjs/modules/radiance/orbit.js",
+        "sha256": "8a0e0c900c466f3b41167e8d1efdfcbe4de47d6c0336fcdad710bc299d2954e7"
+      },
+      {
+        "path": "vendor/fpsjs/modules/radiance/pass.js",
+        "sha256": "33d51473b74ed7b7a90d052ce1cb17a4bac107eb708cec6dd126a9bdaa29759d"
+      },
+      {
+        "path": "vendor/fpsjs/modules/radiance/sample.js",
+        "sha256": "b4e9659e2190e0c477123c1138d32d2eade5f76d7288701d6166cbad5893a578"
+      },
+      {
+        "path": "vendor/fpsjs/modules/radiance/splats.js",
+        "sha256": "55f79effbf8ea7365add10738a159ebe419c383ad96a7f19b2e72a8c43a339a6"
+      },
+      {
+        "path": "vendor/fpsjs/modules/sdk/index.js",
+        "sha256": "247ad87f3dd32e949b8506b8799f38366af97989426a5fe664cea050d6032bda"
+      },
+      {
+        "path": "vendor/fpsjs/modules/sdk/mission.js",
+        "sha256": "6f5ce605517b9b8e35b97cbf841a2d6f0dc678ae492c5ad31642343ff9943a11"
+      },
+      {
+        "path": "vendor/fpsjs/vendor/vanillajs/modules/chip-audio/index.js",
+        "sha256": "7602c958dc91953e043cf11dd52c7b6e0274abba8e01841e6a30947be5ed6385"
+      },
+      {
+        "path": "vendor/fpsjs/vendor/vanillajs/modules/collision/index.js",
+        "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+      },
+      {
+        "path": "vendor/fpsjs/vendor/vanillajs/modules/math/index.js",
+        "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7"
+      },
+      {
+        "path": "vendor/fpsjs/vendor/vanillajs/modules/render-packing/index.js",
+        "sha256": "c42239a5be626feb53f11243dddaa034821daaa7ca667741495420dca8558733"
+      },
+      {
+        "path": "vendor/fpsjs/vendor/vanillajs/modules/render-webgl/index.js",
+        "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d"
+      },
+      {
+        "path": "vendor/fpsjs/vendor/vanillajs/modules/time/index.js",
+        "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2"
+      },
+      {
+        "path": "vendor/fpsjs/vendor/vanillajs/modules/vehicle-audio/index.js",
+        "sha256": "fae1d9d8a9c68cffc02deb5233baf66e8ce94085d813c6e71111f8c456e0b283"
+      }
+    ],
+    "inheritedPublicRoute": {
+      "identity": "sec-205-public-gameplay.v1",
+      "path": "src/lab/free-city-fixtures.js",
+      "entry": "fundedGarage()"
+    }
+  },
+  "environment": {
+    "bun": "1.4.5",
+    "engine": "JavaScriptCore",
+    "platform": "linux",
+    "arch": "x64",
+    "executable": "/home/trent/.bun/bin/bun"
+  },
+  "status": "passed",
+  "seconds": 50.138453619,
+  "operations": [
+    {
+      "op": "fundedGarage",
+      "route": "sec-205-public-gameplay.v1",
+      "faction": "guild"
+    },
+    {
+      "op": "equipment",
+      "actions": [
+        "purchase",
+        "equip"
+      ],
+      "loadout": {
+        "format": "seclusion.loadout.v1",
+        "frame": "heavy",
+        "mods": [
+          "open",
+          "stock",
+          "standard",
+          "balanced"
+        ]
+      }
+    },
+    {
+      "op": "tickInputs",
+      "purpose": "complete historical heavy reload",
+      "runs": [
+        {
+          "command": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "command": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 35
+        }
+      ]
+    },
+    {
+      "op": "continueHostile",
+      "purpose": "explicit capacity-safe continuation of the loaded historical fixture"
+    },
+    {
+      "op": "tickInputs",
+      "purpose": "historical reload in progress",
+      "runs": [
+        {
+          "command": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "command": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "op": "restoreVerifiedCheckpoint",
+      "input": "/home/trent/worktrees/seclusion-sec-combat-001/.evidence/hostile-route-final-guild/extraction.json",
+      "sha256": "21a4114cc5940497098b923e84e013ff60541f21289c249e47ed0ddfc3854b48",
+      "selectedRules": "seclusion.hostile-city.v1",
+      "selectedTick": 36000,
+      "sourceAnchorDepth": 1
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "heavy.json",
+      "bytes": 76115,
+      "sha256": "52001d66c3ae910f649cb95d67046314dbc0ad49d325b96a44d40e0de5096539",
+      "rules": "seclusion.free-city.v1",
+      "tick": 3091,
+      "phase": "running",
+      "mag": 6,
+      "reserve": 15,
+      "reloadLeft": 0,
+      "credits": 241,
+      "position": [
+        3.1994,
+        24.031486
+      ],
+      "history": [
+        {
+          "rules": "seclusion.city-patrol.v1",
+          "seed": 2096,
+          "segment": null,
+          "startTick": 0,
+          "resultTick": 2680,
+          "phase": "complete",
+          "tickCommands": 2680,
+          "operations": {},
+          "commandsSha256": "a61be4b2d540aabe0d41940d7abea7ef8614ed49c6399e6e32d5ec19abb21284"
+        },
+        {
+          "rules": "seclusion.free-city.v1",
+          "seed": 2096,
+          "segment": 0,
+          "startTick": 2680,
+          "resultTick": 3091,
+          "phase": "running",
+          "tickCommands": 411,
+          "operations": {
+            "equipment:purchase": 1,
+            "equipment:equip": 1
+          },
+          "commandsSha256": "33a9cdc2065d9d03fcd211227ad0d561f70c6d4f8ed7d27f6fd58ed3c9a885cd"
+        }
+      ]
+    },
+    {
+      "name": "continued-heavy.json",
+      "bytes": 86758,
+      "sha256": "b88805540810b22b3b135afed54a0d12ef2693ec56bb162ab568719ba8d7cbfb",
+      "rules": "seclusion.hostile-city.v1",
+      "tick": 3091,
+      "phase": "running",
+      "mag": 4,
+      "reserve": 17,
+      "reloadLeft": 0,
+      "credits": 241,
+      "position": [
+        3.1994,
+        24.031486
+      ],
+      "history": [
+        {
+          "rules": "seclusion.city-patrol.v1",
+          "seed": 2096,
+          "segment": null,
+          "startTick": 0,
+          "resultTick": 2680,
+          "phase": "complete",
+          "tickCommands": 2680,
+          "operations": {},
+          "commandsSha256": "a61be4b2d540aabe0d41940d7abea7ef8614ed49c6399e6e32d5ec19abb21284"
+        },
+        {
+          "rules": "seclusion.free-city.v1",
+          "seed": 2096,
+          "segment": 0,
+          "startTick": 2680,
+          "resultTick": 3091,
+          "phase": "running",
+          "tickCommands": 411,
+          "operations": {
+            "equipment:purchase": 1,
+            "equipment:equip": 1
+          },
+          "commandsSha256": "33a9cdc2065d9d03fcd211227ad0d561f70c6d4f8ed7d27f6fd58ed3c9a885cd"
+        },
+        {
+          "rules": "seclusion.hostile-city.v1",
+          "seed": 2096,
+          "segment": 1,
+          "startTick": 3091,
+          "resultTick": 3091,
+          "phase": "running",
+          "tickCommands": 0,
+          "operations": {},
+          "commandsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ]
+    },
+    {
+      "name": "heavy-reloading.json",
+      "bytes": 76170,
+      "sha256": "7133b8783171782374e6898e90edf95423622e5d7a9f9499abe36382a9fad05a",
+      "rules": "seclusion.free-city.v1",
+      "tick": 3093,
+      "phase": "running",
+      "mag": 5,
+      "reserve": 15,
+      "reloadLeft": 32,
+      "credits": 241,
+      "position": [
+        3.1994,
+        24.031486
+      ],
+      "history": [
+        {
+          "rules": "seclusion.city-patrol.v1",
+          "seed": 2096,
+          "segment": null,
+          "startTick": 0,
+          "resultTick": 2680,
+          "phase": "complete",
+          "tickCommands": 2680,
+          "operations": {},
+          "commandsSha256": "a61be4b2d540aabe0d41940d7abea7ef8614ed49c6399e6e32d5ec19abb21284"
+        },
+        {
+          "rules": "seclusion.free-city.v1",
+          "seed": 2096,
+          "segment": 0,
+          "startTick": 2680,
+          "resultTick": 3093,
+          "phase": "running",
+          "tickCommands": 413,
+          "operations": {
+            "equipment:purchase": 1,
+            "equipment:equip": 1
+          },
+          "commandsSha256": "7f3174222a33cb8ce29e66bb950ab53ac782f164eab10e708c491738a2987cb6"
+        }
+      ]
+    },
+    {
+      "name": "public-checkpoint.json",
+      "bytes": 809945,
+      "sha256": "92141667b5640b1c8f84a7fd108e31486d78321df5abd04c0d7ddf7a5ffcfb66",
+      "rules": "seclusion.hostile-city.v1",
+      "tick": 36000,
+      "phase": "checkpoint",
+      "mag": 2,
+      "reserve": 36,
+      "reloadLeft": 0,
+      "credits": 0,
+      "position": [
+        0.917088,
+        -4.106997
+      ],
+      "history": [
+        {
+          "rules": "seclusion.hostile-city.v1",
+          "seed": 2096,
+          "segment": 0,
+          "startTick": 0,
+          "resultTick": 36000,
+          "phase": "checkpoint",
+          "tickCommands": 36000,
+          "operations": {
+            "seclusion.hostile-action.v1:choose": 1
+          },
+          "commandsSha256": "acf6bb5a4e1380277d748ad1f4a16378d13b217d4863a75b1efcf65f11e40939"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "format": "seclusion.hostile-ui-fixture-comparison.v1",
+    "pairs": [
+      {
+        "current": "heavy.json",
+        "prior": "historical-heavy-loaded.json",
+        "bytes": 76115,
+        "sha256": "52001d66c3ae910f649cb95d67046314dbc0ad49d325b96a44d40e0de5096539",
+        "byteIdentical": true
+      },
+      {
+        "current": "heavy-reloading.json",
+        "prior": "historical-heavy-reloading.json",
+        "bytes": 76170,
+        "sha256": "7133b8783171782374e6898e90edf95423622e5d7a9f9499abe36382a9fad05a",
+        "byteIdentical": true
+      },
+      {
+        "current": "continued-heavy.json",
+        "prior": "continued-heavy-loaded.json",
+        "bytes": 86758,
+        "sha256": "b88805540810b22b3b135afed54a0d12ef2693ec56bb162ab568719ba8d7cbfb",
+        "byteIdentical": true
+      },
+      {
+        "current": "public-checkpoint.json",
+        "prior": "public-checkpoint.json",
+        "bytes": 809945,
+        "sha256": "92141667b5640b1c8f84a7fd108e31486d78321df5abd04c0d7ddf7a5ffcfb66",
+        "byteIdentical": true
+      }
+    ],
+    "existingOutputRejection": {
+      "exit": 1,
+      "unchangedManifest": true
+    }
+  },
+  "manifestSha256": "b8ef37e776ebf5ed049ef33316738a0359a824e4ef43783cc5e2d154878feca2",
+  "comparisonSha256": "103d8a4d38561af66ea3e087a2e3594e9db01e503e105ef02b370abca4027fea",
+  "appReview": {
+    "sourceCommit": "4e5c7d1e853355af006710b6573b2650060241f4",
+    "sourceTree": "679f3a8e10cae777c838208dbe17c6e213f537c7",
+    "closureCommit": "b3a733788e9d9e1bc62e789776579225593ee2f9",
+    "closureTree": "76b05cae533220b9a8f6a30d1b22850ed057f5aa",
+    "closureFiles": {
+      "src/city/app.js": "09afde7135b2ac5ba087e532854106ed8b51c1ea96c42fb5ae45ff02b19075e7",
+      "src/hostile/ui.js": "b9720c86ecacb8efa1526c507b7126a612d87860a70ea1bf12c49501cf8a0e8d"
+    },
+    "independentScope": [
+      "src/city/app.js",
+      "src/hostile/ui.js",
+      "src/city/device.js",
+      "src/city/input.js",
+      "vendor/fpsjs/modules/proving-ground/clock.js",
+      "vendor/fpsjs/vendor/vanillajs/modules/time/index.js"
+    ]
+  },
+  "limitations": [
+    "Fixture generation uses public authoritative APIs; it is not a browser test.",
+    "The reviewer authored the Hostile kernel and excludes it from independent-review claims.",
+    "The two app presentation findings were source-confirmed; no public reproduction is claimed for the disabled-car checkpoint variant.",
+    "Separate browser checkpoint receipt exercises ordinary Continue journey at the earlier4e runtime; final text/button closure is independently read back atb3."
+  ]
+}

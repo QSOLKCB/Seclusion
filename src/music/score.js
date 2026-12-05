@@ -43,7 +43,13 @@ const cues={
  step:[38,'noise',5,12],shot:[35,'noise',10,46],hit:[52,'square',6,27],hurt:[31,'saw',12,32],
  reload:[67,'noise',9,20],door:[43,'triangle',20,25],impact:[29,'noise',18,40],
  transfer:[55,'triangle',14,22],mission:[72,'triangle',28,30],trade:[76,'square',10,20],
- carrier:[79,'triangle',10,22],error:[40,'saw',15,26],death:[29,'triangle',36,30]
+ carrier:[79,'triangle',10,22],error:[40,'saw',15,26],death:[29,'triangle',36,30],
+ // Append-only original HOSTILE CITY cues preserve every historical cue index.
+ 'shot-service':[48,'square',8,33],'shot-pulse':[66,'square',4,27],
+ 'shot-heavy':[27,'saw',18,44],'shot-signal':[83,'triangle',12,38],
+ 'shot-road-pulse':[42,'square',10,39],'shot-road-projector':[23,'saw',22,46],
+ 'shot-air-pulse':[59,'square',8,36],'shot-air-lance':[88,'triangle',16,42],
+ 'hostile-down':[47,'noise',24,31],'supply-take':[80,'triangle',14,25]
 };
 export const EFFECTS=Object.freeze(Object.keys(cues));
 export function effect(id){

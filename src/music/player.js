@@ -70,7 +70,7 @@ export class MachineAudio {
  // without projecting their simulation into a second city's state schema.
  effects(ids){
   if(this.#context?.state!=='running'||this.#muted||this.#status!=='ready')return;
-  if(!Array.isArray(ids)||ids.length>8||ids.some(id=>!['shot','reload','hit','hurt','error','impact','transfer','mission','trade'].includes(id)))throw TypeError('Invalid sound effect events');
+  if(!Array.isArray(ids)||ids.length>8||ids.some(id=>!['shot','reload','hit','hurt','error','impact','transfer','mission','trade','shot-service','shot-pulse','shot-heavy','shot-signal','shot-road-pulse','shot-road-projector','shot-air-pulse','shot-air-lance','hostile-down','supply-take'].includes(id)))throw TypeError('Invalid sound effect events');
   try{for(const id of ids)this.#playEffect(id);}catch{this.#fail();}
  }
  pause(){this.#stop(this.#music?.source);this.#stop(this.#engine?.source);this.#music=this.#engine=this.#anchor=null;for(const v of this.#voices)this.#stop(v);this.#voices.clear();}

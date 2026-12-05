@@ -469,3 +469,232 @@ Next: publish the stacked review PR, inspect actual CI and correct failures.
 Hostile City work is isolated in `codex/sec-combat-001-hostile-city` at a separate
 worktree rooted at the frozen runtime. No donor edits or unfinished-user-work
 discard occurred. Reconstruction remains blocked on the audited upstream releases.
+
+## HOSTILE CITY first authoritative integration
+
+Branch `codex/sec-combat-001-hostile-city` starts from frozen WORLD runtime
+`809473758782fd65e2b4b060b5634006ab852705`, tree
+`a8ff3e676be41e2a664b12681e4eea7e846a7f71`. Before this integration increment,
+HEAD is `63659958a7efb01da35484a83e65c9c2d2f5f4f1`, tree
+`d306ef5cd0482d010f060b13caf4c951dbe904d7`. Standalone equipment/catalogue and
+1,000 resource cycles were committed at `a3237f9`; a separate author committed
+the matching practice-range profile at `6365995`.
+
+Completed source: explicit Hostile City/v12 identity and continuation, original
+seven-class admission, finite AI/collision/damage integration, finite physical
+defeat drops, independent mounted equipment, branch-specific mixed-domain
+operation, and bounded recovery preserving loot/kill/cargo custody. Current
+implementation contracts are in `SEC-COMBAT-001-CORE.md`. Root UI and another
+author's original models are concurrently uncommitted and are preserved.
+
+Executed: 21 integrated inherited/new tests passed (13.58s); three Hostile state
+tests passed (0.367s), including public new-game/faction/reload/save replay and
+1,000 explicitly labeled reducer-fixture defeat/collection lifecycles. No full
+mission or browser pass is claimed. New source changed city state/save/invariant
+integration, Free City magazine admission, shared dynamic bodies and Night source
+admission, with original kernels selected unchanged. Next: complete public-command
+ground-to-road-to-air mission, qualify actual navigation/occlusion/resource
+recovery, fix observed defects, and bind browser/CI/review to coherent commits.
+No owner acceptance, merge, tag or release is claimed.
+
+## Hostile City player controls integration
+
+Branch `codex/sec-combat-001-hostile-city`; predecessor `dfb55b6d47595d6e1442e285be98bba0672d8c3b`, tree `1d7bd21f8e5a3d84cf4854ac689cc2d588109c1b`. Added current-game root entry, v12 local-slot priority, explicit validated continuation, actual weapon statistics/readiness, matching v2 practice, contextual faction terminal, quoted mounted equipment controls, defeat recovery, current operation map/compass and automatic same-edition segment continuation. No historical save migration is implicit.
+
+Changed app/index/package, generated-map presentation and new hostile UI adapter; range/workbench changes were already committed separately. Eight Bun tests across three files passed (756 ms), including actual current heat thresholds, historic label delegation and range/profile/replay behavior. Syntax traversal also succeeded; no bundle is shipped.
+
+Exploratory dirty-source packaged Chromium smoke reached the physical terminal, but a transient notice could disappear during multiple fixed ticks before opening its dialog. That failure is retained at `.evidence/sec-combat-001/ui-smoke-1/log.txt`; UI now records the interaction edge during the tick. Final browser verification is pending the enemy-view/audio integration. No gameplay acceptance or green final qualification is claimed.
+
+Genesis draft PR #28 is open at `6e19b0196e52b931b0f861bff3c6a1c4f49d71d5` after Playability #27. Its CI is pending; main remains `f0aebdab95b5c8f64ac6580a8e6fadd090a5ad7c`. Next: rerun packaged current UI, complete mixed-domain mission, audit collisions/resources/recovery, bind final browser/replay evidence and exact-head CI.
+
+## HOSTILE CITY original models and feedback boundary
+
+Branch `codex/sec-combat-001-hostile-city`; sampled predecessor commit
+`6410ca79664b14c265a47af6523dc8a06044d291`, tree `5e2548764a6c1adc4032db6025d128b327438d6c`.
+Original seven-class models were committed at `dfb55b6`. Completed in this
+boundary: native StreetView integration, all 35 actor slots, finite visible
+drops, four mounted silhouettes, reload/readiness readouts, hit/defeat markers
+and eight original weapon-profile sound cues. Modified paths: city/view.js,
+city/presentation.js, hostile/models.js, music/events.js, music/score.js and
+new hostile-feedback tests. Other authors' authority/route edits remain intact.
+
+Executed 18 targeted/inherited Bun tests, 0 failed, 3.90 seconds. Log SHA-256
+`7aa51f4c97a004524d1672c5cd45b282af3a258f935f7d61a5765f10b51596f7`. Native packaged asset inspection completed in
+1.082 seconds with Chromium 141 / SwiftShader and released all 21 owned buffers;
+raw receipt SHA-256
+`d0481a80e2ba3e2a6bded517312dd7abcdfa206aba04f63c32540e4d30cadeaa`.
+Actual screenshots and model/package hashes are retained in
+`docs/evidence/sec-combat-001`. Earlier failed download navigation and
+back-facing/obscured-indicator observations remain under `.evidence`.
+
+Unfinished: integrated public gameplay browser route, final exact-head
+regressions/CI and independent authority review. These asset observations do
+not establish gameplay acceptance or owner hardware performance. No owner
+acceptance, merge, tag or release is claimed. Next: inspect actual combat in
+the packaged game and correct any readability or lifecycle defects found.
+
+## Hostile City regression and recovery boundary
+
+Frozen runtime `3bced16deeac05acfd3acbe71ea1ae98d6b906bb`, tree `5f1efd2b56c98f36864015079bcfbc5d46c6f23e`, passed 255 Bun tests across 53 files (206.70 s), 12 Python tests (Python 3.14.4) and all 25 vendor checks. Logs live in the isolated `seclusion-sec-combat-001-qualified` worktree under `.evidence/sec-combat-001/regression`. An initial Python harness launch preceded creation of its output directory and did not execute tests; the subsequent invocation executed and passed. The separate 1,000 public-command resource/save/continuation cycles are still running. No numerical result is inferred from partial progress.
+
+The frozen package has 283 files and SHA-256 `c59aba33fe8dafd8d41c5e33f386174a14cddc47c41f11d5ec5a02127660eb63`. Twelve supplementary current equipment/UI Chromium checks passed, including all four practice profiles, pointer capture and quick chorded mouse firing, actual mounted purchase/fitting, historical heavy-magazine continuation, save/Continue and three WebGL context loss/recovery cycles. This is not the complete native mission route, which remains pending.
+
+A later narrow authority fix (`b0c670c9c6d3ebe70beac1df82ee2eddba5dfd3b`) preserves the segment checkpoint when recovery occurs at the final allowed tick. Six state tests passed. This app increment makes that checkpoint resumable through the ordinary Continue journey button and automatic recovery flow, without clearing held inputs at an otherwise continuous same-edition segment handoff. It does not change old edition controls or migrate their saves. Final packaged verification will bind this later runtime separately.
+
+Genesis PR #28's first CI browser attempt failed at aircraft entry; the captured pose was inside range and admitted by geometry. The precise original cause remains unconfirmed. Driver `8c4ce8f` replaces a fixed120ms interaction assumption with observed-tick admission and retains the mandatory mode assertion plus failure evidence. CI47497273194 is running. No gameplay reach or historical oracle was loosened. Next: close this CI failure, finish native current combat playthrough, bind final evidence and open the third stacked review PR. Owner acceptance and Reconstruction upstream dependencies remain outstanding.
+
+
+## HOSTILE CITY complete route and recovery boundary
+
+Branch remains `codex/sec-combat-001-hostile-city`. Runtime authority is committed
+through `b0c670c9c6d3ebe70beac1df82ee2eddba5dfd3b`, tree
+`c17b8a8d6b0ccf563e5422f425d97aceb025fae9`; route driver `877e5de` and prior
+fixes `f984898` are coherent commits. WORLD evidence ancestry was merged locally
+by the coordinator, preserving both recovery histories. This author's remaining
+changes are documentation and the compact route receipt, not runtime code.
+
+Completed public Guild and Circuit operations: 36,383 / 37,021 ticks, one actual
+segment continuation each, eight new opponents disabled each, physical guardian
+ammunition collected, distinct remote faction interior, underground return and
+final extraction. Full histories remain byte-identical when freshly reconstructed
+under b0c670c. The tracked `docs/evidence/SEC-COMBAT-001-ROUTES.json` binds exact
+source/producer identities and artifact hashes. Genuine reached stage saves are
+in `.evidence/hostile-route-final-guild` and `-circuit` for browser import.
+
+Corrective source included bounded empty-route replanning, mobile patrol motion,
+capacity-safe historical heavy continuation, pickup fallback on blocked ground,
+rescue for disabled road machines and recovery exactly at a segment boundary.
+Tests distinguish 1,000 kernel weapon cycles, 1,000 defeat/drop fixtures, 1,000
+admitted near-opponent cycles (4,000 ticks), and complete public route execution.
+Thirteen combined core/model tests passed; subsequent six state tests including
+new continuation/recovery edge cases passed. Full runtime integration, public
+1,000-history endurance, browser peer verification and CI are coordinated
+separately; they are not inferred from these narrower results.
+
+Known limits: full replay load still takes tens of seconds on this shared machine;
+direct mission routes take about ten minutes and do not establish human pacing;
+original native geometry remains visually modest; generated-world Night departure
+is unsupported explicitly; owner acceptance is outstanding. Failed driver attempts
+and independent before-fix probes remain preserved. Next: bind final packaged
+browser, review and CI results, complete the stacked review PR, and assess the
+precise upstream presentation dependency. No merge, tag or release occurred.
+
+## HOSTILE CITY final equipment, Foundry and checkpoint UI qualification
+
+Branch `codex/sec-combat-001-hostile-city`; predecessor sampled for this
+record is `bdaeba7e454051d3673f996d07ee0f7557158387`, tree `31e0c15ef3fd06d9d438bcf212c138460a04c1ab`.
+Qualified runtime is `4e5c7d1e853355af006710b6573b2650060241f4`, tree
+`679f3a8e10cae777c838208dbe17c6e213f537c7`. Final offline ZIP SHA-256:
+`1f65957e93c01f682e3497f53e8509f1d39e2fd1d7d36b495d67d278341bf782`.
+All 176 served runtime files match that commit. Runtime inventory SHA-256:
+`6091d5dc24712ebdd8f3baddbd84ecec6af546c64d4235f92b991debbdb02fbe`.
+
+Completed: seven original native enemy silhouettes, bounded all-actor retained
+presentation, finite drop visibility, four mounted equipment presentations,
+current hit/defeat/reload feedback and original profile cues. Independent UI
+review found missing current practice audio/readiness updates; root corrected
+them before qualification. New files at this boundary are browser drivers and
+tracked receipts/screenshots, plus SEC-COMBAT-001-UI documentation. Existing
+model/audio tests and prior frozen browser receipts remain separate evidence.
+
+Executed final packaged Chromium: 12 equipment/UI checks in 97.133 seconds;
+four current Foundry playtest/save/Restart checks in 8.586 seconds; two direct
+checkpoint import/Continue checks in 62.725 seconds. Equipment used actual
+native inputs and verified public-command fixtures. Three WebGL loss/rebuild
+cycles released all view-owned buffers and returned to 49 buffers each time.
+No campaign history changed during practice or graphics recovery. Bun replay
+confirmed profile firing/reload timings and exact historical/checkpoint prefixes.
+Raw receipts: equipment `a8e8e6a0ef90b9f2d2e36ec15fe208945758937562670841cbeb3a455f127ec8`;
+Foundry `b234a2fc86d8a1c6114b02329ab29ce8f579e39d38083a17c6c5807cdc125fdf`;
+checkpoint `f4592917e66fecb1639cfe7feb45f338c23cba0171e2f926ab993970b8f883ca`.
+Actual screenshots and recording hashes are under docs/evidence/sec-combat-001;
+local videos/failed driver attempts remain in .evidence/sec-combat-001.
+
+No runtime edits are pending from this author. Other authors' workflow changes
+are preserved. Pending: root's complete combat browser route, final CI and
+owner playthrough; no owner acceptance is claimed. Headless pointer-lock warp
+and SwiftShader limit natural-control/performance conclusions. Enhanced engine
+presentation readiness is unchanged and is not inferred from these native
+assets. Next: finalize the stacked combat PR and apply any actual owner or CI
+findings without merging, tagging or publishing a release.
+
+## Reproducible UI fixtures and checkpoint review closure
+
+On `codex/sec-combat-001-hostile-city`, the public fixture producer was committed
+at `fc3dec3` and executed with actual HEAD `1285a2198e2c66cb0e4cd73c3ba0d10d535b7ba7`,
+tree `05ccf4aa01231160fbd14e1bd1edd0924ab4af0b`. It created verified historical
+heavy-loaded/reloading, explicit current continuation, and real 36,000-tick
+checkpoint saves in 50.138s. Every save matched the original local fixture bytes;
+existing-output rejection preserved evidence. Source/environment/command/hash
+inventory is tracked in `SEC-COMBAT-001-UI-FIXTURES.json`.
+
+Independent root-app checkpoint review covered automatic and paused continuation,
+input admission and recovery callback flow. Two presentation inconsistencies were
+corrected and read back at `b3a733788e9d9e1bc62e789776579225593ee2f9`, tree
+`76b05cae533220b9a8f6a30d1b22850ed057f5aa`: current disabled machines now receive
+rescue guidance, and checkpoint mode offers continuation before road rescue.
+No authority semantics changed in that closure. The author excludes their own
+kernel from the independent review claim. Detailed scope and actual browser
+identity limits are in `SEC-COMBAT-001-CHECKPOINT-REVIEW.md`.
+
+No runtime edits remain from this author. Final whole-mission browser, current CI,
+PR review and owner acceptance remain coordinated separately. No merge, tag or
+release is performed by this record.
+
+## Owner merge and Hostile City CI publication boundary
+
+The owner merged PR #27. Verified remote main is `a2b0eb861835fff402c91121882a761e079329a6`, tree `a2bf13ca883be54be687c989e9cc0034fe89d268`, identical to the qualified Playability head tree. No agent merge, tag or release action occurred. Post-merge verification47498272908 and Pages47498272900 are running. PR #28 automatically retargeted main, retaining head `35acb17fede48704aa658e448add3ac87f47ba4f`, tree `9ddaee0c752f37b5035c8b097191f18e9916775b`. Its verification47497565236 is running the corrected native route; other jobs and Pages validation passed. The prior aircraft-entry failure remains documented and is not declared resolved until that run passes.
+
+Hostile City is based on that Genesis review head. The latest authority remains `b0c670c`; late presentation-only recovery-message/visibility fixes at `b3a7337` passed seven targeted tests and independent source review. Frozen4e5c7d1 packaged equipment/Foundry/checkpoint browser checks passed18 checks in total; full native mixed-domain mission is still running. The1,000 public resource histories passed in372.730s at3bced16, receiptSHA `3b0c2cb88e4c0eafb72b0e17d10fde31213eadb6918cf0eae0260d7dc0841b03`. Complete sources, cycle records and qualification scope are committed.
+
+CI now preserves all inherited Bun/Python/vendor/kernel gates, generation and Genesis operation routes, and adds both complete faction routes, the1,000 public resource cycles, repeatable public UI fixtures, current equipment/Foundry/checkpoint browsers, native mission and complete Bun peer replay. The frozen Genesis browser remains manually executable at35acb17, alongside earlier manual reference workflows. No historical browser result is relabeled as a new run or qualified invariant reuse. The Pages deployment workflow tests the current campaign before a future owner-controlled deployment; no deployment is initiated by this change. Next: publish the third draft PR, inspect actualCI and finish final browser evidence.
+
+## Owner Genesis merge
+
+The owner merged PR #28 at `8265e9d4e4996984eef31b321927a90c41362089`; remote main tree is `9ddaee0c752f37b5035c8b097191f18e9916775b`, identical to qualified review head `35acb17`. All six verification jobs in 47497565236 passed, including the corrected native aircraft entry and exact Bun peer reconstruction; Pages PR validation 47497565227 also passed. The original aircraft-entry assertion failure remains preserved. Post-merge verification 47498629020 and Pages 47498628974 are running. Hostile City will target this merged main, not the removed predecessor review branch. No agent PR merge, tag or release was performed.
+
+The final hosted Genesis browser covered 520.2 m on foot, 1,298.0 m by road and 1,052.4 m by air in 419.45 simulated / 488.603 wall seconds. Aircraft entry required 458.4 ms in its recorded post-dispatch trace; the old 120 ms assumption was inadequate for that observed run. This does not prove the precise cause of the earlier failure. Both 564,486-byte exports matched Bun exactly. Hosted SwiftShader frame intervals were median 66.7 ms / p95 133.3 ms across 6,034 samples, not a 60 FPS or owner-hardware claim. Compact artifact and receipt hashes are recorded in SEC-WORLD-001-BROWSER.md.
+
+## Complete native Hostile City operation and independent peer
+
+On branch `codex/sec-combat-001-hostile-city`, evidence publication begins from
+`04c94fe69d79f0afe0c91e32cdfc14e93ac7c6c0`, tree
+`bbf6ac9f45ef4278f5a7ce0c06689ab579469709`. The completed packaged browser used
+runtime `4e5c7d1e853355af006710b6573b2650060241f4`, tree
+`679f3a8e10cae777c838208dbe17c6e213f537c7`, with true served/source runtime
+inventory equality. Producer `9c58cd8` had only the recorded concurrent non-runtime
+edits. Fresh New Game, native ground/road/air combat, facility key and physical
+guardian drop, remote clinic, underground cipher, return reward, ordinary
+36,000-tick continuation and Save/Continue all passed. No gameplay state was
+injected. Full browser receipt SHA-256:
+`0fd9173c969c1096eb36fdeb4b9020996b2f5dd636b0f9dd5233cee2948a6bef`.
+
+The route took 708.10 simulated / 745.02 wall seconds, covering 1,901.9 m on foot,
+465.6 m by road and 1,095.2 m by air. It defeated eight current opponents and
+finished Guild stage 10 with 350 credits, Guild +2 / Circuit −1, carried ammo
+8/36, road hull 34% and aircraft hull 60%. Both 979,087-byte exports restored
+exactly using the same package in Bun 1.4.5; common SHA-256
+`028f9ef77a4e63c49e762f64788981fa705dc131ff31b99239261a203edacf1b`.
+Bun peer receipt SHA-256:
+`0d9774e8f472f37dc92973740a2ee040c527200170c6638f80b022e3376b4913`.
+
+A supplementary verified public-command prefix of that browser history was loaded
+through the UI. Native movement approached the live guardian to five metres;
+native fire reduced its health from 20 to 18. Both actual screenshots and its
+exact Bun-restored export are retained. Genuine full recording, twenty-second
+combat excerpt, screenshots, frame samples, working sets and hashes are recorded
+in `SEC-COMBAT-001-BROWSER.md` and its four evidence JSON files. Earlier aiming-driver
+failures remain failed and preserved. The latest post-dispatch E helper received
+Python syntax validation; its full final execution is delegated to PR CI rather
+than claimed as this earlier local producer.
+
+Changed files at this boundary are the browser documentation, compact browser,
+peer, live-guardian and video receipts, six unchanged screenshots, and this shared
+recovery record. Root-owned roadmap and main combat-guide edits remain separate.
+Independent authority review and corrected WORLD CI evidence were committed earlier.
+Pending: third PR publication and exact-head CI, owner gameplay feedback, native
+hardware performance and upstream enhanced-rendering dependencies. Known limits:
+simple models/interiors, sparse areas, long remote foot return, cockpit text overlap,
+15.69-second save / 16.06-second browser validation. SwiftShader median 33.4 ms and
+p95 50.1 ms do not establish 60 FPS. Next: review the third PR's actual CI and act on
+concrete failures; do not merge, tag or release, or declare owner acceptance.

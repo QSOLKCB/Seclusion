@@ -62,7 +62,7 @@ export class GenesisView {
   }
   this.cpuBytes=[...this.groups.values()].reduce((n,g)=>n+g.data.length*8,0);
  }
- draw(state,eye){
+ draw(state,eye,objective=null){
   const layer=state.genesis?.layer??'surface',radius=state.mode==='air'?440:220,r=this.renderer;
   let visible=0,vertices=0,retained=0,bytes=0,nearby=0;
   for(const g of this.groups.values()){
@@ -79,11 +79,17 @@ export class GenesisView {
    let mesh=this.supplies.get(p.id);if(!mesh){mesh=new RigidMesh(r,p.kind==='trading'?stationMesh():supplyMesh(p.kind),{retain:true});this.supplies.set(p.id,mesh);}
    mesh.draw(p.position[0],p.elevation,p.position[1],0);nearby++;vertices+=mesh.mesh.count;
   }
+  // A current operation marker uses the same admitted destination as the map.
+  // It is only a visual bracket; it grants no interaction through walls.
+  if(state.hostile&&objective&&(objective.layer===layer||objective.mode==='air'&&state.mode==='air')&&Math.hypot(objective.position[0]-eye[0],objective.position[1]-eye[2])<160){
+   if(!this.objectiveMesh){const data=[];for(const x of [-.65,.65])boxVertices([x,1.65,0],[.09,.8,.09],[1,.8,.3],data);boxVertices([0,2.08,0],[1.4,.09,.09],[1,.8,.3],data);this.objectiveMesh=new RigidMesh(r,data,{retain:true});}
+   this.objectiveMesh.draw(objective.position[0],objective.elevation-(objective.mode==='air'?1.65:0),objective.position[1],0);vertices+=this.objectiveMesh.mesh.count;
+  }
   this.metrics={visibleChunks:visible,retainedChunks:retained,submittedVertices:vertices,retainedBytes:bytes,cpuGeometryBytes:this.cpuBytes,nearbySites:nearby,totalChunks:this.groups.size};
  }
 }
 
-export function currentObjective(run){return run.genesisObjectives?.[run.state.genesis?.operation]?.stages[run.state.genesis?.stage]??null;}
+export function currentObjective(run){return run.state.hostile?run.hostileObjectives[run.state.hostile.mission.stage]??null:run.genesisObjectives?.[run.state.genesis?.operation]?.stages[run.state.genesis?.stage]??null;}
 export function genesisGuide(run){
  const s=run.state;if(!s.genesis)return '';
  const candidates=run.generatedWorld.sites.filter(p=>p.layer===s.genesis.layer&&!s.genesis.collected.includes(p.id)&&['ammo','medical','repair','salvage','underground-access','lift-return','trading'].includes(p.kind));
@@ -97,14 +103,15 @@ export function drawGenesisMap(canvas,run,{full=false,collision=false,routes=tru
  const cx=full?(b[0]+b[2])/2:s.position[0],cz=full?(b[1]+b[3])/2:s.position[1],scale=Math.min(canvas.width,canvas.height)/span;
  const x=v=>(v-cx)*scale+canvas.width/2,z=v=>-(v-cz)*scale+canvas.height/2;
  ctx.fillStyle='#0c1923';ctx.fillRect(0,0,canvas.width,canvas.height);
- for(const d of world.districts){ctx.strokeStyle='#44616a';ctx.strokeRect(x(d.bounds[0]),z(d.bounds[3]),512*scale,512*scale);if(full){ctx.fillStyle='#bfd4d6';ctx.font='12px monospace';ctx.fillText(d.name,x(d.bounds[0])+7,z(d.bounds[3])+17);}}
+ for(const d of world.districts){ctx.strokeStyle='#44616a';ctx.strokeRect(x(d.bounds[0]),z(d.bounds[3]),512*scale,512*scale);if(full){ctx.fillStyle='#bfd4d6';ctx.font='bold 17px monospace';ctx.fillText(d.name,x(d.bounds[0])+7,z(d.bounds[3])+17);}}
  if(routes)for(const r of world.roads){ctx.strokeStyle=r.kind==='foot'?'#517f76':'#637582';ctx.lineWidth=Math.max(1,r.width*scale);ctx.beginPath();ctx.moveTo(x(r.from[0]),z(r.from[1]));ctx.lineTo(x(r.to[0]),z(r.to[1]));ctx.stroke();}
  ctx.fillStyle=collision?'#c58162':'#304c5b';
  for(const box of world.boxes)if(box.layer===s.genesis.layer&&box.min[1]<s.genesis.elevation+1.8)ctx.fillRect(x(box.min[0]),z(box.max[2]),box.size[0]*scale,box.size[2]*scale);
  for(const p of world.sites){if(p.layer!==s.genesis.layer)continue;const service=['garage','landing-pad','trading'].includes(p.kind);if(!service&&s.genesis.collected.includes(p.id))continue;ctx.fillStyle=p.kind==='landing-pad'?'#85bfff':service?'#ffbf6a':'#65dac7';ctx.fillRect(x(p.position[0])-1.5,z(p.position[1])-1.5,3,3);}
+ for(const a of s.hostile?.actors??[])if(a.hp&&Math.abs(a.position[1]-s.genesis.elevation)<(s.mode==='air'?70:8)){ctx.fillStyle='#fa7d6b';ctx.fillRect(x(a.position[0])-2,z(a.position[2])-2,4,4);}
  const target=currentObjective(run);if(target){ctx.strokeStyle='#ffe58b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(Math.max(6,Math.min(canvas.width-6,x(target.position[0]))),Math.max(18,Math.min(canvas.height-6,z(target.position[1]))),5,0,7);ctx.stroke();}
  for(const [p,color] of [[s.vehicle.position,'#ffbc70'],[s.aircraft.position,'#8ccaff']]){ctx.fillStyle=color;ctx.fillRect(x(p[0])-2,z(p[1])-2,4,4);}
  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(x(s.position[0]),z(s.position[1]),3,0,7);ctx.fill();
  ctx.strokeStyle='#ffffff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x(s.position[0]),z(s.position[1]));ctx.lineTo(x(s.position[0])-Math.sin(s.yaw)*10,z(s.position[1])+Math.cos(s.yaw)*10);ctx.stroke();
- ctx.fillStyle='#ddebe7';ctx.font='10px monospace';ctx.fillText(Math.round(span)+' m · N ↑',5,12);
+ ctx.fillStyle='#ddebe7';ctx.font=(full?'15':'10')+'px monospace';ctx.fillText(Math.round(span)+' m · N ↑',5,12);
 }

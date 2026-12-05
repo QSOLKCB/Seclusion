@@ -1,0 +1,44 @@
+{
+  "format": "seclusion.hostile-peer.v1",
+  "status": "pass",
+  "runtime": "Bun 1.4.5",
+  "driverSha256": "86c5315215eb596ad4bdfc195c0b0d4a7c64ab4c73c4f7b5abc281a33d7c50c9",
+  "packageManifestSha256": "ec96755c418f994e771dea6f9b948554c67f1ca670afcd3cf6759b24cb740ea2",
+  "browserReceiptSha256": "0fd9173c969c1096eb36fdeb4b9020996b2f5dd636b0f9dd5233cee2948a6bef",
+  "records": [
+    {
+      "name": "before-save.json",
+      "bytes": 979087,
+      "sha256": "028f9ef77a4e63c49e762f64788981fa705dc131ff31b99239261a203edacf1b",
+      "rules": "seclusion.hostile-city.v1",
+      "tick": 42486,
+      "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+      "mission": {
+        "id": "breaker-line",
+        "stage": 10,
+        "branch": "guild",
+        "completed": true,
+        "rewardEarned": 350
+      },
+      "kills": 8,
+      "restoreMs": 22915.236803
+    },
+    {
+      "name": "after-load.json",
+      "bytes": 979087,
+      "sha256": "028f9ef77a4e63c49e762f64788981fa705dc131ff31b99239261a203edacf1b",
+      "rules": "seclusion.hostile-city.v1",
+      "tick": 42486,
+      "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+      "mission": {
+        "id": "breaker-line",
+        "stage": 10,
+        "branch": "guild",
+        "completed": true,
+        "rewardEarned": 350
+      },
+      "kills": 8,
+      "restoreMs": 23040.657821999997
+    }
+  ]
+}

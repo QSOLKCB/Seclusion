@@ -1,0 +1,162 @@
+{
+  "format": "seclusion.hostile-native-assets.v1",
+  "status": "passed",
+  "environment": {
+    "python": "3.13.14",
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "playwright": "1.56.0",
+  "packageManifestSha256": "adc4992b4bc1e84a3e672dbf32a6bd1cb03565e43f2bb105d35cad8e11fc04b9",
+  "driverSha256": "5303c759ef81742b5874972d4763a8f18f994fddd23b8f4eeb9123637b7a2b21",
+  "limitations": [
+    "Asset display only; no gameplay acceptance is claimed.",
+    "SwiftShader is not native owner hardware."
+  ],
+  "chromium": "141.0.7390.37",
+  "assets": [
+    {
+      "id": "drone",
+      "label": "Security drone",
+      "half": [
+        0.5,
+        0.3,
+        0.5
+      ],
+      "hp": 6,
+      "vertices": 936,
+      "width": 328,
+      "height": 320,
+      "dpr": 1,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffers": 3
+    },
+    {
+      "id": "sentinel",
+      "label": "Ground sentinel",
+      "half": [
+        0.45,
+        0.9,
+        0.45
+      ],
+      "hp": 10,
+      "vertices": 756,
+      "width": 328,
+      "height": 320,
+      "dpr": 1,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffers": 3
+    },
+    {
+      "id": "patrol",
+      "label": "Mobile patrol unit",
+      "half": [
+        0.65,
+        0.55,
+        0.8
+      ],
+      "hp": 9,
+      "vertices": 900,
+      "width": 328,
+      "height": 320,
+      "dpr": 1,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffers": 3
+    },
+    {
+      "id": "heavy",
+      "label": "Industrial defence machine",
+      "half": [
+        1.05,
+        1.4,
+        0.9
+      ],
+      "hp": 24,
+      "vertices": 1116,
+      "width": 328,
+      "height": 320,
+      "dpr": 1,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffers": 3
+    },
+    {
+      "id": "road-interceptor",
+      "label": "Road interceptor",
+      "half": [
+        1.3,
+        0.7,
+        1.7
+      ],
+      "hp": 22,
+      "vertices": 900,
+      "width": 328,
+      "height": 320,
+      "dpr": 1,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffers": 3
+    },
+    {
+      "id": "air-interceptor",
+      "label": "Airborne interceptor",
+      "half": [
+        1.2,
+        0.45,
+        1.2
+      ],
+      "hp": 20,
+      "vertices": 684,
+      "width": 328,
+      "height": 320,
+      "dpr": 1,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffers": 3
+    },
+    {
+      "id": "guardian",
+      "label": "Facility guardian",
+      "half": [
+        0.8,
+        1.15,
+        0.75
+      ],
+      "hp": 20,
+      "vertices": 756,
+      "width": 328,
+      "height": 320,
+      "dpr": 1,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffers": 3
+    }
+  ],
+  "teardown": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "seconds": 1.082,
+  "files": [
+    {
+      "path": "damaged-opponents.png",
+      "sha256": "3a466107dbd375f26d9c78fb6419ac6580ba7501ba19aec15533e16aa5a45578"
+    },
+    {
+      "path": "original-opponents.png",
+      "sha256": "55dbad258ff648af5069ced08f7bc8ac0bf2bc452a55bf7665e9b1411d614c3d"
+    }
+  ],
+  "source": {
+    "repository": "QSOLKCB/Seclusion",
+    "commit": "23bc2eb8dc4fc4051195648e45b350effa4498a6",
+    "tree": "93c98299d291edba5e33bb3dc85dfd04365937c4",
+    "worktreeStatus": "M docs/SEC-COMBAT-001-CORE.md\n M index.html\n M package.json\n M src/city/app.js\n M src/genesis/presentation.js\n M src/hostile/combat.js\n?? scripts/hostile_assets_browser.py\n?? scripts/hostile_route_receipt.mjs\n?? src/hostile/models.js\n?? src/hostile/presentation.js\n?? src/hostile/ui.js\n?? tests/hostile-presentation.test.js",
+    "assetHashes": {
+      "src/hostile/models.js": "21107bf3ac65f53733d071a18d296b20d81e4422430d7d6367fab735e3dd7c7a",
+      "src/hostile/presentation.js": "f12db493b557fb2bc12f2168f681a3e81eccb76a5d31dfb48b6ea1622f36b70e"
+    }
+  },
+  "rawReceiptSha256": "d0481a80e2ba3e2a6bded517312dd7abcdfa206aba04f63c32540e4d30cadeaa"
+}

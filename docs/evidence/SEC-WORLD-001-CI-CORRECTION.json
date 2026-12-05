@@ -1,0 +1,412 @@
+{
+  "format": "seclusion.genesis-ci-correction.v1",
+  "status": "pass",
+  "qualifiedHead": "35acb17fede48704aa658e448add3ac87f47ba4f",
+  "run": "https://github.com/QSOLKCB/Seclusion/actions/runs/47497565236",
+  "pagesRun": "https://github.com/QSOLKCB/Seclusion/actions/runs/47497565227",
+  "jobs": {
+    "foundation": "success",
+    "historical-kernels (free-city)": "success",
+    "historical-kernels (machines)": "success",
+    "historical-kernels (foundry)": "success",
+    "historical-kernels (long-night)": "success",
+    "genesis": "success"
+  },
+  "artifact": {
+    "id": 15922549889,
+    "bytes": 62823772,
+    "sha256": "ef5dd847adcd3c6cc5efbc8f8fdd76bff5b248517b3dea1283a0ec43ffbe82e0",
+    "githubDigestVerified": true
+  },
+  "browserReceiptSha256": "6821945108ef8e55ae0c45f9150ba9320dc13f2f5600b1c79419219c225da14a",
+  "peerReceiptSha256": "da1bcc7ad48df6e3e822853757f41b54223465dbd4d07b88e327b68a928eada9",
+  "source": {
+    "commit": "35acb17fede48704aa658e448add3ac87f47ba4f",
+    "tree": "9ddaee0c752f37b5035c8b097191f18e9916775b",
+    "worktreeStatus": ""
+  },
+  "browser": {
+    "status": "pass",
+    "servedMatchesSourceAtStart": true,
+    "packageManifestSha256": "0a9ac2412ed45c88fdd1446ec545ba3fd3a1eeda67491547c036db13f1634c81",
+    "driverSha256": "6dfaef34ede92b1dbea582032753013af98b4b12c219a95c902e1511181df989",
+    "chromium": "141.0.7390.37",
+    "playwright": "1.56.0",
+    "viewport": {
+      "width": 960,
+      "height": 800
+    },
+    "environment": {
+      "width": 919,
+      "height": 517,
+      "dpr": 1,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "heap": 31200000
+    },
+    "wallSeconds": 488.60333136299994,
+    "simulatedSeconds": 419.45,
+    "travelMetres": {
+      "ground": 520.2081490050296,
+      "street": 1297.9837871055956,
+      "air": 1052.398651363702
+    },
+    "observedMaxSpeed": {
+      "street": 9.0,
+      "air": 18.0
+    },
+    "initialLoad": {
+      "navigation": {
+        "name": "http://127.0.0.1:42107/Seclusion/",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 487.4000000000233,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.0",
+        "renderBlockingStatus": "non-blocking",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.09999999997671694,
+        "domainLookupStart": 5.900000000023283,
+        "domainLookupEnd": 5.900000000023283,
+        "connectStart": 5.900000000023283,
+        "secureConnectionStart": 0,
+        "connectEnd": 6.200000000069849,
+        "requestStart": 6.300000000046566,
+        "responseStart": 13,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 13,
+        "responseEnd": 13.70000000006985,
+        "transferSize": 21565,
+        "encodedBodySize": 21265,
+        "decodedBodySize": 21265,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 23,
+        "domContentLoadedEventStart": 484.0999999999767,
+        "domContentLoadedEventEnd": 484.20000000006985,
+        "domComplete": 487.4000000000233,
+        "loadEventStart": 487.4000000000233,
+        "loadEventEnd": 487.4000000000233,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null
+      },
+      "readyMs": 531,
+      "heapBytes": 31200000
+    },
+    "frameIntervals": {
+      "samples": 6034,
+      "medianMs": 66.70000000001164,
+      "p95Ms": 133.29999999999973,
+      "worstMs": 783.2999999999997,
+      "scope": "Active RAF intervals including native input automation and screenshots."
+    },
+    "workingSets": {
+      "visibleChunks": {
+        "minimum": 1,
+        "maximum": 63
+      },
+      "retainedChunks": {
+        "minimum": 16,
+        "maximum": 70
+      },
+      "submittedVertices": {
+        "minimum": 432,
+        "maximum": 172692
+      },
+      "retainedBytes": {
+        "minimum": 1233792,
+        "maximum": 4671648
+      },
+      "cpuGeometryBytes": {
+        "minimum": 9764928,
+        "maximum": 9764928
+      },
+      "nearbySites": {
+        "minimum": 0,
+        "maximum": 3
+      },
+      "totalChunks": {
+        "minimum": 76,
+        "maximum": 76
+      }
+    },
+    "saveWallSeconds": 4.938296950999984,
+    "restoreWallSeconds": 5.349704534000011,
+    "interactionTicks": [
+      {
+        "key": "Escape",
+        "beforeTick": 15,
+        "dispatchTick": 15,
+        "afterTick": 15,
+        "beforeMode": "ground",
+        "afterMode": "ground",
+        "position": [
+          0.0,
+          23.0
+        ],
+        "notice": "none",
+        "wallMs": 251.80090899993957
+      },
+      {
+        "key": "e",
+        "beforeTick": 158,
+        "dispatchTick": 158,
+        "afterTick": 162,
+        "beforeMode": "ground",
+        "afterMode": "street",
+        "position": [
+          0.0,
+          19.0
+        ],
+        "notice": "none",
+        "wallMs": 323.8543080000227
+      },
+      {
+        "key": "e",
+        "beforeTick": 2680,
+        "dispatchTick": 2680,
+        "afterTick": 2689,
+        "beforeMode": "street",
+        "afterMode": "ground",
+        "position": [
+          86.54572,
+          170.875167
+        ],
+        "notice": "none",
+        "wallMs": 210.9800200000791
+      },
+      {
+        "key": "e",
+        "beforeTick": 5612,
+        "dispatchTick": 5612,
+        "afterTick": 5617,
+        "beforeMode": "ground",
+        "afterMode": "ground",
+        "position": [
+          173.196084,
+          182.557527
+        ],
+        "notice": "none",
+        "wallMs": 102.94949199999337
+      },
+      {
+        "key": "e",
+        "beforeTick": 5676,
+        "dispatchTick": 5676,
+        "afterTick": 5682,
+        "beforeMode": "ground",
+        "afterMode": "ground",
+        "position": [
+          173.33333333333334,
+          183.0
+        ],
+        "notice": "none",
+        "wallMs": 85.84131599991451
+      },
+      {
+        "key": "e",
+        "beforeTick": 5934,
+        "dispatchTick": 5934,
+        "afterTick": 5939,
+        "beforeMode": "ground",
+        "afterMode": "ground",
+        "position": [
+          173.33333333333334,
+          183.0
+        ],
+        "notice": "none",
+        "wallMs": 95.33710900007009
+      },
+      {
+        "key": "e",
+        "beforeTick": 8757,
+        "dispatchTick": 8757,
+        "afterTick": 8762,
+        "beforeMode": "ground",
+        "afterMode": "street",
+        "position": [
+          83.94572,
+          170.875167
+        ],
+        "notice": "none",
+        "wallMs": 230.99177799997506
+      },
+      {
+        "key": "e",
+        "beforeTick": 19474,
+        "dispatchTick": 19474,
+        "afterTick": 19482,
+        "beforeMode": "street",
+        "afterMode": "ground",
+        "position": [
+          2.713252,
+          45.013589
+        ],
+        "notice": "none",
+        "wallMs": 283.37293300000965
+      },
+      {
+        "key": "e",
+        "beforeTick": 19761,
+        "dispatchTick": 19761,
+        "afterTick": 19766,
+        "beforeMode": "ground",
+        "afterMode": "ground",
+        "position": [
+          3.126301,
+          24.509798
+        ],
+        "notice": "none",
+        "wallMs": 129.88012400001026
+      },
+      {
+        "key": "e",
+        "beforeTick": 20421,
+        "dispatchTick": 20421,
+        "afterTick": 20426,
+        "beforeMode": "ground",
+        "afterMode": "air",
+        "position": [
+          5.0,
+          -23.4
+        ],
+        "notice": "none",
+        "wallMs": 458.3989530000281
+      },
+      {
+        "key": "e",
+        "beforeTick": 25152,
+        "dispatchTick": 25152,
+        "afterTick": 25163,
+        "beforeMode": "air",
+        "afterMode": "ground",
+        "position": [
+          430.6,
+          -172.0
+        ],
+        "notice": "none",
+        "wallMs": 249.63660399998844
+      },
+      {
+        "key": "Escape",
+        "beforeTick": 25167,
+        "dispatchTick": 25167,
+        "afterTick": 25167,
+        "beforeMode": "ground",
+        "afterMode": "ground",
+        "position": [
+          430.6,
+          -172.0
+        ],
+        "notice": "none",
+        "wallMs": 26.10034799999994
+      }
+    ],
+    "files": [
+      {
+        "path": "after-load.json",
+        "bytes": 564486,
+        "sha256": "cd053fa55bb4db52bb3103b5c447eb16be37c5f5a9b4521ccf9a9b60356be56a"
+      },
+      {
+        "path": "before-save.json",
+        "bytes": 564486,
+        "sha256": "cd053fa55bb4db52bb3103b5c447eb16be37c5f5a9b4521ccf9a9b60356be56a"
+      },
+      {
+        "path": "city-map.png",
+        "bytes": 157471,
+        "sha256": "ec6a17f7b30f76f279671ed79341a17685c4cacba18974fadbd8ca2008c47017"
+      },
+      {
+        "path": "district-crossing.png",
+        "bytes": 427241,
+        "sha256": "b91e7240d2f1dedeaadc7957fa9e666c29753c869cd4a23483f593e66f7d046f"
+      },
+      {
+        "path": "district-flight.png",
+        "bytes": 88005,
+        "sha256": "1f498eebeb480982af4a335cef1f904baba23b46baa1e7586cb569f87b1ca0ab"
+      },
+      {
+        "path": "district-road.png",
+        "bytes": 82457,
+        "sha256": "dd9454a5a8c29eabddd021d9f74319bbfa5e3e1c2522cde6ae52e114742b3b34"
+      },
+      {
+        "path": "frame-intervals.json",
+        "bytes": 97929,
+        "sha256": "bbc44ed1793effbb4ce7643e140b6bf3a01cd97da0eb6d64e504fbae1b6f73bf"
+      },
+      {
+        "path": "interior.png",
+        "bytes": 71909,
+        "sha256": "1095436e3516d2285f518ce06feed4c3eacdedc7a48aa670a4ebc83bd2bd4253"
+      },
+      {
+        "path": "start.png",
+        "bytes": 415640,
+        "sha256": "6378ebfb783d73ee43920ac1490e248afceafe23a0d47c9a6823e533eb2456db"
+      },
+      {
+        "path": "underground.png",
+        "bytes": 69966,
+        "sha256": "e08db103fe1d747613c7ee73c10dbc5c7af7b7ad4ae9577415bd97ba0f72c36e"
+      },
+      {
+        "path": "video/766cde51fb7d34257cbb54df420d00b5.webm",
+        "bytes": 48772797,
+        "sha256": "665692f3cd794ec729c0ae309c9dbcffb06c4b9773c2c6c2a02bad4579ab8c9b"
+      },
+      {
+        "path": "working-sets.json",
+        "bytes": 996660,
+        "sha256": "5f10cbc9d95ea84b5436257ce7dc3d49a9a3d714fa63c1882a8d28c8e5269dbb"
+      }
+    ]
+  },
+  "peer": {
+    "format": "seclusion.genesis-peer.v1",
+    "status": "pass",
+    "runtime": "Bun 1.4.5",
+    "driverSha256": "b7371d314bb8d3256677002962755a9162bfcee880bfa3601926635bb26f7c48",
+    "packageManifestSha256": "0a9ac2412ed45c88fdd1446ec545ba3fd3a1eeda67491547c036db13f1634c81",
+    "browserReceiptSha256": "6821945108ef8e55ae0c45f9150ba9320dc13f2f5600b1c79419219c225da14a",
+    "records": [
+      {
+        "name": "before-save.json",
+        "bytes": 564486,
+        "sha256": "cd053fa55bb4db52bb3103b5c447eb16be37c5f5a9b4521ccf9a9b60356be56a",
+        "rules": "seclusion.genesis.v1",
+        "tick": 25167,
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "restoreMs": 8184.644722
+      },
+      {
+        "name": "after-load.json",
+        "bytes": 564486,
+        "sha256": "cd053fa55bb4db52bb3103b5c447eb16be37c5f5a9b4521ccf9a9b60356be56a",
+        "rules": "seclusion.genesis.v1",
+        "tick": 25167,
+        "world": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}",
+        "restoreMs": 7836.533986
+      }
+    ]
+  },
+  "limitations": [
+    "Prior CI failure47495699428 remains failed; fixed120ms wait was inadequate but original per-command admission timing was not captured, so exact original cause is unproven.",
+    "Software rendering CI observations are not owner hardware performance or gameplay acceptance.",
+    "Documentation committed on the later COMBAT branch preserves the unchanged reviewed WORLD35ac head."
+  ]
+}

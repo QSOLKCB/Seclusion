@@ -1,0 +1,56 @@
+{
+  "format": "seclusion.hostile-regression.v1",
+  "source": "3bced16deeac05acfd3acbe71ea1ae98d6b906bb",
+  "tree": "5f1efd2b56c98f36864015079bcfbc5d46c6f23e",
+  "executed": {
+    "bun": {
+      "version": "1.4.5",
+      "tests": 255,
+      "files": 53,
+      "failures": 0,
+      "seconds": 206.7
+    },
+    "python": {
+      "version": "3.14.4",
+      "tests": 12,
+      "failures": 0
+    },
+    "vendor": {
+      "files": 25,
+      "failures": 0
+    }
+  },
+  "logs": [
+    {
+      "path": "/home/trent/worktrees/seclusion-sec-combat-001-qualified/.evidence/sec-combat-001/regression/bun.log",
+      "sha256": "6b9a098b8a9c3949b553f21f702da5b46fbb8788e2aa82e5007eed96968fc6ca",
+      "bytes": 29028,
+      "status": "passed"
+    },
+    {
+      "path": "/home/trent/worktrees/seclusion-sec-combat-001-qualified/.evidence/sec-combat-001/regression/python.log",
+      "sha256": "c80c0137da397d5400425be8ec43e7e74f425ee793fb4592653faa447252b3a5",
+      "bytes": 111,
+      "status": "passed"
+    },
+    {
+      "path": "/home/trent/worktrees/seclusion-sec-combat-001-qualified/.evidence/sec-combat-001/regression/vendor.log",
+      "sha256": "434a24c05edd859d598cccd05549453b77562525b8f9bbcb03c205cd72ebda51",
+      "bytes": 34,
+      "status": "passed"
+    }
+  ],
+  "publicResources": {
+    "cycles": 1000,
+    "seeds": [
+      0,
+      999
+    ],
+    "seconds": 372.729646984,
+    "manifestSha256": "3b0c2cb88e4c0eafb72b0e17d10fde31213eadb6918cf0eae0260d7dc0841b03",
+    "resultsSha256": "d5c915bacb2160a9d0bfef912adab379f9044e4d551587d7a3fff7721b320d75",
+    "receipt": "docs/evidence/SEC-COMBAT-001-PUBLIC-RESOURCES.json"
+  },
+  "laterChanges": "b0c670c recovery-at-segment-end correction has six targeted state tests; 4e5c7d1 adds ordinary checkpoint resume. Final browser qualification binds later runtime separately. No full-suite run at later head is implied.",
+  "notRun": "Frozen historical browser experiments were not repeated. No qualified invariant-evidence reuse is claimed without a full receipt closure."
+}
