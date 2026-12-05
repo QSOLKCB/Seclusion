@@ -532,3 +532,13 @@ regressions/CI and independent authority review. These asset observations do
 not establish gameplay acceptance or owner hardware performance. No owner
 acceptance, merge, tag or release is claimed. Next: inspect actual combat in
 the packaged game and correct any readability or lifecycle defects found.
+
+## Hostile City regression and recovery boundary
+
+Frozen runtime `3bced16deeac05acfd3acbe71ea1ae98d6b906bb`, tree `5f1efd2b56c98f36864015079bcfbc5d46c6f23e`, passed 255 Bun tests across 53 files (206.70 s), 12 Python tests (Python 3.14.4) and all 25 vendor checks. Logs live in the isolated `seclusion-sec-combat-001-qualified` worktree under `.evidence/sec-combat-001/regression`. An initial Python harness launch preceded creation of its output directory and did not execute tests; the subsequent invocation executed and passed. The separate 1,000 public-command resource/save/continuation cycles are still running. No numerical result is inferred from partial progress.
+
+The frozen package has 283 files and SHA-256 `c59aba33fe8dafd8d41c5e33f386174a14cddc47c41f11d5ec5a02127660eb63`. Twelve supplementary current equipment/UI Chromium checks passed, including all four practice profiles, pointer capture and quick chorded mouse firing, actual mounted purchase/fitting, historical heavy-magazine continuation, save/Continue and three WebGL context loss/recovery cycles. This is not the complete native mission route, which remains pending.
+
+A later narrow authority fix (`b0c670c9c6d3ebe70beac1df82ee2eddba5dfd3b`) preserves the segment checkpoint when recovery occurs at the final allowed tick. Six state tests passed. This app increment makes that checkpoint resumable through the ordinary Continue journey button and automatic recovery flow, without clearing held inputs at an otherwise continuous same-edition segment handoff. It does not change old edition controls or migrate their saves. Final packaged verification will bind this later runtime separately.
+
+Genesis PR #28's first CI browser attempt failed at aircraft entry; the captured pose was inside range and admitted by geometry. The precise original cause remains unconfirmed. Driver `8c4ce8f` replaces a fixed120ms interaction assumption with observed-tick admission and retains the mandatory mode assertion plus failure evidence. CI47497273194 is running. No gameplay reach or historical oracle was loosened. Next: close this CI failure, finish native current combat playthrough, bind final evidence and open the third stacked review PR. Owner acceptance and Reconstruction upstream dependencies remain outstanding.
