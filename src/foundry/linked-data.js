@@ -2,6 +2,7 @@
 import {fields,loadout,identity} from '../armoury/equipment.js';
 import {rows,identifier,integer} from './chapter-data.js';
 import {ENCOUNTER_KINDS} from './encounter-bindings.js';
+import {GRID_PI} from '../free-city/math.js';
 
 export const LINKED_RULES='seclusion.long-night-chapter.v1', LINKED_SEGMENTS=8;
 export const SOLID_LINKED_RULES='seclusion.long-night-chapter.v2';
@@ -12,7 +13,7 @@ export function admitMounted(raw){
   const w=raw[kind];
   if(!fields(w,['mag','reserve','shots','cooldown','reloadLeft','heat','yaw','pitch','granted']))throw Error('Invalid mounted resource record');
   for(const [key,max] of [['mag',12],['reserve',96],['shots',Number.MAX_SAFE_INTEGER-200000],['granted',Number.MAX_SAFE_INTEGER-200000],['cooldown',10],['reloadLeft',36],['heat',100]])integer(w[key],0,max,'Mounted '+key);
-  if(w.mag+w.reserve+w.shots!==w.granted||!Number.isFinite(w.yaw)||Math.abs(w.yaw)>Math.PI||!Number.isFinite(w.pitch)||Math.abs(w.pitch)>1.35)throw Error('Invalid mounted ammunition or aim');
+  if(w.mag+w.reserve+w.shots!==w.granted||!Number.isFinite(w.yaw)||Math.abs(w.yaw)>GRID_PI||!Number.isFinite(w.pitch)||Math.abs(w.pitch)>1.35)throw Error('Invalid mounted ammunition or aim');
   result[kind]=Object.freeze({...w});
  }
  return Object.freeze(result);

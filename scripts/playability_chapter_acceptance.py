@@ -9,6 +9,7 @@ import importlib.metadata
 import json
 import os
 from pathlib import Path
+import subprocess
 import time
 from city_browser import campaign_browser
 
@@ -27,7 +28,7 @@ def main():
               'driverSha256': digest(Path(__file__).read_bytes()),
               'playwright': importlib.metadata.version('playwright'), 'checks': [],
               'fixture': 'Replay a historical completed Guild city; explicitly continue under current city rules; import that verified departure through the public Night Dispatch file control.',
-              'limitations': ['SwiftShader, not native hardware performance.', 'Automated checks do not establish owner enjoyment.', 'Controller input is simulated through the browser Gamepad API.']}
+              'limitations': ['SwiftShader, not native hardware performance.', 'Automated checks do not establish owner enjoyment.', 'Controller input is simulated through the browser Gamepad API.', 'Headless CDP may emit a cancelling mouse warp; trusted deltas are recorded and a separately labelled controlled relative event verifies command admission.']}
     def write():
         (out / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n')
     def check(name, **evidence):
@@ -65,10 +66,15 @@ def main():
             ticks(3)
             assert state()['shots'] == before['shots']
             check('capture click does not fire', before=before, after=state())
+            page.evaluate("window.relativeDeltas=[];document.addEventListener('mousemove',e=>{if(e.isTrusted&&(e.movementX||e.movementY))relativeDeltas.push([e.movementX,e.movementY])})")
             page.mouse.move(670,330,steps=3); ticks(3)
+            assert page.evaluate('relativeDeltas.length') > 0
+            check('native relative mouse deltas observed', deltas=page.evaluate('relativeDeltas'), after=state())
+            page.evaluate("document.querySelector('[data-view]').dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:27,movementY:-11}))")
+            ticks(3)
             aimed = state()
             assert aimed['yaw'] != before['yaw'] and aimed['pitch'] != before['pitch']
-            check('mouse admits horizontal and vertical aim', yaw=aimed['yaw'], pitch=aimed['pitch'])
+            check('controlled relative event admits horizontal and vertical aim', yaw=aimed['yaw'], pitch=aimed['pitch'])
             page.mouse.down(button='right')
             shots = int(state()['shots'])
             page.mouse.down(button='left');page.mouse.up(button='left')
@@ -95,12 +101,30 @@ def main():
             page.wait_for_function("document.pointerLockElement===null&&document.querySelector('[data-readout]').textContent.startsWith('Paused')")
             page.locator('[data-play]').click();canvas.click();ticks(3)
             check('focus loss clears capture and movement', after=state())
+            # CDP's lock warps can leave the camera looking at sky. Use the
+            # supported keyboard alternatives to frame a readable world view.
+            page.keyboard.press('Escape')
+            page.locator('[data-audio]').click()
+            page.wait_for_function("document.querySelector('[data-audio]').textContent==='Audio enabled'")
+            page.locator('[data-play]').click();canvas.focus()
+            pitch=float(state()['pitch'])
+            if abs(pitch)>.04:
+                key='k' if pitch>0 else 'i';page.keyboard.down(key)
+                try:page.wait_for_function(f"Number({data}.pitch){'<.04' if pitch>0 else '>-.04'}")
+                finally:page.keyboard.up(key)
+            yaw=float(state()['yaw'])
+            if abs(yaw)>.04:
+                key='ArrowRight' if yaw>0 else 'ArrowLeft';page.keyboard.down(key)
+                try:page.wait_for_function(f"Number({data}.yaw){'<.04' if yaw>0 else '>-.04'}")
+                finally:page.keyboard.up(key)
+            check('keyboard aim alternatives and synthesized audio enable', after=state())
             page.screenshot(path=out / 'chapter-gameplay.png')
             page.keyboard.press('Escape')
             page.locator('[data-save]').click()
             page.wait_for_function("document.querySelector('[data-message]').textContent==='Progress saved.'")
             saved = page.evaluate("localStorage.getItem('seclusion.campaign.v10.long-night')")
             assert saved and json.loads(saved)['format'] == 'seclusion.long-night.v10'
+            assert page.evaluate("localStorage.getItem('seclusion.last-session.v1')") == 'night'
             (out / 'saved-night.json').write_text(saved)
             page.locator('[data-return]').click()
             page.locator('#resume').click()
@@ -127,6 +151,35 @@ def main():
             page.evaluate("window.testPad=null")
             page.wait_for_function("document.querySelector('[data-readout]').textContent.startsWith('Paused')")
             check('controller neutral admission, pause/resume and disconnect', after=state())
+            peer = subprocess.run(['bun','run',str(Path(__file__).with_name('playability_night_receipt.mjs')),
+                                   '--package',str(package),'--out',str(out/'bun-peer')], capture_output=True,text=True,timeout=120,check=False)
+            (out/'bun-peer.stdout').write_text(peer.stdout);(out/'bun-peer.stderr').write_text(peer.stderr)
+            assert peer.returncode == 0, peer.stderr
+            for faction in ['guild','circuit']:
+                expected_wire=(out/'bun-peer'/(faction+'.json')).read_text()
+                observed=page.evaluate("""async({faction,expected})=>{
+                  const {Seclusion}=await import('../src/city/state.js');
+                  const {encodeSave}=await import('../src/city/save.js');
+                  const {endingSources}=await import('../src/lab/long-night-sources.js');
+                  const {openLongNight,restoreLongNight}=await import('../src/long-night/campaign.js');
+                  const {finishPlayableNightOperation}=await import('../src/lab/playable-night-route.js');
+                  if(await (await restoreLongNight(expected)).export()!==expected)throw Error('JSC proof does not restore in V8');
+                  const night=await openLongNight(encodeSave(Seclusion.continuePlayability(endingSources(faction)[4]))),operations=[];
+                  while(night.available.length){
+                    const op=night.available[0];
+                    while(!night.quoteStart(op.id).ok){
+                      if(night.quote('provision',op.id).ok)await night.service('provision',op.id);
+                      else if(night.quote('ammo').ok)await night.service('ammo');
+                      else throw Error(night.quoteStart(op.id).reason);
+                    }
+                    if(night.state.health<75&&night.quote('medical').ok)await night.service('medical');
+                    const run=await night.start(op.id);finishPlayableNightOperation(run,faction);
+                    operations.push({id:op.id,ticks:run.state.tick});await night.advance();
+                  }
+                  const text=await night.export();if(text!==expected)throw Error('JSC and V8 current routes differ');
+                  return {operations,completed:night.state.completed,mounted:night.state.mounted};
+                }""",{'faction':faction,'expected':expected_wire})
+                check('current '+faction+' full route matches Bun and Chromium', sha256=digest(expected_wire.encode()), **observed)
             report['status'] = 'passed'
     except BaseException as error:
         report['status'] = 'failed';report['error'] = repr(error)

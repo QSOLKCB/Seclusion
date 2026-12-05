@@ -6,6 +6,7 @@ import {encodeSave} from '../src/city/save.js';
 import {endingSources} from '../src/lab/long-night-sources.js';
 import {openLongNight,restoreLongNight,LONG_NIGHT_FORMAT,PLAYABLE_NIGHT_FORMAT,PLAYABLE_NIGHT_SLOT,LONG_NIGHT_SLOT} from '../src/long-night/campaign.js';
 import {finishNightOperation} from '../src/lab/long-night-route.js';
+import {finishPlayableNightOperation} from '../src/lab/playable-night-route.js';
 import {chapterBoard,chapterDismount} from '../src/lab/chapter-fixtures.js';
 import {restoreLinkedChapter} from '../src/foundry/linked-chapter.js';
 import {opponentBody,courierBody} from '../src/foundry/opponent-bodies.js';
@@ -64,4 +65,25 @@ test('current foot operation clears and rewards once, with mounted ammunition un
  assert.deepEqual(night.state.mounted,mounted);assert.deepEqual(night.state.completed,['lamp-nine']);
  await assert.rejects(night.start('lamp-nine'));
  const wire=await night.export();assert.equal(await (await restoreLongNight(wire)).export(),wire);
+},30000);
+
+test('both current faction routes complete all eight assignments across ground, road and air and replay exactly',async()=>{
+ for(const faction of ['guild','circuit']){
+  const night=await openLongNight(encodeSave(Seclusion.continuePlayability(endingSources(faction)[4]))),visited=new Set();
+  while(night.available.length){
+   const op=night.available[0];
+   while(!night.quoteStart(op.id).ok){
+    if(night.quote('provision',op.id).ok)await night.service('provision',op.id);
+    else if(night.quote('ammo').ok)await night.service('ammo');
+    else throw Error(night.quoteStart(op.id).reason);
+   }
+   if(night.state.health<75&&night.quote('medical').ok)await night.service('medical');
+   const run=await night.start(op.id);
+   finishPlayableNightOperation(run,faction,(_node,r)=>visited.add(r.state.mode));
+   assert.equal(run.state.phase,'clear');await night.advance();
+  }
+  assert.equal(night.state.completed.length,8);assert.ok(night.state.ending);assert.ok(night.state.mounted.air.shots>0);
+  assert.deepEqual([...visited].sort(),['air','ground','road']);
+  const wire=await night.export();assert.equal(await (await restoreLongNight(wire)).export(),wire);
+ }
 },30000);

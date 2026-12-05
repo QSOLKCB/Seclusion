@@ -25,11 +25,15 @@ function download(text,name='seclusion-long-night.json') {
   const link=document.createElement('a');link.href=url;link.download=name;link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+function rememberNight(){
+  // A navigation preference only; resumption still verifies the actual journal.
+  try{localStorage.setItem('seclusion.last-session.v1','night');}catch{}
+}
 const player=bindChapterPlayer(el('player'),{
   onEnd:()=>act(async()=>{
     await session.advance();player.stop();notice(session.state.ending||'Dispatch updated. Review the field journal.');
   }),
-  onSave:()=>act(async()=>{await session.save(localStorage);notice('Verified progress saved.');}),
+  onSave:()=>act(async()=>{await session.save(localStorage);rememberNight();notice('Verified progress saved.');}),
 });
 function install(candidate) {
   player.stop();session=candidate;el('recover').hidden=true;notice(candidate.format===PLAYABLE_NIGHT_FORMAT?'Courier ready. Mounted weapons and solid opposition enabled.':'Historical Long Night resumed with its recorded rules. Continue the original city in the current edition for corrected gameplay.');
@@ -113,10 +117,10 @@ el('withdraw').onclick=()=>act(async()=>{
   await session.withdraw();player.stop();notice('Withdrawal recorded. Review your equipment and briefing supplies before the next departure.');
 });
 el('advance').onclick=()=>act(async()=>{await session.advance();notice('Dispatch updated.');});
-el('save').onclick=()=>act(async()=>{await session.save(localStorage);notice('Verified progress saved.');});
+el('save').onclick=()=>act(async()=>{await session.save(localStorage);rememberNight();notice('Verified progress saved.');});
 el('recover').onclick=()=>act(async()=>{
   if(!confirm('Keep the damaged record in the archive and save this verified Long Night campaign?'))return;
-  await session.save(localStorage,{recover:true});el('recover').hidden=true;notice('Verified progress saved. The damaged record is retained.');
+  await session.save(localStorage,{recover:true});rememberNight();el('recover').hidden=true;notice('Verified progress saved. The damaged record is retained.');
 });
 el('export').onclick=()=>act(async()=>download(await session.export()));
 el('original').onclick=()=>act(()=>download(session.originalCity(),'seclusion-city-departure.json'));
@@ -143,4 +147,5 @@ fileInput('night-file',LONG_NIGHT_LIMITS.bytes,restoreLongNight);
 const query=new URL(location.href).searchParams;
 if(query.has('resumeTicket'))act(async()=>install(await restoreLongNight(await readNightReturn(query.get('resumeTicket')))));
 else if(query.has('departure'))act(async()=>install(await openLongNight(await readDeparture(query.get('departure')))));
+else if(query.get('resume')==='1')act(async()=>install(await loadLongNight(localStorage)));
 window.addEventListener('pagehide',event=>{if(!event.persisted)player.dispose();});

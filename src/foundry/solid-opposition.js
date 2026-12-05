@@ -23,7 +23,9 @@ export function admitOpponentSpawn(actor,s,compiled){
  // A newly activated objective may coincide with the courier's previous route.
  // Admit the authored pose first, then a finite 4 m ring; never publish overlap.
  const offsets=[[0,0]];
- for(let radius=1;radius<=4;radius++)for(const [x,z] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]])offsets.push([radius*x,radius*z]);
+ for(let radius=1;radius<=4;radius++)for(const [x,z] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
+  const scale=radius/Math.hypot(x,z);offsets.push([scale*x,scale*z]);
+ }
  for(const [x,z] of offsets){
   const position=[origin[0]+x,origin[1],origin[2]+z].map(math.scalar);
   if(clearActor(s,compiled,position,position,half))return Object.freeze({...actor,position:Object.freeze(position)});
