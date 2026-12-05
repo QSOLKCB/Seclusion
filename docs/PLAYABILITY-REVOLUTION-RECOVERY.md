@@ -195,3 +195,41 @@ in this record. Next: bind final packaged evidence to the runtime, open the draf
 playability PR, then reconcile the stacked world branch. Owner acceptance remains
 outstanding; small worlds, simple models and short direct routes remain known
 product limitations for the following milestones.
+
+## Review PR opened · SEC-FIX-001
+
+Draft PR [#27](https://github.com/QSOLKCB/Seclusion/pull/27) is open against
+`main` at `f0aebdab95b5c8f64ac6580a8e6fadd090a5ad7c`. Initial published head
+`82e2f98ab9c4a87cc987de8aef455d228d228541`, tree
+`52b4fb274c80e0cc4cda6428da623c68092a2480`, contains the final root browser
+receipt and genuine screenshots. The runtime qualified is `fe20b03`; later
+changes are evidence and the cross-runtime CI driver. Chapter final-presentation
+execution is still running. No merge, tag or release occurred.
+
+The shell OAuth credential uploaded objects but rejected the workflow ref update
+for missing `workflow` scope. The connected GitHub plugin successfully created
+the requested review branch from that verified commit. No permissions or branch
+protections were changed. Exact-head CI is pending.
+
+All frozen-source regression commands completed successfully.
+[SEC-FIX-001-REGRESSION.json](SEC-FIX-001-REGRESSION.json) records source,
+runtimes and SHA-256 for every log: 219 Bun tests / 42 files, 12 Python tests,
+25 vendor files, original music/containment, 1,000 Free City / machine / Foundry /
+Night cycles, history stress, chapter capacity, 24 handling trials, both historical
+Night routes and event/byte boundaries. This is execution at `8be5196`, not a
+claim that an unchanged name proves reuse at a later head. Subsequent heat status
+and chapter feedback fixes received targeted qualification.
+
+The actual packaged root route passed in 42.167 simulated / 50.197 wall seconds.
+All four resulting histories reconstructed exactly in Bun 1.4.5 using the served
+package. Browser receipt hash
+`6b8e41487920c7dc6b3acfc72d03182cff31707c8f1b53b5422f3163fbbce91b`;
+peer hash `d535a85215d557b03c28e4f3059e76e3b20f96d95c1e2e742df16cb4b9d63703`.
+Headless mouse warping limits physical mouse-feel qualification. Owner acceptance
+remains outstanding. Known world-scale, short-route and simple-model limitations
+remain assigned to the dependent milestones.
+
+Next: complete current chapter receipt and PR CI, then reconcile its final head
+into `codex/sec-world-001-genesis`. That separate worktree currently contains
+finite graph-first generation work; authoritative world integration and visual
+working sets are in progress. No world qualification is claimed yet.
