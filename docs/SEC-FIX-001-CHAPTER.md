@@ -24,6 +24,24 @@ SECLUSION_PACKAGE_ROOT=.evidence/offline-city uv run --offline --no-project --wi
 
 The driver labels its verified completed-city fixture, then uses public dispatch/import controls and browser keyboard/mouse input. It captures a genuine gameplay screenshot and local recording, checks pointer capture, chorded quick fire, aiming, reload feedback, pause/focus lifecycle, neutral controller admission and v10 resource continuity. Its receipt records failures as well as successes. Browser results belong to the actual manifest and packaged input hashes, not this prose.
 
+## Final current-runtime qualification
+
+All 14 chapter checks passed against the frozen `fe20b032a3d951d24ed673988b88ceaeac6f4df2` runtime, including the corrected mounted camera, impact feedback and equipment-specific heat status. The package is the same exact input as the final root route: SHA-256 `0e867722031c9c1ad89a306f5a665bda293de0bc780e21ee36c79abac5767871`, package manifest `42f7ea49ec604baf961c8cb311802f737936adb316f3819124ef80df01583318`. The clean execution boundary was `9cc743cd78e9379bf046b8371d52b7bd92334883`, tree `0ec53553361a4ae93d75b7182f36c1f9df285fa0`; only evidence tooling/docs changed after packaging. The driver verified every packaged file hash, recorded the served runtime inventory and reported `servedMatchesSourceAtStart: true`.
+
+```sh
+uv run --offline --no-project --with playwright==1.56.0 python scripts/playability_chapter_acceptance.py --package .evidence/sec-fix-001/acceptance-final-current-site --out .evidence/sec-fix-001/chapter-final-current
+```
+
+The command exited zero in 10.087 wall seconds, including the labelled setup and both faction peer routes. [Final browser receipt](SEC-FIX-001-CHAPTER-BROWSER.json), SHA-256 `f8bb69c8cc5f948e0e99f546878a9f6ade341ff588a639869ef3a8f2941135dc`, retains the source identity, environment, checks, observations and artifact hashes. [The newly executed Bun peer receipt](SEC-FIX-001-CHAPTER-PEER.json) records both complete current eight-operation routes. Their journals match Chromium byte for byte with the same Guild and Circuit digests recorded below; this is new execution, not reuse of those earlier results.
+
+[Current genuine gameplay screenshot](images/playability-chapter-current.png) shows the loaded weapon, chapter objective, vehicle and enabled original audio. Its SHA-256 is `9d0af72c4aef84b11249e00cdc1d6728bc2bec4989e245271aff45162a514c59`. The complete local recording remains at `.evidence/sec-fix-001/chapter-final-current/video/1d8eb404a7d431dc0dddd095faf4088b.webm`, SHA-256 `5d0cb80c7895058e0787ea220bca68a0b966dc88164ba9c17d9ba7b7895082fb`. Earlier screenshots and receipts remain preserved.
+
+Chromium 141.0.7390.37 rendered an 806×423 canvas at DPR 1 through ANGLE Vulkan SwiftShader (Subzero). Sixty active requestAnimationFrame intervals had median 33.3 ms, p95 33.4 ms and maximum 33.4 ms; reported JavaScript heap was 11,200,000 bytes. This brief software-rendered observation includes browser automation and does not demonstrate native GPU performance, 60 FPS or a resource-growth bound. Original synthesized audio activation was exercised; audible quality was not judged by a human.
+
+Trusted mouse deltas and the separately labelled synthetic relative admission check remain distinct. Physical mouse feel, gamepad hardware behaviour and owner enjoyment remain unqualified. The earlier failed headless pointer assumption is retained below. No new failure occurred in this final run.
+
+## Earlier execution boundaries
+
 At source boundary `51c73f4`, packaged Chromium 141.0.7390.37 with Python Playwright 1.56.0 passed the chapter control/continuity route in 6.115 seconds of automation wall time. The local receipt `.evidence/sec-fix-001/chapter-attempt-3/manifest.json` has SHA-256 `00685ea11e003bdfcd1ea7ad13506402390bca4d934f49064f2ccc9ded8d53a6`. [Genuine chapter gameplay](images/playability-chapter.png) shows the resulting view; a local WebM is retained beside that receipt. Attempt 1 is retained as a failed harness assumption: headless CDP issued trusted relative motion followed by equal reverse warps, so net aim could cancel. The passing driver records those native events and separately labels a controlled relative event for aim admission. This is a headless input limitation, not evidence of natural mouse feel on owner hardware.
 
 The current-only route in `src/lab/playable-night-route.js` uses A/D for chassis steering and recorded independent mounted aim. The historical route driver is unchanged. The complete current Guild and Circuit routes exercise all eight assignments and ground/road/air progression; they remain direct automated routes, not human pacing claims. The browser driver additionally executes `scripts/playability_night_receipt.mjs` under pinned Bun and compares both complete journals byte for byte with Chromium from the same packaged modules. Failed peer comparisons remain failures; a test name alone never authorizes evidence reuse.
