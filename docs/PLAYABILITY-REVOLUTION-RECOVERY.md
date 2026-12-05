@@ -346,3 +346,50 @@ traversal, exact-head CI, a minor retained-core HUD label correction and owner
 acceptance remain pending in this record. Next: bind subsequent runtime changes
 to new qualification, update the final acceptance inventory and open the stacked
 review PR. No merge, tag or release occurred.
+
+
+## GENESIS authoritative route and runtime freeze
+
+Branch: `codex/sec-world-001-genesis`. Runtime commit:
+`809473758782fd65e2b4b060b5634006ab852705`; tree:
+`a8ff3e676be41e2a664b12681e4eea7e846a7f71`.
+Core integration was committed at `b91f050`, resource/route corrections at
+`39725f9`, conservative patrol queries at `f327ca5`, and the bounded immutable
+static-pose memo at `8094737`. This record adds only evidence/documentation.
+
+Completed: versioned Genesis/v11 saves and explicit continuation, the connected
+1,024-metre generated city and core gateway, indexed collision, ground/road/air
+handoffs, immediate owned aircraft access, explicit underground lifts, finite
+physical supplies/salvage, portable repair kits, local depletion recovery depots,
+and four resource-conserving operations. No existing edition is silently moved.
+Genesis-to-Long-Night departure is explicitly unsupported rather than dropping
+generated-world history. Expanded generated opposition remains SEC-COMBAT-001.
+
+The public-command route completed all four operations in 73,363 ticks, or
+20 minutes 22.717 simulated seconds, with two actual segment continuations.
+It traversed 1,041.4 m on foot, 4,649.4 m by road and 3,006.0 m by air. Final
+credits were 1,125 with no retained mission cargo. These direct controller
+figures do not represent human pacing or enjoyment. Stage saves and full output
+are in `.evidence/genesis-route-2`; the route and replay hashes are in
+`SEC-WORLD-001-CORE.md`. An earlier route failure exposed an aerial layer check
+and was retained under `.evidence/genesis-route`; the corrected full route passed.
+The independently reproduced basement boarding fault was fixed in `39725f9`.
+
+Executed for the final collision optimization: 16 targeted Bun tests passed;
+6,000 per-tick canonical state hashes equal the pre-optimization baseline;
+the entire 1,640,613-byte full route replay remains byte-identical. Measured
+restore observations were 85.571 seconds before optimization, 51.883 seconds
+after conservative candidate selection and 24.285 seconds after the bounded
+static-pose memo. Restore remains a visible limitation. Profiles/receipts and
+complete identity implications are in `SEC-WORLD-001-OPT.md` and the tracked
+`docs/evidence/SEC-WORLD-001-OPT.json`; concurrent CPU qualification is not a
+native-hardware speed or Chromium frame-rate claim.
+
+Changed final-runtime files: `src/genesis/integration.js` and
+`tests/genesis-spatial-parity.test.js`; prior core/route ownership is committed.
+This author's worktree contains no remaining runtime change. The earlier
+409471b Chromium workbench result remains evidence for that earlier runtime;
+final optimized-runtime browser traversal, peer replay, current CI and owner
+playthrough acceptance are pending. Next: package the frozen runtime, retain
+actual browser/performance evidence, and advance the separately stacked combat
+implementation. No merge, tag or release is authorized or performed.
