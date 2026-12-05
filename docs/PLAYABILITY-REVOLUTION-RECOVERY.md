@@ -114,3 +114,60 @@ receipt binding, CI and independent review. Known limits: original city scale,
 short direct-route pacing, conservative axis-aligned bodies and finite authored
 enemy lanes. Next: finish packaged first-minute qualification and chapter
 compatibility before opening SEC-FIX-001 for owner review.
+
+## Integrated correction boundary · 8be5196
+
+The implementation branch is `codex/sec-fix-001-playability`. The clean boundary
+is `8be5196ce6d1c2c55e179eaa186631b807a4a8c3`, tree
+`7e944f2111d4faa611b6b585fd5ce71cdad98a93`. A detached qualification worktree
+at `/home/trent/worktrees/seclusion-sec-fix-001-qualified` freezes that source.
+Remote tag inspection confirms only `v1.0.0` at `dd80b7f`.
+
+Completed: ordinary current new-game/menu, explicit v9 continuation and vault,
+6/48 starter, visible finite supplies and nearby recovery, reciprocal swept
+hostile collision, occupied deployment rejection, bounded enemy detours,
+independent mounted rigs, camera/ray alignment, resource/status/audio feedback,
+shared chapter pointer input, explicit v10 Night with mounted carry and solid
+linked-v2 opponents. Standalone/historical Foundry simulation remains its original
+edition; pointer controls are shared. New current Night routes completed both
+factions (350.08 / 335.68 simulated seconds) and matched Bun/Chromium journals.
+
+The root browser route passed at its explicitly frozen earlier package in
+`.evidence/sec-fix-001/acceptance-5/`, 41.433 simulated / 49.141 wall seconds.
+It exercised ready weapon, depletion, physical pickup, enemy separation/defeat,
+mounted ordinary-hostile damage, road travel, exit and byte-identical save/load.
+Receipt SHA-256 `bf20a251675ff6301e5c6b4a5a8fc25f69a3336d482dcea3c65217c2686cddad`.
+A fresh route including occupied-machine detour and corrupt-slot refusal is
+running against the corrected package. It is not yet reported passed here.
+
+The earlier root cross-runtime check failed only at mounted road yaw:
+Chromium `2.2898349882893854e-16`, Bun `-3.3306690738754696e-16`.
+The actual diagnostic remains in `acceptance-5/cross-runtime-failure.json`.
+Commit `19b19d2` canonicalizes new mounted aim; fresh cross-runtime evidence is
+pending. Native CDP pointer warping also required a driver-coordinate correction;
+failed attempts remain separate. No synthetic state injection established the
+successful root player route.
+
+Chapter receipt `.evidence/sec-fix-001/chapter-attempt-4/manifest.json`, SHA-256
+`e097658192662e002b8ad0652b9a1244c4f99b32629d14ce22688847e6dc0afa`, passed 14 checks
+and full current faction peer reconstruction. Its package and source identities
+are in that receipt. The final driver's new performance fields need execution.
+All browser observations use SwiftShader, not owner hardware.
+
+Changed paths span `src/city`, `src/playability`, chapter/Long Night integration,
+shared input/audio, tests, packaged browser drivers, root UI and documentation.
+Git commits preserve each coherent increment; no user work was discarded.
+Automatic CI now retains all Bun/Python/endurance gates, runs focused current
+browser acceptance and keeps old browser experiments explicitly dispatchable.
+No qualified invariant reuse is claimed; see PLAYABILITY-CI.md.
+
+Pending: final frozen full regression inventory, fresh browser/peer receipts,
+exact-head independent review, PR creation and CI. Known remaining product limits:
+small original city/chapters, short direct routes, simple procedural silhouettes,
+owner device feel and enjoyment. Owner acceptance remains outstanding.
+
+Next: finish SEC-FIX-001 qualification and PR. Genesis implementation may proceed
+in a separate stacked worktree rooted at this source while these checks run;
+its base must be reconciled with the final playability branch before PR creation.
+SEC-VISUAL-001 remains blocked on the exact upstream capabilities recorded in
+PLAYABILITY-UPSTREAM.md. No merge, tag, release or donor edits are authorized.
