@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import {CAMPAIGN_BYTES,starterCampaign,serializeCampaign} from './campaign.js';
 import {CampaignEditor,promoteCampaign,promotedCampaign,promotedIds} from './editor.js';
-import {CampaignProgress,PROGRESS_BYTES,restoreCampaignProgress} from './campaign-run.js';
+import {CampaignProgress,inspectHistoricalProgress,PROGRESS_BYTES,restoreCampaignProgress} from './campaign-run.js';
 import {bindStoryEditor} from './story-editor.js';
 import {mountSceneEditor} from './scene-editor.js';
 import {bindChapterPlayer} from './chapter-player.js';
@@ -68,7 +68,7 @@ function selectTab(next){
 }
 function abandonPlay(){player.stop();activeOperation=null;progress=null;readGeneration++;}
 function download(name,text){
-  const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  const url=URL.createObjectURL(text instanceof Blob?text:new Blob([text],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function changeHistory(action,message){
@@ -81,7 +81,7 @@ function loadFile(input,limit,read){
       if(file.size>limit)throw Error('File exceeds its byte budget.');
       const text=await file.text();
       if(version!==readGeneration||revision!==editor.revision)return;
-      await read(text);
+      await read(text,file);
     }catch(error){if(version===readGeneration)status(error.message,true);}
   };
 }
@@ -124,6 +124,34 @@ $('back-editor').onclick=()=>selectTab('scene');
 $('start-campaign').onclick=()=>guard(()=>{const candidate=new CampaignProgress(samePromoted(),$('faction').value);abandonPlay();progress=candidate;dispatch();status('Select an available assignment.');});
 $('resume-campaign').onclick=()=>guard(async()=>{const generation=readGeneration,candidate=await CampaignProgress.load(localStorage,samePromoted(),$('faction').value);if(generation!==readGeneration)return;abandonPlay();progress=candidate;dispatch();status('Verified saved campaign.');});
 $('export-progress').onclick=()=>guard(()=>download(progress.pack.id+'-progress.json',progress.export()));
-loadFile($('import-progress'),PROGRESS_BYTES,async text=>{const generation=readGeneration,candidate=await restoreCampaignProgress(text,samePromoted(),$('faction').value);if(generation!==readGeneration)return;abandonPlay();progress=candidate;dispatch();status('Verified imported custom campaign.');});
+loadFile($('import-progress'),PROGRESS_BYTES,async(text,file)=>{
+  const generation=readGeneration;
+  let candidate;
+  try{candidate=await restoreCampaignProgress(text,samePromoted(),$('faction').value);}
+  catch(error){
+    if(generation!==readGeneration)return;
+    const archive=inspectHistoricalProgress(text);
+    if(!archive)throw error;
+    showArchive(archive,file);return;
+  }
+  if(generation!==readGeneration)return;
+  abandonPlay();progress=candidate;dispatch();status('Verified imported custom campaign.');
+});
+function showArchive(archive,original){
+  $('archive-summary').textContent=archive.title+' · '+archive.faction+' · '+archive.completed.length+
+    ' assignments complete · '+archive.credits+' historical CR';
+  const lines=archive.completed.map(row=>row.title+' · completed at tick '+row.tick+' · '+row.credits+' CR');
+  if(archive.pending)lines.push(archive.pending.title+' · saved at tick '+archive.pending.tick);
+  $('archive-assignments').replaceChildren(...lines.map(line=>{
+    const item=document.createElement('li');item.textContent=line;return item;
+  }));
+  $('export-archive').onclick=()=>download(original.name||archive.id+'-v2-progress.json',original);
+  $('progress-archive').hidden=false;
+  status('Opened verified historical campaign progress for read-only inspection.');
+}
+$('close-archive').onclick=()=>{
+  $('progress-archive').hidden=true;$('archive-summary').textContent='';
+  $('archive-assignments').replaceChildren();$('export-archive').onclick=null;
+};
 window.addEventListener('pagehide',e=>{if(!e.persisted){readGeneration++;scenePanel.dispose();player.dispose();}});
 guard(updateLibrary);refresh();status('Edit the scene or mission graph, then validate your draft.');

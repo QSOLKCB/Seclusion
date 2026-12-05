@@ -1,8 +1,9 @@
 import {test} from 'bun:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {admitCampaign,parseCampaign,serializeCampaign,starterCampaign,availableOperations} from '../src/foundry/campaign.js';
 import {CampaignEditor,promoteCampaign,promotedCampaign} from '../src/foundry/editor.js';
-import {CampaignProgress,restoreCampaignProgress} from '../src/foundry/campaign-run.js';
+import {CampaignProgress,inspectHistoricalProgress,restoreCampaignProgress} from '../src/foundry/campaign-run.js';
 import {ChapterRun} from '../src/foundry/chapter-run.js';
 import {finishChapter} from '../src/lab/chapter-fixtures.js';
 import {importCampaign} from '../src/city/save.js';
@@ -91,4 +92,35 @@ test('a separate assignment cannot erase a saved optional dispatch',async()=>{
  assert.equal(saved,p.export());assert.throws(()=>p.abandon(main.id));
  p.abandon(side.id);await p.complete(main.id,mainRun.exportRun());await p.save(store);
  assert.deepEqual((await CampaignProgress.load(store,p.pack,p.faction)).completed,[main.id]);
+});
+
+
+test('original v2 progress containing a clock-rejected chapter remains verifiable in a read-only archive',async()=>{
+ const text=readFileSync(new URL('./fixtures/foundry-v2-clock-progress.json',import.meta.url),'utf8'),record=JSON.parse(text);
+ const archive=inspectHistoricalProgress(text);
+ assert.deepEqual(archive,{id:'switchyard-campaign',title:'Switchyard dispatches',faction:'guild',completed:[],credits:0,
+   pending:{operation:'first-dispatch',title:'The Lantern Shift',tick:1,credits:0}});
+ assert.ok(Object.isFrozen(archive)&&Object.isFrozen(archive.pending)&&Object.isFrozen(archive.completed));
+ assert.throws(()=>admitCampaign(record.pack),/tick chapter budget/);
+ await assert.rejects(()=>restoreCampaignProgress(text,record.pack,record.faction),/tick chapter budget/);
+ const store=storage();assert.throws(()=>promoteCampaign(store,record.pack));assert.equal(store.map.size,0);
+ for(const change of [r=>{r.pending.replay.result.tick++;},r=>{r.pending.replay.result.credits=45;},
+   r=>{r.pending.operation='other';},r=>{r.faction='circuit';},r=>{r.finished=[r.pending];r.pending=null;},
+   r=>{r.pack.operations[0].access=['missing'];},r=>{r.pack.chapters[0].title='Different tape';}]){
+   const bad=structuredClone(record);change(bad);assert.throws(()=>inspectHistoricalProgress(JSON.stringify(bad)));
+ }
+});
+
+test('archived v2 credits come from unique completed recordings in dependency order',()=>{
+ const draft=structuredClone(starterCampaign()),first=draft.operations[0];
+ const next={...structuredClone(first),id:'evening',requires:[first.id]};
+ first.endings={guild:'',circuit:''};draft.operations.push(next);
+ const legacy=new ChapterRun(draft.chapters[0],'guild');finishChapter(legacy,'guild');
+ const row={operation:first.id,replay:JSON.parse(legacy.exportRun())};
+ const archive={format:'seclusion.foundry-progress.v2',pack:draft,faction:'guild',finished:[row],pending:null};
+ const inspected=inspectHistoricalProgress(JSON.stringify(archive));
+ assert.equal(inspected.completed[0].tick,legacy.state.tick);assert.equal(inspected.credits,45);
+ assert.throws(()=>inspectHistoricalProgress(JSON.stringify({...archive,finished:[{...row,operation:next.id}]})),/Unavailable/);
+ assert.throws(()=>inspectHistoricalProgress(JSON.stringify({...archive,finished:[row,{...row,operation:next.id}]})),/reuses/);
+ assert.equal(inspectHistoricalProgress(new CampaignProgress(draft,'guild').export()),null);
 });

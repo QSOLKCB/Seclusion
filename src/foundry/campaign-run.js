@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 import {fields} from '../armoury/equipment.js';
 import {readDocument} from './chapter-data.js';
-import {admitCampaign,availableOperations,GROUPS,serializeCampaign} from './campaign.js';
+import {admitCampaign,availableOperations,GROUPS,readRecordedCampaign,serializeCampaign} from './campaign.js';
 import {ChapterRun,restoreChapter} from './chapter-run.js';
 
 export const CUSTOM_PROGRESS='seclusion.foundry-progress.v3',PROGRESS_BYTES=16*1024*1024;
+const ORIGINAL_PROGRESS='seclusion.foundry-progress.v2';
 const saveKey=(id,faction)=>'seclusion.foundry.v2.progress.'+id+'.'+faction;
 async function sha(text){
   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
@@ -101,10 +102,14 @@ export class CampaignProgress{
   }
 
 }
-export async function restoreCampaignProgress(text,pack,faction){
+function readProgress(text){
   const r=readDocument(text,PROGRESS_BYTES);
-  if(!fields(r,['format','pack','faction','finished','pending'])||![CUSTOM_PROGRESS,'seclusion.foundry-progress.v2'].includes(r.format)||
+  if(!fields(r,['format','pack','faction','finished','pending'])||![CUSTOM_PROGRESS,ORIGINAL_PROGRESS].includes(r.format)||
     !Array.isArray(r.finished)||r.finished.length>16)throw Error('Unsupported custom progress record.');
+  return r;
+}
+export async function restoreCampaignProgress(text,pack,faction){
+  const r=readProgress(text);
   if(serializeCampaign(r.pack)!==serializeCampaign(pack)||r.faction!==faction)throw Error('This progress belongs to another campaign or faction.');
   const result=new CampaignProgress(pack,faction);
   const archived=new Set();
@@ -128,4 +133,36 @@ export async function restoreCampaignProgress(text,pack,faction){
     await result.checkpoint(r.pending.operation,await admittedText(r.pending));
   }
   return result;
+}
+
+// Historical inspection exposes only verified summaries. Its pack and reconstructed
+// runs never become an editor draft, a live dispatch or a source of local credits.
+export function inspectHistoricalProgress(text){
+  const record=readProgress(text);
+  if(record.format!==ORIGINAL_PROGRESS)return null;
+  const pack=readRecordedCampaign(record.pack),faction=record.faction;
+  if(!GROUPS.includes(faction))throw Error('Unknown historical campaign faction.');
+  const finished=new Set(),recordings=new Set();
+  function verify(row,phase){
+    if(!fields(row,['operation','replay']))throw Error('Invalid historical assignment record.');
+    const operation=pack.operations.find(o=>o.id===row.operation);
+    if(!operation||finished.has(operation.id)||!operation.factions.includes(faction)||
+      !operation.requires.every(id=>finished.has(id)))throw Error('Unavailable historical assignment.');
+    const chapter=pack.chapters.find(c=>c.id===operation.chapter);
+    const run=restoreChapter(JSON.stringify(row.replay),chapter);
+    if(run.dispatch||run.initialFaction!==faction||run.loadout!==null||run.state.phase!==phase)
+      throw Error('Historical recording does not match its assignment.');
+    const canonical=run.exportRun();
+    if(recordings.has(canonical))throw Error('Historical progress reuses a recording.');
+    recordings.add(canonical);
+    return Object.freeze({operation:operation.id,title:operation.title,tick:run.state.tick,credits:run.state.credits});
+  }
+  const completed=record.finished.map(row=>{
+    const summary=verify(row,'clear');
+    finished.add(summary.operation);
+    return summary;
+  });
+  const pending=record.pending===null?null:verify(record.pending,'running');
+  return Object.freeze({id:pack.id,title:pack.title,faction,completed:Object.freeze(completed),pending,
+    credits:completed.reduce((total,row)=>total+row.credits,0)});
 }

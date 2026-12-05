@@ -74,6 +74,21 @@ def run():
             assert all(set(r['domains'])=={'road','air','ground'} for r in outcomes)
             assert all(k.startswith('seclusion.foundry.v2.') for k in page.evaluate('Object.keys(localStorage)'))
             receipt['outcomes']=outcomes;log('Clean-profile canonical import, promotion and both reconstructed mixed-domain outcomes')
+            live_state=page.locator('#campaign-state').text_content()
+            stored=page.evaluate('JSON.stringify(localStorage)')
+            # Include a UTF-8 BOM and trailing whitespace to catch reserialization on download.
+            original=b'\xef\xbb\xbf'+(ROOT/'tests/fixtures/foundry-v2-clock-progress.json').read_bytes()+b'\r\n'
+            page.locator('#import-progress').set_input_files({'name':'historical.json','mimeType':'application/json','buffer':original})
+            page.locator('#progress-archive').wait_for()
+            assert '0 historical CR' in page.locator('#archive-summary').text_content()
+            assert 'saved at tick 1' in page.locator('#archive-assignments').text_content()
+            with page.expect_download() as pending:s.click('export-archive')
+            download=pending.value
+            assert download.suggested_filename=='historical.json' and download.path().read_bytes()==original
+            assert page.locator('#campaign-state').text_content()==live_state and page.evaluate('JSON.stringify(localStorage)')==stored
+            s.click('close-archive');assert page.locator('#progress-archive').is_hidden()
+            receipt['historicalArchiveSha256']=hashlib.sha256(original).hexdigest()
+            log('Verified read-only historical progress inspection, exact original download and live campaign isolation')
         receipt['status']='pass';receipt['packSha256']=hashlib.sha256(raw.encode()).hexdigest()
     except BaseException as e:
         receipt.update(status='failed',error=str(e));raise

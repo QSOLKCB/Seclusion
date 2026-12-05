@@ -24,6 +24,10 @@
 <button id="test-chapter">Preview open chapter</button><button id="start-campaign">Start promoted campaign</button><button id="resume-campaign">Resume local campaign</button><button id="back-editor">Return to editor</button></div>
 <p id="campaign-state" role="status"></p><div id="dispatch-list"></div><div id="chapter-player"></div>
 <div class="studio-tools"><button id="export-progress">Export campaign progress</button><label>Import campaign progress <input type="file" id="import-progress" accept=".json,application/json"></label></div>
+<section id="progress-archive" aria-labelledby="archive-title" hidden>
+<h3 id="archive-title">Historical campaign progress · read-only</h3><p id="archive-summary"></p><ul id="archive-assignments"></ul>
+<button id="export-archive">Download original progress file</button><button id="close-archive">Close archive</button>
+</section>
 </section>
 </main><script type="module" src="../src/foundry/studio.js"></script>
 </body></html>

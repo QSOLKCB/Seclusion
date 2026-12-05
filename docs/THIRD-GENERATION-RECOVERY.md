@@ -1,5 +1,11 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## SEC-207 corrective qualification
+
+Candidate `b59514de89f4c4480ce664c1f0bb5d44a7190d11`, tree `85b5e1b0b2545a5683f88c8460d82f3284c72c3f`, passed 175 Bun tests, 11 Python tests, 25 vendor checks, the historical semantic hash, the 1,000-cycle workload, hard-quota chapter admission, the packaged creator and player and 16 editor trials on SwiftShader and the native RTX 5060 Ti. The ZIP SHA-256 was `dc2b69e3cd3d9f11932d370e15771506cde193756eeeda0a69baa949101f3299`. Its clean-checkout GPU register has SHA-256 `d0ee73a00906c72e7677ef6a3a4d8d33f8c745604808bad3d4edade23efe2128` in `seclusion-sec207-reviewed/.evidence/sec-207/scene-qualification.json`.
+
+Independent review then reconstructed a real original v2 custom campaign save with a one-tick checkpoint in an over-budget chapter. The standalone tape remained readable, but its containing campaign could no longer be opened. The following boundary adds read-only archive inspection and byte-preserving download for these historical campaign files. The strict compiler still governs playable dispatches. The historical fixture and editor regression accompany the correction.
+
 ## SEC-207 first published studio candidate
 
 [Foundry II PR #25](https://github.com/QSOLKCB/Seclusion/pull/25) starts at Machine Garage `2b72324`. Its first published candidate `32a26c1ba223c556666dfee4d144e5fffcc4344e`, tree `b6caf943166e4c5f3f89e764c0633119d37db0af`, passed 163 Bun tests, 11 Python tests, the 1,000-cycle editor workload and packaged player and creator scenarios. The 12-objective Bridge Service pack exported by the creator test paid 37/42 credits over its two 1,612-tick routes. Native/software visual qualification is recorded under `.evidence/sec-207/scene-qualification.json` in the detached `seclusion-sec207-studio` checkout, SHA-256 `da947c61f7523e1470a620f47f5d5e0bb224fe8fdb24ca3b5c67d7d619fa02af`.
