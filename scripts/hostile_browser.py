@@ -1,10 +1,34 @@
 """Packaged Hostile City operation through the public controls, with no pose injection."""
 import argparse, hashlib, importlib.metadata, json, math, time
 from pathlib import Path
-from city_browser import campaign_browser, ROOT
-from evidence_identity import source_identity
+# The public keyboard commands are 8 yaw / 6 pitch units per tick. The
+# public look stick supplies finer units, including under batched RAF ticks.
+def aim_stick_fraction(error, scale):
+    # GroundClock receives at most 0.1 s (six 60 Hz ticks) per frame.
+    units = max(1, min(4, math.floor(abs(error) / (.004 * 6))))
+    return -math.copysign(.2 + .8 * units / scale, error)
+
+
+def observed_aim_pulse(page, axis, before, begin, end):
+    """Hold a native input until the public HUD observes angular movement."""
+    begin()
+    try:
+        page.wait_for_function(
+            """([axis,before])=>Number(document.querySelector('#state').dataset[axis])!==before""",
+            arg=[axis, before], timeout=10000)
+    finally:
+        end()
+    # Sample a tick after release so the next correction uses the resulting pose,
+    # including any additional ticks admitted during the release round-trip.
+    tick = int(page.locator('#state').get_attribute('data-tick'))
+    page.wait_for_function(
+        "tick=>Number(document.querySelector('#state').dataset.tick)>tick",
+        arg=tick, timeout=10000)
+
 
 def main():
+    from city_browser import campaign_browser, ROOT
+    from evidence_identity import source_identity
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--package',type=Path,required=True);parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--branch',choices=['guild','circuit'],default='guild')
     args=parser.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=False)
@@ -15,7 +39,7 @@ def main():
         'servedMatchesSourceAtStart':all(sha((ROOT/f['path']).read_bytes())==f['sha256'] for f in runtime),
         'packageManifestSha256':sha((args.package/'PACKAGE-MANIFEST.json').read_bytes()),'playwright':importlib.metadata.version('playwright'),
         'driverSha256':sha(Path(__file__).read_bytes()),'viewport':{'width':960,'height':800},
-        'branch':args.branch,'route':[],'limitations':['Native keyboard route, not a human playthrough.','SwiftShader observations do not establish owner hardware performance.']}
+        'branch':args.branch,'route':[],'limitations':['Native keyboard movement/fire and coarse aim; public look-stick fine aim via native pointer, not a human playthrough.','SwiftShader observations do not establish owner hardware performance.']}
     assert all(sha((args.package/f['path']).read_bytes())==f['sha256'] for f in manifest['files'])
     start=time.monotonic();held=set();fighting=False;travel={'ground':0.0,'street':0.0,'air':0.0};last=None
     def write():(out/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
@@ -156,13 +180,38 @@ def main():
                     # for a legitimate shot to intersect it.
                     if rayhit(origin,direction,body,length+5)!=math.inf:return True
                     dy=wrap(yaw-float(d['yaw']));dp=pitch-float(d['pitch'])
-                    if abs(dy)<.018 and abs(dp)<.014:return True
                     yaw_axis=abs(dy)/.032>=abs(dp)/.024
-                    code=('ArrowLeft' if dy>0 else 'ArrowRight') if yaw_axis else ('i' if dp>0 else 'k')
-                    error=dy if yaw_axis else dp;duration=60 if abs(error)>.24 else (2,4,8,12,18,26,50)[attempt%7]
-                    keys();p.keyboard.press(code,delay=duration);tick=int(state()['tick'])
-                    p.wait_for_function("tick=>Number(document.querySelector('#state').dataset.tick)>tick",arg=tick,timeout=10000)
-                    trace.append({'tick':tick,'yawError':dy,'pitchError':dp,'holdMs':duration})
+                    axis='yaw' if yaw_axis else 'pitch'
+                    error=dy if yaw_axis else dp
+                    before=float(d[axis])
+                    keys()
+                    if abs(error)>.24:
+                        code=('ArrowLeft' if dy>0 else 'ArrowRight') if yaw_axis else ('i' if dp>0 else 'k')
+                        begin=lambda:p.keyboard.down(code)
+                        end=lambda:p.keyboard.up(code)
+                        control='keyboard'
+                    else:
+                        # A full digital pulse can span several simulation ticks
+                        # in SwiftShader. Use the real public analog look stick
+                        # for the residual, never a pose/command injection.
+                        stick=p.locator('[data-stick="look"]')
+                        stick.scroll_into_view_if_needed()
+                        box=stick.bounding_box()
+                        if box is None:controller_failure('Public look stick unavailable',target=identifier,attempts=trace)
+                        fraction=aim_stick_fraction(error,32 if yaw_axis else 24)
+                        x=box['x']+box['width']/2*(1+(fraction if yaw_axis else 0))
+                        y=box['y']+box['height']/2*(1+(0 if yaw_axis else fraction))
+                        def begin():
+                            p.mouse.move(x,y)
+                            p.mouse.down()
+                        end=p.mouse.up
+                        control='look-stick'
+                    try:
+                        observed_aim_pulse(p,axis,before,begin,end)
+                    except Exception as exc:
+                        controller_failure('Native combat aim input not observed',target=identifier,attempts=trace,axis=axis,control=control,error=str(exc))
+                    after=state()
+                    trace.append({'tick':int(after['tick']),'yawError':dy,'pitchError':dp,'control':control,'axis':axis,'before':before,'after':float(after[axis])})
                 controller_failure('Native combat aim failed',target=identifier,attempts=trace)
             def fight():
                 nonlocal fighting
@@ -246,6 +295,12 @@ def main():
             def objective():return objectives[int(state()['hostileStage'])]
             def site_for(target):return next(s for s in world['sites'] if s['id']==target['siteId'])
             assert p.evaluate('localStorage.length')==0
+            # Enable the documented public look stick using its settings UI.
+            # This also avoids acquiring pointer lock when New Game is clicked.
+            p.locator('#settings > summary').click()
+            p.check('#touch-enabled')
+            p.locator('#settings > summary').click()
+            assert p.locator('[data-stick="look"]').is_visible()
             p.click('#new-game');press('Escape');p.locator('#play').press('Enter')
             assert state()['edition']=='seclusion.hostile-city.v1';assert state()['mag']=='12' and state()['reserve']=='48'
             info=p.evaluate("async branch=>{const {genesisWorld}=await import('./src/genesis/integration.js'),{hostileObjectives}=await import('./src/hostile/missions.js'),{DOOR_BOX}=await import('./src/city/scene.js');const world=genesisWorld({seed:2096});return {world:world.generated,boxes:world.boxes.map(b=>({min:b.min,max:b.max})),objectives:hostileObjectives(world,branch),door:{min:[DOOR_BOX[0],0,DOOR_BOX[1]],max:[DOOR_BOX[2],2.5,DOOR_BOX[3]]}}}",args.branch)
