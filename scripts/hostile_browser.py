@@ -157,11 +157,10 @@ def main():
                     if rayhit(origin,direction,body,length+5)!=math.inf:return True
                     dy=wrap(yaw-float(d['yaw']));dp=pitch-float(d['pitch'])
                     if abs(dy)<.018 and abs(dp)<.014:return True
-                    desired=[]
-                    if abs(dy)>=.018:desired.append('ArrowLeft' if dy>0 else 'ArrowRight')
-                    if abs(dp)>=.014:desired.append('i' if dp>0 else 'k')
-                    duration=60 if max(abs(dy),abs(dp))>.15 else (2,4,8,12,18,26)[attempt%6]
-                    keys(desired);p.wait_for_timeout(duration);keys();tick=int(d['tick'])
+                    yaw_axis=abs(dy)/.032>=abs(dp)/.024
+                    code=('ArrowLeft' if dy>0 else 'ArrowRight') if yaw_axis else ('i' if dp>0 else 'k')
+                    error=dy if yaw_axis else dp;duration=60 if abs(error)>.24 else (2,4,8,12,18,26,50)[attempt%7]
+                    keys();p.keyboard.press(code,delay=duration);tick=int(state()['tick'])
                     p.wait_for_function("tick=>Number(document.querySelector('#state').dataset.tick)>tick",arg=tick,timeout=10000)
                     trace.append({'tick':tick,'yawError':dy,'pitchError':dp,'holdMs':duration})
                 controller_failure('Native combat aim failed',target=identifier,attempts=trace)
