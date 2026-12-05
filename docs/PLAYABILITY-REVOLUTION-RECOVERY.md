@@ -640,3 +640,11 @@ identity limits are in `SEC-COMBAT-001-CHECKPOINT-REVIEW.md`.
 No runtime edits remain from this author. Final whole-mission browser, current CI,
 PR review and owner acceptance remain coordinated separately. No merge, tag or
 release is performed by this record.
+
+## Owner merge and Hostile City CI publication boundary
+
+The owner merged PR #27. Verified remote main is `a2b0eb861835fff402c91121882a761e079329a6`, tree `a2bf13ca883be54be687c989e9cc0034fe89d268`, identical to the qualified Playability head tree. No agent merge, tag or release action occurred. Post-merge verification47498272908 and Pages47498272900 are running. PR #28 automatically retargeted main, retaining head `35acb17fede48704aa658e448add3ac87f47ba4f`, tree `9ddaee0c752f37b5035c8b097191f18e9916775b`. Its verification47497565236 is running the corrected native route; other jobs and Pages validation passed. The prior aircraft-entry failure remains documented and is not declared resolved until that run passes.
+
+Hostile City is based on that Genesis review head. The latest authority remains `b0c670c`; late presentation-only recovery-message/visibility fixes at `b3a7337` passed seven targeted tests and independent source review. Frozen4e5c7d1 packaged equipment/Foundry/checkpoint browser checks passed18 checks in total; full native mixed-domain mission is still running. The1,000 public resource histories passed in372.730s at3bced16, receiptSHA `3b0c2cb88e4c0eafb72b0e17d10fde31213eadb6918cf0eae0260d7dc0841b03`. Complete sources, cycle records and qualification scope are committed.
+
+CI now preserves all inherited Bun/Python/vendor/kernel gates, generation and Genesis operation routes, and adds both complete faction routes, the1,000 public resource cycles, repeatable public UI fixtures, current equipment/Foundry/checkpoint browsers, native mission and complete Bun peer replay. The frozen Genesis browser remains manually executable at35acb17, alongside earlier manual reference workflows. No historical browser result is relabeled as a new run or qualified invariant reuse. The Pages deployment workflow tests the current campaign before a future owner-controlled deployment; no deployment is initiated by this change. Next: publish the third draft PR, inspect actualCI and finish final browser evidence.

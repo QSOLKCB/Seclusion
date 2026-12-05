@@ -18,7 +18,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,7 +37,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Verify packaged current campaign before deployment
         if: github.event_name != 'pull_request'
-        run: python scripts/genesis_browser.py --package .evidence/pages-site --out .evidence/sec-world-001/pages
+        run: python scripts/hostile_browser.py --package .evidence/pages-site --out .evidence/sec-combat-001/pages --branch guild
         env:
           SECLUSION_PACKAGE_ROOT: .evidence/pages-site
       - name: Upload browser verification evidence
@@ -46,7 +46,7 @@ jobs:
         with:
           name: pages-verification-${{ github.sha }}
           path: |
-            .evidence/sec-world-001/pages/
+            .evidence/sec-combat-001/pages/
           include-hidden-files: true
           if-no-files-found: warn
       - name: Upload Pages artifact
