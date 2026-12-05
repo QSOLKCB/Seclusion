@@ -18,7 +18,8 @@ const mounted=()=>Object.freeze({mag:12,reserve:48,shots:0,cooldown:0,reloadLeft
 export function initialPlayability(tick=0){return Object.freeze({rules:RESOURCE_RULES,initialRounds:54,ammoGranted:0,medicalGranted:0,repairGranted:0,collected:Object.freeze([]),emergencyClaims:0,patrolPositions:Object.freeze(Array.from({length:5},(_,i)=>Object.freeze(patrolCenter(i,tick)))),mounted:Object.freeze({road:mounted(),air:mounted()})});}
 export function weaponStatus(s){
  if(s.mode!=='ground'&&!(s.mode==='air'?s.aircraft:s.vehicle).hull)return 'Weapon unavailable';
- const w=s.mode==='ground'?s.weapon:s.playability?.mounted[s.mode==='air'?'air':'road'],g=s.mode==='ground'?s.gear:w;
+ const own=s.playability?.mounted[s.mode==='air'?'air':'road'];
+ const w=s.mode==='ground'?s.weapon:own??(s.sorties?s.weapon:null),g=s.mode==='ground'||!own?s.gear:w;
  if(!w)return 'Weapon unavailable';
  if(g?.reloadLeft)return 'Reloading';
  if(w.cooldown)return 'Cooling';

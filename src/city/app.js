@@ -25,7 +25,7 @@ import {trackFor} from '../music/events.js';
 import {RangeRun} from '../armoury/range.js';
 import {RangeView} from '../armoury/range-view.js';
 import {bindWorkbench} from '../armoury/workbench.js';
-import {appearance} from '../armoury/equipment.js';
+import {appearance,label as weaponLabel} from '../armoury/equipment.js';
 import {actorBodies,patrolPose} from '../playability/actors.js';
 import {PICKUPS,RESUPPLY,weaponStatus} from '../playability/resources.js';
 import {supplyGuide} from '../playability/presentation.js';
@@ -77,7 +77,7 @@ function hud(){
  $('map').dataset.contacts=JSON.stringify(actorBodies(s));
  const mounted=s.playability&&s.mode!=='ground'?s.playability.mounted[s.mode==='air'?'air':'road']:null;
  const currentWeapon=mounted??s.weapon;
- $('weapon-status').textContent=(mounted?'MOUNTED PULSE · ':'CARBINE · ')+currentWeapon.mag+' / '+currentWeapon.reserve+' · '+weaponStatus(s);
+ $('weapon-status').textContent=(s.mode!=='ground'&&s.sorties?'MOUNTED'+(mounted?' PULSE':' · carried rounds'):s.gear?weaponLabel(s.gear.equipped.frame):'SERVICE CARBINE')+' · '+currentWeapon.mag+' / '+currentWeapon.reserve+' · '+weaponStatus(s);
  $('weapon-status').dataset.empty=String(currentWeapon.mag===0);
  $('supply-hint').textContent=supplyGuide(s);
  Object.assign(el.dataset,{edition:run.edition,mountedMag:mounted?.mag??'',mountedReserve:mounted?.reserve??'',mountedShots:mounted?.shots??'',collected:s.playability?.collected.join(',')??'',reloadLeft:mounted?.reloadLeft??s.gear?.reloadLeft??0});
