@@ -1,0 +1,169 @@
+// SPDX-License-Identifier: Apache-2.0
+import {compileChapter,admitChapter} from './chapter.js';
+import {readDocument} from './chapter-data.js';
+import {atSite,distance,move,transfer} from './chapter-movement.js';
+import {admitCityCommand} from '../city/state.js';
+import {hitDistance} from '../city/combat.js';
+import {initialAircraft} from '../city/flight.js';
+import {invariant,InvariantError} from '../city/invariants.js';
+import {FREE_CITY_MATH as math} from '../free-city/math.js';
+import {admitBuild,FRAMES,machineStats} from '../machines/domain.js';
+import {fields,loadout as equipment,stats,initialGear,weaponTick,aimAngles} from '../armoury/equipment.js';
+
+export const CHAPTER_RULES='seclusion.chapter-run.v2', CHAPTER_TICKS=18000, CHAPTER_RUN_BYTES=1024*1024;
+const factions=['neutral','guild','circuit'];
+const body=build=>FRAMES.find(f=>f.id===build.frame);
+function admitLoadout(raw) {
+ if(raw===null)return null;
+ if(!fields(raw,['road','air','equipment']))throw TypeError('Invalid chapter loadout');
+ const road=admitBuild(raw.road),air=admitBuild(raw.air);
+ if(body(road).kind!=='road'||body(air).kind!=='air')throw TypeError('Wrong deployed machine kind');
+ return Object.freeze({road,air,equipment:equipment(raw.equipment)});
+}
+const freezePose=v=>Object.freeze({...v,position:Object.freeze(v.position)});
+function freezeState(s) {
+ return Object.freeze({...s,position:Object.freeze(s.position),road:freezePose(s.road),air:freezePose(s.air),
+  weapon:Object.freeze(s.weapon),visited:Object.freeze(s.visited)});
+}
+function targetHit(s,target,compiled,spec){
+ const origin=[s.position[0],s.mode==='air'?s.air.altitude:1.59,s.position[1]];
+ const [x,z]=target.position;
+ const [yaw,pitch]=aimAngles(s.yaw,s.pitch,2096,s.weapon.shots,spec.spread),cos=Math.cos(pitch);
+ const ray=[-Math.sin(yaw)*cos,Math.sin(pitch),-Math.cos(yaw)*cos];
+ const reach=hitDistance(origin,ray,[x-.45,.25,z-.45],[x+.45,1.95,z+.45],18);
+ if(reach===Infinity||compiled.world.boxes.some(b=>hitDistance(origin,ray,b.min,b.max,reach)<=reach))return false;
+ for(const kind of ['road','air']){
+  if(s.mode===kind)continue;
+  const m=s[kind],r=kind==='air'?1.45:2,y=kind==='air'?m.altitude:0;
+  const [mx,mz]=m.position;
+  if(hitDistance(origin,ray,[mx-r,kind==='air'?y-.55:0,mz-r],[mx+r,kind==='air'?y+.55:1.47,mz+r],reach)<=reach)return false;
+ }
+ return true;
+}
+function checkState(before,after,node){
+ invariant(after.tick===before.tick+1&&after.tick<=CHAPTER_TICKS,'INV-TIME-CHAPTER-001','Bounded accepted tick');
+ invariant(after.road.driver===(after.mode==='road'?'courier':null)&&after.air.pilot===(after.mode==='air'?'courier':null)&&
+  (after.mode==='road'||after.road.speed===0)&&(after.mode==='air'||after.air.speed===0),'INV-STATE-CHAPTER-001','Exclusive machine control');
+ invariant([after.yaw,after.pitch,...after.position,...after.road.position,...after.air.position,after.air.altitude].every(Number.isFinite)&&
+  (after.mode==='ground'||distance(after.position,after[after.mode].position)===0),'INV-SPACE-CHAPTER-001','Finite owned pose');
+ invariant(after.health>=0&&after.health<=100&&after.road.hull>=0&&after.road.hull<=100&&after.air.hull>=0&&after.air.hull<=100&&
+  after.weapon.mag+after.weapon.reserve+after.weapon.shots===18,'INV-LIFE-CHAPTER-001','Health, hull and ammunition');
+ invariant(after.credits===(after.phase==='clear'?node.reward:0)&&after.visited.length<=before.visited.length+1&&
+  after.inheritedFaction===before.inheritedFaction,'INV-STATE-CHAPTER-002','Single objective, ending and reward');
+}
+
+export class ChapterRun {
+ #compiled;#initialFaction;#loadout;#builds;#layout;#profiles;#spec;#state;#commands=[];#checkpoint=null;#fault=null;
+ constructor(raw,faction='neutral',loadout=null){
+  if(!factions.includes(faction))throw TypeError('Unknown initial chapter faction');
+  this.#compiled=compileChapter(raw);this.#initialFaction=faction;this.#loadout=admitLoadout(loadout);
+  const {chapter,sites,assets}=this.#compiled;
+  const site=kind=>Object.values(sites).find(s=>s.kind===kind);
+  const builds={},yaw={};
+  for(const placement of chapter.placements){
+   const a=assets[placement.asset];if(a.kind==='prop')continue;
+   const kind=a.kind==='machine'?body(a.build).kind:'equipment';
+   builds[kind]=a.build;yaw[kind]=math.wrap(placement.turn*Math.PI/2);
+  }
+  this.#builds=this.#loadout??Object.freeze(builds);this.#spec=stats(this.#builds.equipment);
+  this.#profiles={road:machineStats(this.#builds.road),air:machineStats(this.#builds.air)};
+  this.#layout={pad:site('pad').position,yaw:yaw.air,clearAir:this.#compiled.geometry.clearAir};
+  const road={id:body(this.#builds.road).instance,position:site('garage').position,yaw:yaw.road,speed:0,hull:100,driver:null};
+  const air={...initialAircraft(this.#layout),id:body(this.#builds.air).instance,yaw:yaw.air};
+  this.#state=freezeState({tick:0,mode:'ground',position:site('spawn').position,yaw:0,pitch:0,road,air,
+   phase:'running',node:chapter.start,visited:[],inheritedFaction:faction,faction,decision:null,
+   item:null,encounterHits:0,health:100,weapon:{mag:6,reserve:12,cooldown:0,shots:0},
+   gear:Object.freeze({...initialGear(),owned:Object.freeze([this.#builds.equipment]),equipped:this.#builds.equipment}),
+   credits:0,checkpoint:null,debrief:'',notice:''});
+ }
+ get chapter(){return this.#compiled.chapter;}
+ get compiled(){return this.#compiled;}
+ get state(){return this.#state;}
+ get initialFaction(){return this.#initialFaction;}
+ get loadout(){return this.#loadout;}
+ get builds(){return this.#builds;}
+ get target(){return this.#compiled.sites[this.#compiled.nodes[this.#state.node].site]??null;}
+ get fault(){return this.#fault;}
+ step(raw){
+  if(this.#fault)throw this.#fault;
+  if(this.#state.phase!=='running')throw Error('Chapter ended');
+  const c=admitCityCommand(raw);
+  try{return this.#advance(c);}catch(e){if(e instanceof InvariantError)this.#fault=e;throw e;}
+ }
+ #advance(c){
+  const before=this.#state,compiled=this.#compiled,node=compiled.nodes[before.node],site=compiled.sites[node.site];
+  const use=Boolean(c[4]),action=c[9],tick=before.tick+1;
+  let s={...before,tick,notice:''};
+  const interact=use&&s.mode==='ground'&&atSite(compiled,s,site)&&
+    !['branch','choice','reach','air-waypoint','enter','defeat'].includes(node.op);
+  if(use&&!interact)s=transfer(s,compiled,this.#layout,node.op==='enter'?node.mode:null);
+  else if(!use)s=move(s,c,compiled,this.#layout,this.#profiles);
+  const enabled=!use&&!action&&(s.mode==='ground'||s[s.mode].hull>0);
+  const shot=weaponTick(s.weapon,s.gear,{fire:enabled&&c[6],reload:enabled&&c[7]},this.#spec);
+  s.weapon=shot.weapon;s.gear=shot.gear;
+  let next=null;
+  switch(node.op){
+   case 'branch':next=(s.decision??s.faction)===node.faction?node.yes:node.no;break;
+   case 'choice':
+    if(s.mode==='ground'&&atSite(compiled,s,site)&&(action===13||action===14)){
+     s.decision=action===13?'guild':'circuit';
+     s.faction=s.inheritedFaction==='neutral'?s.decision:s.inheritedFaction;
+     next=node[s.decision];
+    }
+    break;
+   case 'enter':
+    if(use&&before.mode==='ground'&&s.mode===node.mode&&distance(s.position,site.position)<=3.5)next=node.next;
+    break;
+   case 'air-waypoint':
+   case 'reach': {
+    const mode=node.mode??'air';
+    if(s.mode!==mode)break;
+    if(mode==='air'){
+     if(Math.hypot(s.position[0]-site.position[0],s.air.altitude-site.altitude,s.position[1]-site.position[1])<=2&&
+      compiled.geometry.clearAir([s.position[0],s.air.altitude,s.position[1]],[site.position[0],site.altitude,site.position[1]],s.road.position))next=node.next;
+    }else if(atSite(compiled,s,site,mode==='ground'?1.5:2.5))next=node.next;
+    break;
+   }
+   case 'defeat':
+    if(shot.notice==='shot'&&targetHit(s,site,compiled,this.#spec)){
+     s.encounterHits+=this.#spec.damage;s.notice='Signal sentry hit.';
+     if(s.encounterHits>=node.hits){s.encounterHits=0;next=node.next;s.notice='Signal sentry offline.';}
+    }
+    if(!next&&s.mode==='ground'&&tick%90===0&&atSite(compiled,s,site,9))s.health=Math.max(0,s.health-6);
+    break;
+   default:
+    if(!interact)break;
+    if(node.op==='recover'){if(s.item)break;s.item=node.item;}
+    if(node.op==='deliver'){if(s.item!==node.item)break;s.item=null;}
+    if(node.op==='interact')s.notice=node.dialogue;
+    if(node.op==='checkpoint')s.checkpoint=node.id;
+    if(node.op==='complete'){s.phase='clear';s.credits=node.reward;s.debrief=node.label;}
+    else next=node.next;
+  }
+  if(next||s.phase==='clear'){s.visited=[...s.visited,node.id];if(next)s.node=next;}
+  if(s.health===0||s.road.hull===0||s.air.hull===0)s.phase='failed';
+  else if(s.phase==='running'&&tick===CHAPTER_TICKS)s.phase='timeout';
+  checkState(before,s,node);
+  const candidate=freezeState(s);
+  this.#commands.push(c);this.#state=candidate;
+  if(next&&node.op==='checkpoint')this.#checkpoint=candidate;
+  return candidate;
+ }
+ #serialize(state){
+  return JSON.stringify({rules:CHAPTER_RULES,math:math.id,chapter:this.chapter,initialFaction:this.initialFaction,
+   loadout:this.loadout,commands:this.#commands.slice(0,state.tick),result:state});
+ }
+ exportRun(){return this.#serialize(this.#state);}
+ exportCheckpoint(){if(!this.#checkpoint)throw Error('Reach a chapter checkpoint first');return this.#serialize(this.#checkpoint);}
+}
+export function restoreChapter(text,expectedChapter=null){
+ const r=readDocument(text,CHAPTER_RUN_BYTES);
+ if(!fields(r,['rules','math','chapter','initialFaction','loadout','commands','result'])||
+  r.rules!==CHAPTER_RULES||r.math!==math.id||!Array.isArray(r.commands)||r.commands.length>CHAPTER_TICKS)throw TypeError('Invalid chapter replay');
+ const run=new ChapterRun(r.chapter,r.initialFaction,r.loadout);
+ if(expectedChapter&&JSON.stringify(run.chapter)!==JSON.stringify(admitChapter(expectedChapter)))throw Error('Replay belongs to a different chapter');
+ for(const c of r.commands)run.step(c);
+ if(JSON.stringify(r.result)!==JSON.stringify(run.state))throw Error('Chapter replay result mismatch');
+ return run;
+}
+export function verifyChapter(text){return restoreChapter(text).state;}

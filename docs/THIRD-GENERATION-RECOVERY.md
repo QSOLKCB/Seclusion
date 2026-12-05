@@ -1,5 +1,11 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## SEC-206 technical qualification and SEC-207 base
+
+[Machine Garage PR #24](https://github.com/QSOLKCB/Seclusion/pull/24) qualified on `2b723246ee85d69d90f0d8fe3c4a19fa36760c2f`, tree `39683f2142787e40fe47d648561ccec130fc8e32`. The three PR workflows passed and external Codex reviewed this exact commit. All three inline findings have tested fixes. Sourcery's full-diff size limit applied to this PR. The owner playthrough and release decision remain outstanding.
+
+The detached `seclusion-sec206-controls` checkout retains the local checkpoint at `.evidence/local/2b72324-checkpoint.json`, SHA-256 `b23911adf4ca388c35c9f0daa3443f57cdc2c8a6c002324799502339f260a4dd`. It links the 143 Bun tests, 11 Python tests, vendor verification, historical hash register, 1,000 road/flight ownership cycles, workshop and Armoury flows, both GPU backends and independent local review. Actual mounted combat from a fresh packaged game completed in 827 ticks, and the resulting recording restored identically in Bun. Independent review replayed authentic first-candidate v7 records and exercised the corrected fatal-impact and range paths. The Foundry II branch starts from this exact candidate.
+
 ## SEC-206 independent review of the first published candidate
 
 [Machine Garage PR #24](https://github.com/QSOLKCB/Seclusion/pull/24) starts at Free City `956c7a9`. Its first published candidate was `ee7b9a42415c73101ffcedf205938b2d12a63a26`, tree `de469d30b27efe88b79b5754fd93f4ec8ac5cb8b`. The detached `seclusion-sec206-review` checkout retains these results.

@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: Apache-2.0
+import {admitScene,compileScene} from '../../vendor/fpsjs/modules/sdk/index.js';
+import {FRAMES} from '../machines/domain.js';
+import {admitPack,compilePack} from './pack.js';
+import {CHAPTER_FORMAT,CHAPTER_LIMITS,admitAsset,admitSite,caption,identifier,integer,readDocument,record,rows} from './chapter-data.js';
+import {admitNode,validateGraph} from './chapter-graph.js';
+import {chapterGeometry,checkRoutes,worldPoint} from './chapter-geometry.js';
+import {starterSource} from './chapter-starter.js';
+export {CHAPTER_FORMAT,CHAPTER_LIMITS,SITE_KINDS,NODE_OPS,PROP_PRESETS,makeAsset,admitAsset,parseAsset,makeSite,makeNode} from './chapter-data.js';
+
+const cache=new WeakMap();
+function registry(raw,max,label,seen,admit) {
+  const result=rows(raw,max,label).map(value=>{
+    const entry=admit(value);
+    if(seen.has(entry.id))throw new Error('Duplicate chapter identifier '+entry.id);
+    seen.add(entry.id);
+    return entry;
+  });
+  return Object.freeze(result.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0));
+}
+function lookup(entries,project=v=>v) {
+  const byId=Object.create(null);
+  for(const v of entries)byId[v.id]=project(v);
+  return Object.freeze(byId);
+}
+function compile(raw) {
+  record(raw,['format','id','title','city','sites','assets','placements','nodes','start'],'chapter');
+  if(raw.format!==CHAPTER_FORMAT)throw new TypeError('Unsupported Foundry chapter format');
+  const id=identifier(raw.id),title=caption(raw.title),city=admitPack(raw.city);
+  const seen=new Set([id,city.id,'city','city-instance']);
+  for(const key of ['districts','buildings','roads','markers'])for(const row of city[key]) {
+    if(seen.has(row.id))throw new Error('Duplicate chapter identifier '+row.id);
+    seen.add(row.id);
+  }
+  if(city.id===id)throw new Error('Duplicate chapter identifier '+id);
+  const sites=registry(raw.sites,CHAPTER_LIMITS.sites,'Sites',seen,v=>admitSite(v,city.grid));
+  const siteMap=lookup(sites,s=>Object.freeze({...s,position:worldPoint(s)}));
+  const special={};
+  for(const kind of ['spawn','garage','pad']) {
+    const matches=sites.filter(s=>s.kind===kind);
+    if(matches.length!==1)throw new Error('Chapter requires exactly one '+kind);
+    special[kind]=matches[0];
+  }
+  const assets=registry(raw.assets,CHAPTER_LIMITS.assets,'Assets',seen,admitAsset), assetMap=lookup(assets);
+  const sceneAssets=[],instances=[];
+  const {scene:base}=compilePack(city);
+  let boxes=city.buildings.length;
+  const owned=new Set();
+  for(const a of assets)if(a.kind==='prop')sceneAssets.push({id:a.id,boxes:a.boxes,splats:[]});
+  const placements=registry(raw.placements,CHAPTER_LIMITS.placements,'Placements',seen,v=>{
+    record(v,['id','asset','x','z','turn'],'placement');
+    const p=Object.freeze({id:identifier(v.id),asset:identifier(v.asset),x:integer(v.x,0,city.grid.width-1,'Placement X'),
+      z:integer(v.z,0,city.grid.height-1,'Placement Z'),turn:integer(v.turn,0,3,'Placement rotation')});
+    const a=assetMap[p.asset];
+    if(!a)throw new Error('Unknown placed asset '+p.asset);
+    if(a.kind==='prop') {
+      boxes+=a.boxes.length;
+      if(boxes>CHAPTER_LIMITS.instancedBoxes)throw new RangeError('Instanced geometry budget');
+      const [x,z]=worldPoint(p);
+      instances.push({id:p.id,asset:p.asset,at:[x,0,z],turn:p.turn,scale:1});
+    } else {
+      let owner='equipment',site=special.spawn;
+      if(a.kind==='machine') {
+        owner=FRAMES.find(f=>f.id===a.build.frame).kind;
+        site=owner==='road'?special.garage:special.pad;
+      }
+      if(owned.has(owner)||p.x!==site.x||p.z!==site.z)throw new Error('Incorrect or duplicate '+owner+' placement');
+      owned.add(owner);
+    }
+    return p;
+  });
+  if(owned.size!==3)throw new Error('Place road, aircraft and equipment templates in their starting locations');
+  const nodes=registry(raw.nodes,CHAPTER_LIMITS.nodes,'Objectives',seen,v=>admitNode(v,siteMap));
+  const start=identifier(raw.start),nodeMap=lookup(nodes);
+  validateGraph(nodeMap,start);
+  const chapter=Object.freeze({format:CHAPTER_FORMAT,id,title,city,sites,assets,placements,nodes,start});
+  if(new TextEncoder().encode(JSON.stringify(chapter,null,2)+'\n').length>CHAPTER_LIMITS.bytes)throw new RangeError('Chapter byte budget');
+  // Build draw and simulation geometry from the same canonical order. A
+  // shuffled imported registry cannot change draw order or collision identity.
+  instances.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  const scene=admitScene({...base,name:title,spawn:worldPoint(special.spawn),assets:[...base.assets,...sceneAssets],instances:[...base.instances,...instances]});
+  const world=compileScene(scene), geometry=chapterGeometry(city,world);
+  checkRoutes(chapter,siteMap,geometry);
+  const result=Object.freeze({chapter,scene,world,geometry,sites:siteMap,nodes:nodeMap,assets:assetMap});
+  cache.set(chapter,result);
+  return result;
+}
+export function compileChapter(raw) {return cache.get(raw)??compile(raw);}
+export function admitChapter(raw) {return compileChapter(raw).chapter;}
+export function parseChapter(text) {return admitChapter(readDocument(text,CHAPTER_LIMITS.bytes));}
+export function serializeChapter(raw) {return JSON.stringify(admitChapter(raw),null,2)+'\n';}
+let starter;
+export function starterChapter() {return starter??=admitChapter(starterSource());}
