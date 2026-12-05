@@ -42,12 +42,12 @@ def main():
             def wait():p.wait_for_timeout(45)
             def mark(event,**extra):report['route'].append({'action':event,'state':state(),'wallSeconds':time.monotonic()-start,'travelMetres':dict(travel),**extra});write()
             def press(k):
-                keys();before=state();started=time.monotonic();p.keyboard.press(k)
+                keys();before=state();started=time.monotonic();p.keyboard.press(k);dispatched=state()
                 if k=='Escape':p.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
-                else:
-                    try:p.wait_for_function("tick=>Number(document.querySelector('#state').dataset.tick)>tick",arg=int(before['tick']),timeout=10000)
+                elif not p.locator('#hostile-choice').evaluate('e=>e.open'):
+                    try:p.wait_for_function("tick=>Number(document.querySelector('#state').dataset.tick)>tick",arg=int(dispatched['tick']),timeout=10000)
                     except Exception:controller_failure('No authoritative tick after native '+k,before=before)
-                after=state();report.setdefault('interactionTicks',[]).append({'key':k,'beforeTick':int(before['tick']),'afterTick':int(after['tick']),'beforeMode':before['mode'],'afterMode':after['mode'],'position':pos(after),'notice':after['notice'],'wallMs':(time.monotonic()-started)*1000})
+                after=state();report.setdefault('interactionTicks',[]).append({'key':k,'beforeTick':int(before['tick']),'dispatchTick':int(dispatched['tick']),'afterTick':int(after['tick']),'beforeMode':before['mode'],'afterMode':after['mode'],'position':pos(after),'notice':after['notice'],'wallMs':(time.monotonic()-started)*1000})
             def check(d):
                 if d['phase']!='running':raise AssertionError('Run stopped '+json.dumps(d))
             def controller_failure(label,**extra):
@@ -238,7 +238,8 @@ def main():
                 if math.dist(pos(d),target)>80:walk_road(target)
                 else:walk(target)
                 press('e')
-                if state()['mode']!='air':controller_failure('Aircraft boarding rejected')
+                try:p.wait_for_function("document.querySelector('#state').dataset.mode==='air'",timeout=10000)
+                except Exception:controller_failure('Aircraft boarding rejected')
             def land():
                 until(lambda d:float(d['altitude'])<=1.3,lambda d:['z','Space'],45,'land descent');press('e')
                 if state()['mode']!='ground':controller_failure('Remote landing rejected')
