@@ -43,5 +43,5 @@ export function planTick(before,after){
   if(frame==='tern')rate*=1.13;
   if(power!=='stock')rate*=1.06;
  }
- return Object.freeze({track,offsetTicks:after.tick%TRACKS[track].loopTicks,effects:Object.freeze(effects),engine,rate});
+ return Object.freeze({track,offsetTicks:after.tick%TRACKS[track].loopTicks,effects:Object.freeze(after.hostile?[...new Set(effects)]:effects),engine,rate});
 }
