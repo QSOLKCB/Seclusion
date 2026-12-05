@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foundry II · Seclusion</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./studio.css"><link rel="stylesheet" href="./scene-editor.css"><link rel="stylesheet" href="../src/foundry/chapter-player.css">
+</head>
+<body><main class="studio">
+<header class="studio-head"><div><a href="./">City Foundry</a> / <a href="../">Seclusion</a><h1>Foundry II</h1></div><output id="pack-title"></output></header>
+<section class="studio-tools" aria-label="Content manager">
+<button id="new-pack">New campaign</button><button id="undo">Undo</button><button id="redo">Redo</button>
+<button id="validate">Validate draft</button><button id="revert">Restore accepted draft</button>
+<button id="export-pack">Export campaign</button><label class="upload">Import campaign <input id="import-pack" type="file" accept=".json,application/json"></label>
+<button id="promote">Promote locally</button><label>Local campaigns <select id="library"></select></label><button id="open-local">Open selection</button>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+<nav class="studio-tabs" aria-label="Editor panels"><button data-tab="scene" aria-pressed="true">Scene</button><button data-tab="mission" aria-pressed="false">Mission graph</button><button data-tab="campaign" aria-pressed="false">Campaign</button><button data-tab="play" aria-pressed="false">Playtest</button></nav>
+<section id="chapter-bar"><label>Open chapter <select id="chapters"></select></label><output id="history"></output></section>
+<section id="scene" class="studio-pane"><h2 class="sr-only">Scene editor</h2><div id="scene-editor"></div></section>
+<section id="mission" class="studio-pane" hidden><h2>Mission graph</h2><div id="mission-editor"></div></section>
+<section id="campaign" class="studio-pane" hidden><h2>Campaign</h2><div id="campaign-editor"></div></section>
+<section id="play" class="studio-pane" hidden><h2>Playtest</h2><div class="studio-tools">
+<label>Inherited faction <select id="faction"><option value="guild">Free Haulers Guild</option><option value="circuit">Black Circuit</option></select></label>
+<button id="test-chapter">Preview open chapter</button><button id="start-campaign">Start promoted campaign</button><button id="resume-campaign">Resume local campaign</button><button id="back-editor">Return to editor</button></div>
+<p id="campaign-state" role="status"></p><div id="dispatch-list"></div><div id="chapter-player"></div>
+<div class="studio-tools"><button id="export-progress">Export campaign progress</button><label>Import campaign progress <input type="file" id="import-progress" accept=".json,application/json"></label></div>
+<section id="progress-archive" aria-labelledby="archive-title" hidden>
+<h3 id="archive-title">Historical campaign progress · read-only</h3><p id="archive-summary"></p><ul id="archive-assignments"></ul>
+<button id="export-archive">Download original progress file</button><button id="close-archive">Close archive</button>
+</section>
+</section>
+</main><script type="module" src="../src/foundry/studio.js"></script>
+</body></html>

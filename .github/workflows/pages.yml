@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, codex/sec-205-free-city]
+    branches: [main, codex/sec-205-free-city, codex/sec-206-machine-garage]
   workflow_dispatch:
 
 permissions:

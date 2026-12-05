@@ -1,5 +1,31 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## SEC-207 corrective qualification
+
+Candidate `b59514de89f4c4480ce664c1f0bb5d44a7190d11`, tree `85b5e1b0b2545a5683f88c8460d82f3284c72c3f`, passed 175 Bun tests, 11 Python tests, 25 vendor checks, the historical semantic hash, the 1,000-cycle workload, hard-quota chapter admission, the packaged creator and player and 16 editor trials on SwiftShader and the native RTX 5060 Ti. The ZIP SHA-256 was `dc2b69e3cd3d9f11932d370e15771506cde193756eeeda0a69baa949101f3299`. Its clean-checkout GPU register has SHA-256 `d0ee73a00906c72e7677ef6a3a4d8d33f8c745604808bad3d4edade23efe2128` in `seclusion-sec207-reviewed/.evidence/sec-207/scene-qualification.json`.
+
+Independent review then reconstructed a real original v2 custom campaign save with a one-tick checkpoint in an over-budget chapter. The standalone tape remained readable, but its containing campaign could no longer be opened. The following boundary adds read-only archive inspection and byte-preserving download for these historical campaign files. The strict compiler still governs playable dispatches. The historical fixture and editor regression accompany the correction.
+
+## SEC-207 first published studio candidate
+
+[Foundry II PR #25](https://github.com/QSOLKCB/Seclusion/pull/25) starts at Machine Garage `2b72324`. Its first published candidate `32a26c1ba223c556666dfee4d144e5fffcc4344e`, tree `b6caf943166e4c5f3f89e764c0633119d37db0af`, passed 163 Bun tests, 11 Python tests, the 1,000-cycle editor workload and packaged player and creator scenarios. The 12-objective Bridge Service pack exported by the creator test paid 37/42 credits over its two 1,612-tick routes. Native/software visual qualification is recorded under `.evidence/sec-207/scene-qualification.json` in the detached `seclusion-sec207-studio` checkout, SHA-256 `da947c61f7523e1470a620f47f5d5e0bb224fe8fdb24ca3b5c67d7d619fa02af`.
+
+Independent review demonstrated unbound reused assignment recordings, stale pending saves, district permissions that only affected the briefing, an overly long authored flight route and a lost editor WebGL context. The following boundary adds scoped dispatch identities, physical district permissions, guarded storage writes and corrections to creator controls, route checks and viewport recovery. The first candidate and its observations remain available for reproduction.
+
+External review of `32a26c1` also found that a completed assignment could silently erase a different saved assignment and that the viewport tests used the wrong registrar. A saved dispatch now locks competing assignments and replay forks until explicit abandonment. The viewport regressions register with `bun:test`. The corrected candidate retains a byte-exact, read-only reconstruction path for old standalone recordings of a chapter that exceeds the clock. New chapters and all new dispatches must pass clock admission.
+
+## SEC-207 chapter and campaign boundary
+
+The isolated core at `b5d4f05d0796841091e22360e8e54a1a40f1ff4e`, tree `887d065979031b0412cb51cd2973669136426d6e`, admits mixed-domain chapters, cargo and faction branches, custom pack identities and v2 replay progress. In the detached `seclusion-sec207-core` worktree 17 targeted tests passed, the historical semantic file retained SHA-256 `4c1b0c9af510783e8d2e2d809a6b031830a82010618a6e350da34d65a378e50e`, and 1,000 real draft/edit/reject/undo/redo/import cycles passed. Their receipt is `.evidence/sec-207/editor-endurance/receipt.json`, SHA-256 `7acd6edb5d24f4396d5ac98285c87c07a5f718fa0f1a4cd40366d8657b023f36`.
+
+The studio candidate adds the browser editor, creator workflow, original asset/scene tools and packaged playtest. Its exact-head gates are separate from the core results above.
+
+## SEC-206 technical qualification and SEC-207 base
+
+[Machine Garage PR #24](https://github.com/QSOLKCB/Seclusion/pull/24) qualified on `2b723246ee85d69d90f0d8fe3c4a19fa36760c2f`, tree `39683f2142787e40fe47d648561ccec130fc8e32`. The three PR workflows passed and external Codex reviewed this exact commit. All three inline findings have tested fixes. Sourcery's full-diff size limit applied to this PR. The owner playthrough and release decision remain outstanding.
+
+The detached `seclusion-sec206-controls` checkout retains the local checkpoint at `.evidence/local/2b72324-checkpoint.json`, SHA-256 `b23911adf4ca388c35c9f0daa3443f57cdc2c8a6c002324799502339f260a4dd`. It links the 143 Bun tests, 11 Python tests, vendor verification, historical hash register, 1,000 road/flight ownership cycles, workshop and Armoury flows, both GPU backends and independent local review. Actual mounted combat from a fresh packaged game completed in 827 ticks, and the resulting recording restored identically in Bun. Independent review replayed authentic first-candidate v7 records and exercised the corrected fatal-impact and range paths. The Foundry II branch starts from this exact candidate.
+
 ## SEC-206 independent review of the first published candidate
 
 [Machine Garage PR #24](https://github.com/QSOLKCB/Seclusion/pull/24) starts at Free City `956c7a9`. Its first published candidate was `ee7b9a42415c73101ffcedf205938b2d12a63a26`, tree `de469d30b27efe88b79b5754fd93f4ec8ac5cb8b`. The detached `seclusion-sec206-review` checkout retains these results.

@@ -21,8 +21,8 @@ The owner-authorized migration selects Bun **1.4.5** for JavaScript regression a
 | --- | --- | --- |
 | BUN-001 | Implemented; exact-head local/CI verified; delegated review recorded | External GitHub review and owner acceptance |
 | SEC-205 · v1.4.0 | Implemented and independently reviewed at `956c7a9`; cumulative CI and native/software observations passed | Owner playthrough and release acceptance |
-| SEC-206 · v1.5.0 | Machine Garage in implementation, stacked on SEC-205 at `956c7a9` | Machine qualification, independent review and owner acceptance |
-| SEC-207 · v1.6.0 | Planned | Qualified city/machine systems and creator acceptance |
+| SEC-206 · v1.5.0 | Implemented, locally and CI verified and independently reviewed at `2b72324` on PR #24 | Owner playthrough and release acceptance |
+| SEC-207 · v1.6.0 | Foundry II in implementation on Machine Garage `2b72324` | Creator qualification, exact-head review and owner acceptance |
 | SEC-208 · v1.7.0 | Planned | Qualified Foundry II authoring and campaign/integration acceptance |
 
 Each milestone must separately record implemented, locally verified, CI verified, independently reviewed, owner accepted and released states as evidence becomes available. Candidate version numbers confer no merge, tag or release authority.
