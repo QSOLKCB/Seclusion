@@ -8,18 +8,18 @@
   },
   "playwright": "1.56.0",
   "chromium": "141.0.7390.37",
-  "packageManifestSha256": "d496240ce0c99fcd4b592ee92f0a7c0615f1c9b20443147b4fd40963710709f6",
-  "driverSha256": "66d8e76ab8e7c7ca9914237f7ba65628d3fd4b60f2db24e6b45101749b11baa9",
+  "packageManifestSha256": "3e084760608f960858cb8500cab77272f7a7d1abd6712e53601c8d661ffe3e58",
+  "driverSha256": "20e35305056bef80c79cf6db9a5a7b82c4f5c17a0da7e7cc052351338a815585",
   "checks": [
     {
       "name": "initial four-district preview is admitted",
-      "report": "ACCEPTED\n4 districts \u00b7 16 interiors \u00b7 52 rooms\n450 boxes \u00b7 147 sites\n86 road, 367 foot, 11 air clearance witnesses\n9.42 km admitted road edges\n38.4 ms generation + campaign admission (this browser)",
+      "report": "ACCEPTED\n4 districts \u00b7 16 interiors \u00b7 52 rooms\n450 boxes \u00b7 147 sites\n86 road, 367 foot, 11 air clearance witnesses\n9.42 km admitted road edges\n35.7 ms generation + campaign admission (this browser)",
       "identity": "seclusion.genesis.generator.v1/{\"seed\":2096,\"size\":1024,\"districts\":4,\"roadDensity\":2,\"interiorDensity\":2,\"theme\":\"mixed\",\"resourceDensity\":2,\"encounterDensity\":2,\"budget\":1280,\"edits\":[]}"
     },
     {
       "name": "generation fields and map/perspective controls",
-      "report": "ACCEPTED\n4 districts \u00b7 32 interiors \u00b7 100 rooms\n692 boxes \u00b7 280 sites\n106 road, 740 foot, 11 air clearance witnesses\n10.45 km admitted road edges\n52.6 ms generation + campaign admission (this browser)",
-      "preview": "Preview at 411.6, 161.9 \u00b7 29 visible chunks"
+      "report": "ACCEPTED\n4 districts \u00b7 32 interiors \u00b7 100 rooms\n692 boxes \u00b7 280 sites\n106 road, 740 foot, 11 air clearance witnesses\n10.45 km admitted road edges\n50.8 ms generation + campaign admission (this browser)",
+      "preview": "Preview at 411.6, 161.9 \u00b7 31 visible chunks"
     },
     {
       "name": "position, size and colour form edit retained in export",
@@ -154,12 +154,12 @@
       },
       "after": {
         "range": "false",
-        "tick": "33",
+        "tick": "32",
         "mode": "ground",
         "yaw": "0",
         "pitch": "0",
         "speed": "0",
-        "z": "22.025",
+        "z": "22.175",
         "contract": "available",
         "credits": "0",
         "notice": "cooling",
@@ -218,12 +218,12 @@
       "name": "edited world save verifies exactly in Bun and resumes with exact resources and pose",
       "after": {
         "range": "false",
-        "tick": "33",
+        "tick": "32",
         "mode": "ground",
         "yaw": "0",
         "pitch": "0",
         "speed": "0",
-        "z": "22.025",
+        "z": "22.175",
         "contract": "available",
         "credits": "0",
         "notice": "cooling",
@@ -277,7 +277,71 @@
         "collected": "",
         "reloadLeft": "0"
       },
-      "saveSha256": "2fe760888dcc5f2a65f6bee8788f0bd6434852ac3cf857744591b979e45a1b73"
+      "saveSha256": "1c81772785bcb1560fa7e3ae110c3fce3b284fb88286b576c2c6d0c8661962ef"
+    },
+    {
+      "name": "restart preserves the edited city specification with fresh supplies and keeps the prior explicit save",
+      "after": {
+        "range": "false",
+        "tick": "0",
+        "mode": "ground",
+        "yaw": "0",
+        "pitch": "0",
+        "speed": "0",
+        "z": "23",
+        "contract": "available",
+        "credits": "0",
+        "notice": "garage",
+        "x": "0",
+        "carZ": "19",
+        "carX": "0",
+        "carYaw": "-3.141592654",
+        "airYaw": "0",
+        "annex": "locked",
+        "guard": "3",
+        "health": "100",
+        "mag": "6",
+        "reserve": "48",
+        "shots": "0",
+        "altitude": "1.2",
+        "airMission": "ready",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "xp": "0",
+        "rank": "1",
+        "guild": "0",
+        "syndicate": "0",
+        "salvageAnnex": "unavailable",
+        "salvageSurvey": "unavailable",
+        "logs": "0",
+        "connected": "false",
+        "progress": "0",
+        "failures": "0",
+        "decoded": "false",
+        "ending": "",
+        "district": "district-09",
+        "finale": "pending",
+        "phase": "running",
+        "roadJammer": "3",
+        "airJammer": "3",
+        "city": "true",
+        "citySequence": "0",
+        "completedContracts": "0",
+        "patrols": "5",
+        "world": "seclusion.genesis.generator.v1/{\"seed\":17,\"size\":1024,\"districts\":4,\"roadDensity\":3,\"interiorDensity\":3,\"theme\":\"mixed\",\"resourceDensity\":3,\"encounterDensity\":2,\"budget\":1280,\"edits\":[{\"id\":\"district-0-building-0-roof\",\"center\":[-331.5,10.8,-336],\"size\":[37,14.399999999999999,24],\"color\":[0.7333333333333333,0.4666666666666667,0.3333333333333333]}]}",
+        "genesisOperation": "0",
+        "genesisStage": "0",
+        "layer": "surface",
+        "elevation": "0",
+        "worldCollected": "0",
+        "edition": "seclusion.genesis.v1",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "collected": "",
+        "reloadLeft": "0"
+      }
     }
   ],
   "graphics": {
@@ -288,7 +352,7 @@
     "vendor": "Google Inc. (Google)",
     "heapBytes": 68000000
   },
-  "elapsedSeconds": 10.575,
+  "elapsedSeconds": 11.693,
   "limitations": [
     "SwiftShader observations do not establish native GPU performance.",
     "Workbench and short playtest controls do not establish city traversal, mission duration or owner enjoyment.",
@@ -309,11 +373,11 @@
     },
     {
       "path": "edited-world-playtest.png",
-      "sha256": "bf26291e8fd65fab123a0ed044a8e2f27b62eda614e9a0528a0e189e27ddbcf3"
+      "sha256": "00a2bbf3c147b5cb3898647b8e499130d9630cada5ee4b5d74070ed7e3d895ab"
     },
     {
       "path": "generated-city-preview.png",
-      "sha256": "7459007d0924e11d71c7ed63a6d2f6ea07799ed0dfb8078a051f50c88dc5f576"
+      "sha256": "aecc10158d577076d84ab671c6133e3c8bebe2fe6a073d3b9ca786f0f3beb17e"
     },
     {
       "path": "initial-spec.json",
@@ -321,7 +385,11 @@
     },
     {
       "path": "playtest-save.json",
-      "sha256": "2fe760888dcc5f2a65f6bee8788f0bd6434852ac3cf857744591b979e45a1b73"
+      "sha256": "1c81772785bcb1560fa7e3ae110c3fce3b284fb88286b576c2c6d0c8661962ef"
+    },
+    {
+      "path": "restarted-edited-save.json",
+      "sha256": "e428abb790613f2fd6c5a136064c1ed4ef7bdb889bcb720f03ad34e83542d972"
     },
     {
       "path": "roundtrip-spec.json",
@@ -336,8 +404,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "video/ceb2c56ae5ae551ea8a0811690e6a916.webm",
-      "sha256": "7a58db4450841b9594db8462f23fa41eadc7d2254a87270282b9cb2e51014af0"
+      "path": "video/d6eeebaad828b11f3bd2e73dca782436.webm",
+      "sha256": "1153bd5cb2705c693701c7e5e448128e352ac41f5b85d6f668488fcec1b14740"
     },
     {
       "path": "world-0-bun.json",
@@ -365,14 +433,24 @@
     }
   ],
   "runtimeSource": {
-    "commit": "409471b45b82ecb72425b377afc54faa2d3a3e59",
-    "tree": "641dda20a95c6945284e3dfe95462e5c781a0d73",
+    "commit": "809473758782fd65e2b4b060b5634006ab852705",
+    "tree": "a8ff3e676be41e2a664b12681e4eea7e846a7f71",
     "verifiedRuntimeFiles": 173,
-    "method": "Each runtime file hash independently matched git show COMMIT:path; source checkout had later concurrent edits, explicitly not treated as served package."
+    "method": "Each runtime file hash independently matched git show COMMIT:path; served runtime also matched source at execution start."
   },
   "rawReceipt": {
-    "localPath": ".evidence/sec-world-001/workbench-final-409471b-attempt-3/manifest.json",
-    "sha256": "92bc3a8fe29c98aa871ee4cf1a2e927acaea92fa93ef60d02243540c866b4959",
-    "servedMatchesSourceAtStart": false
+    "localPath": ".evidence/sec-world-001/workbench-final-8094737/manifest.json",
+    "sha256": "0e1efeb8588240bad2ca09967518e33cd2338c74780e85e877b2870dee9d0d79",
+    "servedMatchesSourceAtStart": true
+  },
+  "independentPackageZipSha256": "c180e8c85e3efe9d1527572d3d4fde630729f1b5b83f90e7b8717b197b330272",
+  "independentSpatialTests": {
+    "source": "809473758782fd65e2b4b060b5634006ab852705",
+    "file": "tests/genesis-spatial-parity.test.js",
+    "passed": 3,
+    "failed": 0,
+    "seconds": 2.07,
+    "localLog": ".evidence/sec-world-001/independent-opt-8094737.log",
+    "sha256": "b22e5f7924f051fa76ef8e7dd09341681029479788b695bf92497ec7fa240720"
   }
 }

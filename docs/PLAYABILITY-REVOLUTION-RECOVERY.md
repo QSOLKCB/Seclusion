@@ -393,3 +393,33 @@ final optimized-runtime browser traversal, peer replay, current CI and owner
 playthrough acceptance are pending. Next: package the frozen runtime, retain
 actual browser/performance evidence, and advance the separately stacked combat
 implementation. No merge, tag or release is authorized or performed.
+
+## Final GENESIS workbench and optimization review
+
+The immutable `809473758782fd65e2b4b060b5634006ab852705` runtime (tree
+`a8ff3e676be41e2a664b12681e4eea7e846a7f71`) passed all eleven packaged
+Chromium workbench checks in 11.693 seconds. The final run includes edited-world
+Restart, exact v11 save verification in Bun, all three complete V8/Bun generated
+world comparisons, import ordering and actual movement/fire. All 173 served
+runtime files matched both the commit and source at execution start. Independent
+packaging reproduced the same ZIP hash:
+`c180e8c85e3efe9d1527572d3d4fde630729f1b5b83f90e7b8717b197b330272`.
+Full local receipt `.evidence/sec-world-001/workbench-final-8094737/manifest.json`
+has SHA-256 `0e1efeb8588240bad2ca09967518e33cd2338c74780e85e877b2870dee9d0d79`.
+The tracked receipt/screenshots now reflect 8094737; the earlier 409471b receipt
+is retained separately. Garage 09's HUD label and edited-world restart identity
+are corrected.
+
+Independent review of the final spatial changes found no remaining issue in
+scope. The gateway vector immutability gap found during development is closed;
+all core vectors reject mutation, the static cache requires an owned immutable
+world and complete stationary data key, dynamic inputs bypass it, and retained
+entries are bounded to 256. Three targeted spatial/cache tests were independently
+rerun: three passed, zero failed, 2.07 seconds. Log SHA-256:
+`b22e5f7924f051fa76ef8e7dd09341681029479788b695bf92497ec7fa240720`.
+The generator itself remains excluded from this author's independence claim.
+
+This documentation boundary changes the review, receipt, screenshots and this
+recovery record only. Whole-city native browser observations are being recorded
+separately by the browser agent; CI/PR publication and owner acceptance remain
+the lead agent's next steps. No merge, tag, release or donor modification occurred.
