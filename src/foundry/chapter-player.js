@@ -2,6 +2,7 @@
 import {HybridView,GroundClock,orientation} from '../../vendor/fpsjs/modules/sdk/index.js';
 import {boxVertices} from '../../vendor/fpsjs/vendor/vanillajs/modules/render-webgl/index.js';
 import {Input,parseProfile,PROFILE_SLOT} from '../city/input.js';
+import {bindPointerInput} from '../city/pointer.js';
 import {RigidMesh} from '../city/rigid-mesh.js';
 import {CityInstruments} from '../city/presentation.js';
 import {appearance} from '../armoury/equipment.js';
@@ -14,7 +15,7 @@ import {ChapterRun,restoreChapter} from './chapter-run.js';
 
 const prompts={
  interact:'E to speak',recover:'E to recover',deliver:'E to deliver',enter:'E to board',complete:'E to debrief',
- checkpoint:'E to record checkpoint',choice:'B for Guild · N for Circuit',defeat:'Aim and fire with F',
+ checkpoint:'E to record checkpoint',choice:'B for Guild · N for Circuit',defeat:'Aim and fire with LMB or F',
  activate:'E to activate',decode:'E to decode',return:'E to report',extract:'E to extract',
  reach:'Reach the marker', 'air-waypoint':'Fly through the marker', branch:'Checking faction',
 };
@@ -61,11 +62,11 @@ function download(filename,text){
 
 export function bindChapterPlayer(host,{onComplete,onEnd,onSave}={}){
  const dialog=document.createElement('dialog');dialog.className='chapter-player';dialog.setAttribute('aria-label','Chapter playtest');
- dialog.innerHTML='<h2></h2><p data-objective></p><div class="chapter-display"><canvas data-view tabindex="0" aria-label="Chapter first-person view"></canvas><canvas data-instruments aria-hidden="true" hidden></canvas><span aria-hidden="true">+</span></div><p data-readout></p><p data-navigation></p><p data-message role="status"></p><details data-controls><summary>Player controls</summary><p>WASD moves. Arrows turn, I and K aim. E interacts, F fires, R reloads. Space brakes. Q climbs, Z descends. Stop to disembark or land at the pad.</p><div data-buttons></div></details><div class="chapter-player-actions"><button type="button" data-play>Pause</button><button type="button" data-save>Save progress</button><button type="button" data-checkpoint>Save checkpoint</button><button type="button" data-export>Export replay</button><button type="button" data-return>Return</button></div>';
+ dialog.innerHTML='<h2></h2><p data-objective></p><div class="chapter-display"><canvas data-view tabindex="0" aria-label="Chapter first-person view"></canvas><canvas data-instruments aria-hidden="true" hidden></canvas><span aria-hidden="true">+</span></div><p data-readout></p><p data-navigation></p><p data-message role="status"></p><details data-controls><summary>Player controls</summary><p>Click the view to capture the mouse. WASD moves, mouse aims, LMB fires, RMB focuses, R reloads and E interacts. Escape pauses and releases the mouse. Arrows turn, I/K aim and F fires as keyboard alternatives. Space brakes. Q climbs, Z descends. Stop to disembark or land at the pad.</p><div data-buttons></div></details><div class="chapter-player-actions"><button type="button" data-play>Pause</button><button type="button" data-mouse-lock>Capture mouse</button><button type="button" data-save>Save progress</button><button type="button" data-checkpoint>Save checkpoint</button><button type="button" data-export>Export replay</button><button type="button" data-return>Return</button></div>';
  host.append(dialog);
  const el=k=>dialog.querySelector('[data-'+k+']'),play=el('play'),clock=new GroundClock();
  const listeners=new AbortController(),on=(obj,event,fn)=>obj.addEventListener(event,fn,{signal:listeners.signal});
- let canvas=el('view'),scene=null,run=null,input=null,active=false,unavailable=false,animation=0,last=null,opener=null;
+ let canvas=el('view'),scene=null,run=null,input=null,pointer=null,active=false,unavailable=false,animation=0,last=null,opener=null;
  const held=new Map(),buttonsDown=new Set(),overlay=el('instruments');
  let instruments=null,loadout=null,motionOverride=null;
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -109,7 +110,7 @@ export function bindChapterPlayer(host,{onComplete,onEnd,onSave}={}){
   hud();
  }
  function pause(){
-  active=false;cancelAnimationFrame(animation);clock.setPaused(true);last=null;held.clear();buttonsDown.clear();input?.reset({keepHeld:true});hud();
+  active=false;cancelAnimationFrame(animation);clock.setPaused(true);last=null;held.clear();buttonsDown.clear();pointer?.reset();input?.reset({keepHeld:true});hud();
  }
  function resume(){
   if(!run||unavailable||run.state.phase!=='running'||active)return;
@@ -153,8 +154,9 @@ export function bindChapterPlayer(host,{onComplete,onEnd,onSave}={}){
   // Prepare the next renderer before interrupting a running chapter. Keep the
   // caller's current run and surface if the imported replay or WebGL fails.
   const next=canvas.cloneNode(false),display=createChapterView(next,candidate);
-  pause();scene?.dispose();canvas.replaceWith(next);canvas=next;scene=display;run=candidate;unavailable=false;
+  pause();pointer?.dispose();scene?.dispose();canvas.replaceWith(next);canvas=next;scene=display;run=candidate;unavailable=false;
   try{const raw=localStorage.getItem(PROFILE_SLOT);input=new Input(raw?parseProfile(raw):undefined);}catch{input=new Input();}
+  pointer=bindPointerInput({canvas,input,active:()=>active,pause,report:message=>{el('message').textContent=message;}});
   instruments=run.link?new CityInstruments(overlay):null;overlay.hidden=!instruments;
   loadout=instruments?appearance(run.state.gear.equipped):null;
   if(instruments){
@@ -165,7 +167,7 @@ export function bindChapterPlayer(host,{onComplete,onEnd,onSave}={}){
   el('message').textContent='';clock.reset();draw();resume();return run;
  }
  function stop(){
-  pause();scene?.dispose();scene=null;run=null;input=null;instruments=null;loadout=null;overlay.hidden=true;
+  pause();pointer?.dispose();pointer=null;scene?.dispose();scene=null;run=null;input=null;instruments=null;loadout=null;overlay.hidden=true;
   if(dialog.open)dialog.close();if(opener?.isConnected)opener.focus();opener=null;
  }
  async function save(checkpoint){
@@ -178,11 +180,12 @@ export function bindChapterPlayer(host,{onComplete,onEnd,onSave}={}){
   }catch(e){el('message').textContent=e.message;}
  }
  on(play,'click',()=>active?pause():resume());
+ on(el('mouse-lock'),'click',()=>{resume();pointer?.acquire();});
  on(el('save'),'click',()=>save(false));on(el('checkpoint'),'click',()=>save(true));
  on(el('export'),'click',()=>{pause();download(run.chapter.id+'-replay.json',run.exportRun());});
  on(el('return'),'click',stop);
- on(dialog,'cancel',e=>{e.preventDefault();stop();});
- on(dialog,'keydown',e=>{if(active&&input.key(e.code,true,e.repeat)){e.preventDefault();e.stopPropagation();}});
+ on(dialog,'cancel',e=>{e.preventDefault();pause();});
+ on(dialog,'keydown',e=>{if(e.code==='Escape'){e.preventDefault();e.stopPropagation();pause();return;}if(active&&document.activeElement===canvas&&input.key(e.code,true,e.repeat)){e.preventDefault();e.stopPropagation();}});
  on(dialog,'keyup',e=>input?.key(e.code,false));
  on(window,'blur',()=>{if(dialog.open)pause();});
  on(window,'pagehide',stop);
@@ -196,10 +199,7 @@ export function bindChapterPlayer(host,{onComplete,onEnd,onSave}={}){
   catch(error){fail(error);}
  },{capture:true,signal:listeners.signal});
  on(document,'visibilitychange',()=>{if(document.hidden&&dialog.open)pause();});
- on(dialog,'pointerdown',e=>{if(e.target===canvas&&active&&e.pointerType==='mouse'&&(e.button===0||instruments&&e.button===2))input.mouseButton(e.button,true);});
- on(window,'mouseup',e=>input?.mouseButton(e.button,false));
- on(dialog,'contextmenu',e=>{if(instruments&&e.target===canvas)e.preventDefault();});
- on(window,'pointercancel',e=>{held.delete(e.pointerId);if(e.pointerType==='mouse')input?.cancelMouse();else input?.cancelTouch(e.pointerId);});
+ on(window,'pointercancel',e=>{held.delete(e.pointerId);if(e.pointerType!=='mouse')input?.cancelTouch(e.pointerId);});
  const buttons={forward:'Forward',back:'Back',left:'Left',right:'Right',turnLeft:'Turn left',turnRight:'Turn right',lookUp:'Aim up',lookDown:'Aim down',
   use:'Interact',fire:'Fire',reload:'Reload',brake:'Brake',up:'Climb',down:'Descend',guild:'Guild',circuit:'Circuit'};
  for(const [name,label] of Object.entries(buttons)){
