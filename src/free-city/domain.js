@@ -4,6 +4,7 @@
 import {fields} from '../armoury/equipment.js';
 import {machineCapacity} from '../machines/domain.js';
 import {repairPrice} from '../underworld/economy.js';
+import {hostileWeaponStats} from '../hostile/equipment.js';
 import {invariant} from '../city/invariants.js';
 
 export const CITY_ACTION_FORMAT='seclusion.city-action.v1';
@@ -311,5 +312,5 @@ export function assertFreeCity(before,state,{seed=state.freeCity?.seed}={}){
   invariant(fc.goods[c.id]+MARKETS.reduce((n,m)=>n+fc.stocks[m.id][c.id],0)===supplied,'INV-STATE-FC-007','Commodity conservation '+c.id);
  }
  invariant(Object.values(state.economy.factions).every(n=>int(n,-10,10))&&int(state.economy.xp,0,Number.MAX_SAFE_INTEGER)&&[state.health,state.vehicle.hull,state.aircraft.hull].every(n=>int(n,0,100)),'INV-MATH-FC-001','Service and faction bounds');
- invariant(int(state.weapon.mag,0,6)&&int(state.weapon.reserve,0,state.playability?96:24)&&int(state.weapon.shots,0,Number.MAX_SAFE_INTEGER)&&int(state.economy.ammoBought,0,Number.MAX_SAFE_INTEGER)&&state.weapon.mag+state.weapon.reserve+state.weapon.shots===(state.playability?state.playability.initialRounds+state.playability.ammoGranted:18)+state.economy.ammoBought,'INV-STATE-FC-010','Shared ammunition conservation');
+ invariant(int(state.weapon.mag,0,state.hostile?hostileWeaponStats(state.gear.equipped).capacity:6)&&int(state.weapon.reserve,0,state.playability?96:24)&&int(state.weapon.shots,0,Number.MAX_SAFE_INTEGER)&&int(state.economy.ammoBought,0,Number.MAX_SAFE_INTEGER)&&state.weapon.mag+state.weapon.reserve+state.weapon.shots===(state.playability?state.playability.initialRounds+state.playability.ammoGranted:18)+state.economy.ammoBought,'INV-STATE-FC-010','Shared ammunition conservation');
 }

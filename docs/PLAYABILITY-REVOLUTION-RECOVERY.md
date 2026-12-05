@@ -346,3 +346,30 @@ traversal, exact-head CI, a minor retained-core HUD label correction and owner
 acceptance remain pending in this record. Next: bind subsequent runtime changes
 to new qualification, update the final acceptance inventory and open the stacked
 review PR. No merge, tag or release occurred.
+
+## HOSTILE CITY first authoritative integration
+
+Branch `codex/sec-combat-001-hostile-city` starts from frozen WORLD runtime
+`809473758782fd65e2b4b060b5634006ab852705`, tree
+`a8ff3e676be41e2a664b12681e4eea7e846a7f71`. Before this integration increment,
+HEAD is `63659958a7efb01da35484a83e65c9c2d2f5f4f1`, tree
+`d306ef5cd0482d010f060b13caf4c951dbe904d7`. Standalone equipment/catalogue and
+1,000 resource cycles were committed at `a3237f9`; a separate author committed
+the matching practice-range profile at `6365995`.
+
+Completed source: explicit Hostile City/v12 identity and continuation, original
+seven-class admission, finite AI/collision/damage integration, finite physical
+defeat drops, independent mounted equipment, branch-specific mixed-domain
+operation, and bounded recovery preserving loot/kill/cargo custody. Current
+implementation contracts are in `SEC-COMBAT-001-CORE.md`. Root UI and another
+author's original models are concurrently uncommitted and are preserved.
+
+Executed: 21 integrated inherited/new tests passed (13.58s); three Hostile state
+tests passed (0.367s), including public new-game/faction/reload/save replay and
+1,000 explicitly labeled reducer-fixture defeat/collection lifecycles. No full
+mission or browser pass is claimed. New source changed city state/save/invariant
+integration, Free City magazine admission, shared dynamic bodies and Night source
+admission, with original kernels selected unchanged. Next: complete public-command
+ground-to-road-to-air mission, qualify actual navigation/occlusion/resource
+recovery, fix observed defects, and bind browser/CI/review to coherent commits.
+No owner acceptance, merge, tag or release is claimed.

@@ -3,6 +3,7 @@
 import {sweepAABB} from '../../vendor/fpsjs/vendor/vanillajs/modules/collision/index.js';
 import {invariant} from '../city/invariants.js';
 import {hitDistance} from '../city/combat.js';
+import {hostileBodies} from '../hostile/geometry.js';
 import {patrolCenter,PATROLS} from '../city/patrols.js';
 import {ENCOUNTERS} from '../free-city/encounters.js';
 import {SORTIE_TARGETS} from '../machines/sorties.js';
@@ -20,7 +21,7 @@ export function actorBodies(s){
  }
  if(s.annex?.guardHP>0)out.push(body('annex-guard',[GUARD[0],.96,GUARD[1]+.12],[.45,.9,.35],'guard',0));
  for(const kind of ['road','air'])if(s.sorties?.[kind]?.hp)out.push(body('sortie-'+kind,SORTIE_TARGETS[kind].position,[.6,.6,.6],'sortie',kind));
- return out;
+ return s.hostile?[...out,...hostileBodies(s)]:out;
 }
 export const playerBody=s=>body('courier',s.mode==='ground'?[s.position[0],(s.genesis?.elevation??0)+.9,s.position[1]]:s.mode==='street'?[s.position[0],.735,s.position[1]]:[s.position[0],s.aircraft.altitude,s.position[1]],s.mode==='ground'?[.3,.9,.3]:s.mode==='street'?[2,.735,2]:[1.45,.55,1.45],'player',0);
 export const overlaps=(a,b)=>a.min.every((v,i)=>v<b.max[i]-1e-7&&a.max[i]>b.min[i]+1e-7);
