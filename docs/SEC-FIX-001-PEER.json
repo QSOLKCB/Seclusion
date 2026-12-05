@@ -1,0 +1,37 @@
+{
+  "format": "seclusion.playability-peer.v1",
+  "runtime": "Bun 1.4.5",
+  "revision": "a7733435cf40429e3b35c36072769df2052b80f1",
+  "package": "/home/trent/worktrees/seclusion-sec-fix-001/.evidence/sec-fix-001/acceptance-final-current-site",
+  "browserEvidence": "/home/trent/worktrees/seclusion-sec-fix-001/.evidence/sec-fix-001/acceptance-final-current",
+  "stateModuleSha256": "60a8ac0670a0c8ac3c5772af2b561dfee57159a89ad071ed628817d4c5c501c9",
+  "packageManifestSha256": "42f7ea49ec604baf961c8cb311802f737936adb316f3819124ef80df01583318",
+  "browserReceiptSha256": "6b8e41487920c7dc6b3acfc72d03182cff31707c8f1b53b5422f3163fbbce91b",
+  "checks": [
+    {
+      "name": "before-save-replay.json",
+      "sha256": "5ebdb365a914dcd29cf30c8038066f9e59f26e280a43dd98a40006bb4e6e9946",
+      "bytes": 61510,
+      "status": "pass"
+    },
+    {
+      "name": "after-load-replay.json",
+      "sha256": "5ebdb365a914dcd29cf30c8038066f9e59f26e280a43dd98a40006bb4e6e9946",
+      "bytes": 61510,
+      "status": "pass"
+    },
+    {
+      "name": "detour-setup-replay.json",
+      "sha256": "5592463664c7a172a5d3b10a47254740f43628121bb0b17d26cf5c729a428353",
+      "bytes": 165116,
+      "status": "pass"
+    },
+    {
+      "name": "detour-observed-replay.json",
+      "sha256": "950ed4195aea8d5bfe2d559379de245771521e269db171a2e1e64f3583540096",
+      "bytes": 190036,
+      "status": "pass"
+    }
+  ],
+  "status": "pass"
+}
