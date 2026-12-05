@@ -2,7 +2,7 @@
   "name": "seclusion",
   "private": true,
   "type": "module",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "scripts": {
     "test": "bun test ./tests"
   },

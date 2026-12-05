@@ -10,8 +10,10 @@ import {FREE_CITY_MATH as math} from '../free-city/math.js';
 import {admitBuild,FRAMES,machineStats} from '../machines/domain.js';
 import {fields,loadout as equipment,stats,initialGear,weaponTick,aimAngles} from '../armoury/equipment.js';
 
-import {LINKED_RULES,LINKED_SEGMENTS,admitLink} from './linked-data.js';
+import {LINKED_RULES,SOLID_LINKED_RULES,LINKED_SEGMENTS,admitLink,admitMounted} from './linked-data.js';
 import {spawnOpponent,stepOpponent} from './opposition.js';
+import {admitOpponentSpawn,solidChapterGeometry,assertSolidChapter} from './solid-opposition.js';
+import {mountedTick} from '../playability/resources.js';
 import {ChapterDurationError,CHAPTER_TICK_LIMIT} from './chapter-duration.js';
 const historicalPlayback=Symbol('standalone v2 playback'),archivedRuns=new WeakSet();
 export const CHAPTER_RULES='seclusion.chapter-run.v2', CHAPTER_TICKS=CHAPTER_TICK_LIMIT, CHAPTER_RUN_BYTES=1024*1024;
@@ -65,10 +67,12 @@ function checkState(before,after,node,startTick,initialCredits,totalRounds){
 }
 
 export class ChapterRun {
- #link=null;#origin=null;#index=0;#startTick=0;#opponents=new Map();#totalRounds=18;
+ #link=null;#origin=null;#index=0;#startTick=0;#opponents=new Map();#totalRounds=18;#rules=LINKED_RULES;
  #compiled;#dispatch;#initialFaction;#loadout;#builds;#layout;#profiles;#spec;#state;#commands=[];#checkpoint=null;#fault=null;
- constructor(raw,faction='neutral',loadout=null,dispatch=null,playback=null,linked=null){
+ constructor(raw,faction='neutral',loadout=null,dispatch=null,playback=null,linked=null,rules=LINKED_RULES){
   if(!factions.includes(faction))throw TypeError('Unknown initial chapter faction');
+  if(![LINKED_RULES,SOLID_LINKED_RULES].includes(rules)||rules===SOLID_LINKED_RULES&&!linked)throw TypeError('Unknown linked gameplay rules');
+  this.#rules=rules;
   this.#dispatch=admitDispatch(dispatch);
   const compiled=playback===historicalPlayback&&!this.#dispatch?compileRecordedChapter(raw):compileChapter(raw);
   if(linked&&(!fields(linked,['operationId','districts','carry','encounters'])||dispatch||playback||!loadout||faction==='neutral'))throw TypeError('Invalid linked chapter departure');
@@ -92,30 +96,33 @@ export class ChapterRun {
    gear:Object.freeze({...initialGear(),owned:Object.freeze([this.#builds.equipment]),equipped:this.#builds.equipment}),
    credits:0,checkpoint:null,debrief:'',notice:''});
   if(linked){
-   this.#link=admitLink(linked,this.#compiled,this.#builds.equipment);
+   this.#link=admitLink(linked,this.#compiled,this.#builds.equipment,this.solid);
    const carry=this.#link.carry,s=this.#state;
    this.#totalRounds=carry.weapon.mag+carry.weapon.reserve+carry.weapon.shots;
    this.#opponents=new Map(this.#link.encounters.map(row=>[row.node,row.kind]));
    this.#state=freezeState({...s,health:carry.health,credits:carry.credits,gear:carry.gear,weapon:carry.weapon,
-    road:{...s.road,hull:carry.roadHull},air:{...s.air,hull:carry.airHull},actor:this.#opponent(s.node)});
+    ...(this.solid?{mounted:carry.mounted}:{}),
+    road:{...s.road,hull:carry.roadHull},air:{...s.air,hull:carry.airHull},actor:this.#opponent(s.node,s)});
   }
  }
- #opponent(id){
+ #opponent(id,s){
   const kind=this.#opponents.get(id);if(!kind)return null;
-  const node=this.#compiled.nodes[id];return spawnOpponent(node,this.#compiled.sites[node.site],kind);
+  const node=this.#compiled.nodes[id],actor=spawnOpponent(node,this.#compiled.sites[node.site],kind);
+  return this.solid?admitOpponentSpawn(actor,s,this.#compiled):actor;
  }
+ get solid(){return this.#rules===SOLID_LINKED_RULES;}
  get link(){return this.#link;}
  get segment(){return Object.freeze({index:this.#index,startTick:this.#startTick,ticks:this.#commands.length});}
  get commands(){return this.#commands.map(row=>row.slice());}
  get earned(){return this.#state.credits-(this.#link?.carry.credits??0);}
  get carry(){
   const s=this.#state;
-  return Object.freeze({credits:s.credits,health:s.health,roadHull:s.road.hull,airHull:s.air.hull,weapon:s.weapon,gear:s.gear});
+  return Object.freeze({credits:s.credits,health:s.health,roadHull:s.road.hull,airHull:s.air.hull,weapon:s.weapon,gear:s.gear,...(this.solid?{mounted:s.mounted}:{})});
  }
  static continueLinked(before){
   if(!(before instanceof ChapterRun)||!before.#link||before.#fault||before.#state.phase!=='checkpoint'||
    before.#commands.length!==CHAPTER_TICKS||before.#index+1>=LINKED_SEGMENTS)throw Error('A verified closed linked segment is required');
-  const run=new ChapterRun(before.chapter,before.initialFaction,before.loadout,null,null,before.#link);
+  const run=new ChapterRun(before.chapter,before.initialFaction,before.loadout,null,null,before.#link,before.#rules);
   run.#origin=before;run.#index=before.#index+1;run.#startTick=before.state.tick;
   run.#state=freezeState({...before.state,phase:'running'});run.#checkpoint=before.#checkpoint;
   return run;
@@ -137,16 +144,25 @@ export class ChapterRun {
   try{return this.#advance(c);}catch(e){if(e instanceof InvariantError)this.#fault=e;throw e;}
  }
  #advance(c){
-  const before=this.#state,compiled=this.#compiled,node=compiled.nodes[before.node],site=compiled.sites[node.site];
+  const before=this.#state,compiled=this.solid?{...this.#compiled,geometry:solidChapterGeometry(this.#compiled,before)}:this.#compiled,node=compiled.nodes[before.node],site=compiled.sites[node.site];
+  const layout=this.solid?{...this.#layout,clearAir:compiled.geometry.clearAir}:this.#layout;
   const use=Boolean(c[4]),action=c[9],tick=before.tick+1;
   let s={...before,tick,notice:''};
   const interact=use&&s.mode==='ground'&&atSite(compiled,s,site)&&
     !['branch','choice','reach','air-waypoint','enter','defeat'].includes(node.op);
-  if(use&&!interact)s=transfer(s,compiled,this.#layout,node.op==='enter'?node.mode:null);
-  else if(!use)s=move(s,c,compiled,this.#layout,this.#profiles);
+  if(use&&!interact)s=transfer(s,compiled,layout,node.op==='enter'?node.mode:null);
+  else if(!use)s=move(s,c,compiled,layout,this.#profiles);
   const enabled=!use&&!action&&(s.mode==='ground'||s[s.mode].hull>0);
-  const shot=weaponTick(s.weapon,s.gear,{fire:enabled&&c[6],reload:enabled&&c[7]},this.#spec);
+  let shot=weaponTick(s.weapon,s.gear,{fire:enabled&&c[6]&&(!this.solid||s.mode==='ground'),reload:enabled&&c[7]&&(!this.solid||s.mode==='ground')},this.#spec);
   s.weapon=shot.weapon;s.gear=shot.gear;
+  if(this.solid&&s.mode!=='ground'){
+   shot=mountedTick(s.mounted[s.mode],{fire:enabled&&c[6],reload:enabled&&c[7],turn:!use?c[2]:0,look:!use?c[3]:0});
+   s.mounted=Object.freeze({...s.mounted,[s.mode]:shot.weapon});
+  }
+  if(this.solid){
+   if(shot.notice!=='none')s.notice=shot.notice;
+   else if(c[6]||c[7])s.notice=s.gear.reloadLeft?'reloading':!s.weapon.mag&&!s.weapon.reserve?'no-reserve':s.weapon.cooldown?'cooling':'magazine-full';
+  }
   let next=null;
   switch(node.op){
    case 'branch':next=(s.decision??s.faction)===node.faction?node.yes:node.no;break;
@@ -173,7 +189,7 @@ export class ChapterRun {
    case 'defeat':
     if(this.#link){
      if(s.health>0&&(s.mode==='ground'||s[s.mode].hull>0)&&
-      stepOpponent(s,site,compiled.world,shot.notice==='shot',this.#spec,this.#profiles))next=node.next;
+      stepOpponent(s,site,compiled.world,shot.notice==='shot',this.solid&&s.mode!=='ground'?{damage:2,spread:0}:this.#spec,this.#profiles,this.solid?this.#compiled:null))next=node.next;
      break;
     }
     if(shot.notice==='shot'&&targetHit(s,site,compiled,this.#spec)){
@@ -192,12 +208,13 @@ export class ChapterRun {
     else next=node.next;
   }
   if(next||s.phase==='clear'){s.visited=[...s.visited,node.id];if(next)s.node=next;}
-  if(this.#link&&next)s.actor=this.#opponent(next);
+  if(this.#link&&next)s.actor=this.#opponent(next,s);
   const wrecked=this.#link?s.mode!=='ground'&&s[s.mode].hull===0:s.road.hull===0||s.air.hull===0;
   if(s.health===0||wrecked)s.phase='failed';
   else if(s.phase==='running'&&tick===this.#startTick+CHAPTER_TICKS)
    s.phase=this.#link&&this.#index+1<LINKED_SEGMENTS?'checkpoint':'timeout';
   checkState(before,s,node,this.#startTick,this.#link?.carry.credits??0,this.#totalRounds);
+  if(this.solid){assertSolidChapter(s);admitMounted(s.mounted);}
   const candidate=freezeState(s);
   this.#commands.push(c);this.#state=candidate;
   if(next&&node.op==='checkpoint')this.#checkpoint=candidate;
@@ -211,7 +228,7 @@ export class ChapterRun {
    }
    // The first state of a continued segment can share the previous tick.
    if(state===this.#state&&this.#index&&this.#commands.length===0)segments.push([]);
-   return JSON.stringify({rules:LINKED_RULES,math:math.id,chapter:this.chapter,initialFaction:this.initialFaction,
+   return JSON.stringify({rules:this.#rules,math:math.id,chapter:this.chapter,initialFaction:this.initialFaction,
     loadout:this.loadout,link:this.#link,segments,result:state});
   }
   return JSON.stringify({rules:this.#dispatch?DISPATCHED_RULES:CHAPTER_RULES,...(this.#dispatch?{dispatch:this.#dispatch}:{}),math:math.id,chapter:this.chapter,initialFaction:this.initialFaction,

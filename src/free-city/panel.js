@@ -160,7 +160,7 @@ export function bindFreeCity({getRun,transact,start,continueRun,pause,report}){
   for(const service of services){
    const total=service.price(s),row=serviceRows.get(service.id),asset=service.id==='repair-car'?s.vehicle:s.aircraft;
    let reason=!running?'Campaign stopped.':!atMarket?'Visit this counter.':market.value==='circuit-contact'?'No service bay here.':s.credits<total?'Insufficient credits.':null;
-   if(!reason&&service.id==='ammo'&&s.weapon.reserve>18)reason='Reserve ammunition full.';
+   if(!reason&&service.id==='ammo'&&s.weapon.reserve>(s.playability?90:18))reason='Reserve ammunition full.';
    if(!reason&&service.id==='medical'&&s.health===100)reason='Health full.';
    if(!reason&&service.id.startsWith('repair-'))reason=service.id==='repair-air'&&market.value!=='vtol-market'?'Use the VTOL market.':asset.hull===100?'Hull undamaged.':!run.cityContext.canService(s,market.value,service.id==='repair-car'?'car':'air')?'Park the unoccupied asset nearby.':null;
    serviceQuotes[service.id]={siteId:market.value,total};put(row.price,total+' CR'+(reason?' · '+reason:''));row.button.disabled=Boolean(reason);

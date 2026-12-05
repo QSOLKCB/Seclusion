@@ -16,11 +16,14 @@ export {CAR_RADIUS,FOOT_RADIUS};
 import {initialSorties,advanceSortie} from '../machines/sorties.js';
 import {stepRoad} from './road.js';
 import {initialMachines,machineStats,machineCapacity,reduceMachineAction,assertMachines,MACHINE_ACTION_FORMAT} from '../machines/domain.js';
-export const MACHINE_RULES='seclusion.machine-garage.v1';
+export const MACHINE_RULES='seclusion.machine-garage.v1', PLAYABILITY_RULES='seclusion.playability.v1';
+import {initialPlayability,collectSupply,mountedTick,assertPlayability} from '../playability/resources.js';
+import {actorBodies,playerBody,groundClear,sweepClear,advanceSolidPatrols,solidEncounterClear,selectHostile,overlaps,assertSolidActors,solidConflict,encounterNavigation} from '../playability/actors.js';
+const machineEdition=edition=>edition===MACHINE_RULES||edition===PLAYABILITY_RULES;
 const PREVIOUS_MACHINE_CONTENT='free-city.machine-garage.sorties.v1';
 const MACHINE_CONTENT='free-city.machine-garage.sorties.v2';
-const cityEdition=edition=>edition===FREE_CITY_RULES||edition===MACHINE_RULES;
-const contentFor=edition=>edition===MACHINE_RULES?MACHINE_CONTENT:cityEdition(edition)?FREE_CITY_CONTENT:CONTENT;
+const cityEdition=edition=>edition===FREE_CITY_RULES||machineEdition(edition);
+const contentFor=edition=>edition===PLAYABILITY_RULES?'free-city.playability.v1':edition===MACHINE_RULES?MACHINE_CONTENT:cityEdition(edition)?FREE_CITY_CONTENT:CONTENT;
 const compatibleContent=(edition,content)=>content===contentFor(edition)||(edition===MACHINE_RULES&&content===PREVIOUS_MACHINE_CONTENT);
 function fittedProfile(s,kind){
  const machines=s.machines;
@@ -46,11 +49,11 @@ export class Seclusion {
  constructor(seed=2096,edition=RULES,content=contentFor(edition)){
   if(!compatibleContent(edition,content))throw Error('Unsupported city content');
   this.#content=content;
-  if(![RULES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES].includes(edition))throw Error('Unknown city edition');this.#edition=edition;
+  if(![RULES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES,PLAYABILITY_RULES].includes(edition))throw Error('Unknown city edition');this.#edition=edition;
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw RangeError('Invalid seed');
   if(cityEdition(edition)){this.#world=FREE_CITY_WORLD;this.#space=freeSpatial;}
   if((edition===PATROL_RULES||cityEdition(edition)))validatePatrolLanes(this.#world);this.#seed=seed;const rng=(Math.imul(seed,1664525)+1013904223)>>>0;
-  this.#state=freeze({tick:0,mode:'ground',district:'district-09',player:'courier-01',position:scene.spawn,yaw:0,pitch:0,health:100,credits:0,inventory:[],rng,vehicle:{id:'courier-car-01',position:PARK,yaw:0,speed:0,hull:100,driver:null},mission:{id:'dispatch-09',status:'available',reward:0},annex:{doorOpen:false,guardHP:3,guardCooldown:0,status:'locked'},weapon:{mag:6,reserve:12,cooldown:0,shots:0},aircraft:initialAircraft(),economy:initialEconomy(),story:initialStory(),finale:'pending',phase:'running',notice:'garage',...(edition!==RULES?{gear:initialGear()}:{}),...((edition===PATROL_RULES||cityEdition(edition))?{patrols:initialPatrols()}: {}),...(cityEdition(edition)?{freeCity:initialFreeCity(seed),encounters:initialEncounters()}: {}),...(edition===MACHINE_RULES?{machines:initialMachines(),sorties:initialSorties()}:{})});
+  this.#state=freeze({tick:0,mode:'ground',district:'district-09',player:'courier-01',position:scene.spawn,yaw:0,pitch:0,health:100,credits:0,inventory:[],rng,vehicle:{id:'courier-car-01',position:PARK,yaw:0,speed:0,hull:100,driver:null},mission:{id:'dispatch-09',status:'available',reward:0},annex:{doorOpen:false,guardHP:3,guardCooldown:0,status:'locked'},weapon:{mag:6,reserve:edition===PLAYABILITY_RULES?48:12,cooldown:0,shots:0},aircraft:initialAircraft(),economy:initialEconomy(),story:initialStory(),finale:'pending',phase:'running',notice:'garage',...(edition!==RULES?{gear:initialGear()}:{}),...((edition===PATROL_RULES||cityEdition(edition))?{patrols:initialPatrols()}: {}),...(cityEdition(edition)?{freeCity:initialFreeCity(seed),encounters:initialEncounters()}: {}),...(machineEdition(edition)?{machines:initialMachines(),sorties:initialSorties()}:{}),...(edition===PLAYABILITY_RULES?{playability:initialPlayability()}:{} )});
  }
  static continueLegacy(legacy){
   if(!(legacy instanceof Seclusion)||legacy.#edition!==RULES||legacy.fault)throw Error('Expected verified legacy city');
@@ -63,10 +66,12 @@ export class Seclusion {
   run.#anchor=legacy.exportRun();run.#state=freeze({...legacy.state,patrols:initialPatrols()});return run;
  }
  static continueFreeCity(previous){
-  if(previous instanceof Seclusion&&previous.#edition===MACHINE_RULES)throw Error('Use Machine Garage continuation for this edition');
+  if(previous instanceof Seclusion&&machineEdition(previous.#edition))throw Error('Use Machine Garage continuation for this edition');
   return Seclusion.#continueCity(previous,FREE_CITY_RULES);
  }
+ static continuePlayability(previous){return Seclusion.#continueCity(previous,PLAYABILITY_RULES);}
  static continueMachines(previous,content=MACHINE_CONTENT){
+  if(previous instanceof Seclusion&&previous.#edition===PLAYABILITY_RULES)throw Error('Use Playability continuation for this edition');
   if(previous instanceof Seclusion&&previous.#content===MACHINE_CONTENT&&content===PREVIOUS_MACHINE_CONTENT)throw Error('Cannot downgrade machine content');
   return Seclusion.#continueCity(previous,MACHINE_RULES,content);
  }
@@ -76,7 +81,8 @@ export class Seclusion {
   const run=new Seclusion(previous.#seed,edition,content),s=previous.state;
   run.#segment=cityEdition(previous.#edition)?previous.#segment+1:0;
   run.#segmentStart=s.tick;run.#anchor=previous.exportRun();run.#anchorBytes=bytes(run.#anchor);
-  run.#state=freeze({...s,gear:s.gear??initialGear(),patrols:s.patrols??initialPatrols(),freeCity:s.freeCity??initialFreeCity(previous.#seed),encounters:s.encounters??initialEncounters(),phase:'running',notice:'city-continued',...(edition===MACHINE_RULES?{machines:s.machines??initialMachines(),sorties:s.sorties??initialSorties()}:{})});
+  run.#state=freeze({...s,gear:s.gear??initialGear(),patrols:s.patrols??initialPatrols(),freeCity:s.freeCity??initialFreeCity(previous.#seed),encounters:s.encounters??initialEncounters(),phase:'running',notice:'city-continued',...(machineEdition(edition)?{machines:s.machines??initialMachines(),sorties:s.sorties??initialSorties()}:{}),...(edition===PLAYABILITY_RULES?{playability:s.playability??Object.freeze({...initialPlayability(s.tick),initialRounds:18})}:{})});
+  if(edition===PLAYABILITY_RULES&&solidConflict(run.#state))throw Error('Move the courier and parked machines away from active opponents before continuing. Original history is unchanged.');
   const {clear}=run.#space,a=s.aircraft;
   if(!clear(s.vehicle.position,s.vehicle.position,CAR_RADIUS,null,s.annex.doorOpen,s.annex.guardHP>0,true)||
    s.mode==='ground'&&!clear(s.position,s.position,FOOT_RADIUS,s.vehicle.position,s.annex.doorOpen,s.annex.guardHP>0,true)||
@@ -108,6 +114,7 @@ export class Seclusion {
   if(this.#transactions>=4096)return {ok:false,reason:'Segment transaction budget reached; save and continue.'};
   const result=reduceCityAction(this.#state,raw,this.cityContext);if(!result.ok)return result;
   const next=freeze({...result.state,encounters:reconcileEncounters(this.#state.encounters,activeMissionActors(result.state.freeCity),this.#world)});
+  if(next.playability&&solidConflict(next))return {ok:false,reason:'Clear the deployment position of opponents and parked machines before accepting this encounter.'};
   try{assertFreeCity(this.#state,next,this.cityContext);assertEncounters(this.#state.encounters,next.encounters,this.#world);}catch(error){this.#fault=error;throw error;}
   this.#budget(result.record,next);this.#append(result.record);this.#transactions++;this.#state=next;
   return {ok:true,reason:result.reason??'City transaction accepted.'};
@@ -137,7 +144,7 @@ export class Seclusion {
  }
  machineAction(raw){
   if(this.#fault)throw this.#fault;
-  if(this.#edition!==MACHINE_RULES)throw Error('Machine Garage required');
+  if(!machineEdition(this.#edition))throw Error('Machine Garage required');
   if(this.#transactions>=4096)return {ok:false,reason:'Segment transaction budget reached.'};
   try{
    const result=reduceMachineAction(this.#state,raw,this.cityContext);
@@ -155,16 +162,22 @@ export class Seclusion {
  step(input){try{return this.#step(input);}catch(error){if(error instanceof InvariantError)this.#fault=error;throw error;}}
  #step(input){
   const s=this.#state;if(this.#fault)throw this.#fault;if(s.phase!=='running')throw Error('Run ended');
-  const {clear,reach,footMove,exitPose}=this.#space,math=s.freeCity?FREE_CITY_MATH:null,wrap=math?math.wrap:yawWrap;
+  const {clear:staticClear,reach,footMove:oldFootMove,exitPose:oldExitPose}=this.#space,math=s.freeCity?FREE_CITY_MATH:null,wrap=math?math.wrap:yawWrap;
+  const solid=Boolean(s.playability),bodies=solid?actorBodies(s):[];
+  const clear=(a,b,r,...rest)=>staticClear(a,b,r,...rest)&&(!solid||groundClear(s,a,b,r,bodies));
+  const footMove=(p,d,car,door,guard)=>{if(!solid)return oldFootMove(p,d,car,door,guard);const end=math.point([p[0]+d[0],p[1]+d[1]]);return [end,[end[0],p[1]],[p[0],end[1]]].find(q=>clear(p,q,FOOT_RADIUS,car,door,guard,true))??p;};
+  const exitPose=(v,door,guard)=>{if(!solid)return oldExitPose(v,door,guard);const preferred=oldExitPose(v,door,guard),candidates=[preferred,...[[2.6,0],[-2.6,0],[0,2.6],[0,-2.6]].map(([x,z])=>math.point([v.position[0]+x,v.position[1]+z]))];return candidates.find(q=>q&&staticClear(v.position,q,FOOT_RADIUS,null,door,guard,true)&&staticClear(q,q,FOOT_RADIUS,v.position,door,guard,true)&&groundClear(s,q,q,FOOT_RADIUS,bodies))??null;};
   const c=admitCityCommand(input),[side,forward,turn,look,use,brake,fire,reload,lift,action]=c;
   let {mode,position,yaw,pitch,vehicle,inventory,mission,credits,health,annex,weapon,aircraft,economy,story,finale}=s,notice='none';
-  let sortieShot=null,sorties=s.sorties;
+  let sortieShot=null,sorties=s.sorties,playability=s.playability,liveShot=null;
+  const supply=solid&&use&&!action?collectSupply(s,(a,b,r)=>distance(a,b)<=r&&staticClear(a,b,0,null,s.annex.doorOpen)):null;
   let gear=s.gear,patrols=s.patrols,patrolShot=null,encounters=s.encounters,encounterHit=-1,encounterDamage=0,interactedSite=null;
   annex={...annex,guardCooldown:Math.max(0,annex.guardCooldown-1)};
   weapon={...weapon,cooldown:Math.max(0,weapon.cooldown-1)};
   // Interaction is resolved before movement and consumes the tick on a handoff.
   const terminalReach=(p,car,door,guard)=>distance(p,PAD_EXIT)<=2&&clear(p,PAD_EXIT,FOOT_RADIUS,car.position,door,guard,true);
-  if(action>=8){
+  if(supply&&supply.playability!==s.playability){({weapon,health,vehicle,playability,notice}=supply);}
+  else if(action>=8){
    const result=storyAction(s,action,terminalReach(position,vehicle,annex.doorOpen,annex.guardHP>0));
    ({story,economy,credits,notice}=result);
   }else if(action){
@@ -204,36 +217,63 @@ export class Seclusion {
     else{mode='ground';position=exit;yaw=vehicle.yaw;pitch=0;vehicle={...vehicle,driver:null,speed:0};notice='exited';}
    }
   }else if(mode==='air'){
-   const result=flightStep(aircraft,{forward,steer:clamp(side-turn/8,-1,1),lift,brake},vehicle.position,this.#world,math,fittedProfile(s,'air'));
-   aircraft=result.aircraft;notice=result.notice;position=aircraft.position;yaw=aircraft.yaw;pitch=clamp(pitch+look*.004,-1.35,1.35);
+   const result=flightStep(aircraft,{forward,steer:clamp(side-(solid?0:turn/8),-1,1),lift,brake},vehicle.position,this.#world,math,fittedProfile(s,'air'));
+   aircraft=result.aircraft;notice=result.notice;
+   if(solid&&!sweepClear([s.aircraft.position[0],s.aircraft.altitude,s.aircraft.position[1]],[aircraft.position[0],aircraft.altitude,aircraft.position[1]],[1.45,.55,1.45],bodies)){aircraft={...s.aircraft,speed:0};notice='air-impact';}
+   position=aircraft.position;yaw=aircraft.yaw;pitch=clamp(pitch+look*.004,-1.35,1.35);
   }else if(mode==='ground'){
    yaw=turn?wrap(yaw+turn*.004):yaw;pitch=clamp(pitch+look*.004,-1.35,1.35);
    if(side||forward){const d=4.5/60/Math.hypot(side,forward),sn=Math.sin(yaw),cs=Math.cos(yaw);position=footMove(position,[(side*cs-forward*sn)*d,(-side*sn-forward*cs)*d],vehicle.position,annex.doorOpen,annex.guardHP>0);}
   }else{
-   const result=stepRoad(vehicle,{forward,steer:clamp(side-turn/8,-1,1),brake},
+   const result=stepRoad(vehicle,{forward,steer:clamp(side-(solid?0:turn/8),-1,1),brake},
     (from,to)=>clear(from,to,CAR_RADIUS,null,annex.doorOpen,annex.guardHP>0,true),math,fittedProfile(s,'road'));
    vehicle=result.vehicle;notice=result.notice;position=vehicle.position;yaw=vehicle.yaw;pitch=0;
   }
+  if(solid&&mode!=='ground'){const kind=mode==='air'?'air':'road';if(s.mode!==mode)playability={...playability,mounted:{...playability.mounted,[kind]:{...playability.mounted[kind],yaw:mode==='air'?aircraft.yaw:vehicle.yaw,pitch:0}}};}
+  if(supply&&supply.playability===s.playability&&notice==='out-of-reach')notice=supply.notice;
   if(math)pitch=math.angle(pitch);
   if(s.freeCity&&use&&['out-of-reach','landing-rejected'].includes(notice))interactedSite=resolveCityInteraction(s,this.cityContext);
   // Interaction consumes the tick before weapon actions. Mounted combat is versioned in v7.
   const mountedHull=mode==='air'?aircraft.hull:vehicle.hull;
   const mountedCombat=Boolean(sorties)&&mode!=='ground'&&(mountedHull>0||this.#content===PREVIOUS_MACHINE_CONTENT);
   if(gear){
-   const enabled=!action&&!use&&(mode==='ground'||mountedCombat),spec=stats(gear.equipped);
+   const enabled=!action&&!use&&(mode==='ground'||(!solid&&mountedCombat)),spec=stats(gear.equipped);
    // Service transactions can add reserve during this tick; weaponTick owns the cooldown decrement.
    const result=weaponTick({...weapon,cooldown:s.weapon.cooldown},gear,{fire:enabled&&fire,reload:enabled&&reload},spec);
    gear=result.gear;weapon=result.weapon;
    if(result.notice!=='none'&&notice==='none')notice=result.notice;
    if(result.notice==='shot'){
     const [y,p]=aimAngles(yaw,pitch,this.#seed,weapon.shots,spec.spread);
-    if(mode!=='ground')sortieShot={yaw:y,pitch:p,damage:spec.damage};
+    if(solid)liveShot={yaw:y,pitch:p,damage:spec.damage};
+    else if(mode!=='ground')sortieShot={yaw:y,pitch:p,damage:spec.damage};
     else if(patrols)patrolShot={yaw:y,pitch:p,damage:spec.damage,guardDistance:annex.guardHP>0?guardHitDistance(position,y,p,annex.doorOpen,vehicle.position,this.#world):Infinity};
     else if(annex.guardHP>0&&shotHits(position,y,p,annex.doorOpen,vehicle.position,this.#world)){annex.guardHP=Math.max(0,annex.guardHP-spec.damage);notice=annex.guardHP?'guard-hit':'guard-down';}
    }
   }else if(!action&&!use&&mode==='ground'){
    if(reload){const amount=Math.min(6-weapon.mag,weapon.reserve);weapon.mag+=amount;weapon.reserve-=amount;if(amount)notice='reloaded';}
    else if(fire&&weapon.cooldown===0){if(weapon.mag===0)notice='empty';else{weapon.mag--;weapon.shots++;weapon.cooldown=12;notice='shot';if(annex.guardHP>0&&shotHits(position,yaw,pitch,annex.doorOpen,vehicle.position,this.#world)){annex.guardHP--;notice=annex.guardHP?'guard-hit':'guard-down';}}}
+  }
+  if(solid&&mode!=='ground'){
+   const kind=mode==='air'?'air':'road',enabled=!use&&!action&&mountedCombat;
+   const result=mountedTick(playability.mounted[kind],{fire:enabled&&fire,reload:enabled&&reload,turn:use?0:turn,look:use?0:look});
+   playability={...playability,mounted:{...playability.mounted,[kind]:result.weapon}};yaw=result.weapon.yaw;pitch=result.weapon.pitch;
+   if(result.notice!=='none')notice=result.notice;
+   if(fire&&!mountedCombat)notice='weapon-unavailable';
+   if(result.notice==='shot')liveShot={yaw,pitch,damage:2};
+  }
+  if(solid&&mode==='ground'&&(fire||reload)&&notice==='none'){
+   notice=gear.reloadLeft?'reloading':reload?(weapon.reserve?'magazine-full':'no-reserve'):weapon.cooldown?'cooling':weapon.mag?'cooling':weapon.reserve?'empty':'no-reserve';
+  }
+  if(liveShot){
+   const origin=[position[0],mode==='air'?aircraft.altitude:1.59,position[1]];
+   const target=selectHostile({...s,mode,position,vehicle,aircraft,patrols,encounters,annex,sorties,playability},this.#world,origin,liveShot.yaw,liveShot.pitch,mode==='ground'?18:36);
+   if(target){
+    const damage=liveShot.damage;notice='encounter-hit';
+    if(target.group==='guard'){annex.guardHP=Math.max(0,annex.guardHP-damage);notice=annex.guardHP?'guard-hit':'guard-down';}
+    else if(target.group==='patrol'){patrols=patrols.map((p,i)=>i===target.index?Object.freeze({...p,hp:Math.max(0,p.hp-damage),cooldown:p.hp<=damage?0:p.cooldown}):p);notice=patrols[target.index].hp?'patrol-hit':'patrol-down';}
+    else if(target.group==='encounter'){encounterHit=target.index;encounterDamage=damage;}
+    else if(target.group==='sortie'){const q=sorties[target.index],hp=Math.max(0,q.hp-damage);sorties=Object.freeze({...sorties,[target.index]:Object.freeze({hp,cooldown:hp?60:0})});notice=hp?'jammer-hit':'jammer-down';}
+   }
   }
   if(mountedCombat){
    const air=mode==='air',kind=air?'air':'road';
@@ -251,8 +291,9 @@ export class Seclusion {
    const target=encounterHitDistance(encounters,position,patrolShot.yaw,patrolShot.pitch,annex.doorOpen,vehicle.position,Math.min(18,patrolShot.guardDistance,oldTarget.distance),this.#world);
    if(target.index>=0){encounterHit=target.index;encounterDamage=patrolShot.damage;patrolShot=null;notice='encounter-hit';}
   }
+  if(solid){playability={...playability,patrolPositions:advanceSolidPatrols({...s,tick:s.tick+1,mode,position,vehicle,aircraft,patrols,encounters,annex,sorties,playability},this.#world)};}
   if(patrols){
-   const result=advancePatrols(patrols,{tick:s.tick+1,mode,position,door:annex.doorOpen,car:vehicle.position,complete:!s.freeCity&&finale==='resolved',geometry:this.#world,...patrolShot});
+   const result=advancePatrols(patrols,{tick:s.tick+1,mode,position,door:annex.doorOpen,car:vehicle.position,complete:!s.freeCity&&finale==='resolved',geometry:this.#world,...(solid?{positions:playability.patrolPositions}:{}),...patrolShot});
    patrols=result.patrols;health=Math.max(0,health-result.hurt);
    if(patrolShot&&result.hit<0&&patrolShot.guardDistance!==Infinity){annex.guardHP=Math.max(0,annex.guardHP-patrolShot.damage);notice=annex.guardHP?'guard-hit':'guard-down';}
    else if(result.notice!=='none'&&(notice==='none'||notice==='shot'))notice=result.notice;
@@ -261,7 +302,7 @@ export class Seclusion {
    health=Math.max(0,health-8);annex.guardCooldown=90;if(notice==='none')notice='guard-attack';
   }
   if(encounters){
-   const result=stepEncounters(encounters,{tick:s.tick+1,mode,position,door:annex.doorOpen,car:vehicle.position,activeActors:activeMissionActors(s.freeCity),hit:encounterHit,damage:encounterDamage,world:this.#world});
+   const result=stepEncounters(encounters,{tick:s.tick+1,mode,position,door:annex.doorOpen,car:vehicle.position,activeActors:activeMissionActors(s.freeCity),hit:encounterHit,damage:encounterDamage,world:this.#world,...(solid?{dynamicClear:solidEncounterClear({...s,mode,position,vehicle,aircraft,patrols,encounters,annex,sorties,playability},this.#world),navigate:encounterNavigation({...s,vehicle,annex},this.#world,staticClear)}:{})});
    encounters=result.encounters;health=Math.max(0,health-result.hurt);
    if(result.notice!=='none'&&['none','shot','encounter-hit'].includes(notice))notice=result.notice;
   }
@@ -270,10 +311,17 @@ export class Seclusion {
   if(mode!=='ground'||!terminalReach(position,vehicle,annex.doorOpen,annex.guardHP>0))story=leaveTerminal(story);
 
   const tick=s.tick+1,phase=health===0?'dead':aircraft.hull===0?'crashed':!s.freeCity&&finale==='resolved'?'complete':tick===this.#segmentStart+MAX_TICKS?(s.freeCity?'checkpoint':'timeout'):'running';
-  let candidate={...s,...(sorties?{sorties}:{}),tick,mode,district:districtAt(position),position,yaw,pitch,vehicle,inventory,mission,credits,health,annex,weapon,aircraft,economy,story,finale,notice,phase,...(gear?{gear}:{}),...(patrols?{patrols}:{}),...(encounters?{encounters}:{})};
-  if(s.freeCity){candidate=advanceCity(s,candidate,{interactedSite},this.cityContext);candidate.encounters=reconcileEncounters(candidate.encounters,activeMissionActors(candidate.freeCity),this.#world);}
+  let candidate={...s,...(solid?{playability:Object.freeze({...playability,mounted:Object.freeze(playability.mounted),patrolPositions:Object.freeze(playability.patrolPositions)})}:{}),...(sorties?{sorties}:{}),tick,mode,district:districtAt(position),position,yaw,pitch,vehicle,inventory,mission,credits,health,annex,weapon,aircraft,economy,story,finale,notice,phase,...(gear?{gear}:{}),...(patrols?{patrols}:{}),...(encounters?{encounters}:{})};
+  if(s.freeCity){
+   const beforeInteraction=candidate;candidate=advanceCity(s,candidate,{interactedSite},this.cityContext);candidate.encounters=reconcileEncounters(candidate.encounters,activeMissionActors(candidate.freeCity),this.#world);
+   if(solid&&candidate.encounters.some((a,i)=>a.status==='active'&&encounters[i].status!=='active')&&solidConflict(candidate)){
+    // Retry the tick's passive progress without committing the obstructed dispatch.
+    candidate=advanceCity(s,beforeInteraction,{interactedSite:null},this.cityContext);candidate.encounters=reconcileEncounters(candidate.encounters,activeMissionActors(candidate.freeCity),this.#world);candidate.notice='deployment-obstructed';
+   }
+  }
   const next=freeze(candidate);
   try{
+   if(solid){assertPlayability(s,next);assertSolidActors(next);}
    assertState(s,next,{maxTick:this.#segmentStart+MAX_TICKS,continued:Boolean(s.freeCity),inventoryCapacity:machineCapacity(next)});if(s.machines)assertMachines(next);if(s.freeCity){assertFreeCity(s,next,this.cityContext);assertEncounters(s.encounters,next.encounters,this.#world);}if(patrols)assertPatrols(s.patrols,patrols);
    if(gear)invariant(Number.isInteger(gear.heat)&&gear.heat>=0&&gear.heat<=100&&Number.isInteger(gear.reloadLeft)&&gear.reloadLeft>=0&&gear.reloadLeft<=32,'INV-TIME-204','Equipment timer');
    invariant(clear(vehicle.position,vehicle.position,CAR_RADIUS,null,annex.doorOpen,annex.guardHP>0,true),'INV-SPACE-001','Car pose');
@@ -291,11 +339,11 @@ export function restoreRun(text){
   if(!fields(r,['rules','engine','content','math','seed','segment','startTick','anchor','commands','result'])||r.engine!==ENGINE||!compatibleContent(r.rules,r.content)||r.math!==FREE_CITY_MATH.id||!Number.isInteger(r.seed)||r.seed<0||r.seed>0xffffffff||!Number.isInteger(r.segment)||r.segment<0||r.segment>=FREE_CITY_SEGMENTS||!Number.isInteger(r.startTick)||r.startTick<0||r.startTick>MAX_TICKS*FREE_CITY_SEGMENTS||!Array.isArray(r.commands)||r.commands.length>MAX_TICKS+4096)throw Error('Invalid Free City replay');
   // Bound ancestry before recursive verification; no trusted checkpoint snapshots.
   let depth=0,parent=r;while(cityEdition(parent?.rules)){if(++depth>FREE_CITY_SEGMENTS)throw Error('Free City ancestry limit');parent=parent.anchor;}
-  if(r.anchor!==null&&(![RULES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,r.rules].includes(r.anchor?.rules)||r.anchor.seed!==r.seed))throw Error('Invalid Free City predecessor');
-  const resume=r.rules===MACHINE_RULES?Seclusion.continueMachines:Seclusion.continueFreeCity;
+  if(r.anchor!==null&&(![RULES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,...(r.rules===PLAYABILITY_RULES?[MACHINE_RULES]:[]),r.rules].includes(r.anchor?.rules)||r.anchor.seed!==r.seed))throw Error('Invalid Free City predecessor');
+  const resume=r.rules===PLAYABILITY_RULES?Seclusion.continuePlayability:r.rules===MACHINE_RULES?Seclusion.continueMachines:Seclusion.continueFreeCity;
   const run=r.anchor?resume(restoreRun(JSON.stringify(r.anchor)),r.content):new Seclusion(r.seed,r.rules,r.content);
   if(run.segment.index!==r.segment||run.segment.startTick!==r.startTick)throw Error('Missing or mismatched Free City predecessor');
-  for(const c of r.commands){if(Array.isArray(c))run.step(c);else if(r.rules===MACHINE_RULES&&c?.format===MACHINE_ACTION_FORMAT){if(!run.machineAction(c).ok)throw Error('Rejected machine history');}else if(c?.format==='seclusion.city-action.v1'){if(!run.cityAction(c).ok)throw Error('Rejected city history');}else if(!fields(c,['op','loadout'])||!run.equipment(c.op,c.loadout).ok)throw Error('Rejected equipment history');}
+  for(const c of r.commands){if(Array.isArray(c))run.step(c);else if(machineEdition(r.rules)&&c?.format===MACHINE_ACTION_FORMAT){if(!run.machineAction(c).ok)throw Error('Rejected machine history');}else if(c?.format==='seclusion.city-action.v1'){if(!run.cityAction(c).ok)throw Error('Rejected city history');}else if(!fields(c,['op','loadout'])||!run.equipment(c.op,c.loadout).ok)throw Error('Rejected equipment history');}
   if(JSON.stringify(run.state)!==JSON.stringify(r.result))throw Error('Free City replay state mismatch');return run;
  }
  if(bytes(text)>MAX_BYTES)throw RangeError('Historical replay byte limit');

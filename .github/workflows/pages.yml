@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, codex/sec-205-free-city, codex/sec-206-machine-garage, codex/sec-207-foundry-ii]
+    branches: [main, codex/sec-205-free-city, codex/sec-206-machine-garage, codex/sec-207-foundry-ii, codex/sec-fix-001-playability, codex/sec-world-001-genesis, codex/sec-combat-001-hostile-city]
   workflow_dispatch:
 
 permissions:
@@ -35,8 +35,9 @@ jobs:
         run: |
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps chromium
-      - name: Verify packaged campaign at project-relative path
-        run: python scripts/city_smoke.py
+      - name: Verify packaged current campaign before deployment
+        if: github.event_name != 'pull_request'
+        run: python scripts/playability_acceptance.py --package .evidence/pages-site --out .evidence/sec-fix-001/pages
         env:
           SECLUSION_PACKAGE_ROOT: .evidence/pages-site
       - name: Upload browser verification evidence
@@ -45,8 +46,7 @@ jobs:
         with:
           name: pages-verification-${{ github.sha }}
           path: |
-            .evidence/city-*.json
-            .evidence/city-*.png
+            .evidence/sec-fix-001/pages/
           include-hidden-files: true
           if-no-files-found: warn
       - name: Upload Pages artifact

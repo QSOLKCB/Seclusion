@@ -175,7 +175,7 @@ export function reduceCityAction(state,raw,context){
   if(record.siteId==='circuit-contact')return reject('This counter has no service bay.');
   let fee,patch={};
   if(record.service==='ammo'){
-   if(state.weapon.reserve>18)return reject('Reserve ammunition is full.');
+   if(state.weapon.reserve>(state.playability?90:18))return reject('Reserve ammunition is full.');
    fee=24;patch.weapon={...state.weapon,reserve:state.weapon.reserve+6};
   }else if(record.service==='medical'){
    if(state.health===100)return reject('No treatment is needed.');
@@ -311,5 +311,5 @@ export function assertFreeCity(before,state,{seed=state.freeCity?.seed}={}){
   invariant(fc.goods[c.id]+MARKETS.reduce((n,m)=>n+fc.stocks[m.id][c.id],0)===supplied,'INV-STATE-FC-007','Commodity conservation '+c.id);
  }
  invariant(Object.values(state.economy.factions).every(n=>int(n,-10,10))&&int(state.economy.xp,0,Number.MAX_SAFE_INTEGER)&&[state.health,state.vehicle.hull,state.aircraft.hull].every(n=>int(n,0,100)),'INV-MATH-FC-001','Service and faction bounds');
- invariant(int(state.weapon.mag,0,6)&&int(state.weapon.reserve,0,24)&&int(state.weapon.shots,0,Number.MAX_SAFE_INTEGER)&&int(state.economy.ammoBought,0,Number.MAX_SAFE_INTEGER)&&state.weapon.mag+state.weapon.reserve+state.weapon.shots===18+state.economy.ammoBought,'INV-STATE-FC-010','Shared ammunition conservation');
+ invariant(int(state.weapon.mag,0,6)&&int(state.weapon.reserve,0,state.playability?96:24)&&int(state.weapon.shots,0,Number.MAX_SAFE_INTEGER)&&int(state.economy.ammoBought,0,Number.MAX_SAFE_INTEGER)&&state.weapon.mag+state.weapon.reserve+state.weapon.shots===(state.playability?state.playability.initialRounds+state.playability.ammoGranted:18)+state.economy.ammoBought,'INV-STATE-FC-010','Shared ammunition conservation');
 }

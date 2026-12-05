@@ -5,11 +5,13 @@ import {rows} from '../foundry/chapter-data.js';
 import {readJournal} from './journal.js';
 import {availableOperations} from '../foundry/campaign.js';
 import {startLinkedChapter,continueLinkedChapter} from '../foundry/linked-chapter.js';
+import {LINKED_RULES,SOLID_LINKED_RULES,admitMounted} from '../foundry/linked-data.js';
 import {officialContent} from './content.js';
 import {sourceAnchor,byteLength,digest} from './source.js';
 import {dispatchRequirements,supply} from './services.js';
 
 export const LONG_NIGHT_FORMAT='seclusion.long-night.v8',LONG_NIGHT_SLOT='seclusion.campaign.v8.long-night';
+export const PLAYABLE_NIGHT_FORMAT='seclusion.long-night.v10',PLAYABLE_NIGHT_SLOT='seclusion.campaign.v10.long-night';
 export const LONG_NIGHT_LIMITS=Object.freeze({bytes:32*1024*1024,events:128,segmentBytes:1024*1024,ticks:18000,segmentsPerOperation:8});
 const trusted=Symbol('verified official campaign');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -26,15 +28,19 @@ function liveIdentity(run) {
 }
 export class LongNight {
   #content;#source;#carry;#earned;#spent;#events=[];#bytes;#tip;#completed=[];#provisioned=[];#assigned=null;
-  #operation=null;#active=null;#initial=null;#segments=[];#failed=false;#busy=false;#fault=null;
+  #operation=null;#active=null;#initial=null;#segments=[];#failed=false;#busy=false;#fault=null;#format;
 
-  constructor(token,content,source) {
+  constructor(token,content,source,format=LONG_NIGHT_FORMAT) {
     if(token!==trusted)throw Error('Use a verified Long Night continuation.');
+    if(![LONG_NIGHT_FORMAT,PLAYABLE_NIGHT_FORMAT].includes(format)||(format===PLAYABLE_NIGHT_FORMAT)!==Boolean(source.carry.mounted))throw Error('Long Night rules do not match the verified city departure.');
+    this.#format=format;
     this.#content=content;this.#source=source;this.#carry=source.carry;
     this.#earned=source.earned;this.#spent=source.spent;
     this.#tip=source.id;this.#bytes=byteLength(JSON.stringify(source.document))+1024;
   }
   get pack(){return this.#content.pack;}
+  get format(){return this.#format;}
+  get slot(){return this.#format===PLAYABLE_NIGHT_FORMAT?PLAYABLE_NIGHT_SLOT:LONG_NIGHT_SLOT;}
   originalCity(){return JSON.stringify(this.#source.document);}
   get fault(){return this.#fault??this.#active?.fault??null;}
   get active(){return this.#active;}
@@ -45,7 +51,7 @@ export class LongNight {
     const ending=this.#completed.map(id=>this.pack.operations.find(o=>o.id===id)).find(o=>o.endings[source.faction])?.endings[source.faction]??'';
     const phase=this.#failed?'failed':s?.phase??(ending&&!this.available.length?'ended':'briefing');
     return Object.freeze({phase,faction:source.faction,ending,credits:c.credits,health:c.health,roadHull:c.roadHull,airHull:c.airHull,
-      weapon:c.weapon,gear:c.gear,machines:source.machines,inventory:source.inventory,goods:source.goods,sealedCargo:source.sealedCargo,
+      weapon:c.weapon,gear:c.gear,...(c.mounted?{mounted:c.mounted}:{}),machines:source.machines,inventory:source.inventory,goods:source.goods,sealedCargo:source.sealedCargo,
       cargoUnits:source.occupied,cargoCapacity:source.capacity,item:s?.item??null,completed:Object.freeze([...this.#completed]),
       operationId:this.#operation?.id??this.#assigned,segmentIndex:run?.segment.index??null,operationTick:s?.tick??0,
       checkpoint:s?.checkpoint??null,earned:this.#earned+(run?.earned??0),spent:this.#spent,provisioned:Object.freeze([...this.#provisioned]),
@@ -66,11 +72,12 @@ export class LongNight {
   }
   #ready(id) {
     const op=this.#eligible(id),c=this.#carry,chapter=this.pack.chapters.find(ch=>ch.id===op.chapter);
-    const needed=dispatchRequirements(chapter,c,this.#source.faction,this.#content.descriptors[id]??[]);
+    const needed=dispatchRequirements(chapter,c,this.#source.faction,this.#content.descriptors[id]??[],Boolean(c.mounted));
     if(c.health===0)throw Error('Visit the medical service or request the briefing allotment before departure.');
     if(needed.road&&c.roadHull===0)throw Error('This operation needs a working road vehicle. Request repair or the briefing allotment.');
     if(needed.air&&c.airHull===0)throw Error('This operation needs a working aircraft. Request repair or the briefing allotment.');
     if(needed.rounds>c.weapon.mag+c.weapon.reserve)throw Error('This operation needs at least '+needed.rounds+' rounds. Request ammunition or the briefing allotment.');
+    if(c.mounted&&needed.mountedRounds>c.mounted.air.mag+c.mounted.air.reserve)throw Error('This operation needs mounted ammunition. Request mounted rounds or the briefing allotment.');
     return op;
   }
   quoteStart(id) {
@@ -80,7 +87,7 @@ export class LongNight {
   #newRun(op,carry) {
     const chapter=this.pack.chapters.find(c=>c.id===op.chapter);
     return startLinkedChapter(chapter,{operationId:op.id,faction:this.#source.faction,loadout:this.#source.loadout,
-      carry,districts:op.access,encounters:this.#content.descriptors[op.id]??[]});
+      carry,districts:op.access,encounters:this.#content.descriptors[op.id]??[]},this.#format===PLAYABLE_NIGHT_FORMAT?SOLID_LINKED_RULES:LINKED_RULES);
   }
   async #append(payload,reserve,commit) {
     const row={seq:this.#events.length,previous:this.#tip,...payload};
@@ -107,14 +114,15 @@ export class LongNight {
       this.#eligible(operationId);
       if(this.#provisioned.includes(operationId))throw Error('Briefing allotment already received.');
     }else if(operationId!==null)throw Error('Paid services do not reserve an operation.');
-    return supply(kind,this.#carry,this.#source.economy);
+    return supply(kind,this.#carry,this.#source.economy,this.#format===PLAYABLE_NIGHT_FORMAT);
   }
   quote(kind,operationId=null) {
     try {
       if(this.fault)throw this.fault;
       const {cost,carry}=this.#supply(kind,operationId),c=this.#carry;
       const changes=Object.freeze({reserve:carry.weapon.reserve-c.weapon.reserve,health:carry.health-c.health,
-        roadHull:carry.roadHull-c.roadHull,airHull:carry.airHull-c.airHull});
+        roadHull:carry.roadHull-c.roadHull,airHull:carry.airHull-c.airHull,...(c.mounted?{
+          roadRounds:carry.mounted.road.reserve-c.mounted.road.reserve,airRounds:carry.mounted.air.reserve-c.mounted.air.reserve}:{} )});
       return Object.freeze({ok:true,cost,reason:'Available at briefing.',changes});
     }catch(error){return Object.freeze({ok:false,cost:error.cost??null,reason:error.message});}
   }
@@ -150,6 +158,11 @@ export class LongNight {
       'INV-LN-ASSET-001','Owned equipment and issued ammunition must carry through each segment');
     invariant([carry.health,carry.roadHull,carry.airHull].every(n=>Number.isInteger(n)&&n>=0&&n<=100),
       'INV-LN-LIFE-001','Bounded health and deployed machine durability');
+    if(carry.mounted){
+      admitMounted(carry.mounted);
+      invariant(['road','air'].every(k=>carry.mounted[k].granted===this.#initial.mounted[k].granted&&carry.mounted[k].shots>=this.#initial.mounted[k].shots),
+        'INV-LN-MOUNTED-001','Mounted rounds retain separate ownership through an operation');
+    }
     await this.#append({type,...row},more,()=>{
       this.#segments.push(row.commands);
       if(more)this.#active=next;
@@ -210,7 +223,7 @@ export class LongNight {
     const snap=this.#active&&!this.#failed?liveIdentity(this.#active):null;
     const summary=this.state;
     const pending=snap?{previous:this.#tip,...await this.#playRow(snap)}:null;
-    const head=JSON.stringify({format:LONG_NIGHT_FORMAT,content:this.#content.id,anchor:this.#source.document});
+    const head=JSON.stringify({format:this.#format,content:this.#content.id,anchor:this.#source.document});
     const tail=JSON.stringify({tip:this.#tip,pending,result:await recordDigest(summary)});
     // These pieces are canonical JSON produced by our own accepted events.
     // Writing sealed rows directly avoids retaining or rebuilding old arrays.
@@ -223,10 +236,10 @@ export class LongNight {
 
   static async restore(text) {
     const parsed=readJournal(text,LONG_NIGHT_LIMITS),raw=parsed.header;
-    if(raw.format!==LONG_NIGHT_FORMAT)throw Error('Unsupported Long Night progress.');
+    if(![LONG_NIGHT_FORMAT,PLAYABLE_NIGHT_FORMAT].includes(raw.format))throw Error('Unsupported Long Night progress.');
     const content=await officialContent();
     if(raw.content!==content.id)throw Error('Progress belongs to different official content.');
-    const self=new LongNight(trusted,content,await sourceAnchor(JSON.stringify(raw.anchor)));
+    const self=new LongNight(trusted,content,await sourceAnchor(JSON.stringify(raw.anchor)),raw.format);
     for(const span of raw.events){
       const e=parsed.event(span);
       if(e?.seq!==self.#events.length||e.previous!==self.#tip)throw Error('Missing or stale campaign predecessor.');
@@ -258,7 +271,7 @@ export class LongNight {
     segmentInput(r,row.commands);
   }
   #extends(prior,text) {
-    if(prior.#source.id!==this.#source.id||prior.#content.id!==this.#content.id||prior.#events.length>this.#events.length||
+    if(prior.#format!==this.#format||prior.#source.id!==this.#source.id||prior.#content.id!==this.#content.id||prior.#events.length>this.#events.length||
       !prior.#events.every((row,i)=>row===this.#events[i]))return false;
     if(!prior.#active||prior.#failed)return true;
     const old=prior.#active,sealed=this.#events[prior.#events.length];
@@ -270,7 +283,7 @@ export class LongNight {
   }
   async save(storage,{recover=false}={}) {
     const work=()=>this.#exclusive(async()=>{
-      const raw=storage.getItem(LONG_NIGHT_SLOT),backupKey=LONG_NIGHT_SLOT+'.backup',backup=storage.getItem(backupKey);
+      const slot=this.slot,raw=storage.getItem(slot),backupKey=slot+'.backup',backup=storage.getItem(backupKey);
       const text=await this.#document();
       let primaryValid=false,backupValid=false;
       if(raw!==null){
@@ -283,12 +296,12 @@ export class LongNight {
         try{prior=await LongNight.restore(backup);backupValid=true;}catch{if(!recover)throw Error('Damaged Long Night backup retained.');}
         if(!primaryValid&&backupValid&&!this.#extends(prior,text))throw Error('A newer or different Long Night backup is already stored.');
       }
-      if(storage.getItem(LONG_NIGHT_SLOT)!==raw||storage.getItem(backupKey)!==backup)throw Error('Long Night storage changed during verification.');
-      const writes=[[LONG_NIGHT_SLOT,raw,text]];
+      if(storage.getItem(slot)!==raw||storage.getItem(backupKey)!==backup)throw Error('Long Night storage changed during verification.');
+      const writes=[[slot,raw,text]];
       if(primaryValid&&raw!==text)writes.push([backupKey,backup,raw]);
       const damaged=raw!==null&&!primaryValid?raw:backup!==null&&!backupValid?backup:null;
       if(damaged!==null){
-        const key=LONG_NIGHT_SLOT+'.damaged',prior=storage.getItem(key);
+        const key=slot+'.damaged',prior=storage.getItem(key);
         if(prior!==null&&prior!==damaged)throw Error('A different damaged Long Night record is already archived.');
         writes.push([key,prior,damaged]);
       }
@@ -307,13 +320,19 @@ export class LongNight {
       return text;
     });
     return globalThis.navigator?.locks&&storage===globalThis.localStorage
-      ?navigator.locks.request(LONG_NIGHT_SLOT,work):work();
+      ?navigator.locks.request(this.slot,work):work();
   }
 }
-export async function openLongNight(anchorText){return new LongNight(trusted,await officialContent(),await sourceAnchor(anchorText));}
+export async function openLongNight(anchorText){
+  const source=await sourceAnchor(anchorText);
+  return new LongNight(trusted,await officialContent(),source,source.carry.mounted?PLAYABLE_NIGHT_FORMAT:LONG_NIGHT_FORMAT);
+}
 export function restoreLongNight(text){return LongNight.restore(text);}
-export function loadLongNight(storage,backup=false){
-  const raw=storage.getItem(LONG_NIGHT_SLOT+(backup?'.backup':''));
+export function loadLongNight(storage,backup=false,slot=null){
+  const suffix=backup?'.backup':'';
+  if(slot!==null&&![LONG_NIGHT_SLOT,PLAYABLE_NIGHT_SLOT].includes(slot))throw Error('Unknown Long Night slot');
+  const selected=slot??(storage.getItem(PLAYABLE_NIGHT_SLOT+suffix)!==null?PLAYABLE_NIGHT_SLOT:LONG_NIGHT_SLOT);
+  const raw=storage.getItem(selected+suffix);
   if(raw===null)throw Error('No Long Night save in this slot.');
   return restoreLongNight(raw);
 }

@@ -44,7 +44,7 @@ export function transact(s,action,reachable,capacity=CAPACITY(s.economy)){
   if(car)vehicle={...vehicle,hull:100};else aircraft={...aircraft,hull:100};return result(car?'car-repaired':'air-repaired');
  }
  if(action===ACTION.ammo){
-  if(weapon.reserve>18)return result('ammo-full');if(credits<24)return result('insufficient');
+  if(weapon.reserve>(s.playability?90:18))return result('ammo-full');if(credits<24)return result('insufficient');
   credits-=24;weapon={...weapon,reserve:weapon.reserve+6};economy={...economy,spent:economy.spent+24,ammoBought:economy.ammoBought+6};return result('ammo-bought');
  }
  if(action===ACTION.heal){

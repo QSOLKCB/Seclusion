@@ -120,10 +120,10 @@ export class CityInstruments {
  equip(tick,prior){this.swap=tick;this.prior=prior;}
  reset(){this.swap=-100;this.prior=null;this.shot=-100;this.reload=-100;this.damage=-100;this.hit=-100;this.ready=0;this.phase=0;this.sway=0;this.focus=0;this.tick=-1;}
  observe(a,b,precision,{impact=false,hullDamage=false}={}){
-  if(b.weapon.shots>a.weapon.shots)this.shot=b.tick;
+  if(b.weapon.shots>a.weapon.shots||Object.entries(b.playability?.mounted??{}).some(([k,w])=>w.shots>(a.playability?.mounted[k]?.shots??w.shots)))this.shot=b.tick;
   if((!b.gear&&b.notice==='reloaded')||b.notice==='reload-start'||b.gear?.reloadLeft>a.gear?.reloadLeft)this.reload=b.tick;
-  if(hullDamage||b.health<a.health)this.damage=b.tick;
-  if(impact||b.encounters?.some((n,i)=>n.id!=='escort-hauler'&&n.hp<a.encounters?.[i]?.hp))this.hit=b.tick;
+  if(hullDamage||b.health<a.health||b.vehicle?.hull<a.vehicle?.hull||b.aircraft?.hull<a.aircraft?.hull)this.damage=b.tick;
+  if(impact||b.encounters?.some((n,i)=>n.id!=='escort-hauler'&&n.hp<a.encounters?.[i]?.hp)||b.patrols?.some((n,i)=>n.hp<a.patrols?.[i]?.hp)||b.annex?.guardHP<a.annex?.guardHP||Object.entries(b.sorties??{}).some(([k,n])=>n.hp<a.sorties?.[k]?.hp))this.hit=b.tick;
   if(a.mode!==b.mode||b.notice==='equipped')this.ready=b.tick;
   this.phase+=Math.min(.25,Math.hypot(b.position[0]-a.position[0],b.position[1]-a.position[1])*2.4);
   this.sway=this.sway*.72+Math.sin(b.yaw-a.yaw)*.28;
@@ -136,8 +136,18 @@ export class CityInstruments {
   g.clearRect(0,0,w,h);
   if(s.mode!=='ground'){
    cockpit(g,w,h,s,mount);
-   if(mount){
+   if(mount||s.playability){
     const age=s.tick-this.shot;
+    if(s.playability){
+     // The original pulse rig is visible from its operator seat; its aim is
+     // exactly the authoritative camera aim, independent of chassis heading.
+     g.save();g.translate(w*.5,h*.83);g.scale(h*.16,h*.16);
+     for(const side of [-1,1]){
+      g.save();g.translate(side*1.7,0);
+      polygon(g,[[-.23,.7],[-.18,-.9],[.12,-1.12],[.26,.7]],'#415c60','#90cbb6');
+      polygon(g,[[-.18,-.9],[-.14,-1.10],[.12,-1.12],[.13,-.89]],'#89e9cf');g.restore();
+     }g.restore();
+    }
     if(!reduced&&age>=0&&age<3){
      g.strokeStyle='#ffd58f';g.lineWidth=2;g.beginPath();
      for(const side of [-1,1]){g.moveTo(w*(.5+.15*side),h*.77);g.lineTo(w*(.5+.024*side),h*.54);}

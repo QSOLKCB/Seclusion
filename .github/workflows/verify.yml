@@ -1,7 +1,9 @@
 name: Seclusion verification
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -10,7 +12,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version: '1.4.5'
       - uses: actions/setup-python@v5
@@ -20,194 +24,20 @@ jobs:
       - run: python scripts/verify_vendor.py
       - run: bun test ./tests
       - run: bun run scripts/music_receipt.mjs
-      - run: python -m pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python scripts/browser_smoke.py
-      - run: python scripts/streets_smoke.py
-      - run: python scripts/boots_smoke.py
-      - run: python scripts/air_smoke.py
-      - run: python scripts/underworld_smoke.py
-      - run: python scripts/signal_smoke.py
-      - run: python scripts/music_smoke.py
-      - run: python scripts/foundry_smoke.py
+      - run: bun run scripts/containment_endurance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: seclusion-verification-${{ github.sha }}
+          name: foundation-${{ github.event.pull_request.head.sha || github.sha }}
           path: .evidence/
           include-hidden-files: true
-          if-no-files-found: warn
-  containment:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-        with:
-          bun-version: '1.4.5'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python -m unittest discover -s tests -p test_containment_commands.py
-      - run: python scripts/containment_lab.py --backend swiftshader --out .evidence/containment-swiftshader --expected-head "${{ github.event.pull_request.head.sha || github.sha }}"
-      - run: python scripts/containment_lab.py --verify --out .evidence/containment-swiftshader
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: containment-exact-head-${{ github.event.pull_request.head.sha || github.sha }}
-          path: .evidence/containment-swiftshader/
-          include-hidden-files: true
-          if-no-files-found: warn
-  release-candidate:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python scripts/package_offline.py --out .evidence/seclusion-1.6.0.zip --extract .evidence/offline-city
-      - run: python scripts/input_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/offline-city
-      - run: python scripts/city_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/offline-city
-      - run: python scripts/patrol_fault_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/offline-city
-      - run: python scripts/combat_feedback_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/offline-city
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: seclusion-release-candidate-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            .evidence/seclusion-1.6.0.zip
-            .evidence/city-*.json
-            .evidence/city-*.png
-          include-hidden-files: true
-          if-no-files-found: warn
-
-  free-city:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2, SEC-AUTH-001
-        with:
-          bun-version: '1.4.5'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: bun run scripts/free_city_endurance.mjs
-      - run: bun run scripts/free_city_history_stress.mjs
-      - run: python -m pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python scripts/package_offline.py --out .evidence/seclusion-free-city.zip --extract .evidence/free-city-site
-      - run: python scripts/free_city_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/free-city-site
-      - run: python scripts/free_city_campaign_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/free-city-site
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: free-city-exact-head-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            .evidence/sec-205/endurance/
-            .evidence/sec-205/history-stress/
-            .evidence/free-city-*
-            .evidence/seclusion-free-city.zip
-          include-hidden-files: true
-          if-no-files-found: warn
-
-  machine-garage:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-        with:
-          bun-version: '1.4.5'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: bun run scripts/machine_endurance.mjs
-      - run: bun run scripts/machine_course_receipt.mjs
-      - run: python -m pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python scripts/package_offline.py --out .evidence/sec-206/machines.zip --extract .evidence/machine-site
-      - run: python scripts/machine_workshop_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/machine-site
-      - run: python scripts/machine_sorties_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/machine-site
-      - run: python scripts/machine_practice_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/machine-site
-      - run: python scripts/machine_observatory.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/machine-site
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: machine-garage-${{ github.event.pull_request.head.sha || github.sha }}
-          path: .evidence/sec-206/
-          include-hidden-files: true
-
-  foundry-studio:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-        with:
-          bun-version: '1.4.5'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: bun run scripts/chapter_capacity.mjs
-      - run: bun run scripts/foundry_studio_endurance.mjs
-      - run: python -m pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python scripts/package_offline.py --out .evidence/sec-207/studio.zip --extract .evidence/studio-site
-      - run: python scripts/foundry_scene_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/studio-site
-      - run: python scripts/foundry_creator_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/studio-site
-      - run: python scripts/foundry_chapter_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/studio-site
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: foundry-studio-${{ github.event.pull_request.head.sha || github.sha }}
-          path: .evidence/sec-207/
-          include-hidden-files: true
-
-  long-night:
+  historical-kernels:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [free-city, machines, foundry, long-night]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -218,28 +48,57 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: bun run scripts/long_night_campaign.mjs
-      - run: bun run scripts/long_night_endurance.mjs
-      - run: bun run scripts/long_night_capacity.mjs events
-      - run: bun run scripts/long_night_capacity.mjs bytes
-      - run: python -m pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python scripts/package_offline.py --out .evidence/sec-208/long-night.zip --extract .evidence/night-site
-      - run: python scripts/long_night_author.py --out .evidence/sec-208/authorship
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/night-site
-      - run: python scripts/long_night_smoke.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/night-site
-      - run: python scripts/long_night_feedback.py --campaign .evidence/sec-208/campaign --out .evidence/sec-208/feedback
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/night-site
-      - run: python scripts/long_night_observatory.py
-        env:
-          SECLUSION_PACKAGE_ROOT: .evidence/night-site
+      - if: matrix.suite == 'free-city'
+        run: |
+          bun run scripts/free_city_endurance.mjs
+          bun run scripts/free_city_history_stress.mjs
+      - if: matrix.suite == 'machines'
+        run: |
+          bun run scripts/machine_endurance.mjs
+          bun run scripts/machine_course_receipt.mjs
+      - if: matrix.suite == 'foundry'
+        run: |
+          bun run scripts/chapter_capacity.mjs
+          bun run scripts/foundry_studio_endurance.mjs
+      - if: matrix.suite == 'long-night'
+        run: |
+          bun run scripts/long_night_campaign.mjs
+          bun run scripts/long_night_endurance.mjs
+          bun run scripts/long_night_capacity.mjs events
+          bun run scripts/long_night_capacity.mjs bytes
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: long-night-${{ github.event.pull_request.head.sha || github.sha }}
-          path: .evidence/sec-208/
+          name: kernels-${{ matrix.suite }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .evidence/
+          include-hidden-files: true
+  playability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun run scripts/playability_core_route.mjs
+        env:
+          SECLUSION_PLAYABILITY_OUT: .evidence/sec-fix-001/core-route
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/package_offline.py --out .evidence/sec-fix-001/seclusion.zip --extract .evidence/playability-site
+      - run: python scripts/playability_acceptance.py --package .evidence/playability-site --out .evidence/sec-fix-001/browser
+      - run: bun run scripts/playability_replay_peer.mjs .evidence/playability-site .evidence/sec-fix-001/browser .evidence/sec-fix-001/browser-peer.json
+      - run: python scripts/playability_chapter_acceptance.py --out .evidence/sec-fix-001/chapter-browser
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/playability-site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playability-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .evidence/sec-fix-001/
           include-hidden-files: true

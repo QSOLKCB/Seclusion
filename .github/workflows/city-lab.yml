@@ -1,5 +1,5 @@
-name: City observatory
-on: [push, pull_request]
+name: Historical city observatory (explicit archival run)
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:

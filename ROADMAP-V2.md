@@ -1,6 +1,17 @@
 # SECLUSION — THE CITY EXPANDS
 ## Post-release development roadmap: v1.0.1 to v2.0.0
 
+The owner's **Playability Revolution** supersedes the earlier proposed expansion sequence below. Merged Long Night main is `f0aebdab95b5c8f64ac6580a8e6fadd090a5ad7c`; technical milestone completion did not satisfy the owner playthrough.
+
+| Dependency order | Candidate | Current boundary |
+| --- | --- | --- |
+| SEC-FIX-001 · PLAYABILITY | v1.7.1 | Corrections implemented; packaged acceptance, final CI and owner playthrough tracked in recovery |
+| SEC-WORLD-001 · GENESIS | v1.8.0 | Substantial finite seeded city and interior generation; implementation outstanding |
+| SEC-COMBAT-001 · HOSTILE CITY | v1.9.0 | Varied opponents, equipment, resources and substantial mixed-domain operations; implementation outstanding |
+| SEC-VISUAL-001 · RECONSTRUCTION | v2.0.0 | Blocked on released qualified Third Dimension/FPSJS presentation capabilities |
+
+[Recovery](docs/PLAYABILITY-REVOLUTION-RECOVERY.md) · [Owner acceptance](docs/GAMEPLAY-001.md) · [Engine dependency findings](docs/PLAYABILITY-UPSTREAM.md). No merge, tag or release is implied. The earlier roadmap and evidence below remain historical design context.
+
 Released foundation: v1.0.0 at `dd80b7f305f0187c24d6c12cdf81fe9d3ff14c1d`. The four second-generation candidates build on the Pages and animation-clock corrections at `e6e40d8ec492f7958c01e3380bc7c79cd58797e2`. Later milestones remain proposed. The candidate entries link to their executable contracts. The [original roadmap](ROADMAP.md) preserves the first release sequence.
 
 > One city. Many ways to survive. Your equipment, your contracts, your rules.

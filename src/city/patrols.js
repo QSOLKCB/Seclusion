@@ -36,7 +36,7 @@ export function patrolTarget(list,tick,p,yaw,pitch,door,car,limit=18,geometry=wo
 }
 export function patrolHit(list,tick,p,yaw,pitch,door,car,limit=18,geometry=world){return patrolTarget(list,tick,p,yaw,pitch,door,car,limit,geometry).index;}
 // The committed tick is the only animation clock. Deactivated units are inert.
-export function advancePatrols(before,{tick,mode,position,yaw,pitch,door,car,damage=0,guardDistance=Infinity,complete=false,geometry=world}){
+export function advancePatrols(before,{tick,mode,position,yaw,pitch,door,car,damage=0,guardDistance=Infinity,complete=false,geometry=world,positions=null}){
  const hit=damage&&mode==='ground'?patrolHit(before,tick,position,yaw,pitch,door,car,Math.min(18,guardDistance),geometry):-1;
  let hurt=0,notice='none';
  const next=before.map((s,i)=>{
@@ -46,8 +46,8 @@ export function advancePatrols(before,{tick,mode,position,yaw,pitch,door,car,dam
   if(!hp)return Object.freeze({...s,hp,cooldown:0});
   let cooldown=Math.max(0,s.cooldown-1);
   if(mode==='ground'&&!complete&&!cooldown){
-   const o=patrolCenter(i,tick),dx=position[0]-o[0],dz=position[1]-o[2],n=Math.hypot(dx,dz),spec=PATROLS[i];
-   if(n>0&&n<=spec.range&&!blocked(o,[dx/n,0,dz/n],n,door,car,geometry)){
+   const o=positions?.[i]??patrolCenter(i,tick),dx=position[0]-o[0],dz=position[1]-o[2],n=Math.hypot(dx,dz),spec=PATROLS[i];
+   if(n>0&&(!positions||n>=.8)&&n<=spec.range&&!blocked(o,[dx/n,0,dz/n],n,door,car,geometry)){
     hurt+=spec.damage;cooldown=75;
    }
   }

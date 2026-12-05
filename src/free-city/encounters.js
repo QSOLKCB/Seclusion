@@ -61,18 +61,18 @@ export function encounterHitDistance(list,position,yaw,pitch,door,car,limit=18,w
  }
  return {index,distance:index<0?Infinity:nearest};
 }
-function move(position,target,d,clear,car,door){
- target=FREE_CITY_MATH.point(target);
+function move(position,target,d,clear,car,door,dynamicClear=null,navigate=null){
+ target=FREE_CITY_MATH.point(navigate?navigate(position,target,d):target);
  const n=distance(position,target);if(n===0)return position;
  const amount=Math.min(n,d.speed/60),end=n<=amount?target:FREE_CITY_MATH.point([position[0]+(target[0]-position[0])*amount/n,position[1]+(target[1]-position[1])*amount/n]);
  // The quantized candidate is what collision admits and the state commits;
  // never test an unrounded pose then publish a different rounded pose.
- const allowed=p=>inside(p,d)&&clear(position,p,d.radius,car,door,false,true);
+ const allowed=p=>inside(p,d)&&clear(position,p,d.radius,car,door,false,true)&&(!dynamicClear||dynamicClear(position,p,d.radius,d.id));
  if(allowed(end))return end;
  const x=[end[0],position[1]];if(allowed(x))return x;
  const z=[position[0],end[1]];return allowed(z)?z:position;
 }
-export function stepEncounters(before,{tick,mode,position,door,car,activeActors=[],hit=-1,damage=0,world=FREE_CITY_WORLD}){
+export function stepEncounters(before,{tick,mode,position,door,car,activeActors=[],hit=-1,damage=0,world=FREE_CITY_WORLD,dynamicClear=null,navigate=null}){
  invariant(Number.isSafeInteger(tick)&&tick>=1&&tick<=ENCOUNTER_TICK_LIMIT,'INV-TIME-252','Encounter tick');
  invariant(['ground','street','air'].includes(mode)&&pair(position)&&pair(car)&&typeof door==='boolean'&&Number.isInteger(hit)&&hit>=-1&&hit<ENCOUNTERS.length&&Number.isSafeInteger(damage)&&damage>=0&&damage<=100,'INV-DATA-252','Encounter input');
  const admitted=reconcileEncounters(before,activeActors,world),clear=spatial(world).clear;
@@ -94,7 +94,7 @@ export function stepEncounters(before,{tick,mode,position,door,car,activeActors=
    if(waypoint<d.route.length-1&&same(p,d.route[waypoint]))waypoint++;
    // Actual road control and proximity are required on every advancing tick.
    // A parked car in the lane blocks the same swept geometry as any other car.
-   if(mode==='street'&&distance(position,p)<=8)p=move(p,d.route[waypoint],d,clear,car,door);
+   if(mode==='street'&&distance(position,p)<=8)p=move(p,d.route[waypoint],d,clear,car,door,dynamicClear?((...args)=>dynamicClear(...args,next)):null,navigate);
    const arrived=waypoint===d.route.length-1&&same(p,d.route[waypoint]);
    next[i]={...s,position:p,waypoint,status:arrived?'arrived':'active',behavior:arrived?'idle':'escort'};continue;
   }
@@ -112,8 +112,8 @@ export function stepEncounters(before,{tick,mode,position,door,car,activeActors=
   }else if(d.base==='patrol'){
    behavior='patrol';if(same(s.position,d.route[waypoint]))waypoint=(waypoint+1)%d.route.length;goal=d.route[waypoint];
   }else{behavior='guard';goal=d.home;}
-  const p=move(s.position,goal,d,clear,car,door);let cooldown=s.cooldown;
-  if((raid||mode==='ground')&&!cooldown&&visible(p,target,d.range,door,car,world)){
+  const p=move(s.position,goal,d,clear,car,door,dynamicClear?((...args)=>dynamicClear(...args,next)):null,navigate);let cooldown=s.cooldown;
+  if((raid||mode==='ground')&&!cooldown&&(!dynamicClear||distance(p,target)>=.8)&&visible(p,target,d.range,door,car,world)){
    cooldown=75;
    if(raid){const hp=Math.max(0,convoy.hp-d.damage);next[3]={...convoy,hp,status:hp?'active':'defeated',behavior:hp?convoy.behavior:'down',cooldown:0,alertTicks:0};}
    else hurt+=d.damage;

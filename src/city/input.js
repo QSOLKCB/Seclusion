@@ -95,14 +95,16 @@ export class Input{
   if(edge('action'))this.#action=this.#selection;
   const pause=Boolean(edge('pause'));this.#buttons=buttons;this.#axes=axes;return {lost:false,pause};
  }
- command(mode,mountedWeapons=false){
+ command(mode,mountedWeapons=false,mountedAim=false){
   const p=this.#p,down=k=>this.#keys.has(p.keys[k])||[...this.#touch.values()].includes(k)||(this.#armed&&Boolean(this.#buttons[p.buttons[k]])),difference=(a,b)=>Number(down(a))-Number(down(b));
   const move=[...this.#sticks.values()].find(s=>s.name==='move')??{x:0,y:0},look=[...this.#sticks.values()].find(s=>s.name==='look')??{x:0,y:0};
   const d=p.deadzone,x=clamp(difference('right','left')+digital(this.#axes[0],d)+digital(move.x,d),-1,1),y=clamp(difference('forward','back')-digital(this.#axes[1],d)-digital(move.y,d),-1,1);
   const keyTurn=8*difference('turnLeft','turnRight'),keyPitch=6*difference('lookUp','lookDown');
   const stickTurn=-32*p.sensitivity*(analog(this.#axes[2],d)+analog(look.x,d));
   const stickPitch=-24*p.sensitivity*(analog(this.#axes[3],d)+analog(look.y,d))*(p.invertY?-1:1);
-  const free=mode!=='ground'&&p.vehicleLook==='free';
+  // Current mounted rules record aim in the authoritative command; historical
+  // editions keep their presentation-only free camera unchanged.
+  const free=mode!=='ground'&&p.vehicleLook==='free'&&!mountedAim;
   const turn=this.#consume(0,stickTurn+(free?0:keyTurn)),pitch=this.#consume(1,stickPitch+(free?0:keyPitch));
   if(free)this.#camera=[clamp(this.#camera[0]+turn*.004,-1.6,1.6),clamp(this.#camera[1]+pitch*.004,-1.2,1.2)];
   const throttle=mode==='ground'?y:clamp(y+Number(this.#armed&&Boolean(this.#buttons[p.buttons.fire]))-Number(this.#armed&&Boolean(this.#buttons[p.buttons.reverse])),-1,1);

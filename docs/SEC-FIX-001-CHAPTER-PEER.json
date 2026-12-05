@@ -1,0 +1,104 @@
+{
+  "format": "seclusion.playable-night-route.v1",
+  "status": "passed",
+  "runtime": {
+    "bun": "1.4.5",
+    "engine": "JavaScriptCore"
+  },
+  "routes": [
+    {
+      "faction": "guild",
+      "operations": [
+        {
+          "id": "printed-shift",
+          "ticks": 2421,
+          "simulatedSeconds": 40.35
+        },
+        {
+          "id": "waterline",
+          "ticks": 3167,
+          "simulatedSeconds": 52.78333333333333
+        },
+        {
+          "id": "glass-names",
+          "ticks": 2097,
+          "simulatedSeconds": 34.95
+        },
+        {
+          "id": "quiet-crane",
+          "ticks": 2534,
+          "simulatedSeconds": 42.233333333333334
+        },
+        {
+          "id": "minute-open",
+          "ticks": 3491,
+          "simulatedSeconds": 58.18333333333333
+        },
+        {
+          "id": "keeps-dawn",
+          "ticks": 3585,
+          "simulatedSeconds": 59.75
+        },
+        {
+          "id": "lamp-nine",
+          "ticks": 918,
+          "simulatedSeconds": 15.3
+        },
+        {
+          "id": "soundings-book",
+          "ticks": 2792,
+          "simulatedSeconds": 46.53333333333333
+        }
+      ],
+      "ticks": 21005,
+      "sha256": "f7921fef5ec22b64ff4dde4ee81732f24fc7c07a5e0f55125859636662a1a528"
+    },
+    {
+      "faction": "circuit",
+      "operations": [
+        {
+          "id": "printed-shift",
+          "ticks": 2346,
+          "simulatedSeconds": 39.1
+        },
+        {
+          "id": "waterline",
+          "ticks": 2501,
+          "simulatedSeconds": 41.68333333333333
+        },
+        {
+          "id": "glass-names",
+          "ticks": 2413,
+          "simulatedSeconds": 40.21666666666667
+        },
+        {
+          "id": "quiet-crane",
+          "ticks": 2454,
+          "simulatedSeconds": 40.9
+        },
+        {
+          "id": "minute-open",
+          "ticks": 3418,
+          "simulatedSeconds": 56.96666666666667
+        },
+        {
+          "id": "keeps-dawn",
+          "ticks": 3299,
+          "simulatedSeconds": 54.983333333333334
+        },
+        {
+          "id": "lamp-nine",
+          "ticks": 918,
+          "simulatedSeconds": 15.3
+        },
+        {
+          "id": "soundings-book",
+          "ticks": 2792,
+          "simulatedSeconds": 46.53333333333333
+        }
+      ],
+      "ticks": 20141,
+      "sha256": "1e9198ff7634ea05707c7f578a3c89d0af3c224f52efc98af6b0e64ea9b961d2"
+    }
+  ]
+}

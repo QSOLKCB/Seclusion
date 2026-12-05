@@ -63,7 +63,7 @@ export function move(s,c,compiled,layout,profiles){
   const p=[[x,z],[x,s.position[1]],[s.position[0],z]].find(to=>compiled.geometry.clearGround(s.position,to,FOOT_RADIUS,occupied));
   return {...s,position:p??s.position,yaw,pitch};
  }
- const steer=clamp(side-turn/8,-1,1);
+ const steer=clamp(side-(s.mounted?0:turn/8),-1,1);
  if(s.mode==='road'){
   const clear=(a,b)=>compiled.geometry.onRoad(b)&&compiled.geometry.clearGround(a,b,CAR_RADIUS,[parked(s,'air')]);
   const {vehicle:road,notice}=stepRoad(s.road,{forward,steer,brake},clear,math,profiles.road);

@@ -11,6 +11,9 @@ import {courierModel,shuttleModel} from './vehicles.js';
 import {PATROLS,patrolCenter} from './patrols.js';
 import {ENCOUNTERS} from '../free-city/encounters.js';
 import {cityContacts,encounterModel} from '../free-city/presentation.js';
+import {PICKUPS,RESUPPLY} from '../playability/resources.js';
+import {patrolPose} from '../playability/actors.js';
+import {supplyMesh,stationMesh,mountedMesh} from '../playability/presentation.js';
 export class StreetView {
  constructor(canvas,{retain=false,profile='enhanced',geometry=world,freeCity=false}={}){
   this.renderer=new Renderer(canvas);
@@ -68,11 +71,21 @@ export class StreetView {
    this.roadBuild=null;this.airBuild=null;
   }
   const q=orientation(s.yaw+camera[0],s.pitch+camera[1]);invariant(unitQuaternion(q),'INV-MATH-001','Camera orientation');
-  const eye=[s.position[0],air?a.altitude+.2:street?1.38:1.59,s.position[1]],fov=precision&&!street&&!air?.76:1.12;
+  const eye=[s.position[0],s.playability?(air?a.altitude:1.59):(air?a.altitude+.2:street?1.38:1.59),s.position[1]],fov=precision&&!street&&!air?.76:1.12;
   r.begin(eye,q,{fog:.012,fov});this.surfaces.draw(eye,q,fov);if(a.mission==='ready')r.draw(this.ring);
   if(!air)this.craft.draw(a.position[0],a.altitude,a.position[1],a.yaw);
   if(!s.annex.doorOpen)r.draw(this.door);if(s.annex.guardHP>0)r.draw(this.guard);else if(s.annex.status==='breach')r.draw(this.loot);
   if(!street)this.car.draw(v.position[0],0,v.position[1],v.yaw);
+  if(s.playability){
+   this.supplies??=Object.fromEntries(PICKUPS.map(p=>[p.id,new RigidMesh(r,supplyMesh(p.kind),{retain:true})]));
+   this.supplyStation??=new RigidMesh(r,stationMesh(),{retain:true});
+   this.supplyStation.draw(RESUPPLY.position[0],0,RESUPPLY.position[1],0);
+   for(const p of PICKUPS)if(!s.playability.collected.includes(p.id))this.supplies[p.id].draw(p.position[0],0,p.position[1],0);
+   this.mounts??={road:new RigidMesh(r,mountedMesh(),{retain:true}),air:new RigidMesh(r,mountedMesh(),{retain:true})};
+   const roadMount=s.playability.mounted.road,airMount=s.playability.mounted.air;
+   if(!street)this.mounts.road.draw(v.position[0],1.55,v.position[1],roadMount.yaw,roadMount.pitch);
+   if(!air)this.mounts.air.draw(a.position[0],a.altitude+.38,a.position[1],airMount.yaw,airMount.pitch);
+  }
   if(s.sorties){
    this.sortieMeshes??={};
    for(const kind of ['road','air']){
@@ -86,7 +99,7 @@ export class StreetView {
    const heading=hauler?Math.atan2(from[0]-to[0],from[1]-to[1]):0;
    meshes[i].draw(p.position[0],hauler?0:1.59,p.position[1],heading);
   }}
-  if(s.patrols){const meshes=this.#patrolMeshes();for(const [i,p] of s.patrols.entries())if(p.hp)meshes[i].draw(...patrolCenter(i,s.tick),0);}
+  if(s.patrols){const meshes=this.#patrolMeshes();for(const [i,p] of s.patrols.entries())if(p.hp)meshes[i].draw(...patrolPose(s,i),0);}
  }
  dispose(){this.surfaces?.dispose();this.renderer.dispose();}
 }

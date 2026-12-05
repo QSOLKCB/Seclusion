@@ -1,0 +1,1632 @@
+{
+  "format": "seclusion.playability-chapter-acceptance.v1",
+  "status": "passed",
+  "source": {
+    "repository": "QSOLKCB/Seclusion",
+    "commit": "9cc743cd78e9379bf046b8371d52b7bd92334883",
+    "tree": "0ec53553361a4ae93d75b7182f36c1f9df285fa0",
+    "worktreeStatus": "",
+    "sources": {
+      "src/air/app.js": "66de877bc640640bc29efb08196e00bb0f3c042baeb276d8bdb75ef5319237ff",
+      "src/air/combat.js": "ab168f851178e660efd13473bdba7b5f23c6c35e7d8ab085b0d4db1fad25b1de",
+      "src/air/flight.js": "f02627edbc132fbf58ab032e59cc810185219c379e592ae5a46db8f52930d184",
+      "src/air/scene.js": "790538dc1b0fad1c4964022e0df245172d5587d7307aa93437f57f190dbcf10b",
+      "src/air/state.js": "10f8eb0760b8fb9036a2597af011645eb9d36e3c8173d746993879ac76ff82e8",
+      "src/air/view.js": "7979d0d812ea0c89a580b32db3bc59504e0275072f27461519c506ccc27248b5",
+      "src/app.js": "25849b4fed34a4aa5ad66e304a8043df48bbf4a71edfe79389cbb028b1736186",
+      "src/armoury/equipment.js": "926e854ea4194d627b02dfb8eb3d9a04e7543829a0825190a24889dea2d323aa",
+      "src/armoury/range-view.js": "216d7ab4a17fa6d95747ceab54c55313f63c34b1c9a72dbb63f667d51b2c2497",
+      "src/armoury/range.js": "3878773aab055c013cc2b1437744ddaf5d715399b6f515a942e69fa61e53c591",
+      "src/armoury/workbench.js": "04fc482e6176f5211677bf504b057f01e6a02fd6f6455bac5b0ddfa40b3e0746",
+      "src/boots/app.js": "f17f40602088f13f504338100c7307454ce30bc685acca9ce691c99a1b82db6b",
+      "src/boots/combat.js": "a95a03e8ac9e25f01f3bad5b9df07afc4b7ff4a457fbcbe15ddadf6de6724886",
+      "src/boots/scene.js": "85c19b1fdfb74794aa80c0286910b88a82eaa544492f2157d0e3a3afca545ffc",
+      "src/boots/state.js": "3c5215999cefa42be84d5afc9a996ec2ec564391e1cd2c15b3f01b1a0c475bfa",
+      "src/boots/view.js": "0ee82d1b8bd7cf8b36896cab136b1440c9260be243daadeb9bc1e2ea41b59c39",
+      "src/city/app.js": "ba54d7941acca5e0cd12ee31535d6a9fe0bb4f032a8588bd97030ce94b8d50a3",
+      "src/city/combat.js": "341f836ff05695f65bd80585bae058d16f63bf1ae91633d341ce5773f41e8151",
+      "src/city/device.js": "000d41655a089a0f0181f44a2807ac6eeca0d5878935ff5229a82f020fccbffb",
+      "src/city/district-art.js": "024d883397a5e772119bd8f62e6235fb6dac38e28ceecbb6483f2db17c36273e",
+      "src/city/flight.js": "d860d439665603b9785c612ee1df58ebf587a7140a10509fab5e7e5143a13d51",
+      "src/city/input.js": "41fd94b0cfe0d6092200a59769ce1829908313d3d51678b0bdda8fdc334680c4",
+      "src/city/invariants.js": "123fcdec6e66e76fb39ffd35716c9795ede1d42623fe2bfb4aff2f26837cf384",
+      "src/city/patrols.js": "65c95d323d16d7838fac2cdfea5b60d3559d093d9a17060cf62c4ad03d732c94",
+      "src/city/pointer.js": "9cc50a5b30aafeacb368fc2c8bb7e03a03afa4f69cf59ca1edb28d8d1ef04940",
+      "src/city/presentation.js": "3463f1a8e97b148bf75c013615ddf112443f39e43e23a60ef3ee330edf1cf53b",
+      "src/city/rigid-mesh.js": "1e6f67ed9c2da00844df07b5d82d19e582c187d35b01f5df3aed9c492e0c0239",
+      "src/city/road.js": "53a13efffe402e549a21bd65459a0887978288a09ff85b7cac051088c714fbf7",
+      "src/city/save.js": "cb1b58ece3eac7442b8efda050d56a317f936cd57c78a386c172207e731424b1",
+      "src/city/scene.js": "45e68e8e5caaf0c7ac21b6d3125a2d16ea43221cbb74a9cc770762afeca5366c",
+      "src/city/spatial.js": "c301d7621864d9f244f5428ad1527aeeae18eae623bf25c75a82ab74623b7a8d",
+      "src/city/state.js": "60a8ac0670a0c8ac3c5772af2b561dfee57159a89ad071ed628817d4c5c501c9",
+      "src/city/surfaces.js": "ed02cb944416b3e61b2edbbcc0458667003725d01e8cca582438d581b1aefec7",
+      "src/city/vehicles.js": "0c8a6f1c675ddc7fc7de4945f6a68eaabed769b4d4f54a1573f3b3c720cad162",
+      "src/city/view.js": "ef54889247bb80c4e1dc10653f46aa7312ef6b8217a3b62a20b9ac712e5d6ec8",
+      "src/foundry/app.js": "1524d2f192978c43be501d421d55cd0cadaee915cf497f31ff09d58dc6e12ab1",
+      "src/foundry/campaign-run.js": "b505803020ba508182ec017599fb2ee80b4b04d21a74c4aa689e7b6f0bc89919",
+      "src/foundry/campaign.js": "93e451eaee34ea84b212e7aa5273e21e1e831224fe2e9ae7db13d80a5905151a",
+      "src/foundry/chapter-data.js": "6ca2d8259584bc3f2d55cacd0a700624f9270096fe76fd1368427ce27957283c",
+      "src/foundry/chapter-duration.js": "f5786eabe5b4176ceec74ea5048ae5e5bac1830779d3e09c736c51da4b8f04fa",
+      "src/foundry/chapter-geometry.js": "7d95270d955f54a0f1c3df052678c03b046c753736702c0843674cf5daca3898",
+      "src/foundry/chapter-graph.js": "a1b61c5b96e329443d0f6a8d4722185a34cdbefa331047cb2abace817028a6b4",
+      "src/foundry/chapter-movement.js": "44dd670d83e6b4671333a623cd64471b5f152b85a577876adb53c48cb50cf5e7",
+      "src/foundry/chapter-player.js": "5977191e663aa968a80cf068b7e9eb4ef5aeb70c23eb3b41a093f16981523873",
+      "src/foundry/chapter-run.js": "15418967761a17097133113462d25fe4e9162bc22df4a09136712df8b3395b5b",
+      "src/foundry/chapter-starter.js": "ef3937a0e9341a55936de80b52e9a297fbd1c88025cea6ea6b64e03e0de9fc9c",
+      "src/foundry/chapter.js": "0cc435b5a28f228124b0eeb3ba96e1718e50c808d18049bc2a8856b67597af69",
+      "src/foundry/district-editor.js": "2be0a23a93a512a771ec3e76f2662711a9e86a49dfa0b5777b08d272eff30e09",
+      "src/foundry/editor.js": "89295b4f067cca6e166f9b8f3983d8635bafd6bbd9b127467b4d11f5767ae96e",
+      "src/foundry/encounter-bindings.js": "8e4627c52b1e420e48a88b320b34c9459675aa9a2c4b10703876c7c68bfd3a3b",
+      "src/foundry/encounter-editor.js": "b797dacfa6d63f67c22fcf3b9703d0eb85813031147ca1e58ec237f6f2aa73e8",
+      "src/foundry/encounter-preview.js": "1bd644617a9daf7b8651b761b915f6bdfe7b9f7a2d6170566fca905406900aae",
+      "src/foundry/linked-chapter.js": "fbeb77b471a80b6a8b0ce1571100b819dd63c9ab098d50f51616cd5748f62c43",
+      "src/foundry/linked-data.js": "f138f2d567c3fd7ebd90fc471e7efb397c02401e0af8c7cce33dd25231dc9e86",
+      "src/foundry/linked-models.js": "9950df9115c8becb91d720c51b95a044f03c3827735a6f5831d3d9c5bb5ba5cd",
+      "src/foundry/material-finishes.js": "c115a7fb9ee9d29de3244a8e605882d9affbfc8e394d27b5810a1011f12ab6e6",
+      "src/foundry/opponent-bodies.js": "22fc1b0483e5418d8dcd4668d2cd4224a98d75853cb1ca15435ebc6e1a113c00",
+      "src/foundry/opposition.js": "6a98364bd0260ff9c56ad9670d1f48be1e7b65400bd536ae78ec3afc53558a25",
+      "src/foundry/pack.js": "df5287672a759c2f57b1cc1f8e68eed372b60b4c27dfb9bad7f6d3a227c74738",
+      "src/foundry/render.js": "d30405c3687f7243c25eb9c52af2a2a09885992ebe8398627e4d07abd0c58b76",
+      "src/foundry/run.js": "fd5aa04e8f2ebba8e5027e5e789abd85514b0c17c9ab60aeb31c135152ab325c",
+      "src/foundry/scene-assets.js": "d957b865d65cf2ca1a80941ea82d57386458378522361d32f84b9aedf5ca140a",
+      "src/foundry/scene-controls.js": "0185e0c9069d96f356e4c02650295e155d1718c7b54498714e56d472c54c9b41",
+      "src/foundry/scene-editor.js": "049458a2c383a32b08b0dee48bcf31e4478c9da789985da07e11b8c829347c89",
+      "src/foundry/scene-viewport.js": "f4743b03fecadc7c45f44da57cee5f36ad9dbcfb40db5435770f202a82daa868",
+      "src/foundry/solid-opposition.js": "f26ef795ffafa7968db4665062ff064c30659ef443d8b0a32bd215377aff723e",
+      "src/foundry/story-editor.js": "f6f434e14f198e40006a9cfd8dcb49fc471f0a224c3f5a940d0255d8c05f5dd8",
+      "src/foundry/studio.js": "63f9f2aaf1f90e0d8a1da4ed1beb5de4352678a5146ff627a48e556b41e35841",
+      "src/free-city/domain.js": "57ab91d81bf35b862dc572bc9a2b634bb8284a53555c17912c05d756c012c576",
+      "src/free-city/encounters.js": "9f96512c0d3f35e1d5eb53264646e761ddc4c18cb92b26624d27d28e77da78c0",
+      "src/free-city/math.js": "93075123ba637e41fccfa140574df66c6f9154d9ad222b90ddcd68caf2e04777",
+      "src/free-city/panel.js": "3ec01c5c7d2be30297c0a7d4fa36f50e218090b5a0b5d378fad0352b8f92ccf3",
+      "src/free-city/presentation.js": "e9cbb5bf0977f93f2399ecda434d1b6aab6c23888a57f8f13105cab32b4f70eb",
+      "src/free-city/world.js": "21a156e3723b5626216763bdb8c6cbe485b600bfeca31c737abbb0e8bc5ea73c",
+      "src/lab/chapter-capacity.js": "2750b7c6b07c33a4f57b90ce18e0a3b9818272d82a07a39630bd9044796a9159",
+      "src/lab/chapter-fixtures.js": "a2d24c937c6d01e07bc9ad15e3a05ffbf96b66ba69704ff5ba968b904985ee06",
+      "src/lab/city-fixtures.js": "9cf7773217b60fcbab245002dafea7ce2645c6fa7d261fd9b42c6f3484d88695",
+      "src/lab/city-performance.js": "672cd984f5be6031e3a58f2efa9fab0c972de10232c7c85cc0d9c2007d2f7f9a",
+      "src/lab/fixture.js": "a4c1565a324c33e0d6951ac9ae520885345aee4b79391c6a764a8a60d0c61203",
+      "src/lab/foundry-performance.js": "c6f30f8a7b14a885e70bbdda514dec0dbc7345b60679982e0f0f330b1306feba",
+      "src/lab/free-city-fixtures.js": "b75507878c6e268eec71ebbea39fa7822df1a5d3abc9e9f04b36b23562c43bcc",
+      "src/lab/free-city-performance.js": "e5e6d3fe4a18b80aea48f9043f8572a6e2e4c470ad7f760885beb8d78f5149f9",
+      "src/lab/long-night-fixtures.js": "473745794261fa15e68c0a2fb19179e7aee86e3df71809333bb8b81c4e61eaba",
+      "src/lab/long-night-performance.js": "af00fc4e7327aad05d018853adbb506c0d27105f6de8893da11c2c767301183a",
+      "src/lab/long-night-route.js": "6e1e58220d8fba4f7c1903435e36872efda333beb0df09ee8a5f0e6a4f8ab911",
+      "src/lab/long-night-sources.js": "5e27bbcdf6568f6fd474057cc592da6cc60ad99b6a777f2e047629eb1853baf4",
+      "src/lab/machine-course-fixtures.js": "0ce883ab269701ba1408387e5244cf9d5edcf044893658de9fc3349005743a0c",
+      "src/lab/machine-fixtures.js": "0393edfb02c9164c4ffe388cb4210964b66a85f87b1e62e020ce8d96e180f146",
+      "src/lab/machine-performance.js": "640d85dc290f6e08bd1f7fcea2d0a6fd8f311689ee74eea65b7aadae241d2a48",
+      "src/lab/night-departure.js": "e50c513d8284d75c98c75f19342299158519e2fa52f3294b765ac6c23a39071e",
+      "src/lab/playability-detour-fixture.js": "25ea86ec36bd7f597d9ea6577fce06d2c947deb977ea852854121169d83808b0",
+      "src/lab/playable-night-route.js": "f6781cbf18a42b1e6b3bb738529094fd91f78c8dc9e756431f009b4a1eb44d26",
+      "src/lab/profiles.js": "c850f06e4d6ab211220da85553c7ed4619d0226c20bd46a8b2442ef0883885bc",
+      "src/lab/render.js": "56e1bd4bfd7e75f5a1a701631dfd1199efe0c05429f9e918748d7c604f043061",
+      "src/lab/trial-size.js": "44bfa702017b45c7c011c219ce935b55b6299781fb7a355208ef8c62a86a8a33",
+      "src/long-night/app.js": "ea7d855f47d4d377643c29d24f24cca8f0715434bc4e3501c15bc44d0c36246f",
+      "src/long-night/campaign.js": "5540f98b59fa7d14ffe114259cd0d3cbaef290b749857fb5c98dbc10fcffa691",
+      "src/long-night/content.js": "ef2f9e63793e63f5290dd557e28132b54961b176da2babd0d4e3f3e15ef01da4",
+      "src/long-night/journal.js": "1cf264ebc4ef1e74411b26e4f23c38f0c44cf5bf481190f63bcbee5ff289a406",
+      "src/long-night/services.js": "b69ca7efdd873dceae04c92f0a366cd2f04e551a87fd10bb1a95a99d26d97ab2",
+      "src/long-night/source.js": "dbf938da0f8752206bd8dc1cf403f1e242f1c5a02b1f3eb22c18e50005a4791c",
+      "src/long-night/transfer.js": "639e9561d8c02090e8880a471d208172f0a71659b2567066c8f18c424dca7e27",
+      "src/machines/domain.js": "18ba0f52950c90b5f535c0edae00dcc19f5d70c07cb51cdd05750027e88ef6ae",
+      "src/machines/instruments.js": "9fee24a8598544b1e64a5b5973458c0fc921e87ae4c839a563bc51b18bb3f08e",
+      "src/machines/models.js": "05e57a803eec48834d85a9feb39c18f87f3fb44cfc840bfab2ada791595a13d3",
+      "src/machines/practice-ui.js": "a1e3555763bb5fa576b13110de95d885ddd7f45383540ffdbe6b635f4dcd42c2",
+      "src/machines/practice.js": "88ad3fb53a0bddf25e0095495b39958a219c8f172b623e28c0215b649e60cdbc",
+      "src/machines/sorties.js": "301f27b566e81d1a93acc9695f780418c2f8e16c26cc8dfcc9d04951441f77cf",
+      "src/machines/workshop.js": "141ba0baded1185b434fdb8fffb44ed8f798f422ff02eb63972ccf2c5bff4087",
+      "src/music/app.js": "cad927d456b30b75bf16f76e1d34e70eee88bf6cf0589662696f20fb4ed17528",
+      "src/music/events.js": "4c5547c1e97efcc4cdc561d14baa86df771febffee091f6177ae85fc34243641",
+      "src/music/player.js": "e29926052855427e65f0b07636a3fb5c9b4abc2093ee569f15022041b226b16e",
+      "src/music/score.js": "90ddea402172e014f99a07fd3b59cfe3ba7c526959550242642ef645c0f23f89",
+      "src/playability/actors.js": "1ef1713258a9d937f177ee5c786f62b9f1f8a8ab45e03a4d5529780af42beee9",
+      "src/playability/presentation.js": "62ec9cd7e38ed1d8031728c56c28c1b757334f7326a0e749abab8fa4323b3e60",
+      "src/playability/resources.js": "fed50a5724c1fe16ee387dfded77b31fc8e8019d98ee2ffe122b9215302c337e",
+      "src/scene.js": "4f3bbed9f1885b4fc081d72c2eb61df1ba35d6e76a2459c7aaef1921b961bf5a",
+      "src/signal/app.js": "57ac3c4e08a63352b1dc059adb31af8b0db4a18f2b65e9bc44bf86b1f550cc58",
+      "src/signal/save.js": "f7a1b98abe7693a0e9f803ef9eb986151a187597351bf573fb2bed7268a8a9ae",
+      "src/signal/state.js": "794ba013f5f36293b91a2e4305a81fc8066415c6ca274ba18862f6298049be4f",
+      "src/signal/story.js": "7a2e5c444c525808c120be4de58b557fda5a049935f8a1aef681d6c8658732c6",
+      "src/state.js": "3f74c105e22b2b49cad40d975cf03ed6108d3dee10cc2b1831004d3c888e6271",
+      "src/streets/app.js": "c56ec6e6a1793ebc19172d9f53bff04d8d099cad7e604bf341626909dfabced2",
+      "src/streets/scene.js": "8bcd912854776bbab7b26fc4df616c1bb8b493822646f70becccc93265427058",
+      "src/streets/state.js": "b2482145f657975fa58afd21e4669ae4442626a9f760a09d72a3413c4d5dd2a6",
+      "src/streets/view.js": "708ec733296f380c3ecd65c75edd15463ed02fb0a611a7f5ae41e48448149171",
+      "src/underworld/app.js": "267cd324b871eed2d7cd70fb17a4aeba554329a575d27238b0e864148676256c",
+      "src/underworld/economy.js": "6549816d630659becd68529b20e8e145d9faac1033e115538ab241df3dd2e5ea",
+      "src/underworld/save.js": "9194cb9e0de024517afe5efa6dccbab755086b70e4a44bda4a7b9ffe4b151f4c",
+      "src/underworld/state.js": "b4d6d50d8563111c4be125b3237d2bf8c77c220fecbab3ed2ee2cacb6d179ce1",
+      "scripts/free_city_campaign_smoke.py": "7d01948de97a5e8b2ac1165ab40cbfba241391ce5771010111b3154cac51448a",
+      "scripts/free_city_endurance.mjs": "8f1b10fb1bafb73dc77bed5967a1f6f778ed0a3c08982195e4cbcc00d19d4f18",
+      "scripts/free_city_history_stress.mjs": "b0b0f6781b6d471e6cac05cc47af5bae212bde0b49fbf258172e150f5f826ae6",
+      "scripts/free_city_observatory.py": "45411eb32a848d7a62828af8735bd559d741fe99ac0e847fd1fd8d512ab1aba6",
+      "scripts/free_city_replay_peer.mjs": "35fd1019f04ab56962cfa6f8154c5fbba91ac8f89b41b032a12a044948b48a47",
+      "scripts/free_city_smoke.py": "b905602f91e2561c73c1e383bae44ee519f02fcb203ae4cc0087e3bfa72e4e9b",
+      "index.html": "c3853cf564e29cb9e8d7b2a28536676be32e70c284ce85387c05047b69530ee8",
+      "style.css": "b7157d9ff069d5740d34705568441a35df7fa08b12ab1c955a9e55165713549c",
+      "scripts/evidence_identity.py": "abca8a7b34d0cf4c35e60b95325774981e3a582e52c5c688776a18aab8d78268"
+    }
+  },
+  "environment": {
+    "python": "3.13.14",
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "packageManifestSha256": "42f7ea49ec604baf961c8cb311802f737936adb316f3819124ef80df01583318",
+  "driverSha256": "2e68ff0d405b16fe63fb7a5450dcf2a697c0671705238d9bf51c7ba538ba88bf",
+  "playwright": "1.56.0",
+  "checks": [
+    {
+      "name": "capture click does not fire",
+      "before": {
+        "tick": "0",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "21",
+        "z": "41",
+        "yaw": "0",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "3",
+        "mag": "3",
+        "reserve": "18",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "0",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      },
+      "after": {
+        "tick": "13",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "21",
+        "z": "41",
+        "yaw": "0",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "3",
+        "mag": "3",
+        "reserve": "18",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "0",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      }
+    },
+    {
+      "name": "native relative mouse deltas observed",
+      "deltas": [
+        [
+          650,
+          376
+        ],
+        [
+          -650,
+          -376
+        ],
+        [
+          660,
+          353
+        ],
+        [
+          -660,
+          -353
+        ],
+        [
+          670,
+          330
+        ],
+        [
+          -670,
+          -330
+        ]
+      ],
+      "after": {
+        "tick": "21",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "21",
+        "z": "41",
+        "yaw": "0",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "3",
+        "mag": "3",
+        "reserve": "18",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "0",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      }
+    },
+    {
+      "name": "controlled relative event admits horizontal and vertical aim",
+      "yaw": "-0.108",
+      "pitch": "0.044"
+    },
+    {
+      "name": "RMB and quick LMB chord fires",
+      "after": {
+        "tick": "32",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "21",
+        "z": "41",
+        "yaw": "2.432",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "4",
+        "mag": "2",
+        "reserve": "18",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "1.35",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      }
+    },
+    {
+      "name": "reload feedback starts",
+      "readout": "Live \u00b7 ground \u00b7 92 health \u00b7 2/18 rounds \u00b7 Reloading"
+    },
+    {
+      "name": "reload restores magazine from reserve",
+      "after": {
+        "tick": "51",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "21",
+        "z": "41",
+        "yaw": "0.212814693",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "4",
+        "mag": "6",
+        "reserve": "14",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "1.35",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      }
+    },
+    {
+      "name": "Escape pauses and releases lock without discarding assignment",
+      "after": {
+        "tick": "51",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "21",
+        "z": "41",
+        "yaw": "0.212814693",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "4",
+        "mag": "6",
+        "reserve": "14",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "1.35",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      }
+    },
+    {
+      "name": "ground movement remains responsive",
+      "before": {
+        "tick": "54",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "21",
+        "z": "41",
+        "yaw": "0.212814693",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "4",
+        "mag": "6",
+        "reserve": "14",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "1.35",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      },
+      "after": {
+        "tick": "68",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "20.809908",
+        "z": "40.120304",
+        "yaw": "0.212814693",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "4",
+        "mag": "6",
+        "reserve": "14",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "1.35",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      }
+    },
+    {
+      "name": "focus loss clears capture and movement",
+      "after": {
+        "tick": "73",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "20.809908",
+        "z": "40.120304",
+        "yaw": "0.212814693",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "4",
+        "mag": "6",
+        "reserve": "14",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "1.35",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      }
+    },
+    {
+      "name": "keyboard aim alternatives and synthesized audio enable",
+      "after": {
+        "tick": "138",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "20.809908",
+        "z": "40.120304",
+        "yaw": "-0.043185307",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "4",
+        "mag": "6",
+        "reserve": "14",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "0.03",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      }
+    },
+    {
+      "name": "saved v10 resource and operation continuity",
+      "after": {
+        "tick": "282",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "20.809908",
+        "z": "40.120304",
+        "yaw": "-0.043185307",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "4",
+        "mag": "6",
+        "reserve": "14",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "0.03",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      },
+      "expectedWeapon": {
+        "mag": 6,
+        "reserve": 14,
+        "cooldown": 0,
+        "shots": 4
+      }
+    },
+    {
+      "name": "controller neutral admission, pause/resume and disconnect",
+      "after": {
+        "tick": "296",
+        "mode": "ground",
+        "node": "hear-noll",
+        "phase": "running",
+        "x": "20.809908",
+        "z": "40.120304",
+        "yaw": "-0.043185307",
+        "altitude": "1.2",
+        "speed": "0",
+        "credits": "336",
+        "health": "92",
+        "shots": "4",
+        "mag": "6",
+        "reserve": "14",
+        "reloadLeft": "0",
+        "actor": "",
+        "actorHp": "",
+        "actorX": "",
+        "actorY": "",
+        "actorZ": "",
+        "pitch": "0.03",
+        "roadX": "23",
+        "roadZ": "35",
+        "airX": "39",
+        "airZ": "13"
+      }
+    },
+    {
+      "name": "current guild full route matches Bun and Chromium",
+      "sha256": "f7921fef5ec22b64ff4dde4ee81732f24fc7c07a5e0f55125859636662a1a528",
+      "operations": [
+        {
+          "id": "printed-shift",
+          "ticks": 2421
+        },
+        {
+          "id": "waterline",
+          "ticks": 3167
+        },
+        {
+          "id": "glass-names",
+          "ticks": 2097
+        },
+        {
+          "id": "quiet-crane",
+          "ticks": 2534
+        },
+        {
+          "id": "minute-open",
+          "ticks": 3491
+        },
+        {
+          "id": "keeps-dawn",
+          "ticks": 3585
+        },
+        {
+          "id": "lamp-nine",
+          "ticks": 918
+        },
+        {
+          "id": "soundings-book",
+          "ticks": 2792
+        }
+      ],
+      "completed": [
+        "printed-shift",
+        "waterline",
+        "glass-names",
+        "quiet-crane",
+        "minute-open",
+        "keeps-dawn",
+        "lamp-nine",
+        "soundings-book"
+      ],
+      "mounted": {
+        "road": {
+          "mag": 12,
+          "reserve": 48,
+          "shots": 0,
+          "cooldown": 0,
+          "reloadLeft": 0,
+          "heat": 0,
+          "yaw": 0,
+          "pitch": 0,
+          "granted": 60
+        },
+        "air": {
+          "mag": 10,
+          "reserve": 48,
+          "shots": 2,
+          "cooldown": 0,
+          "reloadLeft": 0,
+          "heat": 0,
+          "yaw": -0.844,
+          "pitch": 0.024,
+          "granted": 60
+        }
+      }
+    },
+    {
+      "name": "current circuit full route matches Bun and Chromium",
+      "sha256": "1e9198ff7634ea05707c7f578a3c89d0af3c224f52efc98af6b0e64ea9b961d2",
+      "operations": [
+        {
+          "id": "printed-shift",
+          "ticks": 2346
+        },
+        {
+          "id": "waterline",
+          "ticks": 2501
+        },
+        {
+          "id": "glass-names",
+          "ticks": 2413
+        },
+        {
+          "id": "quiet-crane",
+          "ticks": 2454
+        },
+        {
+          "id": "minute-open",
+          "ticks": 3418
+        },
+        {
+          "id": "keeps-dawn",
+          "ticks": 3299
+        },
+        {
+          "id": "lamp-nine",
+          "ticks": 918
+        },
+        {
+          "id": "soundings-book",
+          "ticks": 2792
+        }
+      ],
+      "completed": [
+        "printed-shift",
+        "waterline",
+        "glass-names",
+        "quiet-crane",
+        "minute-open",
+        "keeps-dawn",
+        "lamp-nine",
+        "soundings-book"
+      ],
+      "mounted": {
+        "road": {
+          "mag": 12,
+          "reserve": 48,
+          "shots": 0,
+          "cooldown": 0,
+          "reloadLeft": 0,
+          "heat": 0,
+          "yaw": 0,
+          "pitch": 0,
+          "granted": 60
+        },
+        "air": {
+          "mag": 10,
+          "reserve": 48,
+          "shots": 2,
+          "cooldown": 0,
+          "reloadLeft": 0,
+          "heat": 0,
+          "yaw": -0.844,
+          "pitch": 0.024,
+          "granted": 60
+        }
+      }
+    }
+  ],
+  "fixture": "Replay a historical completed Guild city; explicitly continue under current city rules; import that verified departure through the public Night Dispatch file control.",
+  "limitations": [
+    "SwiftShader, not native hardware performance.",
+    "Automated checks do not establish owner enjoyment.",
+    "Controller input is simulated through the browser Gamepad API.",
+    "Headless CDP may emit a cancelling mouse warp; trusted deltas are recorded and a separately labelled controlled relative event verifies command admission."
+  ],
+  "runtimeFiles": [
+    {
+      "path": "index.html",
+      "sha256": "c3853cf564e29cb9e8d7b2a28536676be32e70c284ce85387c05047b69530ee8",
+      "bytes": 20333
+    },
+    {
+      "path": "long-night/campaign.json",
+      "sha256": "f3801122d7a7061e1ba72d9e69a9ba22d7b11c6be5f7f69e739f8dc0598b7bcd",
+      "bytes": 63567
+    },
+    {
+      "path": "long-night/dispatch.css",
+      "sha256": "6c71c2ab9738aa46079e1e416fa9388c115aa1116ccf59275607eb081efbb850",
+      "bytes": 1544
+    },
+    {
+      "path": "long-night/encounters.json",
+      "sha256": "db047079cfea317a1d4b729ff72b3cc3996626b79e3826fe098f4194874f81da",
+      "bytes": 623
+    },
+    {
+      "path": "long-night/index.html",
+      "sha256": "b6e3ae7044712fa8c935a6e01cdc4e24e8043e094ae8ec3012e64ad766813d56",
+      "bytes": 2600
+    },
+    {
+      "path": "src/air/app.js",
+      "sha256": "66de877bc640640bc29efb08196e00bb0f3c042baeb276d8bdb75ef5319237ff",
+      "bytes": 9095
+    },
+    {
+      "path": "src/air/combat.js",
+      "sha256": "ab168f851178e660efd13473bdba7b5f23c6c35e7d8ab085b0d4db1fad25b1de",
+      "bytes": 1499
+    },
+    {
+      "path": "src/air/flight.js",
+      "sha256": "f02627edbc132fbf58ab032e59cc810185219c379e592ae5a46db8f52930d184",
+      "bytes": 2914
+    },
+    {
+      "path": "src/air/scene.js",
+      "sha256": "790538dc1b0fad1c4964022e0df245172d5587d7307aa93437f57f190dbcf10b",
+      "bytes": 2346
+    },
+    {
+      "path": "src/air/state.js",
+      "sha256": "10f8eb0760b8fb9036a2597af011645eb9d36e3c8173d746993879ac76ff82e8",
+      "bytes": 10299
+    },
+    {
+      "path": "src/air/view.js",
+      "sha256": "7979d0d812ea0c89a580b32db3bc59504e0275072f27461519c506ccc27248b5",
+      "bytes": 3644
+    },
+    {
+      "path": "src/app.js",
+      "sha256": "25849b4fed34a4aa5ad66e304a8043df48bbf4a71edfe79389cbb028b1736186",
+      "bytes": 4373
+    },
+    {
+      "path": "src/armoury/equipment.js",
+      "sha256": "926e854ea4194d627b02dfb8eb3d9a04e7543829a0825190a24889dea2d323aa",
+      "bytes": 5486
+    },
+    {
+      "path": "src/armoury/range-view.js",
+      "sha256": "216d7ab4a17fa6d95747ceab54c55313f63c34b1c9a72dbb63f667d51b2c2497",
+      "bytes": 1967
+    },
+    {
+      "path": "src/armoury/range.js",
+      "sha256": "3878773aab055c013cc2b1437744ddaf5d715399b6f515a942e69fa61e53c591",
+      "bytes": 5004
+    },
+    {
+      "path": "src/armoury/workbench.js",
+      "sha256": "04fc482e6176f5211677bf504b057f01e6a02fd6f6455bac5b0ddfa40b3e0746",
+      "bytes": 5670
+    },
+    {
+      "path": "src/boots/app.js",
+      "sha256": "f17f40602088f13f504338100c7307454ce30bc685acca9ce691c99a1b82db6b",
+      "bytes": 7493
+    },
+    {
+      "path": "src/boots/combat.js",
+      "sha256": "a95a03e8ac9e25f01f3bad5b9df07afc4b7ff4a457fbcbe15ddadf6de6724886",
+      "bytes": 1399
+    },
+    {
+      "path": "src/boots/scene.js",
+      "sha256": "85c19b1fdfb74794aa80c0286910b88a82eaa544492f2157d0e3a3afca545ffc",
+      "bytes": 1977
+    },
+    {
+      "path": "src/boots/state.js",
+      "sha256": "3c5215999cefa42be84d5afc9a996ec2ec564391e1cd2c15b3f01b1a0c475bfa",
+      "bytes": 8855
+    },
+    {
+      "path": "src/boots/view.js",
+      "sha256": "0ee82d1b8bd7cf8b36896cab136b1440c9260be243daadeb9bc1e2ea41b59c39",
+      "bytes": 2465
+    },
+    {
+      "path": "src/city/app.js",
+      "sha256": "ba54d7941acca5e0cd12ee31535d6a9fe0bb4f032a8588bd97030ce94b8d50a3",
+      "bytes": 35205
+    },
+    {
+      "path": "src/city/combat.js",
+      "sha256": "341f836ff05695f65bd80585bae058d16f63bf1ae91633d341ce5773f41e8151",
+      "bytes": 1718
+    },
+    {
+      "path": "src/city/device.js",
+      "sha256": "000d41655a089a0f0181f44a2807ac6eeca0d5878935ff5229a82f020fccbffb",
+      "bytes": 4999
+    },
+    {
+      "path": "src/city/district-art.js",
+      "sha256": "024d883397a5e772119bd8f62e6235fb6dac38e28ceecbb6483f2db17c36273e",
+      "bytes": 7286
+    },
+    {
+      "path": "src/city/flight.js",
+      "sha256": "d860d439665603b9785c612ee1df58ebf587a7140a10509fab5e7e5143a13d51",
+      "bytes": 3860
+    },
+    {
+      "path": "src/city/input.js",
+      "sha256": "41fd94b0cfe0d6092200a59769ce1829908313d3d51678b0bdda8fdc334680c4",
+      "bytes": 9852
+    },
+    {
+      "path": "src/city/invariants.js",
+      "sha256": "123fcdec6e66e76fb39ffd35716c9795ede1d42623fe2bfb4aff2f26837cf384",
+      "bytes": 2616
+    },
+    {
+      "path": "src/city/patrols.js",
+      "sha256": "65c95d323d16d7838fac2cdfea5b60d3559d093d9a17060cf62c4ad03d732c94",
+      "bytes": 4178
+    },
+    {
+      "path": "src/city/pointer.js",
+      "sha256": "9cc50a5b30aafeacb368fc2c8bb7e03a03afa4f69cf59ca1edb28d8d1ef04940",
+      "bytes": 2475
+    },
+    {
+      "path": "src/city/presentation.js",
+      "sha256": "3463f1a8e97b148bf75c013615ddf112443f39e43e23a60ef3ee330edf1cf53b",
+      "bytes": 10644
+    },
+    {
+      "path": "src/city/rigid-mesh.js",
+      "sha256": "1e6f67ed9c2da00844df07b5d82d19e582c187d35b01f5df3aed9c492e0c0239",
+      "bytes": 1214
+    },
+    {
+      "path": "src/city/road.js",
+      "sha256": "53a13efffe402e549a21bd65459a0887978288a09ff85b7cac051088c714fbf7",
+      "bytes": 1379
+    },
+    {
+      "path": "src/city/save.js",
+      "sha256": "cb1b58ece3eac7442b8efda050d56a317f936cd57c78a386c172207e731424b1",
+      "bytes": 5358
+    },
+    {
+      "path": "src/city/scene.js",
+      "sha256": "45e68e8e5caaf0c7ac21b6d3125a2d16ea43221cbb74a9cc770762afeca5366c",
+      "bytes": 3106
+    },
+    {
+      "path": "src/city/spatial.js",
+      "sha256": "c301d7621864d9f244f5428ad1527aeeae18eae623bf25c75a82ab74623b7a8d",
+      "bytes": 2735
+    },
+    {
+      "path": "src/city/state.js",
+      "sha256": "60a8ac0670a0c8ac3c5772af2b561dfee57159a89ad071ed628817d4c5c501c9",
+      "bytes": 36038
+    },
+    {
+      "path": "src/city/surfaces.js",
+      "sha256": "ed02cb944416b3e61b2edbbcc0458667003725d01e8cca582438d581b1aefec7",
+      "bytes": 3230
+    },
+    {
+      "path": "src/city/vehicles.js",
+      "sha256": "0c8a6f1c675ddc7fc7de4945f6a68eaabed769b4d4f54a1573f3b3c720cad162",
+      "bytes": 2424
+    },
+    {
+      "path": "src/city/view.js",
+      "sha256": "ef54889247bb80c4e1dc10653f46aa7312ef6b8217a3b62a20b9ac712e5d6ec8",
+      "bytes": 7513
+    },
+    {
+      "path": "src/foundry/app.js",
+      "sha256": "1524d2f192978c43be501d421d55cd0cadaee915cf497f31ff09d58dc6e12ab1",
+      "bytes": 9382
+    },
+    {
+      "path": "src/foundry/campaign-run.js",
+      "sha256": "b505803020ba508182ec017599fb2ee80b4b04d21a74c4aa689e7b6f0bc89919",
+      "bytes": 9141
+    },
+    {
+      "path": "src/foundry/campaign.js",
+      "sha256": "93e451eaee34ea84b212e7aa5273e21e1e831224fe2e9ae7db13d80a5905151a",
+      "bytes": 6136
+    },
+    {
+      "path": "src/foundry/chapter-data.js",
+      "sha256": "6ca2d8259584bc3f2d55cacd0a700624f9270096fe76fd1368427ce27957283c",
+      "bytes": 7966
+    },
+    {
+      "path": "src/foundry/chapter-duration.js",
+      "sha256": "f5786eabe5b4176ceec74ea5048ae5e5bac1830779d3e09c736c51da4b8f04fa",
+      "bytes": 5327
+    },
+    {
+      "path": "src/foundry/chapter-geometry.js",
+      "sha256": "7d95270d955f54a0f1c3df052678c03b046c753736702c0843674cf5daca3898",
+      "bytes": 9254
+    },
+    {
+      "path": "src/foundry/chapter-graph.js",
+      "sha256": "a1b61c5b96e329443d0f6a8d4722185a34cdbefa331047cb2abace817028a6b4",
+      "bytes": 4009
+    },
+    {
+      "path": "src/foundry/chapter-movement.js",
+      "sha256": "44dd670d83e6b4671333a623cd64471b5f152b85a577876adb53c48cb50cf5e7",
+      "bytes": 4042
+    },
+    {
+      "path": "src/foundry/chapter-player.css",
+      "sha256": "f0d248e1b93882bc0d0129855b1de9c24f49d155e881b7dcff81962be49bc6a6",
+      "bytes": 950
+    },
+    {
+      "path": "src/foundry/chapter-player.js",
+      "sha256": "5977191e663aa968a80cf068b7e9eb4ef5aeb70c23eb3b41a093f16981523873",
+      "bytes": 17759
+    },
+    {
+      "path": "src/foundry/chapter-run.js",
+      "sha256": "15418967761a17097133113462d25fe4e9162bc22df4a09136712df8b3395b5b",
+      "bytes": 16578
+    },
+    {
+      "path": "src/foundry/chapter-starter.js",
+      "sha256": "ef3937a0e9341a55936de80b52e9a297fbd1c88025cea6ea6b64e03e0de9fc9c",
+      "bytes": 3857
+    },
+    {
+      "path": "src/foundry/chapter.js",
+      "sha256": "0cc435b5a28f228124b0eeb3ba96e1718e50c808d18049bc2a8856b67597af69",
+      "bytes": 7311
+    },
+    {
+      "path": "src/foundry/district-editor.js",
+      "sha256": "2be0a23a93a512a771ec3e76f2662711a9e86a49dfa0b5777b08d272eff30e09",
+      "bytes": 6987
+    },
+    {
+      "path": "src/foundry/editor.js",
+      "sha256": "89295b4f067cca6e166f9b8f3983d8635bafd6bbd9b127467b4d11f5767ae96e",
+      "bytes": 4592
+    },
+    {
+      "path": "src/foundry/encounter-bindings.js",
+      "sha256": "8e4627c52b1e420e48a88b320b34c9459675aa9a2c4b10703876c7c68bfd3a3b",
+      "bytes": 2295
+    },
+    {
+      "path": "src/foundry/encounter-editor.js",
+      "sha256": "b797dacfa6d63f67c22fcf3b9703d0eb85813031147ca1e58ec237f6f2aa73e8",
+      "bytes": 5221
+    },
+    {
+      "path": "src/foundry/encounter-preview.js",
+      "sha256": "1bd644617a9daf7b8651b761b915f6bdfe7b9f7a2d6170566fca905406900aae",
+      "bytes": 1273
+    },
+    {
+      "path": "src/foundry/linked-chapter.js",
+      "sha256": "fbeb77b471a80b6a8b0ce1571100b819dd63c9ab098d50f51616cd5748f62c43",
+      "bytes": 1564
+    },
+    {
+      "path": "src/foundry/linked-data.js",
+      "sha256": "f138f2d567c3fd7ebd90fc471e7efb397c02401e0af8c7cce33dd25231dc9e86",
+      "bytes": 3683
+    },
+    {
+      "path": "src/foundry/linked-models.js",
+      "sha256": "9950df9115c8becb91d720c51b95a044f03c3827735a6f5831d3d9c5bb5ba5cd",
+      "bytes": 1759
+    },
+    {
+      "path": "src/foundry/material-finishes.js",
+      "sha256": "c115a7fb9ee9d29de3244a8e605882d9affbfc8e394d27b5810a1011f12ab6e6",
+      "bytes": 2542
+    },
+    {
+      "path": "src/foundry/opponent-bodies.js",
+      "sha256": "22fc1b0483e5418d8dcd4668d2cd4224a98d75853cb1ca15435ebc6e1a113c00",
+      "bytes": 701
+    },
+    {
+      "path": "src/foundry/opposition.js",
+      "sha256": "6a98364bd0260ff9c56ad9670d1f48be1e7b65400bd536ae78ec3afc53558a25",
+      "bytes": 3382
+    },
+    {
+      "path": "src/foundry/pack.js",
+      "sha256": "df5287672a759c2f57b1cc1f8e68eed372b60b4c27dfb9bad7f6d3a227c74738",
+      "bytes": 8501
+    },
+    {
+      "path": "src/foundry/render.js",
+      "sha256": "d30405c3687f7243c25eb9c52af2a2a09885992ebe8398627e4d07abd0c58b76",
+      "bytes": 797
+    },
+    {
+      "path": "src/foundry/run.js",
+      "sha256": "fd5aa04e8f2ebba8e5027e5e789abd85514b0c17c9ab60aeb31c135152ab325c",
+      "bytes": 1795
+    },
+    {
+      "path": "src/foundry/scene-assets.js",
+      "sha256": "d957b865d65cf2ca1a80941ea82d57386458378522361d32f84b9aedf5ca140a",
+      "bytes": 10411
+    },
+    {
+      "path": "src/foundry/scene-controls.js",
+      "sha256": "0185e0c9069d96f356e4c02650295e155d1718c7b54498714e56d472c54c9b41",
+      "bytes": 1618
+    },
+    {
+      "path": "src/foundry/scene-editor.js",
+      "sha256": "049458a2c383a32b08b0dee48bcf31e4478c9da789985da07e11b8c829347c89",
+      "bytes": 12923
+    },
+    {
+      "path": "src/foundry/scene-viewport.js",
+      "sha256": "f4743b03fecadc7c45f44da57cee5f36ad9dbcfb40db5435770f202a82daa868",
+      "bytes": 14861
+    },
+    {
+      "path": "src/foundry/solid-opposition.js",
+      "sha256": "f26ef795ffafa7968db4665062ff064c30659ef443d8b0a32bd215377aff723e",
+      "bytes": 3033
+    },
+    {
+      "path": "src/foundry/story-editor.js",
+      "sha256": "f6f434e14f198e40006a9cfd8dcb49fc471f0a224c3f5a940d0255d8c05f5dd8",
+      "bytes": 10116
+    },
+    {
+      "path": "src/foundry/studio.js",
+      "sha256": "63f9f2aaf1f90e0d8a1da4ed1beb5de4352678a5146ff627a48e556b41e35841",
+      "bytes": 12002
+    },
+    {
+      "path": "src/free-city/domain.js",
+      "sha256": "57ab91d81bf35b862dc572bc9a2b634bb8284a53555c17912c05d756c012c576",
+      "bytes": 26044
+    },
+    {
+      "path": "src/free-city/encounters.js",
+      "sha256": "9f96512c0d3f35e1d5eb53264646e761ddc4c18cb92b26624d27d28e77da78c0",
+      "bytes": 12299
+    },
+    {
+      "path": "src/free-city/math.js",
+      "sha256": "93075123ba637e41fccfa140574df66c6f9154d9ad222b90ddcd68caf2e04777",
+      "bytes": 2588
+    },
+    {
+      "path": "src/free-city/panel.js",
+      "sha256": "3ec01c5c7d2be30297c0a7d4fa36f50e218090b5a0b5d378fad0352b8f92ccf3",
+      "bytes": 15745
+    },
+    {
+      "path": "src/free-city/presentation.js",
+      "sha256": "e9cbb5bf0977f93f2399ecda434d1b6aab6c23888a57f8f13105cab32b4f70eb",
+      "bytes": 2517
+    },
+    {
+      "path": "src/free-city/world.js",
+      "sha256": "21a156e3723b5626216763bdb8c6cbe485b600bfeca31c737abbb0e8bc5ea73c",
+      "bytes": 4804
+    },
+    {
+      "path": "src/lab/chapter-capacity.js",
+      "sha256": "2750b7c6b07c33a4f57b90ce18e0a3b9818272d82a07a39630bd9044796a9159",
+      "bytes": 3352
+    },
+    {
+      "path": "src/lab/chapter-fixtures.js",
+      "sha256": "a2d24c937c6d01e07bc9ad15e3a05ffbf96b66ba69704ff5ba968b904985ee06",
+      "bytes": 6934
+    },
+    {
+      "path": "src/lab/city-fixtures.js",
+      "sha256": "9cf7773217b60fcbab245002dafea7ce2645c6fa7d261fd9b42c6f3484d88695",
+      "bytes": 986
+    },
+    {
+      "path": "src/lab/city-performance.js",
+      "sha256": "672cd984f5be6031e3a58f2efa9fab0c972de10232c7c85cc0d9c2007d2f7f9a",
+      "bytes": 5251
+    },
+    {
+      "path": "src/lab/fixture.js",
+      "sha256": "a4c1565a324c33e0d6951ac9ae520885345aee4b79391c6a764a8a60d0c61203",
+      "bytes": 4940
+    },
+    {
+      "path": "src/lab/foundry-performance.js",
+      "sha256": "c6f30f8a7b14a885e70bbdda514dec0dbc7345b60679982e0f0f330b1306feba",
+      "bytes": 3508
+    },
+    {
+      "path": "src/lab/free-city-fixtures.js",
+      "sha256": "b75507878c6e268eec71ebbea39fa7822df1a5d3abc9e9f04b36b23562c43bcc",
+      "bytes": 12023
+    },
+    {
+      "path": "src/lab/free-city-performance.js",
+      "sha256": "e5e6d3fe4a18b80aea48f9043f8572a6e2e4c470ad7f760885beb8d78f5149f9",
+      "bytes": 6647
+    },
+    {
+      "path": "src/lab/long-night-fixtures.js",
+      "sha256": "473745794261fa15e68c0a2fb19179e7aee86e3df71809333bb8b81c4e61eaba",
+      "bytes": 1067
+    },
+    {
+      "path": "src/lab/long-night-performance.js",
+      "sha256": "af00fc4e7327aad05d018853adbb506c0d27105f6de8893da11c2c767301183a",
+      "bytes": 3518
+    },
+    {
+      "path": "src/lab/long-night-route.js",
+      "sha256": "6e1e58220d8fba4f7c1903435e36872efda333beb0df09ee8a5f0e6a4f8ab911",
+      "bytes": 4997
+    },
+    {
+      "path": "src/lab/long-night-sources.js",
+      "sha256": "5e27bbcdf6568f6fd474057cc592da6cc60ad99b6a777f2e047629eb1853baf4",
+      "bytes": 1888
+    },
+    {
+      "path": "src/lab/machine-course-fixtures.js",
+      "sha256": "0ce883ab269701ba1408387e5244cf9d5edcf044893658de9fc3349005743a0c",
+      "bytes": 1502
+    },
+    {
+      "path": "src/lab/machine-fixtures.js",
+      "sha256": "0393edfb02c9164c4ffe388cb4210964b66a85f87b1e62e020ce8d96e180f146",
+      "bytes": 5196
+    },
+    {
+      "path": "src/lab/machine-performance.js",
+      "sha256": "640d85dc290f6e08bd1f7fcea2d0a6fd8f311689ee74eea65b7aadae241d2a48",
+      "bytes": 3364
+    },
+    {
+      "path": "src/lab/night-departure.js",
+      "sha256": "e50c513d8284d75c98c75f19342299158519e2fa52f3294b765ac6c23a39071e",
+      "bytes": 2061
+    },
+    {
+      "path": "src/lab/playability-detour-fixture.js",
+      "sha256": "25ea86ec36bd7f597d9ea6577fce06d2c947deb977ea852854121169d83808b0",
+      "bytes": 978
+    },
+    {
+      "path": "src/lab/playable-night-route.js",
+      "sha256": "f6781cbf18a42b1e6b3bb738529094fd91f78c8dc9e756431f009b4a1eb44d26",
+      "bytes": 5943
+    },
+    {
+      "path": "src/lab/profiles.js",
+      "sha256": "c850f06e4d6ab211220da85553c7ed4619d0226c20bd46a8b2442ef0883885bc",
+      "bytes": 843
+    },
+    {
+      "path": "src/lab/render.js",
+      "sha256": "56e1bd4bfd7e75f5a1a701631dfd1199efe0c05429f9e918748d7c604f043061",
+      "bytes": 4089
+    },
+    {
+      "path": "src/lab/trial-size.js",
+      "sha256": "44bfa702017b45c7c011c219ce935b55b6299781fb7a355208ef8c62a86a8a33",
+      "bytes": 1028
+    },
+    {
+      "path": "src/long-night/app.js",
+      "sha256": "ea7d855f47d4d377643c29d24f24cca8f0715434bc4e3501c15bc44d0c36246f",
+      "bytes": 10195
+    },
+    {
+      "path": "src/long-night/campaign.js",
+      "sha256": "5540f98b59fa7d14ffe114259cd0d3cbaef290b749857fb5c98dbc10fcffa691",
+      "bytes": 20504
+    },
+    {
+      "path": "src/long-night/content.js",
+      "sha256": "ef2f9e63793e63f5290dd557e28132b54961b176da2babd0d4e3f3e15ef01da4",
+      "bytes": 2297
+    },
+    {
+      "path": "src/long-night/journal.js",
+      "sha256": "1cf264ebc4ef1e74411b26e4f23c38f0c44cf5bf481190f63bcbee5ff289a406",
+      "bytes": 3148
+    },
+    {
+      "path": "src/long-night/services.js",
+      "sha256": "b69ca7efdd873dceae04c92f0a366cd2f04e551a87fd10bb1a95a99d26d97ab2",
+      "bytes": 3920
+    },
+    {
+      "path": "src/long-night/source.js",
+      "sha256": "dbf938da0f8752206bd8dc1cf403f1e242f1c5a02b1f3eb22c18e50005a4791c",
+      "bytes": 2588
+    },
+    {
+      "path": "src/long-night/transfer.js",
+      "sha256": "639e9561d8c02090e8880a471d208172f0a71659b2567066c8f18c424dca7e27",
+      "bytes": 1638
+    },
+    {
+      "path": "src/machines/domain.js",
+      "sha256": "18ba0f52950c90b5f535c0edae00dcc19f5d70c07cb51cdd05750027e88ef6ae",
+      "bytes": 11866
+    },
+    {
+      "path": "src/machines/instruments.js",
+      "sha256": "9fee24a8598544b1e64a5b5973458c0fc921e87ae4c839a563bc51b18bb3f08e",
+      "bytes": 3493
+    },
+    {
+      "path": "src/machines/models.js",
+      "sha256": "05e57a803eec48834d85a9feb39c18f87f3fb44cfc840bfab2ada791595a13d3",
+      "bytes": 5046
+    },
+    {
+      "path": "src/machines/practice-ui.js",
+      "sha256": "a1e3555763bb5fa576b13110de95d885ddd7f45383540ffdbe6b635f4dcd42c2",
+      "bytes": 8667
+    },
+    {
+      "path": "src/machines/practice.js",
+      "sha256": "88ad3fb53a0bddf25e0095495b39958a219c8f172b623e28c0215b649e60cdbc",
+      "bytes": 7847
+    },
+    {
+      "path": "src/machines/sorties.js",
+      "sha256": "301f27b566e81d1a93acc9695f780418c2f8e16c26cc8dfcc9d04951441f77cf",
+      "bytes": 2016
+    },
+    {
+      "path": "src/machines/workshop.js",
+      "sha256": "141ba0baded1185b434fdb8fffb44ed8f798f422ff02eb63972ccf2c5bff4087",
+      "bytes": 7822
+    },
+    {
+      "path": "src/music/app.js",
+      "sha256": "cad927d456b30b75bf16f76e1d34e70eee88bf6cf0589662696f20fb4ed17528",
+      "bytes": 16258
+    },
+    {
+      "path": "src/music/events.js",
+      "sha256": "4c5547c1e97efcc4cdc561d14baa86df771febffee091f6177ae85fc34243641",
+      "bytes": 3317
+    },
+    {
+      "path": "src/music/player.js",
+      "sha256": "e29926052855427e65f0b07636a3fb5c9b4abc2093ee569f15022041b226b16e",
+      "bytes": 5762
+    },
+    {
+      "path": "src/music/score.js",
+      "sha256": "90ddea402172e014f99a07fd3b59cfe3ba7c526959550242642ef645c0f23f89",
+      "bytes": 5154
+    },
+    {
+      "path": "src/playability/actors.js",
+      "sha256": "1ef1713258a9d937f177ee5c786f62b9f1f8a8ab45e03a4d5529780af42beee9",
+      "bytes": 7144
+    },
+    {
+      "path": "src/playability/presentation.js",
+      "sha256": "62ec9cd7e38ed1d8031728c56c28c1b757334f7326a0e749abab8fa4323b3e60",
+      "bytes": 2279
+    },
+    {
+      "path": "src/playability/resources.js",
+      "sha256": "fed50a5724c1fe16ee387dfded77b31fc8e8019d98ee2ffe122b9215302c337e",
+      "bytes": 6803
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "4f3bbed9f1885b4fc081d72c2eb61df1ba35d6e76a2459c7aaef1921b961bf5a",
+      "bytes": 1130
+    },
+    {
+      "path": "src/signal/app.js",
+      "sha256": "57ac3c4e08a63352b1dc059adb31af8b0db4a18f2b65e9bc44bf86b1f550cc58",
+      "bytes": 14945
+    },
+    {
+      "path": "src/signal/save.js",
+      "sha256": "f7a1b98abe7693a0e9f803ef9eb986151a187597351bf573fb2bed7268a8a9ae",
+      "bytes": 3831
+    },
+    {
+      "path": "src/signal/state.js",
+      "sha256": "794ba013f5f36293b91a2e4305a81fc8066415c6ca274ba18862f6298049be4f",
+      "bytes": 11936
+    },
+    {
+      "path": "src/signal/story.js",
+      "sha256": "7a2e5c444c525808c120be4de58b557fda5a049935f8a1aef681d6c8658732c6",
+      "bytes": 3784
+    },
+    {
+      "path": "src/state.js",
+      "sha256": "3f74c105e22b2b49cad40d975cf03ed6108d3dee10cc2b1831004d3c888e6271",
+      "bytes": 3844
+    },
+    {
+      "path": "src/streets/app.js",
+      "sha256": "c56ec6e6a1793ebc19172d9f53bff04d8d099cad7e604bf341626909dfabced2",
+      "bytes": 6042
+    },
+    {
+      "path": "src/streets/scene.js",
+      "sha256": "8bcd912854776bbab7b26fc4df616c1bb8b493822646f70becccc93265427058",
+      "bytes": 1500
+    },
+    {
+      "path": "src/streets/state.js",
+      "sha256": "b2482145f657975fa58afd21e4669ae4442626a9f760a09d72a3413c4d5dd2a6",
+      "bytes": 6786
+    },
+    {
+      "path": "src/streets/view.js",
+      "sha256": "708ec733296f380c3ecd65c75edd15463ed02fb0a611a7f5ae41e48448149171",
+      "bytes": 1935
+    },
+    {
+      "path": "src/underworld/app.js",
+      "sha256": "267cd324b871eed2d7cd70fb17a4aeba554329a575d27238b0e864148676256c",
+      "bytes": 12761
+    },
+    {
+      "path": "src/underworld/economy.js",
+      "sha256": "6549816d630659becd68529b20e8e145d9faac1033e115538ab241df3dd2e5ea",
+      "bytes": 3936
+    },
+    {
+      "path": "src/underworld/save.js",
+      "sha256": "9194cb9e0de024517afe5efa6dccbab755086b70e4a44bda4a7b9ffe4b151f4c",
+      "bytes": 2898
+    },
+    {
+      "path": "src/underworld/state.js",
+      "sha256": "b4d6d50d8563111c4be125b3237d2bf8c77c220fecbab3ed2ee2cacb6d179ce1",
+      "bytes": 11336
+    },
+    {
+      "path": "style.css",
+      "sha256": "b7157d9ff069d5740d34705568441a35df7fa08b12ab1c955a9e55165713549c",
+      "bytes": 11368
+    },
+    {
+      "path": "vendor/LOCK.json",
+      "sha256": "c3317add65d769249ade51ac41725fae9e40b508b3f67997cb044472f732d56b",
+      "bytes": 7531
+    },
+    {
+      "path": "vendor/fpsjs/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "vendor/fpsjs/NOTICE",
+      "sha256": "1cadc42ae52cb677f340f32855541740628bc2774c5fd6fdc9b3526e2da12f46",
+      "bytes": 528
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/floor.js",
+      "sha256": "c103b4e8574481b5ce8a19093ee399a979f1be2a879dfb3f38e39b02197771df",
+      "bytes": 3761
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/scene.js",
+      "sha256": "4bdd43bd9e9c182343b9d49d71366e5781f1091cb7ae07a89a351218cfd56420",
+      "bytes": 5060
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/station.js",
+      "sha256": "46504ada37c95294746fba8ac492bae3db3c34f5b7a3364a78ccd6fe0b161ae1",
+      "bytes": 1934
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/view.js",
+      "sha256": "8bd4e8c0cbec24880562e4035c0b562576b30ea7047341ca6d3e9047d708af74",
+      "bytes": 2387
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/world.js",
+      "sha256": "5a5b7dc61d16813b218e0238a15e426943fb0cfe36481ece7eb9704384a9e656",
+      "bytes": 1702
+    },
+    {
+      "path": "vendor/fpsjs/modules/materials/program.js",
+      "sha256": "5ec051cc613129732a9cef293ec35eabf945d7a7ac2b3a1af9f202d3244d72b3",
+      "bytes": 1186
+    },
+    {
+      "path": "vendor/fpsjs/modules/proving-ground/clock.js",
+      "sha256": "64a204e9473b975f35d6c344a1e516dbdb483a58f49a31635dce1162b3f1c118",
+      "bytes": 836
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/orbit.js",
+      "sha256": "8a0e0c900c466f3b41167e8d1efdfcbe4de47d6c0336fcdad710bc299d2954e7",
+      "bytes": 2904
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/pass.js",
+      "sha256": "33d51473b74ed7b7a90d052ce1cb17a4bac107eb708cec6dd126a9bdaa29759d",
+      "bytes": 5002
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/sample.js",
+      "sha256": "b4e9659e2190e0c477123c1138d32d2eade5f76d7288701d6166cbad5893a578",
+      "bytes": 957
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/splats.js",
+      "sha256": "55f79effbf8ea7365add10738a159ebe419c383ad96a7f19b2e72a8c43a339a6",
+      "bytes": 2863
+    },
+    {
+      "path": "vendor/fpsjs/modules/sdk/index.js",
+      "sha256": "247ad87f3dd32e949b8506b8799f38366af97989426a5fe664cea050d6032bda",
+      "bytes": 673
+    },
+    {
+      "path": "vendor/fpsjs/modules/sdk/mission.js",
+      "sha256": "6f5ce605517b9b8e35b97cbf841a2d6f0dc678ae492c5ad31642343ff9943a11",
+      "bytes": 3231
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/NOTICE",
+      "sha256": "3e00b198d9b7e8cf9aba1b6095caf815dd276bd7cff6c3e517927bf690c2c302",
+      "bytes": 15487
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/UPSTREAM-MANIFEST.json",
+      "sha256": "9e9bf9bec5af610c5e990112858610217ff200c419c518a53742f6c44ec17698",
+      "bytes": 4523
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/chip-audio/index.js",
+      "sha256": "7602c958dc91953e043cf11dd52c7b6e0274abba8e01841e6a30947be5ed6385",
+      "bytes": 9930
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/collision/index.js",
+      "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1",
+      "bytes": 12454
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/math/index.js",
+      "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+      "bytes": 3042
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/render-packing/index.js",
+      "sha256": "c42239a5be626feb53f11243dddaa034821daaa7ca667741495420dca8558733",
+      "bytes": 2951
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/render-webgl/index.js",
+      "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d",
+      "bytes": 7559
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/time/index.js",
+      "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2",
+      "bytes": 2752
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/vehicle-audio/index.js",
+      "sha256": "fae1d9d8a9c68cffc02deb5233baf66e8ce94085d813c6e71111f8c456e0b283",
+      "bytes": 6238
+    }
+  ],
+  "servedMatchesSourceAtStart": true,
+  "chromium": "141.0.7390.37",
+  "presentationObservation": {
+    "backend": "SwiftShader requested",
+    "dpr": 1,
+    "width": 806,
+    "height": 423,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "frameIntervalsMs": [
+      33.30000000000018,
+      33.399999999999636,
+      33.30000000000018,
+      33.30000000000018,
+      33.399999999999636,
+      16.600000000000364,
+      33.399999999999636,
+      33.30000000000018,
+      33.30000000000018,
+      33.399999999999636,
+      33.30000000000018,
+      16.699999999999818,
+      33.30000000000018,
+      33.40000000000009,
+      33.19999999999982,
+      33.40000000000009,
+      33.30000000000018,
+      16.699999999999818,
+      33.30000000000018,
+      33.29999999999973,
+      33.30000000000018,
+      33.40000000000009,
+      33.29999999999973,
+      33.30000000000018,
+      33.40000000000009,
+      33.30000000000018,
+      33.399999999999636,
+      33.30000000000018,
+      33.399999999999636,
+      33.30000000000018,
+      33.30000000000018,
+      33.30000000000018,
+      33.399999999999636,
+      33.30000000000018,
+      33.399999999999636,
+      16.600000000000364,
+      33.30000000000018,
+      33.29999999999927,
+      33.400000000000546,
+      16.599999999999454,
+      33.400000000000546,
+      33.30000000000018,
+      33.399999999999636,
+      33.30000000000018,
+      33.30000000000018,
+      33.399999999999636,
+      33.19999999999982,
+      33.400000000000546,
+      33.399999999999636,
+      33.30000000000018,
+      33.30000000000018,
+      33.29999999999927,
+      33.30000000000018,
+      33.400000000000546,
+      16.599999999999454,
+      33.400000000000546,
+      33.399999999999636,
+      33.19999999999982,
+      33.30000000000018,
+      33.399999999999636
+    ],
+    "heapBytes": 11200000
+  },
+  "elapsedSeconds": 10.087,
+  "files": [
+    {
+      "path": "bun-peer/circuit.json",
+      "sha256": "1e9198ff7634ea05707c7f578a3c89d0af3c224f52efc98af6b0e64ea9b961d2"
+    },
+    {
+      "path": "bun-peer/guild.json",
+      "sha256": "f7921fef5ec22b64ff4dde4ee81732f24fc7c07a5e0f55125859636662a1a528"
+    },
+    {
+      "path": "bun-peer.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bun-peer.stdout",
+      "sha256": "4e761aba4cc36214a871567a37a2bea6543fc0f38af1bc608ce0c61706d630e0"
+    },
+    {
+      "path": "chapter-gameplay.png",
+      "sha256": "9d0af72c4aef84b11249e00cdc1d6728bc2bec4989e245271aff45162a514c59"
+    },
+    {
+      "path": "departure.json",
+      "sha256": "2eec11b025591e6c62896aba5ff6414869f88cf51d89d59bf48239ec96bd3936"
+    },
+    {
+      "path": "saved-night.json",
+      "sha256": "1ab6c19947a1037418877fce7f1dfe17850457faff5214c7dd9dfde6b2f4be92"
+    },
+    {
+      "path": "video/1d8eb404a7d431dc0dddd095faf4088b.webm",
+      "sha256": "5d0cb80c7895058e0787ea220bca68a0b966dc88164ba9c17d9ba7b7895082fb"
+    }
+  ]
+}
