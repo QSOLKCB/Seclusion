@@ -3,10 +3,10 @@ import math
 from pathlib import Path
 import sys
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, call
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from hostile_browser import aim_stick_fraction, observed_aim_pulse, dispatch_combat, WalkProgress, clear_target_ray, direction_for, next_shot_ray
+from hostile_browser import aim_stick_fraction, observed_aim_pulse, dispatch_combat, walk_route, WalkProgress, clear_target_ray, direction_for, next_shot_ray
 
 
 class HostileBrowserAimTests(unittest.TestCase):
@@ -74,6 +74,52 @@ class HostileBrowserAimTests(unittest.TestCase):
 
 
 class HostileBrowserMovementTests(unittest.TestCase):
+    def test_intermediate_turns_are_reached_more_precisely_than_destination(self):
+        target = [3.2, 24]
+        for path in ([target], [[2.6, 21.7], [3.2, 22], target]):
+            with self.subTest(path=path):
+                driver = Mock()
+                driver.foot_path.return_value = path
+                driver.walk_direct.return_value = True
+                walk_route(target, fight=driver.fight, foot_path=driver.foot_path,
+                           walk_direct=driver.walk_direct, mark=driver.mark,
+                           controller_failure=driver.controller_failure)
+                expected = ([call.walk_direct(target, .55)] if len(path) == 1 else
+                            [call.walk_direct(path[0], .2), call.walk_direct(path[1], .2),
+                             call.walk_direct(target, .55)])
+                self.assertEqual(driver.mock_calls, [call.fight(), call.foot_path(target), *expected])
+
+    def test_failed_turn_replans_without_skipping_to_destination(self):
+        target, turn, replacement = [3.2, 24], [2.6, 21.7], [3.2, 22]
+        driver = Mock()
+        driver.foot_path.side_effect = [[turn, target], [replacement, target]]
+        driver.walk_direct.side_effect = [False, True, True]
+        walk_route(target, fight=driver.fight, foot_path=driver.foot_path,
+                   walk_direct=driver.walk_direct, mark=driver.mark,
+                   controller_failure=driver.controller_failure)
+        self.assertEqual(driver.mock_calls, [
+            call.fight(), call.foot_path(target), call.walk_direct(turn, .2),
+            call.mark('Replan foot route', target=target, attempt=1),
+            call.foot_path(target), call.walk_direct(replacement, .2),
+            call.walk_direct(target, .55)])
+
+    def test_route_failure_is_bounded_to_four_attempts(self):
+        target, turn = [3.2, 24], [2.6, 21.7]
+        driver = Mock()
+        driver.foot_path.return_value = [turn, target]
+        driver.walk_direct.return_value = False
+        driver.controller_failure.side_effect = RuntimeError('route exhausted')
+        with self.assertRaisesRegex(RuntimeError, 'route exhausted'):
+            walk_route(target, fight=driver.fight, foot_path=driver.foot_path,
+                       walk_direct=driver.walk_direct, mark=driver.mark,
+                       controller_failure=driver.controller_failure)
+        expected = [call.fight()]
+        for attempt in range(1, 5):
+            expected.extend([call.foot_path(target), call.walk_direct(turn, .2),
+                             call.mark('Replan foot route', target=target, attempt=attempt)])
+        expected.append(call.controller_failure('Walk route exhausted '+str(target)))
+        self.assertEqual(driver.mock_calls, expected)
+
     def test_empty_combat_probe_preserves_held_movement(self):
         held = {"w"}
         state = {"tick": "24466", "mode": "ground"}

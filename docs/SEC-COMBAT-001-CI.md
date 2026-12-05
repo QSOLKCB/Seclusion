@@ -52,3 +52,20 @@ starter loadout spread, revalidates before firing and releases on an observed
 shot counter increment instead of firing an unconditional timed volley.
 The recorded coordinates are a regression fixture; no game runtime rules,
 resources, collision geometry, objectives or CI gates are changed.
+
+## Pages extraction route diagnosis
+
+Main head 876aaed535ecfde455d3ce92f9df0b64323734c9, run 47507073984,
+job 145633709198 failed the packaged Guild operation at stage 9. The
+preserved manifest records the courier at [2.4, 21.72297] and parked car
+at [0.229502, 24.027491]. The courier's actual 0.30 m collision footprint
+was clear, but the route planner's 0.35 m clearance overlapped the car and
+rejected every starting edge. The planner retains 0.35 m when the start
+admits it, otherwise checks the actual 0.30 m footprint for the entire
+route; a blocked actual start or destination still fails. Intermediate
+waypoints use a tighter arrival radius so the controller reaches the turn
+before heading toward the final destination. Regression fixtures preserve
+the recorded positions and test the collision checks and movement around
+the car. No game geometry, destinations or deployment gates are changed.
+This diagnosis and targeted regression do not establish a successful
+complete native campaign or exact-head CI result.
