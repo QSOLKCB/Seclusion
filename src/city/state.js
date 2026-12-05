@@ -217,7 +217,7 @@ export class Seclusion {
      else{inventory=[...inventory,'relay-core'];annex.status='recovered';notice='core-recovered';}
     }else if(s.freeCity&&(interactedSite=resolveCityInteraction(s,this.cityContext))){
      notice='city-interaction';
-    }else if(reach(position,vehicle.position,3.2,annex.doorOpen)){
+    }else if((!genesis||genesis.elevation===0)&&reach(position,vehicle.position,3.2,annex.doorOpen)){
      if(vehicle.hull===0)notice='disabled';
      else{mode='street';position=vehicle.position;yaw=vehicle.yaw;pitch=0;vehicle={...vehicle,speed:0,driver:s.player};notice='entered';if(annex.status==='recovered'){annex.status='returned';notice='annex-complete';}}
     }else notice='out-of-reach';
