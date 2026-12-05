@@ -148,7 +148,14 @@ def main():
             mark('Physical garage ammunition collected with E');screenshot('supplies-collected.png')
             reserve=s()['reserve'];p.keyboard.press('e');ticks(2);assert s()['reserve']==reserve
             p.keyboard.press('r');p.wait_for_function(f"Number({live}.mag)===6")
-            move('z',27);move('x',-4.65);key('w',110)
+            move('z',27);aim();approach_tick=int(s()['tick']);p.keyboard.down('a')
+            try:p.wait_for_function("""tick=>Number(document.querySelector('#state').dataset.x)<=-4.57||
+              playabilityContacts.some(row=>row.tick>=tick&&row.id==='garage-watch'&&row.gap<.08)""",arg=approach_tick)
+            finally:p.keyboard.up('a')
+            # A solid patrolling body may already stop the lateral approach.
+            # Keep walking toward it, then inspect actual occupied volumes;
+            # requiring a fixed waypoint beyond that body would test tunnelling.
+            key('w',110)
             near=p.evaluate('playabilityContacts.filter(x=>x.id==="garage-watch")')
             assert near and min(v['gap'] for v in near)>=-1e-6,near[-3:]
             mark('Attempted walking through a live patrol: occupied volumes remain separate',minimumGap=min(v['gap'] for v in near))
