@@ -171,3 +171,27 @@ in a separate stacked worktree rooted at this source while these checks run;
 its base must be reconciled with the final playability branch before PR creation.
 SEC-VISUAL-001 remains blocked on the exact upstream capabilities recorded in
 PLAYABILITY-UPSTREAM.md. No merge, tag, release or donor edits are authorized.
+
+## Independent integration review closure
+
+Branch remains `codex/sec-fix-001-playability`. Sampled predecessor
+`fe20b032a3d951d24ed673988b88ceaeac6f4df2`, tree
+`3674102dd3a0832cd51a958ceaf3ab6e2c23c10d`, includes the reviewed root/Night
+presentation corrections. `docs/SEC-FIX-001-NIGHT-REVIEW.md` records severity,
+reproduction, closure commits, exact execution snapshot and evidence hashes.
+Review independence excludes the reviewer's authored city core/readiness helper.
+
+The archived `8be5196` Night source passed 24 targeted Bun 1.4.5 tests and
+additional actual segment, defeat/retry and malformed mounted-carry probes.
+The reviewed Night authoritative files have no source changes through `fe20b03`.
+The new equipped-heat readiness correction separately passed 13 core tests.
+No unresolved Night authoritative defect was found in that scope. Final
+presentation changes require the pending packaged browser observation; this
+review does not claim new browser execution or a fresh full-suite pass.
+
+This documentation increment changes only this recovery file and the review
+receipt. CI/PR status and final integrated browser qualification are still pending
+in this record. Next: bind final packaged evidence to the runtime, open the draft
+playability PR, then reconcile the stacked world branch. Owner acceptance remains
+outstanding; small worlds, simple models and short direct routes remain known
+product limitations for the following milestones.
