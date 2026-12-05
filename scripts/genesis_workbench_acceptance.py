@@ -180,6 +180,18 @@ def main():
             for key in ['world','tick','x','z','mag','reserve','shots','layer','elevation']:
                 assert restored[key]==played[key],key
             check('edited world save verifies exactly in Bun and resumes with exact resources and pose', after=restored, saveSha256=digest(saved.encode()))
+            page.locator('#menu-load').click()
+            page.locator('#reset').click()
+            restarted=state()
+            assert restarted['world']==edited_id and restarted['tick']=='0'
+            assert restarted['mag']=='6' and restarted['reserve']=='48' and restarted['shots']=='0'
+            assert (restarted['x'],restarted['z'])==(initial['x'],initial['z'])
+            with page.expect_download() as got:
+                page.locator('#export-save').click()
+            got.value.save_as(out/'restarted-edited-save.json')
+            assert json.loads((out/'restarted-edited-save.json').read_text())['replay']['worldSpec']==edited['spec']
+            assert page.evaluate("localStorage.getItem('seclusion.campaign.v11')")==saved
+            check('restart preserves the edited city specification with fresh supplies and keeps the prior explicit save', after=restarted)
             report['status']='passed'
     except BaseException as error:
         report['status']='failed';report['error']=repr(error)
