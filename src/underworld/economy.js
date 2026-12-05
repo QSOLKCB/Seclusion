@@ -14,7 +14,7 @@ export function advanceProgress(before,{mission,annex,aircraft,economy}){
  return e;
 }
 export function repairPrice(e,hull){return Math.max(0,100-hull)*(e.factions.guild>=3?1:2);}
-export function transact(s,action,reachable){
+export function transact(s,action,reachable,capacity=CAPACITY(s.economy)){
  let {vehicle,aircraft,inventory,credits,health,weapon,economy}=s;
  const result=notice=>({vehicle,aircraft,inventory,credits,health,weapon,economy,notice});
  if(s.mode!=='ground')return result('ground-required');
@@ -23,7 +23,7 @@ export function transact(s,action,reachable){
   if(!atMarket)return result('market-required');
   const id=['annex','survey'].find(k=>economy.salvage[k]==='available');
   if(!id)return result('no-salvage');
-  if(inventory.length>=CAPACITY(economy))return result('cargo-full');
+  if(inventory.length>=capacity)return result('cargo-full');
   inventory=[...inventory,'scrap-'+id];economy={...economy,salvage:{...economy.salvage,[id]:'held'}};return result('salvaged');
  }
  if(action===ACTION.guild||action===ACTION.syndicate){

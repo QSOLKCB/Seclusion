@@ -1,0 +1,496 @@
+{
+  "schema": "seclusion.donor-screening.v1",
+  "milestone": "SEC-206",
+  "target": {
+    "predecessor": "956c7a98c04275f24aad64ee31b8b94f469938ac",
+    "tree": "fe62a7df9d921dd2740a2540c9268f9c8df4a39f"
+  },
+  "method": "Read-only local source inspection performed on 2026-12-03T13:56:27.296890+00:00. This register preserves the inspected revisions. Machine Garage uses original Seclusion-native definitions and shared simulation; no donor code, assets, dependency updates or executable output were imported.",
+  "sourceEvidenceSha256": "72cb724bd442ec7269f971cac74533af713fabad37bc05988596c6deae158e5e",
+  "newSourceImports": [],
+  "newAssetImports": [],
+  "donorMutations": [],
+  "donors": [
+    {
+      "name": "Circuit-Overdrive",
+      "origin": "https://github.com/QSOLKCB/Circuit-Overdrive",
+      "commit": "5e569e7c66dfccf96039d83df70ea580d32e7f5d",
+      "tree": "49e924f51ee869bc36dfcb146f5d3ab96f3ddc7c",
+      "license": "Apache-2.0; original game source and retained VANILLAJS LICENSE/NOTICE. No root NOTICE found in inspected inventory.",
+      "inspectionFiles": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "bac9a78b9242e3143e396f7d2ad21ac2f65f99e1017eacfcb30051461ba5780f"
+        },
+        {
+          "path": "README.md",
+          "sha256": "e140214d76722dc85688ccc4dfaad3beff501a007733a5531d55e260392b3a4b"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "package.json",
+          "sha256": "c477eada6c2a77f602aa3f58a47e15359cfafe58c74226e2914faa5b58951cc4"
+        },
+        {
+          "path": "vendor/vanillajs/provenance.json",
+          "sha256": "9dfc42591a5c087aba7ee7a8bad591f9e1167d459b3cb9bc1e615ddaf3e2f31d"
+        },
+        {
+          "path": "vendor/vanillajs/NOTICE",
+          "sha256": "3e00b198d9b7e8cf9aba1b6095caf815dd276bd7cff6c3e517927bf690c2c302"
+        },
+        {
+          "path": "docs/garage-transactions.md",
+          "sha256": "9b2b3aa26adc57c358f15deb877b3d87b6b10e5688c2cc867a3168ecb57da795"
+        },
+        {
+          "path": "docs/garage-registry.md",
+          "sha256": "f77965c87845822d4e9f537ff536eb80278db111ea3aa64166b743b4629479ed"
+        },
+        {
+          "path": "docs/machine-shop.md",
+          "sha256": "3b7d38b038e94caaebc5ba0a161043f5760f1be0099bfa0bc6986d23d6051362"
+        },
+        {
+          "path": "src/garage-transactions.js",
+          "sha256": "b60dab30af30ab35e3b0505e264425474d32a2b9ef8d0fec5dd7510afdf71875"
+        },
+        {
+          "path": "src/machine-shop.js",
+          "sha256": "f3ed0803c763d8856fa6a9fff9c7ea1817a0224d46c2e701143f9ac73aa0761b"
+        },
+        {
+          "path": "src/vehicle-builds.js",
+          "sha256": "56e9290f7be153d4bbddba0c50dbcb8d6e3c99a200f7a52e717a003f8c788905"
+        },
+        {
+          "path": "src/vehicle-parts.js",
+          "sha256": "4fa3ff85af450da016afc8b45abd129076c4cb545037c2e9f5308c11f4f37d52"
+        },
+        {
+          "path": "src/garage-scene.js",
+          "sha256": "7d5fe3f6353c4282e12da80c14422f344f81dbf3268a6c5484a30b81fbbc674b"
+        },
+        {
+          "path": "src/garage-geometry.js",
+          "sha256": "9cbb184d9e145808081365104682102b895962bed797f39b7b190e970f776003"
+        },
+        {
+          "path": "src/proving-ground.js",
+          "sha256": "5b6e2b5cad259310646ae83d56d6eb66a58eb9d858e8297c6d19279621f7d3f6"
+        },
+        {
+          "path": "vendor/vanillajs/modules/vehicle3d/index.js",
+          "sha256": "60e0bc1e11d44773af302ab8e76e8076aacd7b324461d2ea1f08ea86297797ad"
+        }
+      ],
+      "interfaces": [
+        "transactGarage",
+        "garageBalance",
+        "garageResaleValue",
+        "validateInstallationAction",
+        "transactGarageInstallation",
+        "compileVehicleBuild",
+        "identifyVehicleBuild",
+        "vehicleParts",
+        "vehiclePart",
+        "vehiclePaint",
+        "machineShopOverview",
+        "machineShopProposal",
+        "machineShopSpecificationRows",
+        "createGarageScene",
+        "garageVehicleGeometry",
+        "createProvingRun",
+        "startProvingRun",
+        "stepProvingRun",
+        "referenceProvingCommand",
+        "provingReceipt"
+      ],
+      "worktreeBefore": "clean",
+      "worktreeAfter": "clean",
+      "executedSourceIntegrityChecks": {
+        "method": "Python hashlib and argument-vector git show; no donor scripts",
+        "files": [
+          {
+            "path": "vendor/vanillajs/LICENSE",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/NOTICE",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/demos/horizon-lab/race-audio.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/collision/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/input/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/math/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/render-lit/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/scenic3d/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/terrain/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/time/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/vehicle-audio/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/vehicle3d/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          }
+        ],
+        "limitation": "Source integrity only, not behavior, browser or performance qualification"
+      },
+      "qualificationTestsExecuted": [],
+      "disposition": "Design reference only. Reject wholesale garage, solver, renderer, model or economy import. Reuse current Seclusion Armoury transaction/preview infrastructure and implement bounded original machine definitions.",
+      "reason": "Preserves the one campaign ledger and control authority. Donor names, shapes, prices and limits are not copied. Repair, occupied-asset-sale and mandatory-machine recovery still need Seclusion-specific contracts.",
+      "proposedUpstreamTasks": [
+        "Potential general pure configuration-proposal interface independent of race garage persistence; not implemented here."
+      ]
+    },
+    {
+      "name": "Outruin",
+      "origin": "https://github.com/QSOLKCB/Outruin",
+      "commit": "c9a0839fa1f8329f3eee4c7fd8637ae78cbad8c7",
+      "tree": "83b1859bf93e8c1ed9a80be35a19ebe9e12eb278",
+      "license": "Apache-2.0 original code and creative content; NOTICE records VANILLAJS, STREET-RACER lifecycle/presentation reference and OPT methodology. No assets imported.",
+      "inspectionFiles": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "dbdd75c2135f053b0d461ff830259507eeaee4ebdbf4082f792ca51653daf426"
+        },
+        {
+          "path": "README.md",
+          "sha256": "dd04d65715ba812d798c9ec3ec4fe81407c6cf70c421224cede856904a5a428e"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "44b71b8a29318475624541d171c27b64c9720bf0fb0e8052ab0bffa8d40042a2"
+        },
+        {
+          "path": "package.json",
+          "sha256": "43b8dfaf1f65bce2bb91c24bf957edaee6f3b6e65603c6ca4181933539a8ee12"
+        },
+        {
+          "path": "vendor/PROVENANCE.json",
+          "sha256": "3eda79ac66edcfd6f11846780da61edbbdf90fd4278c8b75b5e4a9e4eb7fa4bf"
+        },
+        {
+          "path": "js/config.js",
+          "sha256": "ba1d2c0b7a96e861a4d5cd493c573163b84643cc1ded4a13ad3ef0820ed57576"
+        },
+        {
+          "path": "js/driving.js",
+          "sha256": "1569960f5f1ac1024b83cec7e2f8abd7d1658a4a4c377a4863b6365e85fac0a2"
+        },
+        {
+          "path": "js/sim.js",
+          "sha256": "ee32b1fd88bf940a6c6a1c522046ade4d1bee04a8cef755456ca7afba2f1c1ab"
+        },
+        {
+          "path": "js/mod.js",
+          "sha256": "8e114db9a800bc1e5d109e436431cebbf21986af0052444827929f49d2568337"
+        },
+        {
+          "path": "js/render.js",
+          "sha256": "cfb0a0f3bd141bfc0964c36646c8a48040574f3a6b3a64a474e51be319b56d29"
+        }
+      ],
+      "interfaces": [
+        "roadBend",
+        "steerCar",
+        "createGame",
+        "step",
+        "command",
+        "snapshot",
+        "runRecord",
+        "replay",
+        "parsePack",
+        "serializePack",
+        "packFingerprint",
+        "project",
+        "Renderer"
+      ],
+      "worktreeBefore": "clean",
+      "worktreeAfter": "clean",
+      "executedSourceIntegrityChecks": {
+        "method": "Python hashlib and argument-vector git show; no donor scripts",
+        "files": [
+          {
+            "path": "vendor/vanillajs/modules/math/index.js",
+            "upstreamCommit": "ac69cde61dcc5feb40ff138e69830c80b903a8e6",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/time/index.js",
+            "upstreamCommit": "ac69cde61dcc5feb40ff138e69830c80b903a8e6",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/audio2d/index.js",
+            "upstreamCommit": "ac69cde61dcc5feb40ff138e69830c80b903a8e6",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/soundtrack/index.js",
+            "upstreamCommit": "987c8d9be0af418307ea7cda05cbf56b5f130c71",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/api/audio/index.js",
+            "upstreamCommit": "987c8d9be0af418307ea7cda05cbf56b5f130c71",
+            "result": "byte-identical to pinned local upstream object"
+          }
+        ],
+        "limitation": "Source integrity only, not behavior, browser or performance qualification"
+      },
+      "qualificationTestsExecuted": [],
+      "disposition": "Design reference only. Reject road-local solver, separate-space transitions and mutable shop as direct imports. Bounded data admission/recovery design may inform original target tests.",
+      "reason": "Importing would add a second coordinate/ownership system and incompatible presentation while providing no aircraft or multi-machine catalogue.",
+      "proposedUpstreamTasks": []
+    },
+    {
+      "name": "Vehicular-Warfare",
+      "origin": "https://github.com/QSOLKCB/Vehicular-Warfare",
+      "commit": "1c1085ba2edae2e78cb77f67794c1e110da3e08c",
+      "tree": "e23e43093520c61c30eda1a6730ac0b38e93fd3a",
+      "license": "Apache-2.0 root license; vendor VANILLAJS LICENSE/NOTICE retained. No root NOTICE found in inspected inventory. Path-level rights remain required before any source/asset admission.",
+      "inspectionFiles": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "d5f4ea675bff975ec11f4fad3b547eb8b89c0b22a47700c970d4b9fbdd27729c"
+        },
+        {
+          "path": "README.md",
+          "sha256": "cc9bdf47a65eed142b3f1c443b688e1a573dbd2d7a13bca43331c78bbfc1f990"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "package.json",
+          "sha256": "4f02a48adad2ad23877c57429e9df5787d2fc2cb44b2545538053bbeb6db0e85"
+        },
+        {
+          "path": "vendor/vanillajs/provenance.json",
+          "sha256": "34f6b4e77061d7adc2e37fd9d9d8692994c7f7d18292ed541cdec98c081ca98f"
+        },
+        {
+          "path": "vendor/vanillajs/NOTICE",
+          "sha256": "3e00b198d9b7e8cf9aba1b6095caf815dd276bd7cff6c3e517927bf690c2c302"
+        },
+        {
+          "path": "docs/MECH_WARFARE.md",
+          "sha256": "e504a97a763b406c3e68dae044380eb9181d77c35d633139dc84d5bba2e85639"
+        },
+        {
+          "path": "docs/COMBINED_ARMS.md",
+          "sha256": "ede0b8fb0fd8bd538693bb20540054442ecc9d3bfccd6333f69bd54e83480028"
+        },
+        {
+          "path": "docs/ENGINE_BASELINE.md",
+          "sha256": "214a803d575b4327a555242faefa6905cf31e22fc910342dae992614fd64d6d0"
+        },
+        {
+          "path": "sim/clock.js",
+          "sha256": "e9d96923c4fbed636ca1b0132dc615986fcbd94a5ae17fcb3cec1c1392b9ff80"
+        },
+        {
+          "path": "sim/walker.js",
+          "sha256": "33e553835b8c70138f0f2a321aaddf2415cdcd50ee311a08b97b58081f5f9e43"
+        },
+        {
+          "path": "sim/combined-vehicles.js",
+          "sha256": "be1a1bf0ff67fd2c7b47bd904d43c507aced29d0f29cc65be08b3b8655cb4911"
+        },
+        {
+          "path": "sim/formation-routes.js",
+          "sha256": "8b2b468d44c76a87c6883711111a4ba1e59fd8be90605e4f902d8c2a63785ee4"
+        },
+        {
+          "path": "game/navigation.js",
+          "sha256": "529850ed2824c61cd16c1351c43d5e18091839efbd29430597a95449944504bd"
+        },
+        {
+          "path": "game/model-view.js",
+          "sha256": "ccc6aa70bf9aa03b572db555a57e27736bbca19ac6e981f94213789e9ffd08f8"
+        },
+        {
+          "path": "test/walker.test.js",
+          "sha256": "3c124b934c6d20b8bdd9b91b1da3fbd53f60294961d53584fbf9a534a4386b92"
+        }
+      ],
+      "interfaces": [
+        "createWalker",
+        "stepWalker",
+        "stopWalker",
+        "aimWalker",
+        "walkerGun",
+        "legJoints",
+        "createVehicle",
+        "driveVehicle",
+        "aimVehicle",
+        "vehicleGun",
+        "targetPoint",
+        "vehicleParts",
+        "formationSlots",
+        "planFormationRoute",
+        "drawNavigation",
+        "Model",
+        "walkerParts",
+        "drawWalker"
+      ],
+      "worktreeBefore": "clean",
+      "worktreeAfter": "clean",
+      "executedSourceIntegrityChecks": {
+        "method": "Python hashlib and argument-vector git show; no donor scripts",
+        "files": [
+          {
+            "path": "vendor/vanillajs/LICENSE",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/NOTICE",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/blit/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/collision/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/copper/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/fx-pipe/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/integer-math/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/math/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/render-packing/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/render-webgl/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          },
+          {
+            "path": "vendor/vanillajs/modules/terrain/index.js",
+            "upstreamCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+            "result": "byte-identical to pinned local upstream object"
+          }
+        ],
+        "limitation": "Source integrity only, not behavior, browser or performance qualification"
+      },
+      "qualificationTestsExecuted": [],
+      "disposition": "Design reference only. Defer optional walker from SEC-206 core; reject direct simulation, terrain, formation planner, models and second ownership system imports.",
+      "reason": "Walker requires new support/collision/transition contracts beyond mandatory road/air garage. Its admission should not block or compromise core machine qualification.",
+      "proposedUpstreamTasks": [
+        "Potential independent bounded walker support/contact API if future consumers justify it; target-neutral geometry/contact contract required first."
+      ]
+    }
+  ],
+  "vanillajs": {
+    "repository": "QSOLKCB/VANILLAJS",
+    "sha": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+    "license": "Apache-2.0; preserve path-specific notices for any future admission",
+    "decision": "RETAIN existing closure; DEFER new module imports and wholesale vehicle/input replacement",
+    "interfaces": [
+      "NavigationGrid",
+      "findPath",
+      "formationSlots",
+      "FlowFieldSearch",
+      "validateVehicle",
+      "parseVehicle",
+      "serializeVehicle",
+      "vehiclePreset",
+      "createVehicle",
+      "vehiclePose",
+      "createAirframeConfig",
+      "sampleAirframe",
+      "stepAirframe",
+      "Actions",
+      "attachKeyboard",
+      "attachMouseLook",
+      "deadzone",
+      "FlightGamepad",
+      "makeChipWave",
+      "createChipAudio",
+      "isChipAudio",
+      "validateVehicleSound",
+      "parseVehicleSound",
+      "serializeVehicleSound",
+      "createVehicleVoice",
+      "boxMeshBatch",
+      "classifyAABBPlane",
+      "classifyAABBFrustum",
+      "StaticAABBIndex"
+    ],
+    "reason": "Do not create a second simulation, change temporal semantics implicitly, or replace corrected input admission. Local latest HEAD is not an approved pin update.",
+    "sourceRecord": "docs/THIRD-GENERATION-DONORS.json",
+    "bounds": "The live game keeps its verified FPSJS/VANILLAJS closure and its existing 60 Hz world update."
+  },
+  "walker": "Deferred. Articulated support and terrain contacts would require new collision, transition and control ownership contracts. The present road and VTOL machines fit their existing conservative footprints."
+}

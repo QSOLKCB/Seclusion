@@ -2,7 +2,8 @@
 // Original bounded Free City contracts and trades. The Seclusion owner alone
 // publishes these pure candidates and journals the admitted commands.
 import {fields} from '../armoury/equipment.js';
-import {CAPACITY,repairPrice} from '../underworld/economy.js';
+import {machineCapacity} from '../machines/domain.js';
+import {repairPrice} from '../underworld/economy.js';
 import {invariant} from '../city/invariants.js';
 
 export const CITY_ACTION_FORMAT='seclusion.city-action.v1';
@@ -196,7 +197,7 @@ export function reduceCityAction(state,raw,context){
  const q=quoteTrade(state,record.siteId,record.commodityId,record.quantity,record.op);if(!q.ok)return q;
  if(record.expectedTotal!==q.total)return reject('Trade quote changed.');
  const buying=record.op==='buy',quantity=record.quantity,key=record.commodityId,sign=buying?1:-1;
- if(buying&&cargoUnits(state)+quantity>CAPACITY(state.economy))return reject('Cargo capacity exceeded.');
+ if(buying&&cargoUnits(state)+quantity>machineCapacity(state))return reject('Cargo capacity exceeded.');
  if(buying&&state.credits<q.total)return reject('Insufficient credits.');
  if(!buying&&fc.goods[key]<quantity)return reject('Commodity inventory is insufficient.');
  const freeCity={...fc,goods:{...fc.goods,[key]:fc.goods[key]+sign*quantity},stocks:{...fc.stocks,[record.siteId]:{...fc.stocks[record.siteId],[key]:fc.stocks[record.siteId][key]-sign*quantity}}};
@@ -220,7 +221,7 @@ function closeContract(state,c,status,reason){
  return stateWith(state,freeCity,{credits:state.credits+d.reward,economy,notice:'contract-completed'});
 }
 function addPayload(state,c,kind){
- if(cargoUnits(state)>=CAPACITY(state.economy))return null;
+ if(cargoUnits(state)>=machineCapacity(state))return null;
  invariant(!state.freeCity.sealedCargo.some(p=>p.contractId===c.id),'INV-DATA-FC-001','Duplicate contract cargo');
  return {...state.freeCity,sealedCargo:[...state.freeCity.sealedCargo,{contractId:c.id,kind,quantity:1}]};
 }
@@ -278,7 +279,7 @@ export function advanceCity(before,candidate,{interactedSite=null}={},context){
  }
  const resource=SALVAGE_RESOURCES.find(r=>r.site===interactedSite&&!next.freeCity.recoveredResources.includes(r.id));
  if(!resource)return next;
- if(cargoUnits(next)+resource.quantity>CAPACITY(next.economy))return {...next,notice:'cargo-full'};
+ if(cargoUnits(next)+resource.quantity>machineCapacity(next))return {...next,notice:'cargo-full'};
  return stateWith(next,{...next.freeCity,goods:{...next.freeCity.goods,[resource.commodity]:next.freeCity.goods[resource.commodity]+resource.quantity},recoveredResources:[...next.freeCity.recoveredResources,resource.id]},{notice:'city-salvaged'});
 }
 
@@ -300,7 +301,7 @@ export function assertFreeCity(before,state,{seed=state.freeCity?.seed}={}){
   invariant((c.status!=='AVAILABLE'&&c.status!=='ACCEPTED'||c.stage===0)&&(!old||old.acceptedTick===null||old.acceptedTick===c.acceptedTick)&&(!old||old.activatedTick===null||old.activatedTick===c.activatedTick),'INV-TIME-FC-003','Contract activation identity');
  }
  invariant(fc.contracts.filter(c=>['ACCEPTED','ACTIVE'].includes(c.status)).length<=ACTIVE_CONTRACT_LIMIT,'INV-LIFE-FC-003','Active contract quota');
- invariant(fields(fc.goods,COMMODITIES.map(c=>c.id))&&Object.values(fc.goods).every(n=>int(n,0,QUANTITY_LIMIT))&&cargoUnits(state)<=CAPACITY(state.economy),'INV-STATE-FC-004','Shared cargo capacity');
+ invariant(fields(fc.goods,COMMODITIES.map(c=>c.id))&&Object.values(fc.goods).every(n=>int(n,0,QUANTITY_LIMIT))&&cargoUnits(state)<=machineCapacity(state),'INV-STATE-FC-004','Shared cargo capacity');
  invariant(fields(fc.stocks,MARKETS.map(m=>m.id))&&MARKETS.every(m=>fields(fc.stocks[m.id],COMMODITIES.map(c=>c.id))&&Object.values(fc.stocks[m.id]).every(n=>int(n,0,STOCK_LIMIT))),'INV-STATE-FC-005','Merchant stock bounds');
  invariant(Array.isArray(fc.sealedCargo)&&fc.sealedCargo.length<=ACTIVE_CONTRACT_LIMIT&&new Set(fc.sealedCargo.map(p=>p.contractId)).size===fc.sealedCargo.length&&fc.sealedCargo.every(p=>fields(p,['contractId','kind','quantity'])&&p.quantity===1&&fc.contracts.some(c=>c.id===p.contractId&&expectedPayload(c)===p.kind))&&fc.contracts.every(c=>!expectedPayload(c)||ownsPayload(fc,c.id,expectedPayload(c))),'INV-DATA-FC-005','Scoped contract cargo');
  invariant(Array.isArray(fc.recoveredResources)&&fc.recoveredResources.length<=SALVAGE_RESOURCES.length&&new Set(fc.recoveredResources).size===fc.recoveredResources.length&&fc.recoveredResources.every(id=>SALVAGE_RESOURCES.some(r=>r.id===id))&&(!before.freeCity||before.freeCity.recoveredResources.every(id=>fc.recoveredResources.includes(id))),'INV-LIFE-FC-004','Finite salvage lifecycle');
