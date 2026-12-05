@@ -4,6 +4,7 @@ import {boxVertices} from '../../vendor/fpsjs/vendor/vanillajs/modules/render-we
 import {Input,parseProfile,PROFILE_SLOT} from '../city/input.js';
 import {bindPointerInput} from '../city/pointer.js';
 import {MachineAudio} from '../music/player.js';
+import {weaponStatus} from '../playability/resources.js';
 import {RigidMesh} from '../city/rigid-mesh.js';
 import {CityInstruments} from '../city/presentation.js';
 import {appearance} from '../armoury/equipment.js';
@@ -39,7 +40,7 @@ export function createChapterView(canvas,run,{retain=true}={}){
   }
   const objective=new RigidMesh(view.renderer,beacon,{retain}),sentry=new RigidMesh(view.renderer,enemy,{retain});
   return {dispose:()=>view.dispose(),draw(s,camera){
-   const y=s.mode==='air'?s.air.altitude:s.mode==='road'?1.45:1.59;
+   const y=s.mode==='air'?s.air.altitude:s.mode==='road'&&!run.solid?1.45:1.59;
    const aim=s.mode!=='ground'?s.mounted?.[s.mode]:null;
    view.draw([s.position[0],y,s.position[1]],orientation(s.yaw+(aim?.yaw??camera[0]),aim?.pitch??s.pitch+camera[1]),'mesh',{markers:false});
    view.renderer.draw(road);view.renderer.draw(finishes);
@@ -81,7 +82,7 @@ export function bindChapterPlayer(host,{onComplete,onEnd,onSave}={}){
   if(!run)return;
   const s=run.state,n=run.compiled.nodes[s.node],target=destination(s);
   const w=s.mode!=='ground'&&s.mounted?s.mounted[s.mode]:s.weapon,g=s.mode!=='ground'&&s.mounted?w:s.gear;
-  const weaponState=s.mode!=='ground'&&!s[s.mode].hull?'Weapon unavailable':g.reloadLeft?'Reloading':!w.mag?(w.reserve?'Empty magazine · R to reload':'No reserve ammunition · briefing supplies'):g.heat>86?'Overheated':w.cooldown?'Cooling':'Ready';
+  const weaponState=weaponStatus({...s,mode:s.mode==='road'?'street':s.mode,vehicle:s.road,aircraft:s.air,sorties:{},...(s.mounted?{playability:{mounted:s.mounted}}:{})}).replace('find supplies','briefing supplies');
   Object.assign(dialog.dataset,{tick:s.tick,mode:s.mode,node:s.node,phase:s.phase,x:s.position[0],z:s.position[1],yaw:s.yaw,
    altitude:s.air.altitude,speed:s.mode==='road'?s.road.speed:s.mode==='air'?s.air.speed:0,credits:s.credits,health:s.health,
    shots:w.shots,mag:w.mag,reserve:w.reserve,reloadLeft:g.reloadLeft,actor:s.actor?.kind??'',actorHp:s.actor?.hp??'',actorX:s.actor?.position[0]??'',actorY:s.actor?.position[1]??'',actorZ:s.actor?.position[2]??'',pitch:s.pitch,roadX:s.road.position[0],roadZ:s.road.position[1],airX:s.air.position[0],airZ:s.air.position[1]});
@@ -145,7 +146,8 @@ export function bindChapterPlayer(host,{onComplete,onEnd,onSave}={}){
     command[3]=Math.max(-127,Math.min(127,command[3]+6*axis('lookUp','lookDown')));
     const s=run.step(command);
     if(instruments){
-     const impact=s.weapon.shots>before.weapon.shots&&before.actor&&
+     const shotCount=value=>value.weapon.shots+Object.values(value.mounted??{}).reduce((n,w)=>n+w.shots,0);
+     const impact=shotCount(s)>shotCount(before)&&before.actor&&
       (s.actor?.node===before.actor.node?s.actor.hp<before.actor.hp:s.node!==before.node);
      const hullDamage=before.mode===s.mode&&s.mode!=='ground'&&s[s.mode].hull<before[s.mode].hull;
      instruments.observe(before.mounted?{...before,playability:{mounted:before.mounted}}:before,s.mounted?{...s,playability:{mounted:s.mounted}}:s,input.precision,{impact,hullDamage});
