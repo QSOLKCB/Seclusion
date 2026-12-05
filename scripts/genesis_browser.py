@@ -82,7 +82,12 @@ def main():
                 report.setdefault('roadHeading',[]).append({'target':target,'attempts':len(turns),'error':bearing(state())})
                 def drive(d):
                     delta=bearing(d);distance=math.dist(pos(d),target);speed=float(d['speed'])
-                    if distance<speed*speed/45+1.0 or abs(delta)>.22:return ['Space']
+                    if abs(delta)>.22:
+                        # If frame batching overshoots a correction, brake then
+                        # reacquire the bearing at walking speed. Remaining
+                        # stopped forever cannot satisfy the real destination.
+                        return ['Space'] if abs(speed)>.5 else ['w','a' if delta>0 else 'd']
+                    if distance<speed*speed/45+1.0:return ['Space']
                     return (['w'] if speed<8 else [])+(['a' if delta>0 else 'd'] if abs(delta)>.04 else [])
                 until(lambda d:math.dist(pos(d),target)<1.7,drive,150,'road '+str(target));stop();mark('Road destination',target=target)
             def fly(target,altitude=48):
