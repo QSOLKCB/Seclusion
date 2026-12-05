@@ -21,7 +21,7 @@ function git(...args){
   const p=Bun.spawnSync(['git',...args],{stdout:'pipe',stderr:'pipe'});
   if(p.exitCode)throw Error('Git identity unavailable');return p.stdout.toString().trim();
 }
-const files=['scripts/chapter_capacity.mjs','src/lab/chapter-capacity.js',...['','-data','-graph','-geometry','-starter'].map(s=>'src/foundry/chapter'+s+'.js'),
+const files=['scripts/chapter_capacity.mjs','src/lab/chapter-capacity.js',...['','-data','-graph','-geometry','-starter','-duration'].map(s=>'src/foundry/chapter'+s+'.js'),
   'src/foundry/pack.js','src/armoury/equipment.js','src/machines/domain.js','src/city/spatial.js','src/city/flight.js',
   'vendor/fpsjs/modules/sdk/index.js','vendor/fpsjs/modules/hybrid/scene.js','vendor/fpsjs/modules/hybrid/world.js','vendor/fpsjs/modules/hybrid/floor.js'];
 const source=()=>Object.fromEntries(files.map(p=>[p,hash(readFileSync(p))]));

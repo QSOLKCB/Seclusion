@@ -31,13 +31,23 @@ function dispatch(){
     const districts=chapter.city.districts.filter(d=>op.access.includes(d.id)).map(d=>d.name);
     brief.textContent=contact.name+' · '+contact.role+' · '+districts.join(', ')+' — '+op.briefing;
     const resume=pending?.operation===op.id;
+    button.disabled=Boolean(pending&&!resume);
     button.textContent=resume?'Resume saved assignment':'Start assignment';button.dataset.operation=op.id;
     button.onclick=()=>guard(async()=>{
       const session=progress,generation=readGeneration;
       if(resume)player.restore(JSON.stringify(pending.replay),chapter);
       else {const run=await session.start(op.id);if(progress!==session||generation!==readGeneration)return;player.openRun(run);}
       activeOperation=op.id;
-    });item.append(title,brief,button);list.append(item);
+    });item.append(title,brief,button);
+    if(resume){
+      const abandon=document.createElement('button');abandon.textContent='Abandon saved assignment';
+      abandon.onclick=()=>guard(async()=>{
+        if(!confirm('Discard the saved checkpoint for '+op.title+' and return to dispatch?'))return;
+        const session=progress;session.abandon(op.id);player.stop();activeOperation=null;dispatch();
+        await session.save(localStorage);status('Checkpoint discarded. Choose an assignment.');
+      });item.append(abandon);
+    }
+    list.append(item);
   }
 }
 function refresh(){

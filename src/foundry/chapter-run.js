@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import {compileChapter,admitChapter,scopeDistricts} from './chapter.js';
+import {compileChapter,compileRecordedChapter,admitChapter,scopeDistricts} from './chapter.js';
 import {readDocument,identifier,rows} from './chapter-data.js';
 import {atSite,distance,move,transfer} from './chapter-movement.js';
 import {admitCityCommand} from '../city/state.js';
@@ -10,7 +10,9 @@ import {FREE_CITY_MATH as math} from '../free-city/math.js';
 import {admitBuild,FRAMES,machineStats} from '../machines/domain.js';
 import {fields,loadout as equipment,stats,initialGear,weaponTick,aimAngles} from '../armoury/equipment.js';
 
-export const CHAPTER_RULES='seclusion.chapter-run.v2', CHAPTER_TICKS=18000, CHAPTER_RUN_BYTES=1024*1024;
+import {ChapterDurationError,CHAPTER_TICK_LIMIT} from './chapter-duration.js';
+const historicalPlayback=Symbol('standalone v2 playback'),archivedRuns=new WeakSet();
+export const CHAPTER_RULES='seclusion.chapter-run.v2', CHAPTER_TICKS=CHAPTER_TICK_LIMIT, CHAPTER_RUN_BYTES=1024*1024;
 const DISPATCHED_RULES='seclusion.dispatched-chapter.v1';
 function admitDispatch(value){
  if(value===null)return null;
@@ -62,10 +64,10 @@ function checkState(before,after,node){
 
 export class ChapterRun {
  #compiled;#dispatch;#initialFaction;#loadout;#builds;#layout;#profiles;#spec;#state;#commands=[];#checkpoint=null;#fault=null;
- constructor(raw,faction='neutral',loadout=null,dispatch=null){
+ constructor(raw,faction='neutral',loadout=null,dispatch=null,playback=null){
   if(!factions.includes(faction))throw TypeError('Unknown initial chapter faction');
   this.#dispatch=admitDispatch(dispatch);
-  const compiled=compileChapter(raw);
+  const compiled=playback===historicalPlayback&&!this.#dispatch?compileRecordedChapter(raw):compileChapter(raw);
   this.#compiled=this.#dispatch?scopeDistricts(compiled,this.#dispatch.districts):compiled;this.#initialFaction=faction;this.#loadout=admitLoadout(loadout);
   const {chapter,sites,assets}=this.#compiled;
   const site=kind=>Object.values(sites).find(s=>s.kind===kind);
@@ -96,6 +98,7 @@ export class ChapterRun {
  get target(){return this.#compiled.sites[this.#compiled.nodes[this.#state.node].site]??null;}
  get fault(){return this.#fault;}
  step(raw){
+  if(archivedRuns.has(this))throw Error('Archived chapter playback is read-only.');
   if(this.#fault)throw this.#fault;
   if(this.#state.phase!=='running')throw Error('Chapter ended');
   const c=admitCityCommand(raw);
@@ -172,10 +175,20 @@ export function restoreChapter(text,expectedChapter=null){
  const dispatched=r?.rules===DISPATCHED_RULES;
  if(!fields(r,['rules','math','chapter','initialFaction','loadout','commands','result',...(dispatched?['dispatch']:[])])||
   (!dispatched&&r.rules!==CHAPTER_RULES)||(dispatched&&!r.dispatch)||r.math!==math.id||!Array.isArray(r.commands)||r.commands.length>CHAPTER_TICKS)throw TypeError('Invalid chapter replay');
- const run=new ChapterRun(r.chapter,r.initialFaction,r.loadout,dispatched?r.dispatch:null);
- if(expectedChapter&&JSON.stringify(run.chapter)!==JSON.stringify(admitChapter(expectedChapter)))throw Error('Replay belongs to a different chapter');
+ let run,archived=false;
+ try{run=new ChapterRun(r.chapter,r.initialFaction,r.loadout,dispatched?r.dispatch:null);}
+ catch(error){
+  if(dispatched||!(error instanceof ChapterDurationError))throw error;
+  run=new ChapterRun(r.chapter,r.initialFaction,r.loadout,null,historicalPlayback);
+  archived=true;
+ }
+ if(expectedChapter){
+  const expected=archived?compileRecordedChapter(expectedChapter).chapter:admitChapter(expectedChapter);
+  if(JSON.stringify(run.chapter)!==JSON.stringify(expected))throw Error('Replay belongs to a different chapter');
+ }
  for(const c of r.commands)run.step(c);
  if(JSON.stringify(r.result)!==JSON.stringify(run.state))throw Error('Chapter replay result mismatch');
+ if(archived)archivedRuns.add(run);
  return run;
 }
 export function verifyChapter(text){return restoreChapter(text).state;}

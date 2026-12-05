@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {CHAPTER_LIMITS,PROP_PRESETS,makeAsset,parseAsset,identifier} from './chapter-data.js';
-import {MATERIALS} from './pack.js';
+import {FINISHES} from './material-finishes.js';
 import * as machine from '../machines/domain.js';
 import * as gear from '../armoury/equipment.js';
 import {machineModel,drawMachinePreview} from '../machines/models.js';
@@ -66,7 +66,7 @@ export function bindSceneAssets(host,{getChapter,getSelection,getCursor,select,c
     parts.className='scene-fields';editor.append(parts);
     const box=field(parts,'Geometry box','scene-box',{options:a.boxes.map((b,i)=>[String(i),(i+1)+' · '+b.material]),value:String(boxIndex)});
     box.onchange=()=>{boxIndex=Number(box.value);refresh();};
-    const material=field(parts,'Material','scene-box-material',{options:Object.keys(MATERIALS),value:b.material});
+    const material=field(parts,'Material','scene-box-material',{options:FINISHES,value:b.material});
     const labels=['X','Y','Z'],inputs={};
     for(const prop of ['center','size']){
       const wrap=element('fieldset'),legend=element('legend',prop==='center'?'Local center (m)':'Box size (m)');wrap.append(legend);wrap.className='scene-fields';editor.append(wrap);

@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import {SITE_KINDS,makeSite,CHAPTER_LIMITS,caption,identifier} from './chapter-data.js';
-import {MATERIALS,LIMITS} from './pack.js';
+import {FINISHES,finishSwatches} from './material-finishes.js';
+import {LIMITS} from './pack.js';
 import {bindSceneViewport,rows,collections} from './scene-viewport.js';
+import {bindDistrictEditor} from './district-editor.js';
 import {bindSceneAssets} from './scene-assets.js';
 import {element,field,button,distinctId,sceneIds} from './scene-controls.js';
 
@@ -9,7 +11,7 @@ const collectionTitles={'city.roads':'Roads','city.buildings':'Buildings','city.
 const listKeys=[...collections,'assets'];
 const siteTools=SITE_KINDS.map(k=>['site/'+k,'Site · '+k]);
 const quotas={'city.roads':LIMITS.roads,'city.buildings':LIMITS.buildings,'city.markers':LIMITS.markers,sites:CHAPTER_LIMITS.sites,placements:CHAPTER_LIMITS.placements,assets:CHAPTER_LIMITS.assets};
-export function mountSceneEditor(host,{getChapter,onChange,onSelect,getSelection}){
+export function mountSceneEditor(host,{getChapter,onChange,onSelect,getSelection,onDistrictChange}){
   host.classList.add('scene-studio');
   host.innerHTML='<div class="scene-section-head"><h2>Scene editor</h2><output id="scene-readout"></output></div>'+
     '<div class="scene-layout"><section class="scene-pane"><div id="scene-toolbar" class="scene-bar"></div>'+
@@ -41,15 +43,21 @@ export function mountSceneEditor(host,{getChapter,onChange,onSelect,getSelection
   const fit=button(toolbar,'Fit view','scene-fit',()=>viewport.fit());fit.hidden=true;
   function instructions(){$('scene-guidance').textContent=viewMode==='plan'?'Click to place the cursor. Drag an object to move it.':'Drag to orbit · scroll or +/− to zoom · click to inspect';}
   on(view,'change',()=>{
-    if(viewport.setView(view.value)){viewMode=view.value;fit.hidden=viewMode==='plan';}
-    else view.value=viewMode;instructions();
+    if(!viewport.setView(view.value))view.value=viewMode;
   });
   for(const [key,label] of [['routes','Routes'],['triggers','Site triggers'],['collision','Collision']]){
     const node=element('label'),cb=element('input');cb.type='checkbox';cb.id='scene-layer-'+key;cb.checked=key!=='collision';
     node.append(cb,document.createTextNode(label));$('scene-layers').append(node);
     on(cb,'change',()=>viewport.setLayer(key,cb.checked));
   }
+  const districtPanel=bindDistrictEditor($('scene-tools').closest('.scene-pane'),{getChapter,notify,
+    apply:(label,operation)=>{
+      if(onDistrictChange)onDistrictChange(label,operation);
+      else onChange(label,chapter=>operation(chapter,[]));
+      refresh();
+    }});
   const toolHost=$('scene-tools');
+  finishSwatches(toolHost.parentElement);
   const kind=field(toolHost,'Object type','scene-kind',{options:[['building','Building'],['road','Road segment'],['marker','City mission marker'],...siteTools]});
   const newId=field(toolHost,'New object ID (optional)','scene-new-object-id');
   const cursorX=field(toolHost,'Cursor X','scene-cursor-x',{type:'number',min:0,value:0,step:1});
@@ -96,6 +104,7 @@ export function mountSceneEditor(host,{getChapter,onChange,onSelect,getSelection
   }
   viewport=bindSceneViewport($('scene-canvas'),$('scene-perspective'),{
     getChapter,getSelection,getSnap:()=>Number(snap.value),onError:notify,onCell:setCursor,onPick:select,
+    onViewChange:mode=>{view.value=viewMode=mode;fit.hidden=mode==='plan';instructions();},
     onMove:(s,at)=>change('Move '+s.id,doc=>applyPosition(doc,s,at),s),
   });
   assets=bindSceneAssets($('scene-library-body'),{getChapter,getSelection,getCursor:readCursor,select,change,notify});
@@ -113,7 +122,7 @@ export function mountSceneEditor(host,{getChapter,onChange,onSelect,getSelection
     if('x' in a){numeric('x','scene-x','X cell',0,grid.width-1);numeric('z','scene-z','Z cell',0,grid.height-1);}
     if('w' in a){numeric('w','scene-width','Width (cells)',1,grid.width);numeric('h','scene-depth','Depth (cells)',1,grid.height);}
     if('height' in a)numeric('height','scene-height','Height (m)',2,40);
-    if('material' in a)fields.material=field(form,'Material','scene-material',{options:Object.keys(MATERIALS),value:a.material});
+    if('material' in a)fields.material=field(form,'Material','scene-material',{options:FINISHES,value:a.material});
     if(s.collection==='sites'){
       fields.kind=field(form,'Site role','scene-site-kind',{options:SITE_KINDS,value:a.kind});
       numeric('altitude','scene-altitude','Altitude (m)',0,30);fields.altitude.disabled=a.kind!=='waypoint';
@@ -167,7 +176,7 @@ export function mountSceneEditor(host,{getChapter,onChange,onSelect,getSelection
       renderedDoc=doc;renderedSelection=key;inspect();assets.refresh();
       if(focused?.id&&!focused.isConnected)$(focused.id)?.focus({preventScroll:true});
     }
-    viewport.refresh();
+    districtPanel.refresh();viewport.refresh();
   }
   setCursor(cursor);instructions();refresh();
   return {refresh,dispose(){disposed=true;abort.abort();viewport.dispose();assets.dispose();host.replaceChildren();}};

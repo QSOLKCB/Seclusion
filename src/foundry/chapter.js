@@ -4,6 +4,7 @@ import {FRAMES} from '../machines/domain.js';
 import {admitPack,compilePack} from './pack.js';
 import {CHAPTER_FORMAT,CHAPTER_LIMITS,admitAsset,admitSite,caption,identifier,integer,readDocument,record,rows} from './chapter-data.js';
 import {admitNode,validateGraph} from './chapter-graph.js';
+import {checkChapterDuration} from './chapter-duration.js';
 import {chapterGeometry,checkRoutes,districtGeometry,worldPoint} from './chapter-geometry.js';
 import {starterSource} from './chapter-starter.js';
 export {CHAPTER_FORMAT,CHAPTER_LIMITS,SITE_KINDS,NODE_OPS,PROP_PRESETS,makeAsset,admitAsset,parseAsset,makeSite,makeNode} from './chapter-data.js';
@@ -23,7 +24,7 @@ function lookup(entries,project=v=>v) {
   for(const v of entries)byId[v.id]=project(v);
   return Object.freeze(byId);
 }
-function compile(raw) {
+function compile(raw,recorded=false) {
   record(raw,['format','id','title','city','sites','assets','placements','nodes','start'],'chapter');
   if(raw.format!==CHAPTER_FORMAT)throw new TypeError('Unsupported Foundry chapter format');
   const id=identifier(raw.id),title=caption(raw.title),city=admitPack(raw.city);
@@ -81,11 +82,15 @@ function compile(raw) {
   const scene=admitScene({...base,name:title,spawn:worldPoint(special.spawn),assets:[...base.assets,...sceneAssets],instances:[...base.instances,...instances]});
   const world=compileScene(scene), geometry=chapterGeometry(city,world);
   checkRoutes(chapter,siteMap,geometry);
+  if(!recorded)checkChapterDuration(chapter,siteMap,nodeMap,assetMap);
   const result=Object.freeze({chapter,scene,world,geometry,sites:siteMap,nodes:nodeMap,assets:assetMap});
-  cache.set(chapter,result);
+  if(!recorded)cache.set(chapter,result);
   return result;
 }
 export function compileChapter(raw) {return cache.get(raw)??compile(raw);}
+// Structural replay compatibility. Records still pass typed data, geometry,
+// route, graph and custody admission, and never enter the authoring cache.
+export function compileRecordedChapter(raw) {return cache.get(raw)??compile(raw,true);}
 const districtScopes=new WeakMap();
 export function scopeDistricts(compiled,access) {
   const base=compileChapter(compiled.chapter),c=base.chapter;

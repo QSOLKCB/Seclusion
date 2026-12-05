@@ -2,6 +2,7 @@
 import {Renderer,boxVertices} from '../../vendor/fpsjs/vendor/vanillajs/modules/render-webgl/index.js';
 import {OrbitCamera} from '../../vendor/fpsjs/modules/sdk/index.js';
 import {CELL,MATERIALS} from './pack.js';
+import {finishVertices} from './material-finishes.js';
 import {roadVertices} from './render.js';
 import {hitDistance} from '../city/combat.js';
 import {machineModel} from '../machines/models.js';
@@ -72,11 +73,12 @@ function pathEdges(chapter){
   }
   return paths;
 }
-export function bindSceneViewport(plan,space,{getChapter,getSelection,onPick,onCell,onMove,getSnap,onError}){
+export function bindSceneViewport(plan,space,{getChapter,getSelection,onPick,onCell,onMove,getSnap,onError,onViewChange=()=>{}}){
   const ac=new AbortController(),on=(el,type,fn,opts={})=>el.addEventListener(type,fn,{...opts,signal:ac.signal});
   const ctx=plan.getContext('2d'),orbit=new OrbitCamera(),layers={routes:true,triggers:true,collision:false};
   let gpu=null,surfaces=null,lines=null,view='plan',disposed=false,source=null,objects=[],paths=[],selection=null;
   let metric=null,cursor=null,drag=null,cellSize=null,previousGrid='',click3d=null;
+  let lost=false,restoreView='plan';
   function visible(o){return (layers.triggers||o.collection!=='sites')&&(layers.routes||o.collection!=='city.markers');}
   function drawPlan(){
     if(disposed||!source||view!=='plan')return;
@@ -142,7 +144,8 @@ export function bindSceneViewport(plan,space,{getChapter,getSelection,onPick,onC
         const p=o.entity,mesh=machineModel(o.asset.build),c=Math.cos(p.turn*Math.PI/2),s=Math.sin(p.turn*Math.PI/2);
         for(let i=0;i<mesh.length;i+=6)solid.push(o.at[0]+mesh[i]*c+mesh[i+2]*s,mesh[i+1]+.35,o.at[2]-mesh[i]*s+mesh[i+2]*c,mesh[i+3],mesh[i+4],mesh[i+5]);
       }
-      for(const b of o.boxes){
+      for(const [index,b] of o.boxes.entries()){
+        if(o.solid)finishVertices(solid,b,o.asset?o.asset.boxes[index].material:o.entity.material);
         if(o.collection!=='city.roads'&&o.asset?.kind!=='machine')boxVertices(b.center,b.size,b.color,solid);
         if(same(o,selection)||layers.collision&&o.solid)wire(line,b,same(o,selection)?highlight:collision);
       }
@@ -176,15 +179,30 @@ export function bindSceneViewport(plan,space,{getChapter,getSelection,onPick,onC
     if((forceGeometry||changed||selectedChanged)&&gpu)rebuild();
     if(view==='plan')drawPlan();else drawSpace();
   }
+  function clearGpu(){
+    orbit.detach();gpu?.dispose();gpu=null;surfaces=null;lines=null;space.dataset.meshes='0';
+  }
   function setView(mode){
+    if(mode==='space'&&lost){onError('3D context unavailable. Continue editing in district plan.');return false;}
     if(mode==='space'&&!gpu){
       try{
         gpu=new Renderer(space);surfaces=gpu.mesh([]);lines=gpu.mesh([],'lines');
         orbit.attach(space,drawSpace);rebuild();
-      }catch(error){gpu?.dispose();gpu=null;onError(error.message);return false;}
+      }catch(error){clearGpu();onError(error.message);return false;}
     }
-    view=mode;plan.hidden=view!=='plan';space.hidden=view!=='space';refresh();return true;
+    view=mode;plan.hidden=view!=='plan';space.hidden=view!=='space';refresh();onViewChange(mode);return true;
   }
+  on(space,'webglcontextlost',event=>{
+    event.preventDefault();lost=true;restoreView=view;clearGpu();setView('plan');
+    onError('3D context lost. District plan is available while graphics recover.');
+  });
+  on(space,'webglcontextrestored',()=>{
+    lost=false;
+    if(setView('space')){
+      if(restoreView==='plan')setView('plan');
+      onError('3D context restored.');
+    }
+  });
   function cell(e){
     if(!metric)return null;
     const r=plan.getBoundingClientRect(),{size,ox,oz}=metric;
@@ -232,5 +250,5 @@ export function bindSceneViewport(plan,space,{getChapter,getSelection,onPick,onC
   on(space,'pointercancel',()=>{click3d=null;});
   const observer=new ResizeObserver(()=>{if(view==='plan')drawPlan();else drawSpace();});observer.observe(plan.parentElement);
   return {refresh,setView,fit,setCursor(at){cursor=at;drawPlan();},setLayer(name,enabled){layers[name]=enabled;refresh(true);},
-    dispose(){disposed=true;cancel();observer.disconnect();orbit.detach();ac.abort();gpu?.dispose();space.dataset.meshes='0';}};
+    dispose(){disposed=true;cancel();observer.disconnect();ac.abort();clearGpu();}};
 }

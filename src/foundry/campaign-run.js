@@ -36,12 +36,26 @@ export class CampaignProgress{
     const {operation}=this.assignment(id);
     return {campaign:this.pack.id,operation:id,prior:await this.#prior,districts:operation.access};
   }
+  #checkPending(id){
+    if(this.#pending&&this.#pending.operation!==id)throw Error('Resume or abandon the saved assignment first.');
+  }
+  abandon(id){
+    if(!this.#pending||this.#pending.operation!==id)throw Error('No matching saved assignment.');
+    this.#pending=null;this.#generation++;
+  }
   async start(id){
+    this.#checkPending(id);
     const {chapter}=this.assignment(id);
     return new ChapterRun(chapter,this.faction,null,await this.#dispatch(id));
   }
   async #verify(id,text){
+    this.#checkPending(id);
     const {chapter}=this.assignment(id),run=restoreChapter(text,chapter);
+    if(this.#pending){
+      const saved=this.#pending.replay.commands,current=JSON.parse(text).commands;
+      if(current.length<saved.length||saved.some((c,i)=>JSON.stringify(c)!==JSON.stringify(current[i])))
+        throw Error('Recording diverges from the saved assignment. Resume or abandon it first.');
+    }
     if(run.initialFaction!==this.faction||run.loadout!==null||JSON.stringify(run.dispatch)!==JSON.stringify(await this.#dispatch(id)))
       throw Error('Operation replay belongs to different dispatch, progress, faction or equipment.');
     return run;

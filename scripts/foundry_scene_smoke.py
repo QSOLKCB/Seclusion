@@ -26,7 +26,7 @@ def main():
     if any(digest(ROOT/path)!=digest(package/path) for path in files):
         raise ValueError('Extracted studio page or stylesheet differs')
     folder=args.out;folder.mkdir(parents=True,exist_ok=True)
-    report={'workload':'sec-207-scene-editor-ui.v1','status':'running','source':source_identity(),
+    report={'workload':'sec-207-scene-editor-ui.v2','status':'running','source':source_identity(),
             'packageRuntimeSha256':runtime['sha256'],'studio':{f:digest(package/f) for f in files},
             'driverSha256':digest(Path(__file__)),'backend':args.backend,'dpr':2,'actions':[]}
     manifest=folder/'manifest.json'
@@ -59,6 +59,16 @@ def main():
                 fill('scene-cursor-x',x);fill('scene-cursor-z',z);page.locator('#scene-cursor-z').press('Tab')
             def checked(id,text): assert text.lower() in page.locator('#'+id).inner_text().lower()
             def screenshot(id,name): page.locator('#'+id).screenshot(path=folder/name)
+            page.locator('#scene-district-editor summary').click()
+            fill('scene-city-id','bay-city');fill('scene-city-title','Bay City');click('scene-city-apply')
+            sel('scene-district','furnace');fill('scene-district-id','basin');fill('scene-district-name','Lifting Basin');click('scene-district-rename')
+            sel('scene-split-axis','x');fill('scene-split-cell',14);fill('scene-split-id','wharf');fill('scene-split-name','Clock Wharf');click('scene-split')
+            assert value('scene-district')=='wharf'
+            click('undo');assert not page.locator('#scene-district option[value="wharf"]').count()
+            click('redo');sel('scene-district','wharf')
+            sel('scene-join-other','basin');click('scene-join');assert not page.locator('#scene-district option[value="basin"]').count()
+            click('undo');assert page.locator('#scene-district option[value="basin"]').count()
+            passed('Public city/district naming, partition, access rewrites and reversible join')
             # Template, editable component and a placement in one of the starter's vacant cells.
             sel('scene-preset','prop/doorway');fill('scene-new-asset-id','test-door');click('scene-new-asset')
             assert value('scene-objects')=='assets/test-door'
@@ -116,14 +126,44 @@ def main():
             last=metrics();assert last['created']==2 and last['deleted']==0 and last['uploads']>after['uploads']
             report['buffers']={'beforeOrbit':first,'afterOrbit':after,'afterEdits':last}
             screenshot('scene-perspective','district-perspective.png')
+            active=value('scene-objects')
+            space.evaluate("""c=>{const gl=c.getContext('webgl'),ext=gl.getExtension('WEBGL_lose_context');
+              if(!ext)throw Error('WEBGL_lose_context unavailable');window.sceneRestore=()=>ext.restoreContext();
+              c.addEventListener('webglcontextlost',e=>{window.sceneLossPrevented=e.defaultPrevented;},{once:true});ext.loseContext();}""")
+            page.wait_for_function("window.sceneLossPrevented && document.querySelector('#scene-view').value==='plan'")
+            checked('scene-message','context lost');assert value('scene-objects')==active
+            fill('scene-altitude',11);click('scene-apply')
+            page.evaluate("async()=>{await new Promise(r=>setTimeout(r,150));window.sceneRestore();}")
+            page.wait_for_function("document.querySelector('#scene-message').textContent.includes('restored') && document.querySelector('#scene-view').value==='space'")
+            assert value('scene-altitude')=='11' and value('scene-objects')==active
+            report['restoredBuffers']=metrics()
+            assert report['restoredBuffers']['created']-report['restoredBuffers']['deleted']==2
+            passed('Real Chromium context loss restored two buffers, the selected object and the edit made in plan during recovery')
             passed('Two owned GPU buffers across two camera changes and eight altitude edits; camera-only input performs zero geometry uploads')
             click('validate');assert page.locator('#status').get_attribute('data-error')!='true',page.inner_text('#status')
             with page.expect_download() as dl: click('export-pack')
             path=folder/'authored-campaign.json';dl.value.save_as(path);draft=json.loads(path.read_text());chapter=draft['chapters'][0]
-            assert any(s['id']=='north-beacon' for s in chapter['sites'])
+            assert chapter['city']['id']=='bay-city' and chapter['city']['title']=='Bay City'
+            assert {d['id'] for d in chapter['city']['districts']}=={'basin','wharf','siding'}
+            assert 'wharf' in draft['operations'][0]['access'] and 'furnace' not in draft['operations'][0]['access']
+            assert any(s['id']=='north-beacon' and s['altitude']==11 for s in chapter['sites'])
             assert any(a['id']=='test-door' and a['boxes'][0]['material']=='cyan' for a in chapter['assets'])
             assert any(a['id']=='supply-lane' and a['w']==2 and a['h']==3 for a in chapter['city']['roads'])
             report['authoredSha256']=digest(path);passed('Edited chapter physically validates and exports through the studio toolbar')
+            # Photograph a real authored surface from the same first-person spawn in both finishes.
+            object_id('assets','local-crate');cursor(9,17);click('scene-place-asset')
+            photos={}
+            for material in ('amber','cyan'):
+                object_id('assets','local-crate');sel('scene-box-material',material);click('scene-box-apply')
+                page.click('[data-tab="play"]');click('test-chapter')
+                view=page.locator('.chapter-player[open] canvas[data-view]');view.wait_for()
+                pause=page.locator('.chapter-player [data-play]')
+                if pause.inner_text()=='Pause':pause.click()
+                filename=folder/('playtest-'+material+'.png');view.screenshot(path=filename)
+                photos[material]=digest(filename)
+                page.locator('.chapter-player [data-return]').click();page.click('[data-tab="scene"]')
+            assert photos['amber']!=photos['cyan']
+            report['playtestFinishes']=photos;passed('Two selected authored finishes produce distinct packaged player images from the same spawn')
             # Independently exercise the public mount/dispose API inside the same packaged page.
             report['teardown']=page.evaluate("""async()=>{
               const {mountSceneEditor}=await import('../src/foundry/scene-editor.js');

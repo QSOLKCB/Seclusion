@@ -6,6 +6,8 @@
 
 Independent review demonstrated unbound reused assignment recordings, stale pending saves, district permissions that only affected the briefing, an overly long authored flight route and a lost editor WebGL context. The following boundary adds scoped dispatch identities, physical district permissions, guarded storage writes and corrections to creator controls, route checks and viewport recovery. The first candidate and its observations remain available for reproduction.
 
+External review of `32a26c1` also found that a completed assignment could silently erase a different saved assignment and that the viewport tests used the wrong registrar. A saved dispatch now locks competing assignments and replay forks until explicit abandonment. The viewport regressions register with `bun:test`. The corrected candidate retains a byte-exact, read-only reconstruction path for old standalone recordings of a chapter that exceeds the clock. New chapters and all new dispatches must pass clock admission.
+
 ## SEC-207 chapter and campaign boundary
 
 The isolated core at `b5d4f05d0796841091e22360e8e54a1a40f1ff4e`, tree `887d065979031b0412cb51cd2973669136426d6e`, admits mixed-domain chapters, cargo and faction branches, custom pack identities and v2 replay progress. In the detached `seclusion-sec207-core` worktree 17 targeted tests passed, the historical semantic file retained SHA-256 `4c1b0c9af510783e8d2e2d809a6b031830a82010618a6e350da34d65a378e50e`, and 1,000 real draft/edit/reject/undo/redo/import cycles passed. Their receipt is `.evidence/sec-207/editor-endurance/receipt.json`, SHA-256 `7acd6edb5d24f4396d5ac98285c87c07a5f718fa0f1a4cd40366d8657b023f36`.

@@ -76,3 +76,19 @@ test('valid original Foundry II progress can be scoped by replaying it',async()=
  assert.equal(restored.credits,45);
  assert.notEqual(JSON.parse(restored.export()).format,original.format);
 });
+
+test('a separate assignment cannot erase a saved optional dispatch',async()=>{
+ const draft=structuredClone(starterCampaign()),main=draft.operations[0];
+ const side={...structuredClone(main),id:'optional-shift',optional:true,endings:{guild:'',circuit:''}};
+ draft.operations.unshift(side);
+ const p=new CampaignProgress(admitCampaign(draft),'guild'),store=storage();
+ const mainRun=await p.start(main.id),sideRun=await p.start(side.id),idle=[0,0,0,0,0,0,0,0,0,0];
+ sideRun.step(idle);await p.checkpoint(side.id,sideRun.exportRun());await p.save(store);
+ const saved=p.export();await assert.rejects(()=>p.start(main.id),/saved assignment/);
+ finishChapter(mainRun,'guild');await assert.rejects(()=>p.complete(main.id,mainRun.exportRun()),/saved assignment/);
+ assert.equal((await CampaignProgress.load(store,p.pack,p.faction)).export(),saved);
+ const fresh=await p.start(side.id);await assert.rejects(()=>p.checkpoint(side.id,fresh.exportRun()),/diverges/);
+ assert.equal(saved,p.export());assert.throws(()=>p.abandon(main.id));
+ p.abandon(side.id);await p.complete(main.id,mainRun.exportRun());await p.save(store);
+ assert.deepEqual((await CampaignProgress.load(store,p.pack,p.faction)).completed,[main.id]);
+});

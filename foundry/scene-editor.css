@@ -29,3 +29,5 @@
 .scene-studio .machine-course canvas{display:block;width:100%;height:auto}.scene-studio .machine-course::backdrop{background:#061311db}
 .scene-studio .machine-course [data-pads]{display:flex;flex-wrap:wrap;gap:.4rem}.scene-studio .machine-course [data-score]{color:#eac77f}
 @container(max-width:670px){.scene-layout{grid-template-columns:1fr}.scene-stage{height:min(95vw,420px)}}
+.scene-swatches{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin:.65rem 0;font-size:.8rem;color:var(--scene-muted)}
+.scene-swatches span{display:inline-flex;align-items:center;gap:.3rem}.scene-swatches canvas{width:24px;height:16px;border:1px solid #65787b}
