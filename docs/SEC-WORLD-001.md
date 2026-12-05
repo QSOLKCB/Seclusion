@@ -102,7 +102,11 @@ APIs with matching deterministic admission contracts.
 
 The native renderer remains visually simple. Some spaces between intersections
 are sparse, silhouettes remain basic, and software-rendered browser observations
-are not owner GPU performance. Full replay loading cost is material and reported.
+are not owner GPU performance. Full replay loading cost is material and reported. This edition retains the
+36,000-tick verified segment boundary: save at its checkpoint, then use Continue
+in the Free City panel. The complete route exercises two such explicit
+continuations; this interruption is a known player-flow limitation for the next
+combat milestone.
 Qualitative variety, control feel, pacing and enjoyment require the
 [GAMEPLAY-001 owner playthrough](GAMEPLAY-001.md). A failed owner playthrough creates
 corrective work even when all automated checks pass.
