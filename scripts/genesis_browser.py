@@ -29,6 +29,8 @@ def main():
                 nonlocal last
                 d=p.locator('#state').evaluate('e=>({...e.dataset})');q=[float(d['x']),float(d['z'])]
                 if last and last[0]==d['mode']:travel[d['mode']]+=math.dist(q,last[1])
+                speeds=report.setdefault('observedMaxSpeed',{'street':0.0,'air':0.0})
+                if d['mode'] in speeds:speeds[d['mode']]=max(speeds[d['mode']],abs(float(d['speed'])))
                 last=(d['mode'],q);report['lastState']=d;return d
             def keys(desired=()):
                 nonlocal held
@@ -122,7 +124,9 @@ def main():
             for point in list(reversed(room['route']))+[interior['approach']]:walk([point[0],point[2]])
             walk([88,128]);walk([88,172]);d=state();walk([float(d['carX'])+2.6,float(d['carZ'])]);mark('Aligned beside parked vehicle');press('e');assert state()['mode']=='street',json.dumps(state())
             for target in [[84,128],[128,128],[128,384],[-128,384],[-128,128],[0,128],[0,80],[0,44]]:road(target)
-            snapshot('district-crossing.png');press('e');assert state()['mode']=='ground'
+            snapshot('district-crossing.png');p.click('#world-map-open')
+            p.wait_for_function("document.querySelector('#world-map').open");p.screenshot(path=out/'city-map.png')
+            p.click('#world-map-close');p.locator('#play').press('Enter');press('e');assert state()['mode']=='ground'
             for target in [[3.2,44],[3.2,28],[3.2,24]]:walk(target)
             press('e');assert state()['genesisOperation']=='1';mark('Completed district delivery without resetting resources')
             # The retained gate admits a pedestrian at x=1.5 between the live
