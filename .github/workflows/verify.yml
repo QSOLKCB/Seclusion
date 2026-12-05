@@ -155,6 +155,9 @@ jobs:
       - run: python scripts/machine_workshop_smoke.py
         env:
           SECLUSION_PACKAGE_ROOT: .evidence/machine-site
+      - run: python scripts/machine_sorties_smoke.py
+        env:
+          SECLUSION_PACKAGE_ROOT: .evidence/machine-site
       - run: python scripts/machine_practice_smoke.py
         env:
           SECLUSION_PACKAGE_ROOT: .evidence/machine-site
