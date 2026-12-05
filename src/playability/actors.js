@@ -35,6 +35,10 @@ export function groundClear(s,from,to,r,bodies=actorBodies(s)){
 export function staticBodies(world,s,region=null){
  const boxes=world.query&&region?world.query(region[0],region[1]).filter(b=>b.solid!==false):world.coreBoxes??world.boxes;
  const out=boxes.map((b,i)=>({id:'static-'+i,min:b.min,max:b.max}));
+ return [...out,...ownedObstacles(s)];
+}
+function ownedObstacles(s){
+ const out=[];
  if(!s.annex.doorOpen)out.push({id:'door',min:[DOOR_BOX[0],0,DOOR_BOX[1]],max:[DOOR_BOX[2],2.5,DOOR_BOX[3]]});
  const car=s.vehicle.position,a=s.aircraft;
  out.push({id:'parked-road',min:[car[0]-2,0,car[1]-2],max:[car[0]+2,1.47,car[1]+2]});
@@ -42,14 +46,23 @@ export function staticBodies(world,s,region=null){
  return out;
 }
 export function advanceSolidPatrols(s,world){
- const positions=s.playability.patrolPositions.map(p=>p.slice()),obstacles=[...staticBodies(world,s),playerBody(s),...actorBodies(s)];
+ const indexed=Boolean(s.genesis&&world.query),half=[.43,.35,.36];
+ const positions=s.playability.patrolPositions.map(p=>p.slice()),obstacles=[...(indexed?ownedObstacles(s):staticBodies(world,s)),playerBody(s),...actorBodies(s)];
  for(let i=0;i<PATROLS.length;i++){
   if(!s.patrols[i].hp)continue;
   const p=positions[i],target=patrolCenter(i,s.tick),length=Math.hypot(target[0]-p[0],target[2]-p[2]);
   if(!length)continue;
   const step=Math.min(length,.067),end=[math.scalar(p[0]+(target[0]-p[0])*step/length),1.59,math.scalar(p[2]+(target[2]-p[2])*step/length)];
   const candidates=[end,[end[0],p[1],p[2]],[p[0],p[1],end[2]]];
-  const next=candidates.find(q=>sweepClear(p,q,[.43,.35,.36],obstacles,PATROLS[i].id));
+  const next=candidates.find(q=>{
+   if(!indexed)return sweepClear(p,q,half,obstacles,PATROLS[i].id);
+   // A box outside the complete swept AABB cannot overlap either endpoint or
+   // intersect this translation. Inclusive query bounds retain contact cases.
+   // Dynamic bodies and narrow-phase order retain the reference contract.
+   const min=p.map((v,j)=>Math.min(v,q[j])-half[j]),max=p.map((v,j)=>Math.max(v,q[j])+half[j]);
+   const fixed=world.query(min,max).filter(b=>b.solid!==false);
+   return sweepClear(p,q,half,[...fixed,...obstacles],PATROLS[i].id);
+  });
   if(next){positions[i]=next;const b=obstacles.find(b=>b.id===PATROLS[i].id);Object.assign(b,body(b.id,next,b.half,b.group,b.index));}
  }
  return positions.map(p=>Object.freeze(p));

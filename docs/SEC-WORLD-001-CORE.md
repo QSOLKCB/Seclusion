@@ -98,3 +98,32 @@ Outstanding: final full-route/peer/browser evidence, current integrated regressi
 and CI, and owner gameplay acceptance. Generated encounter placements are admitted
 but expanded opponent classes/behaviors belong to SEC-COMBAT-001. Presentation,
 human pacing and enjoyment remain separate acceptance concerns.
+
+## Complete route receipt
+
+The corrected direct route completed all four operations, with 1,125 total
+operation credits and no retained mission cargo. It executed 73,363 ticks
+(20 minutes 22.717 seconds simulated), including two actual 36,000-tick
+continuations. Recorded travel was 1,041.4 m on foot, 4,649.4 m by road and
+3,006.0 m by air. These are direct controller timings, not human pacing claims.
+
+| Operation | Direct simulated duration |
+| --- | ---: |
+| Road supply recovery and return | 169.233 s |
+| District flight, remote recovery and return | 282.617 s |
+| Underground regulator recovery and return | 179.417 s |
+| Motor-depot circuit | 591.450 s |
+
+The completed replay is 1,640,613 bytes and reconstructs byte-for-byte. Evidence
+under `.evidence/genesis-route-2/` includes genuinely reached start/car/interior,
+air-ready/remote-pad/return, underground and complete saves for browser import.
+`route.json` SHA-256:
+`9cb767799982880144c600a443fa6eda69d3645e060f1de2a494a16e2e571368`.
+`replay.json` SHA-256:
+`c6d68f7182c869adbe8b0924c635d36f90fc887453fbabdea0db733f0c300099`.
+`complete.json` SHA-256:
+`ddd5a23a501d14b6b52f25b09d0586c57777dc613c0ca7d8ea503b59491ab4ff`.
+
+The first full verification took 95.713 seconds, which prompted the bounded
+profile/parity work in [SEC-WORLD-001-OPT.md](SEC-WORLD-001-OPT.md). The full-route
+success does not erase this load-cost limitation or establish owner enjoyment.
