@@ -12,6 +12,7 @@ from pathlib import Path
 import subprocess
 import time
 from city_browser import campaign_browser
+from evidence_identity import source_identity, environment
 
 
 def main():
@@ -24,6 +25,7 @@ def main():
     package = args.package.resolve()
     digest = lambda b: hashlib.sha256(b).hexdigest()
     report = {'format': 'seclusion.playability-chapter-acceptance.v1', 'status': 'running',
+              'source': source_identity(), 'environment': environment(),
               'packageManifestSha256': digest((package / 'PACKAGE-MANIFEST.json').read_bytes()),
               'driverSha256': digest(Path(__file__).read_bytes()),
               'playwright': importlib.metadata.version('playwright'), 'checks': [],
@@ -118,6 +120,12 @@ def main():
                 try:page.wait_for_function(f"Number({data}.yaw){'<.04' if yaw>0 else '>-.04'}")
                 finally:page.keyboard.up(key)
             check('keyboard aim alternatives and synthesized audio enable', after=state())
+            report['presentationObservation'] = page.evaluate("""async()=>{
+              const canvas=document.querySelector('[data-view]'),gl=canvas.getContext('webgl'),ext=gl.getExtension('WEBGL_debug_renderer_info');
+              const intervals=[];let before=null;
+              await new Promise(resolve=>{function frame(now){if(before!==null)intervals.push(now-before);before=now;if(intervals.length<60)requestAnimationFrame(frame);else resolve();}requestAnimationFrame(frame)});
+              return {backend:'SwiftShader requested',dpr:devicePixelRatio,width:canvas.width,height:canvas.height,renderer:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),vendor:gl.getParameter(ext?ext.UNMASKED_VENDOR_WEBGL:gl.VENDOR),frameIntervalsMs:intervals,heapBytes:performance.memory?.usedJSHeapSize??null};
+            }""")
             page.screenshot(path=out / 'chapter-gameplay.png')
             page.keyboard.press('Escape')
             page.locator('[data-save]').click()
