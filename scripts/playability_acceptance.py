@@ -19,7 +19,7 @@ def main():
     sha=lambda b:hashlib.sha256(b).hexdigest()
     report={'format':'seclusion.playability-browser.v1','status':'running','source':source_identity(),
             'driverSha256':sha(Path(__file__).read_bytes()),'packageManifestSha256':sha((args.package/'PACKAGE-MANIFEST.json').read_bytes()),
-            'playwright':importlib.metadata.version('playwright'),'route':[],
+            'playwright':importlib.metadata.version('playwright'),'viewport':{'width':960,'height':800},'route':[],
             'limitations':['Software rendering is not owner hardware performance.','Automated direct route is not owner acceptance.']}
     package_manifest=json.loads((args.package/'PACKAGE-MANIFEST.json').read_text())
     runtime=[r for r in package_manifest['files'] if r['path'].startswith(('src/','vendor/')) or r['path'] in ('index.html','style.css')]
@@ -30,8 +30,11 @@ def main():
     def write():(out/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     write()
     try:
-        with campaign_browser(args.package,viewport={'width':1280,'height':900},accept_downloads=True,
-                              record_video_dir=str(out/'video'),record_video_size={'width':1280,'height':900}) as (p,base):
+        # The software-rendered CI workload uses an explicit smaller desktop
+        # viewport so native keyboard correction is not routinely batched into
+        # six catch-up ticks. The earlier 1280x900 evidence remains separate.
+        with campaign_browser(args.package,viewport=report['viewport'],accept_downloads=True,
+                              record_video_dir=str(out/'video'),record_video_size=report['viewport']) as (p,base):
             p.set_default_timeout(12000)
             report['chromium']=p.context.browser.version
             p.add_init_script("""(()=>{let prev=0;window.playabilityFrames=[];window.playabilityContacts=[];window.playabilityActorTrace=[];
