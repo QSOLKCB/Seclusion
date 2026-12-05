@@ -1,5 +1,11 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## SEC-208 authored campaign boundary
+
+The dependent Long Night branch starts from Foundry II `0e638eee5962433516b35fe3768f6f69bf8e1443`, tree `7019c577c9a40d38e9d1fa7a5944c27ec5d9c4d4`. Foundry II passed 177 Bun and 11 Python tests, all 25 vendor checks, both packaged GPU backends, archive import/download, player, creator and 1,000 editor cycles. The local `seclusion-sec207-archive/.evidence/local/0e638ee-checkpoint.json` register has SHA-256 `30874eb096bcb1dbbdc2a26640728a2967de32227e6e5f3d1e85cf8d77325891`. [Independent GitHub review](https://github.com/QSOLKCB/Seclusion/pull/25#issuecomment-7432389659)
+
+Three full public Foundry authoring runs produced the same 63,567-byte campaign SHA-256 `f3801122d7a7061e1ba72d9e69a9ba22d7b11c6be5f7f69e739f8dc0598b7bcd` and original encounter bindings `db047079cfea317a1d4b729ff72b3cc3996626b79e3826fe098f4194874f81da`. The form inputs and downloaded content are committed together. The original runs, including 16 images and eight interaction traces, remain in `.evidence/sec-208/authorship-linked/` on the development worktree. The source was in progress at the time. Isolated revision checks and full-candidate qualification are recorded separately.
+
 ## SEC-207 corrective qualification
 
 Candidate `b59514de89f4c4480ce664c1f0bb5d44a7190d11`, tree `85b5e1b0b2545a5683f88c8460d82f3284c72c3f`, passed 175 Bun tests, 11 Python tests, 25 vendor checks, the historical semantic hash, the 1,000-cycle workload, hard-quota chapter admission, the packaged creator and player and 16 editor trials on SwiftShader and the native RTX 5060 Ti. The ZIP SHA-256 was `dc2b69e3cd3d9f11932d370e15771506cde193756eeeda0a69baa949101f3299`. Its clean-checkout GPU register has SHA-256 `d0ee73a00906c72e7677ef6a3a4d8d33f8c745604808bad3d4edade23efe2128` in `seclusion-sec207-reviewed/.evidence/sec-207/scene-qualification.json`.

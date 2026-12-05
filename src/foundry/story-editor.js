@@ -87,8 +87,17 @@ export function bindStoryEditor({editor,refresh,guard}){
       if(pack.chapters.some(c=>c.id===id))throw Error('Choose a unique chapter ID.');
       editor.edit(d=>{d.chapters.push({...structuredClone(starterChapter()),id,title});});editor.selectChapter(id);refresh();
     }));
+    field(ch,'chapter-id','Open chapter ID',editor.chapter.id);
     field(ch,'chapter-title','Open chapter title',editor.chapter.title);
-    button(ch,'rename-chapter','Apply chapter title',()=>chapterEdit(c=>{c.title=read('chapter-title');}));
+    button(ch,'rename-chapter','Apply chapter identity',()=>guard(()=>{
+      const old=editor.chapter.id,updated=read('chapter-id'),title=read('chapter-title');
+      if(!/^[a-z][a-z0-9-]{0,39}$/.test(updated)||old!==updated&&pack.chapters.some(c=>c.id===updated))throw Error('Choose a unique chapter identifier.');
+      editor.edit(d=>{
+        const chapter=d.chapters.find(c=>c.id===old);chapter.id=updated;chapter.title=title;
+        for(const op of d.operations)if(op.chapter===old)op.chapter=updated;
+      });
+      editor.selectChapter(updated);refresh();
+    }));
     const roster=panel(host,'Contacts');
     const person=pack.characters.find(p=>p.id===focusContact)??pack.characters[0];
     const choosePerson=field(roster,'contact-choice','Edit contact',person?.id,pack.characters.map(p=>[p.id,p.name]));

@@ -2,6 +2,7 @@
 import {CAMPAIGN_BYTES,starterCampaign,serializeCampaign} from './campaign.js';
 import {CampaignEditor,promoteCampaign,promotedCampaign,promotedIds} from './editor.js';
 import {CampaignProgress,inspectHistoricalProgress,PROGRESS_BYTES,restoreCampaignProgress} from './campaign-run.js';
+import {bindEncounterEditor} from './encounter-editor.js';
 import {bindStoryEditor} from './story-editor.js';
 import {mountSceneEditor} from './scene-editor.js';
 import {bindChapterPlayer} from './chapter-player.js';
@@ -107,18 +108,19 @@ scenePanel=mountSceneEditor($('scene-editor'),{getChapter:()=>editor.chapter,get
   onSelect:selection=>{editor.select(selection);scenePanel?.refresh();},
   onChange:(label,modify)=>{editor.editChapter(modify);refresh();status(label);}
 });
+const encounterPanel=bindEncounterEditor($('campaign'),{getRevision:()=>editor.revision,getCampaign:()=>editor.validate(),download,status});
 storyPanel=bindStoryEditor({editor,refresh,guard});
 for(const t of document.querySelectorAll('[data-tab]'))t.onclick=()=>selectTab(t.dataset.tab);
 $('chapters').onchange=()=>guard(()=>{editor.selectChapter($('chapters').value);refresh();});
 $('undo').onclick=()=>changeHistory(()=>editor.undo(),'Edit undone.');
 $('redo').onclick=()=>changeHistory(()=>editor.redo(),'Edit restored.');
 $('revert').onclick=()=>guard(()=>{editor.revert();abandonPlay();refresh();status('Restored last accepted draft.');});
-$('new-pack').onclick=()=>guard(()=>{editor.import(serializeCampaign(starterCampaign()));abandonPlay();selectTab('campaign');status('New campaign draft. Undo restores the previous draft.');});
+$('new-pack').onclick=()=>guard(()=>{editor.import(serializeCampaign(starterCampaign()));encounterPanel.clear();abandonPlay();selectTab('campaign');status('New campaign draft. Undo restores the previous draft.');});
 $('validate').onclick=()=>guard(()=>{const p=editor.validate();status('Validated '+p.title+' · '+p.chapters.length+' chapters · '+p.operations.length+' operations.');});
 $('export-pack').onclick=()=>guard(()=>{download(editor.draft.id+'.json',editor.export());status('Exported validated campaign.');});
-loadFile($('import-pack'),CAMPAIGN_BYTES,text=>{editor.import(text);abandonPlay();selectTab('scene');status('Imported and validated '+editor.draft.title+'.');});
+loadFile($('import-pack'),CAMPAIGN_BYTES,text=>{editor.import(text);encounterPanel.clear();abandonPlay();selectTab('scene');status('Imported and validated '+editor.draft.title+'.');});
 $('promote').onclick=()=>guard(()=>{promoteCampaign(localStorage,editor.validate());updateLibrary();status('Promoted to the local custom campaign library.');});
-$('open-local').onclick=()=>guard(()=>{editor.import(serializeCampaign(promotedCampaign(localStorage,$('library').value)));abandonPlay();selectTab('campaign');status('Opened local campaign.');});
+$('open-local').onclick=()=>guard(()=>{editor.import(serializeCampaign(promotedCampaign(localStorage,$('library').value)));encounterPanel.clear();abandonPlay();selectTab('campaign');status('Opened local campaign.');});
 $('test-chapter').onclick=()=>guard(()=>{const p=editor.validate();activeOperation=null;player.start(p.chapters.find(c=>c.id===editor.chapter.id),$('faction').value);status('Chapter preview. Return to editor to revise this draft.');});
 $('back-editor').onclick=()=>selectTab('scene');
 $('start-campaign').onclick=()=>guard(()=>{const candidate=new CampaignProgress(samePromoted(),$('faction').value);abandonPlay();progress=candidate;dispatch();status('Select an available assignment.');});
@@ -155,3 +157,14 @@ $('close-archive').onclick=()=>{
 };
 window.addEventListener('pagehide',e=>{if(!e.persisted){readGeneration++;scenePanel.dispose();player.dispose();}});
 guard(updateLibrary);refresh();status('Edit the scene or mission graph, then validate your draft.');
+
+if(location.hash==='#long-night')guard(async()=>{
+  const generation=readGeneration,revision=editor.revision;
+  const {officialContent}=await import('../long-night/content.js');
+  const {pack,descriptors}=await officialContent();
+  if(generation!==readGeneration||revision!==editor.revision)return;
+  editor.import(serializeCampaign(pack));encounterPanel.clear();
+  encounterPanel.install({format:'seclusion.encounter-bindings.v1',campaign:pack.id,
+    operations:pack.operations.map(o=>({id:o.id,encounters:descriptors[o.id]}))});
+  abandonPlay();selectTab('campaign');status('Opened Long Night and its encounter actors as a custom draft. Export a copy to keep your changes.');
+});
