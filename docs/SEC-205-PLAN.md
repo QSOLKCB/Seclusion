@@ -1,8 +1,6 @@
 # SEC-205 — Free City implementation plan
 
-**IN IMPLEMENTATION — gameplay acceptance outstanding.** BUN-001 is locally and CI qualified at `986ec4bbe74fa91499105fb5de55e055212fea00`; the official setup-action exception is resolved. SEC-205 work has started with shared spatial context and collision/flight/combat integration, alongside contract/economy, world-content and NPC work. The architecture below remains proposed until implemented and tested. No completed SEC-205 feature, gameplay acceptance or release is claimed by this plan. See [mission recovery](THIRD-GENERATION-RECOVERY.md) for exact source identities and evidence.
-
-Inspection baseline: `4518ddb69209004ec83a8e7d210a4874b1c1e7fa`, tree `671fa1bb5fea400176971ae7aebadc9411c73b27`. Reconcile against the actual implementation branch before coding. Existing source facts below were inspected; proposed APIs, limits, locations and acceptance fixtures have not been executed.
+This plan was written against `4518ddb69209004ec83a8e7d210a4874b1c1e7fa`, tree `671fa1bb5fea400176971ae7aebadc9411c73b27`. The proposed architecture and acceptance checklist below preserve the original planning boundary. For the implemented Free City edition, playable routes, final limits and revision-specific test results, see [the player and implementation guide](SEC-205.md) and [the recovery record](THIRD-GENERATION-RECOVERY.md).
 
 ## Source seams
 

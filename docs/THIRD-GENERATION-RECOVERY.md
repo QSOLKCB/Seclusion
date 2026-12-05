@@ -1,5 +1,20 @@
 # MISSION SECLUSION — THE THIRD GENERATION
 
+## Corrected SEC-205 candidate
+
+The primary checkout remains on `codex/sec-205-free-city` for [PR #23](https://github.com/QSOLKCB/Seclusion/pull/23).
+Milestone implementation is present. The following results belong to their indicated revisions.
+The exact-head GitHub checks and independent review on the PR track final candidate qualification.
+
+* At `f1b21be019664b64316dbcb5f22420e95627170c`, tree `bc39f7999a741e565f9af883be925c0e0f77eb12`, all 121 Bun tests passed. The vault loaded both historical Patrol slots and Free City with both editions stored. The packaged Chromium and pinned Bun drivers each produced the same final Guild and Circuit replays, independently verified in the opposite engine. The local evidence register is `.evidence/third-generation/f1b21be-checkpoint.json`, SHA-256 `178c3376f14e9487357198cdfef5605c20b069b8f9be3ab4f209a91ea39d8458`.
+* `09c660a` fixes normal replay-budget rejection disabling local saves. A real Chromium tick with an injected size refusal preserved the current save bytes and allowed verified continuation. A public gameplay route accepts the salvage job with a live West Works patrol, survives contact, defeats it, collects and redeems the cargo. The exploratory UI receipt in `.evidence/sec-205/resumed-quota-exploratory/browser.json` has SHA-256 `818e4e7922229bc1c65a858769918b493351509c2de1b9d083fb572e5767d999`.
+* `8668e4b` reserves evidence output atomically before writing. Simultaneous isolated music receipts matched the retained original SHA-256 `bdcf88c616017e19715eb3afe59a3e2b8dbac05d553f8674d4a88c68d91fcc7c`. The BUN-001 migration itself remains qualified at its original checkpoint.
+* `306c038` binds resumed observatory measurements to the source revision, scripts, configuration, browser and GPU. For an explicit local Vulkan hardware run use `scripts/free_city_observatory.py --backend native --native-vulkan --out <fresh-directory>` with the pinned Playwright environment and packaged site. The default hardware request on this host returned SwiftShader and was rejected.
+
+Machine Garage preparation is recorded locally in `.evidence/third-generation/resume-prep/machine-plan.json`,
+SHA-256 `8222c2a805abef6d7f1a44be893e3c9065624f7967a5d0b2c44e119ca9bfc5ae`.
+The dependent milestones still require their respective implementation branches, qualification and PRs.
+
 ## Resumption checkpoint · 5 December 2026
 
 The existing PR #23 branch and its published head matched at `986ec4bbe74fa91499105fb5de55e055212fea00`.
