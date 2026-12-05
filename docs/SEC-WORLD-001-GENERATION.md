@@ -97,5 +97,33 @@ navigation under live actors, save/replay integration or human travel duration.
 The first development sweep accepted all 1,064 seeds with no unexpected
 rejections. Its source/file digest helper encoded byte buffers as JSON; that
 attempt is retained under `.evidence/sec-world-001/generation-attempt-1` and is
-not used as qualified hash evidence. The corrected receipt will be executed
-against the committed generator before integration qualification.
+not used as qualified hash evidence.
+
+The corrected committed-generator run passed: **1,000 city seeds and 64
+single-district seeds accepted, 32 intentional budget rejections, zero unexpected
+rejections**. All 1,064 full-world serializations reproduced exactly and all
+1,064 geometry fingerprints were distinct. Generation including admission took
+7.26 ms median, 12.17 ms p95 and 16.97 ms maximum in Bun 1.4.5 on this Linux x64
+environment. Sampled query-plus-sweep pairs took 0.00320 ms median and 0.00594 ms
+p95. Worlds contained 76–692 boxes, 7–100 rooms and 17–280 sites. Raw world
+JSON occupied 36,020–346,798 bytes. These are generation observations, not save
+sizes or browser performance claims. The sequential receipt process ended at
+116.4 MB RSS; retained receipts and serialization are included in that process.
+
+The exact receipt is
+[SEC-WORLD-001-GENERATION.json](evidence/SEC-WORLD-001-GENERATION.json), SHA-256
+`22c0a9a8b90a21c7cc2c59858102e081b1f3d5b06857d923d638e5c89bead593`.
+It binds generator commit `d9727a8f9efe7ac868a661a9aeb6fd84e1ddb6c9`, tree
+`338212ff50ff9acba591460227dcfb9319971af0` and exact source bytes. Other agents'
+concurrent integration edits are explicitly listed as dirty and were not part
+of this generator-only execution. The
+[accepted seed inventory](evidence/SEC-WORLD-001-ACCEPTED.csv) is a compact
+projection of the full local inventory; the
+[rejected inventory](evidence/SEC-WORLD-001-REJECTED.json) is copied verbatim.
+Full local receipts remain in `.evidence/sec-world-001/generation-attempt-2`.
+
+A separate independent source probe of 64 merged worlds (seeds 0–63, varying
+road/interior density) checked 5,660 road edges, 17,760 room-route edges and 256
+landing climbs against both generated and retained core boxes. All passed,
+including the constructor's opened gateway check. This targeted observation
+does not replace the subsequent packaged gameplay route and owner playthrough.

@@ -260,3 +260,25 @@ preserved. No generated-world browser result, duration, CI pass, owner
 acceptance, PR, merge, tag or release is claimed by this increment. Next:
 execute the corrected seed receipt, qualify merged routes, then support the
 packaged ground/road/air and Foundry acceptance run.
+
+## GENESIS seed receipt
+
+Generator source committed at `d9727a8f9efe7ac868a661a9aeb6fd84e1ddb6c9`, tree
+`338212ff50ff9acba591460227dcfb9319971af0`, passed the corrected 1,064-seed
+execution. Exactly 1,000 full cities and 64 single districts were admitted and
+reproduced identically, with distinct geometry fingerprints. All 32 deliberate
+low-budget rejection cases were rejected. No unexpected rejection occurred.
+Receipt SHA-256:
+`22c0a9a8b90a21c7cc2c59858102e081b1f3d5b06857d923d638e5c89bead593`.
+The compact tracked receipt and accepted/rejected inventories are under
+`docs/evidence/SEC-WORLD-001-*`; full local output is
+`.evidence/sec-world-001/generation-attempt-2`. The prior digest-helper attempt
+is preserved and explicitly excluded from qualified evidence.
+
+Separate merged-core probing passed 64 seeds, 5,660 physical road edges,
+17,760 room-route edges and 256 landing climbs. The authoritative integration
+has since been committed by its author at `b91f050`; generator source is
+unchanged. UI browser qualification, cross-runtime generated geometry,
+integrated mission travel, final CI and owner acceptance remain pending. Next:
+independent integration review and actual Foundry form/edit/import/export/
+playtest browser acceptance. No merge, tag or release occurred.

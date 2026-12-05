@@ -1,0 +1,211 @@
+{
+  "format": "seclusion.genesis-generation-receipt.v1",
+  "generator": "seclusion.genesis.generator.v1",
+  "started": "2026-12-05T07:07:41.823Z",
+  "completed": "2026-12-05T07:08:02.296Z",
+  "producer": {
+    "commit": "d9727a8f9efe7ac868a661a9aeb6fd84e1ddb6c9",
+    "tree": "338212ff50ff9acba591460227dcfb9319971af0",
+    "status": "M src/city/flight.js\n M src/city/save.js\n M src/city/spatial.js\n M src/city/state.js\n M src/long-night/source.js\n M src/playability/actors.js\n?? src/genesis/integration.js\n?? src/genesis/progression.js\n?? src/lab/genesis-route.js\n?? tests/genesis-state.test.js",
+    "files": {
+      "src/genesis/generator.js": "c1e7082ae14a0ee02dd291eea2ce10ba40e0184b959b7e0bf3254746db9d8059",
+      "src/genesis/world-admission.js": "31a700d4d3fd6aad06ca1671ce9f036a96396aab2d51add782cbe87caa622483",
+      "src/genesis/scene-adapter.js": "a9fafe3891efa413be246c1b77e6988a9e8063bbb6d72d34585f42d092732039",
+      "scripts/genesis_generation_receipt.mjs": "64e3e29e045e5c663259c9bf90fe71242669a036118c42610ceb6071de815399",
+      "tests/genesis-generator.test.js": "9df679d6ed51d32e35b7d666e4e463a925bf9fc3b63a499195c414a48829b30e",
+      "vendor/LOCK.json": "c3317add65d769249ade51ac41725fae9e40b508b3f67997cb044472f732d56b"
+    }
+  },
+  "environment": {
+    "bun": "1.4.5",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "accepted": 1064,
+  "acceptedCities": 1000,
+  "acceptedSingleDistricts": 64,
+  "rejected": 32,
+  "unexpectedRejections": [],
+  "deterministicRegenerations": 1064,
+  "uniqueGeometryFingerprints": 1064,
+  "pinnedSdkWorldSamples": 67,
+  "generationMs": {
+    "min": 0.766951000001427,
+    "median": 7.256178000001455,
+    "p95": 12.167713000000276,
+    "max": 16.973136999999998
+  },
+  "queryPairMs": {
+    "median": 0.0031969609375011032,
+    "p95": 0.0059413359375071195,
+    "max": 0.012687124999999355
+  },
+  "bounds": {
+    "boxes": {
+      "min": 76,
+      "max": 692
+    },
+    "rooms": {
+      "min": 7,
+      "max": 100
+    },
+    "sites": {
+      "min": 17,
+      "max": 280
+    },
+    "worldJsonBytes": {
+      "min": 36020,
+      "max": 346798
+    },
+    "maximumCandidates": 23,
+    "maxBucket": 22
+  },
+  "memory": {
+    "before": {
+      "rss": 35319808,
+      "heapTotal": 1206272,
+      "heapUsed": 1206272,
+      "external": 0,
+      "arrayBuffers": 0
+    },
+    "samples": [
+      {
+        "seed": 0,
+        "memory": {
+          "rss": 63827968,
+          "heapTotal": 9981952,
+          "heapUsed": 2538675,
+          "external": 1323235,
+          "arrayBuffers": 0
+        }
+      },
+      {
+        "seed": 100,
+        "memory": {
+          "rss": 90861568,
+          "heapTotal": 19058688,
+          "heapUsed": 11801272,
+          "external": 6826856,
+          "arrayBuffers": 0
+        }
+      },
+      {
+        "seed": 200,
+        "memory": {
+          "rss": 95887360,
+          "heapTotal": 21090304,
+          "heapUsed": 12855039,
+          "external": 7142223,
+          "arrayBuffers": 0
+        }
+      },
+      {
+        "seed": 300,
+        "memory": {
+          "rss": 107057152,
+          "heapTotal": 27447296,
+          "heapUsed": 14855779,
+          "external": 7982291,
+          "arrayBuffers": 0
+        }
+      },
+      {
+        "seed": 400,
+        "memory": {
+          "rss": 111919104,
+          "heapTotal": 30904320,
+          "heapUsed": 21714932,
+          "external": 12214996,
+          "arrayBuffers": 0
+        }
+      },
+      {
+        "seed": 500,
+        "memory": {
+          "rss": 112254976,
+          "heapTotal": 30904320,
+          "heapUsed": 12344297,
+          "external": 6674697,
+          "arrayBuffers": 0
+        }
+      },
+      {
+        "seed": 600,
+        "memory": {
+          "rss": 113897472,
+          "heapTotal": 30904320,
+          "heapUsed": 6061153,
+          "external": 3763841,
+          "arrayBuffers": 0
+        }
+      },
+      {
+        "seed": 700,
+        "memory": {
+          "rss": 113238016,
+          "heapTotal": 30904320,
+          "heapUsed": 10791834,
+          "external": 6285226,
+          "arrayBuffers": 0
+        }
+      },
+      {
+        "seed": 800,
+        "memory": {
+          "rss": 112918528,
+          "heapTotal": 30904320,
+          "heapUsed": 11979621,
+          "external": 6874661,
+          "arrayBuffers": 0
+        }
+      },
+      {
+        "seed": 900,
+        "memory": {
+          "rss": 115789824,
+          "heapTotal": 30904320,
+          "heapUsed": 13888920,
+          "external": 7601368,
+          "arrayBuffers": 0
+        }
+      },
+      {
+        "seed": 1000,
+        "memory": {
+          "rss": 115765248,
+          "heapTotal": 30904320,
+          "heapUsed": 12204764,
+          "external": 6554940,
+          "arrayBuffers": 0
+        }
+      }
+    ],
+    "after": {
+      "rss": 116375552,
+      "heapTotal": 30904320,
+      "heapUsed": 14152155,
+      "external": 2249627,
+      "arrayBuffers": 0
+    },
+    "note": "Bun process observations, including sequential regeneration, serializers and retained receipt entries; not browser or native GPU memory."
+  },
+  "evidence": {
+    "accepted": {
+      "file": "accepted-seeds.json",
+      "sha256": "b918c24684d441cda7540ceebe842d2142cd3423b22b42d3067e2e2c0618c0df"
+    },
+    "rejected": {
+      "file": "rejected-seeds.json",
+      "sha256": "78f4d621b2bd997bc6f9db967ba578e62a72810a6a6acdb409a0c1b12b74744b"
+    },
+    "unexpected": {
+      "file": "unexpected-rejections.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  },
+  "limitations": [
+    "Generator-only physical witnesses; host core merge, live movement, mission rules, browser rendering, travel and owner enjoyment require separate integration qualification.",
+    "No historical browser evidence was reused.",
+    "Generation/query timings describe this Bun environment, not target hardware frame performance."
+  ]
+}
