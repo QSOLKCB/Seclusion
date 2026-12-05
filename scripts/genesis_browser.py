@@ -39,8 +39,16 @@ def main():
                 for k in desired-held:p.keyboard.down(k)
                 held=desired
             def wait():p.wait_for_timeout(45)
-            def mark(label,**extra):report['route'].append({'action':label,'state':state(),'wallSeconds':time.monotonic()-start,'travelMetres':dict(travel),**extra});write()
-            def press(k):keys();p.keyboard.press(k);p.wait_for_timeout(120)
+            def mark(event,**extra):report['route'].append({'action':event,'state':state(),'wallSeconds':time.monotonic()-start,'travelMetres':dict(travel),**extra});write()
+            def press(k):
+                keys();before=state();started=time.monotonic();p.keyboard.press(k);dispatched=state()
+                if k=='Escape':p.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
+                else:
+                    # Sampling after dispatch prevents an unrelated tick between
+                    # the first HUD read and keydown from satisfying this wait.
+                    try:p.wait_for_function("tick=>Number(document.querySelector('#state').dataset.tick)>tick",arg=int(dispatched['tick']),timeout=10000)
+                    except Exception:controller_failure('No authoritative tick after native '+k,before=before)
+                after=state();report.setdefault('interactionTicks',[]).append({'key':k,'beforeTick':int(before['tick']),'dispatchTick':int(dispatched['tick']),'afterTick':int(after['tick']),'beforeMode':before['mode'],'afterMode':after['mode'],'position':pos(after),'notice':after['notice'],'wallMs':(time.monotonic()-started)*1000})
             def check(d):
                 if d['phase']!='running':raise AssertionError('Run stopped '+json.dumps(d))
             def controller_failure(label,**extra):
@@ -132,7 +140,10 @@ def main():
             # The retained gate admits a pedestrian at x=1.5 between the live
             # centre-lane jammer and the static wall; x=3.2 meets that wall.
             for target in [[1.5,24],[1.5,6],[1.5,-20],[2.6,-23.4]]:walk(target)
-            press('e');assert state()['mode']=='air';mark('Entered the same campaign aircraft')
+            press('e')
+            try:p.wait_for_function("document.querySelector('#state').dataset.mode==='air'",timeout=10000)
+            except Exception:controller_failure('Aircraft boarding rejected after native E')
+            mark('Entered the same campaign aircraft')
             # Two separated regions, a high observation pass and an admitted apron.
             for i,target in enumerate([[-256,-256],[256,-256]],1):
                 fly(target);assert int(state()['genesisStage'])==i
