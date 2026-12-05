@@ -189,3 +189,19 @@ The focused post-dispatch boarding receipt hash is
 
 Exact-head CI for `35acb17fede48704aa658e448add3ac87f47ba4f` is recorded separately
 from these local executions.
+
+The [corrected exact-head CI run](https://github.com/QSOLKCB/Seclusion/actions/runs/47497565236)
+passed all six verification jobs, including the native route and Bun peer.
+The [CI correction receipt](evidence/SEC-WORLD-001-CI-CORRECTION.json) binds its
+artifact (62,823,772 bytes; SHA-256
+`ef5dd847adcd3c6cc5efbc8f8fdd76bff5b248517b3dea1283a0ec43ffbe82e0`)
+and its complete browser/peer receipts. The successful route took 419.45 simulated
+seconds and 488.60 wall seconds. Its two 564,486-byte exports matched exactly in
+Bun at tick 25,167. Aircraft entry took 458.4 ms from the driver's pre-dispatch
+observation, with dispatch tick 20,421 and confirmed aircraft tick 20,426.
+
+CI software-rendered frame intervals were median 66.7 ms, p95 133.3 ms and worst
+783.3 ms over 6,034 samples. This slower environment passed the unchanged gameplay
+assertions; it does not establish a 60-FPS result. This diagnostic record is
+committed on the subsequent COMBAT branch so WORLD's reviewed `35acb17` head and
+its exact-head CI remain unchanged.
