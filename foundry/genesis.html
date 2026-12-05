@@ -12,7 +12,7 @@
 <label>Resource density <select id="resourceDensity"><option value="1">Lean</option><option value="2" selected>Balanced</option><option value="3">Supplied</option></select></label>
 <label>Encounter placement <select id="encounterDensity"><option value="0">None</option><option value="1">Sparse</option><option value="2" selected>Balanced</option><option value="3">Dense</option></select></label>
 <label>Geometry budget <input id="budget" type="number" min="256" max="1600" step="1" value="1280" required></label></div>
-<p>Changing settings creates a new draft. Validate before playtesting. Encounter placements are reserved here; Hostile City provides the generated opposition.</p>
+<p>Changing settings creates a new draft. Validate before playtesting. Encounter density reserves clear positions for opposition. This candidate keeps combat in the original Stillwater district.</p>
 <button type="submit">Generate &amp; validate</button> <button type="button" id="export">Export world</button> <label>Import world <input id="import" type="file" accept=".json,application/json"></label> <button type="button" id="playtest">Play this city</button></fieldset></form>
 <p id="status" role="status" aria-live="polite"></p>
 <section class="world-previews"><div class="market-panel"><h2>World map</h2><canvas id="map" width="640" height="640" aria-label="Generated city map"></canvas><label><input id="roads" type="checkbox" checked> Road and navigation routes</label> <label><input id="collision" type="checkbox"> Collision overlay</label><p>Click the map to move the perspective preview. Gold is the current objective. Blue aprons admit landing; lit supplies sit inside connected rooms.</p></div>

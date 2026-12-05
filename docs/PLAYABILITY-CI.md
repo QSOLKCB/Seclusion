@@ -47,3 +47,28 @@ construct a targeted current test. Archived evidence does not prove current
 native GPU performance, unchanged presentation, or owner enjoyment. A green
 current workflow covers its declared inventory only. Owner acceptance remains
 the separate GAMEPLAY-001 boundary.
+
+## Genesis candidate execution
+
+SEC-WORLD-001 advances the ordinary New Game workload to the explicitly versioned
+Genesis edition. Its automatic browser job executes generated-world editing and
+export/import, native-control ground/road/air traversal, and reconstruction of
+the actual exported browser histories in pinned Bun. The generator receives
+1,064 representative deterministic candidates, with deliberate budget rejections
+reported separately. A complete four-operation public-command route is also
+executed. The inherited Bun/Python and historical simulation/endurance jobs remain.
+
+The completed Playability browser workload is preserved unchanged in the manual
+`playability-browser.yml` workflow, pinned to qualified source
+`0c0e89b8a92b54711dc2a33789e85e5f47b7bfee`. Its root driver intentionally expects
+the v1.7.1 ordinary default, so silently pointing it at a Genesis default would
+change the workload. The original driver files remain in this branch. The
+Playability verification run 47492819154 and Pages PR-validation run 47492819191
+passed at that exact source; all six verification jobs succeeded, including
+root/chapter browser routes and their Bun peers. This is archival evidence for
+that source, not a claimed browser pass at a later Genesis source.
+
+Genesis checks out the exact PR head, packages all native resources locally and
+uses the existing pinned Chromium under the Pages prefix. PRs still do not deploy.
+Pages runs the current Genesis root route before a later owner-authorized main
+deployment. No mandatory Node/npm, new cloud runtime or remote game asset is added.
