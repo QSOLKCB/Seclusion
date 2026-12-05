@@ -4,7 +4,7 @@
 
 This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is merged with successful post-merge CI; SEC-007 is merged; SEC-008 is merged; SEC-009 is merged with successful post-merge CI (run 47055864472); scanner findings and independent/native/owner acceptance remain separate dispositions. No tag or owner playthrough acceptance is implied.
 
-The current owner-directed sequence is [Playability → Genesis → Hostile City → Reconstruction](ROADMAP-V2.md). The owner merged Playability PR #27; Genesis PR #28 is open against main, and Hostile City is in final qualification. Reconstruction is blocked on qualified upstream presentation releases. All remain subject to owner review and gameplay acceptance.
+The current owner-directed sequence is [Playability → Genesis → Hostile City → Reconstruction](ROADMAP-V2.md). The owner merged Playability PR #27 and Genesis PR #28; Hostile City is in final qualification. Reconstruction is blocked on qualified upstream presentation releases. All remain subject to owner review and gameplay acceptance.
 
 ## Release map
 

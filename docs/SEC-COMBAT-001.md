@@ -86,14 +86,13 @@ Generated-world history cannot silently downgrade into Long Night.
 [original asset provenance](SEC-COMBAT-001-ASSETS.md),
 [recovery record](PLAYABILITY-REVOLUTION-RECOVERY.md) and the
 [owner playthrough checklist](GAMEPLAY-001.md) separate implementation, execution
-and owner acceptance. Final native mission browser results and exact-head CI are
-pending at this documentation boundary. Frozen runtime `3bced16` passed 255 Bun
+and owner acceptance. [The complete native mission browser route](SEC-COMBAT-001-BROWSER.md) passed: 11 min 48.1 s of simulation, 12 min 25.0 s wall time, eight hostile defeats and the final Guild reward. Both 979,087-byte exports matched pinned Bun exactly. Exact-head CI remains pending at this documentation boundary. Frozen runtime `3bced16` passed 255 Bun
 tests, 12 Python tests and 25 vendor checks; the later checkpoint correction has
 separate targeted coverage. [One thousand public resource lifecycles](evidence/SEC-COMBAT-001-PUBLIC-RESOURCES.json) passed for seeds 0–999, including actual collection, firing, reload, save/restore, continuation and duplicate-collection rejection. [Final equipment and Foundry browser checks](SEC-COMBAT-001-UI.md) bind the later frozen runtime separately. These are not a completed owner test.
 
 Known limits include simple native graphics, modest encounter density, open
 spaces between some facilities, bounded local navigation and visible long-history
-save/reconstruction cost. Direct public-command Guild/Circuit routes take roughly
+save/reconstruction cost (15.69 s save and 16.06 s Continue in the recorded full browser route). Direct public-command Guild/Circuit routes take roughly
 10 minutes; these do not establish human pacing or meet every earlier duration
 target by themselves. No artificial delay was added. Broader mission diversity,
 balance and enjoyment remain subject to owner feedback. Enhanced graphics are
