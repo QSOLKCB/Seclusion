@@ -15,17 +15,19 @@ export class RigidMesh {
   this.output=new Float32Array(this.local);
   this.last=null;
  }
- draw(x,y,z,yaw){
+ draw(x,y,z,yaw,pitch=0){
   const last=this.last;
-  if(!this.retain||!last||last[0]!==x||last[1]!==y||last[2]!==z||last[3]!==yaw){
+  if(!this.retain||!last||last[0]!==x||last[1]!==y||last[2]!==z||last[3]!==yaw||last[4]!==pitch){
    const c=Math.cos(yaw),s=Math.sin(yaw),src=this.local,dst=this.output;
    for(let i=0;i<src.length;i+=6){
-    dst[i]=x+src[i]*c+src[i+2]*s;
-    dst[i+1]=y+src[i+1];
-    dst[i+2]=z-src[i]*s+src[i+2]*c;
+    const py=pitch?src[i+1]*Math.cos(pitch)-src[i+2]*Math.sin(pitch):src[i+1];
+    const pz=pitch?src[i+1]*Math.sin(pitch)+src[i+2]*Math.cos(pitch):src[i+2];
+    dst[i]=x+src[i]*c+pz*s;
+    dst[i+1]=y+py;
+    dst[i+2]=z-src[i]*s+pz*c;
    }
    this.renderer.update(this.mesh,dst);
-   if(this.retain)this.last=[x,y,z,yaw];
+   if(this.retain)this.last=[x,y,z,yaw,pitch];
   }
   this.renderer.draw(this.mesh);
  }

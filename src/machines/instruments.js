@@ -3,7 +3,7 @@ import {SORTIE_TARGETS} from './sorties.js';
 import {FRAMES} from './domain.js';
 import {FREE_CITY_SITES} from '../free-city/world.js';
 import {CONTRACTS} from '../free-city/domain.js';
-import {patrolCenter} from '../city/patrols.js';
+import {patrolPose} from '../playability/actors.js';
 
 export function machineNavigation(state) {
   const job=state.freeCity.contracts.find(c=>c.status==='ACTIVE'||c.status==='ACCEPTED');
@@ -30,7 +30,8 @@ export function machineNavigation(state) {
 // represents a contact ahead of the pilot; off-scale navigation stays on the rim.
 function scopePoint(position,s,radius) {
   const dx=position[0]-s.position[0],dz=position[1]-s.position[1];
-  const cos=Math.cos(s.yaw),sin=Math.sin(s.yaw);
+  const heading=s.playability?(s.mode==='air'?s.aircraft.yaw:s.vehicle.yaw):s.yaw;
+  const cos=Math.cos(heading),sin=Math.sin(heading);
   const x=dx*cos-dz*sin,y=dz*cos+dx*sin;
   const distance=Math.hypot(x,y),scale=34/Math.max(distance,radius);
   return {x:898+x*scale,y:497+y*scale,distance};
@@ -53,7 +54,7 @@ export function drawMachineInstruments(g,state,build,mission=null) {
       for(const kind of ['road','air']){
         if(state.sorties?.[kind].hp){const p=SORTIE_TARGETS[kind].position;blip([p[0],p[2]]);}
       }
-      state.patrols.forEach((p,i)=>{if(p.hp){const pose=patrolCenter(i,state.tick);blip([pose[0],pose[2]]);}});
+      state.patrols.forEach((p,i)=>{if(p.hp){const pose=patrolPose(state,i);blip([pose[0],pose[2]]);}});
       state.encounters.forEach(n=>{if(n.hp&&n.status==='active'&&n.id!=='escort-hauler')blip(n.position);});
     }
   }

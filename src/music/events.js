@@ -9,10 +9,12 @@ export function trackFor(s){
 }
 export function planTick(before,after){
  const track=trackFor(after),effects=[];
- if(after.weapon.shots>before.weapon.shots)effects.push('shot');
+ if(after.weapon.shots>before.weapon.shots||Object.entries(after.playability?.mounted??{}).some(([k,w])=>w.shots>(before.playability?.mounted[k]?.shots??w.shots)))effects.push('shot');
  if(after.notice==='jammer-hit'||after.notice==='jammer-down'||after.annex.guardHP<before.annex.guardHP||after.patrols?.some((p,i)=>p.hp<before.patrols?.[i]?.hp)||after.encounters?.some((p,i)=>p.id!=='escort-hauler'&&p.hp<before.encounters?.[i]?.hp))effects.push('hit');
  if(after.health<before.health)effects.push('hurt');
- if(after.weapon.mag>before.weapon.mag&&after.weapon.reserve<before.weapon.reserve)effects.push('reload');
+ if(after.weapon.mag>before.weapon.mag&&after.weapon.reserve<before.weapon.reserve||Object.entries(after.playability?.mounted??{}).some(([k,w])=>w.mag>(before.playability?.mounted[k]?.mag??w.mag)&&w.reserve<before.playability.mounted[k].reserve)||after.playability&&after.notice==='reload-start')effects.push('reload');
+ if(after.playability&&after.playability.collected.length>before.playability.collected.length)effects.push('trade');
+ if(after.playability&&['empty','no-reserve','cooling'].includes(after.notice)&&before.notice!==after.notice)effects.push('error');
  if(after.annex.doorOpen&&!before.annex.doorOpen)effects.push('door');
  if(after.vehicle.hull<before.vehicle.hull||after.aircraft.hull<before.aircraft.hull)effects.push('impact');
  if(after.mode!==before.mode)effects.push('transfer');
