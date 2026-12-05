@@ -156,8 +156,11 @@ def main():
             page.wait_for_function('(tick)=>Number(document.querySelector("#state").dataset.tick)>=tick+12',arg=tick)
             page.keyboard.up('w')
             moved=state();assert (moved['x'],moved['z'])!=(initial['x'],initial['z'])
-            page.keyboard.press('f')
-            page.wait_for_function('Number(document.querySelector("#state").dataset.shots)>0')
+            page.keyboard.down('f')
+            try:
+                page.wait_for_function('Number(document.querySelector("#state").dataset.shots)>0',timeout=5000)
+            finally:
+                page.keyboard.up('f')
             page.keyboard.press('Escape')
             page.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
             played=state();assert played['world']==edited_id and played['phase']=='running'
