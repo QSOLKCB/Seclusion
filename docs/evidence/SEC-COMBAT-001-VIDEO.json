@@ -1,0 +1,30 @@
+{
+  "format": "seclusion.hostile-video.v1",
+  "source": {
+    "path": ".evidence/sec-combat-001/native-guild-3/video/1b6d3711dc20e263867187a14483cb0f.webm",
+    "bytes": 68275425,
+    "sha256": "3bd2185259d39fd43030796fcf8425ff44e8bdce5f5f6afc637485a315de0d7e"
+  },
+  "excerpt": {
+    "path": ".evidence/sec-combat-001/native-guild-3-guardian-excerpt.mp4",
+    "bytes": 855747,
+    "sha256": "b88be942642262f9b3cfc29d0a94759ef60eb7de0c00509b705e1ce370df38dd",
+    "startSeconds": 103,
+    "durationSeconds": 20,
+    "speed": 1,
+    "audio": false,
+    "derivation": "ffmpeg -ss 103 -i SOURCE -t 20 -an -c:v libx264 -preset veryfast -crf 24 -movflags +faststart OUTPUT"
+  },
+  "supplementaryGuardian": {
+    "receiptSha256": "2cb7f6f1c707bce823e02f269cf694f729a3195762220cf71956791685dcf5f7",
+    "prefixProducerSha256": "9ff7e696659e484e72e320255b3b3497af3a88988b4cbf6600e5cba4f3740620",
+    "nativeCaptureDriverSha256": "0dee9f76b4e882a66f59f03e8d3edf8caeaff9f40d08030c583dbcf39bcf2074",
+    "files": [
+      {
+        "path": ".evidence/sec-combat-001/live-guardian/video/4f74fd99cc47c838a4e359549d62a6e1.webm",
+        "bytes": 861253,
+        "sha256": "384b402fb77983d4a6c86f168118f45a34c537aaaec45ad64fd4ee475b48fb92"
+      }
+    ]
+  }
+}

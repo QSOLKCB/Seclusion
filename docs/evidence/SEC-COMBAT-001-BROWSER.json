@@ -1,0 +1,2891 @@
+{
+  "format": "seclusion.hostile-browser.v1",
+  "status": "pass",
+  "runtimeFiles": [
+    {
+      "path": "index.html",
+      "sha256": "7e6eed020f5cf99ce6f98efa8ec4bed0436ff6762dc03a3ba56986dbbc4550e8",
+      "bytes": 22879
+    },
+    {
+      "path": "src/air/app.js",
+      "sha256": "66de877bc640640bc29efb08196e00bb0f3c042baeb276d8bdb75ef5319237ff",
+      "bytes": 9095
+    },
+    {
+      "path": "src/air/combat.js",
+      "sha256": "ab168f851178e660efd13473bdba7b5f23c6c35e7d8ab085b0d4db1fad25b1de",
+      "bytes": 1499
+    },
+    {
+      "path": "src/air/flight.js",
+      "sha256": "f02627edbc132fbf58ab032e59cc810185219c379e592ae5a46db8f52930d184",
+      "bytes": 2914
+    },
+    {
+      "path": "src/air/scene.js",
+      "sha256": "790538dc1b0fad1c4964022e0df245172d5587d7307aa93437f57f190dbcf10b",
+      "bytes": 2346
+    },
+    {
+      "path": "src/air/state.js",
+      "sha256": "10f8eb0760b8fb9036a2597af011645eb9d36e3c8173d746993879ac76ff82e8",
+      "bytes": 10299
+    },
+    {
+      "path": "src/air/view.js",
+      "sha256": "7979d0d812ea0c89a580b32db3bc59504e0275072f27461519c506ccc27248b5",
+      "bytes": 3644
+    },
+    {
+      "path": "src/app.js",
+      "sha256": "25849b4fed34a4aa5ad66e304a8043df48bbf4a71edfe79389cbb028b1736186",
+      "bytes": 4373
+    },
+    {
+      "path": "src/armoury/equipment.js",
+      "sha256": "926e854ea4194d627b02dfb8eb3d9a04e7543829a0825190a24889dea2d323aa",
+      "bytes": 5486
+    },
+    {
+      "path": "src/armoury/range-view.js",
+      "sha256": "216d7ab4a17fa6d95747ceab54c55313f63c34b1c9a72dbb63f667d51b2c2497",
+      "bytes": 1967
+    },
+    {
+      "path": "src/armoury/range.js",
+      "sha256": "55605fff1f0509aae10d3bc6cb7671e18de28f5233d6d27bcab5359a6f8d0699",
+      "bytes": 5829
+    },
+    {
+      "path": "src/armoury/workbench.js",
+      "sha256": "e5041d95da27a01393e929eefea9461d4eaa0845881db64f777ba6ab1b999e18",
+      "bytes": 5901
+    },
+    {
+      "path": "src/boots/app.js",
+      "sha256": "f17f40602088f13f504338100c7307454ce30bc685acca9ce691c99a1b82db6b",
+      "bytes": 7493
+    },
+    {
+      "path": "src/boots/combat.js",
+      "sha256": "a95a03e8ac9e25f01f3bad5b9df07afc4b7ff4a457fbcbe15ddadf6de6724886",
+      "bytes": 1399
+    },
+    {
+      "path": "src/boots/scene.js",
+      "sha256": "85c19b1fdfb74794aa80c0286910b88a82eaa544492f2157d0e3a3afca545ffc",
+      "bytes": 1977
+    },
+    {
+      "path": "src/boots/state.js",
+      "sha256": "3c5215999cefa42be84d5afc9a996ec2ec564391e1cd2c15b3f01b1a0c475bfa",
+      "bytes": 8855
+    },
+    {
+      "path": "src/boots/view.js",
+      "sha256": "0ee82d1b8bd7cf8b36896cab136b1440c9260be243daadeb9bc1e2ea41b59c39",
+      "bytes": 2465
+    },
+    {
+      "path": "src/city/app.js",
+      "sha256": "8b4b91dc5507af149da639a2dc3452423f5e724257e49f6e93ca495bf644fca1",
+      "bytes": 42849
+    },
+    {
+      "path": "src/city/combat.js",
+      "sha256": "341f836ff05695f65bd80585bae058d16f63bf1ae91633d341ce5773f41e8151",
+      "bytes": 1718
+    },
+    {
+      "path": "src/city/device.js",
+      "sha256": "000d41655a089a0f0181f44a2807ac6eeca0d5878935ff5229a82f020fccbffb",
+      "bytes": 4999
+    },
+    {
+      "path": "src/city/district-art.js",
+      "sha256": "cbe77caa07a155f07fceed1db7fb03e87eaa94a520e45a639be8096dbeb299ab",
+      "bytes": 7357
+    },
+    {
+      "path": "src/city/flight.js",
+      "sha256": "07391d0a513b65009937c2ade8de8542be7c3e7ee3b1cd1debd0ec2bf4fa8148",
+      "bytes": 3877
+    },
+    {
+      "path": "src/city/input.js",
+      "sha256": "41fd94b0cfe0d6092200a59769ce1829908313d3d51678b0bdda8fdc334680c4",
+      "bytes": 9852
+    },
+    {
+      "path": "src/city/invariants.js",
+      "sha256": "a7c1d772e0cc4a6a5221daafd63397f8d1a1dfd295e6d9471d331bdf914e7baa",
+      "bytes": 2650
+    },
+    {
+      "path": "src/city/patrols.js",
+      "sha256": "65c95d323d16d7838fac2cdfea5b60d3559d093d9a17060cf62c4ad03d732c94",
+      "bytes": 4178
+    },
+    {
+      "path": "src/city/pointer.js",
+      "sha256": "9cc50a5b30aafeacb368fc2c8bb7e03a03afa4f69cf59ca1edb28d8d1ef04940",
+      "bytes": 2475
+    },
+    {
+      "path": "src/city/presentation.js",
+      "sha256": "baeb6a11dae4145e3c1fe8ee84df6d2e4975c7f565cacd5871f0dd957a0120aa",
+      "bytes": 13458
+    },
+    {
+      "path": "src/city/rigid-mesh.js",
+      "sha256": "1e6f67ed9c2da00844df07b5d82d19e582c187d35b01f5df3aed9c492e0c0239",
+      "bytes": 1214
+    },
+    {
+      "path": "src/city/road.js",
+      "sha256": "53a13efffe402e549a21bd65459a0887978288a09ff85b7cac051088c714fbf7",
+      "bytes": 1379
+    },
+    {
+      "path": "src/city/save.js",
+      "sha256": "73bba5c09b1072367f2fb30c4705af5c3339ef9b0a93f939192bb74f98a0f994",
+      "bytes": 5604
+    },
+    {
+      "path": "src/city/scene.js",
+      "sha256": "45e68e8e5caaf0c7ac21b6d3125a2d16ea43221cbb74a9cc770762afeca5366c",
+      "bytes": 3106
+    },
+    {
+      "path": "src/city/spatial.js",
+      "sha256": "4d0912fa3f1a2406d1d0e04e17b875c6aa76e2c7329a70a4493f75a2758a0719",
+      "bytes": 2774
+    },
+    {
+      "path": "src/city/state.js",
+      "sha256": "ec9be01163f45a57208f0843a447d280b8825298f1f4444e67dc14706a585a0e",
+      "bytes": 44458
+    },
+    {
+      "path": "src/city/surfaces.js",
+      "sha256": "f3acc9b91c94678ec6c78d4360a5a7abe40f3b324062bb346ec59f09f87a960c",
+      "bytes": 3252
+    },
+    {
+      "path": "src/city/vehicles.js",
+      "sha256": "0c8a6f1c675ddc7fc7de4945f6a68eaabed769b4d4f54a1573f3b3c720cad162",
+      "bytes": 2424
+    },
+    {
+      "path": "src/city/view.js",
+      "sha256": "7cfc038a3a9f9f50ecb1dfbe4ffc52523d9d0afe437d4f17ffa002d5d237a381",
+      "bytes": 8411
+    },
+    {
+      "path": "src/foundry/app.js",
+      "sha256": "1524d2f192978c43be501d421d55cd0cadaee915cf497f31ff09d58dc6e12ab1",
+      "bytes": 9382
+    },
+    {
+      "path": "src/foundry/campaign-run.js",
+      "sha256": "b505803020ba508182ec017599fb2ee80b4b04d21a74c4aa689e7b6f0bc89919",
+      "bytes": 9141
+    },
+    {
+      "path": "src/foundry/campaign.js",
+      "sha256": "93e451eaee34ea84b212e7aa5273e21e1e831224fe2e9ae7db13d80a5905151a",
+      "bytes": 6136
+    },
+    {
+      "path": "src/foundry/chapter-data.js",
+      "sha256": "6ca2d8259584bc3f2d55cacd0a700624f9270096fe76fd1368427ce27957283c",
+      "bytes": 7966
+    },
+    {
+      "path": "src/foundry/chapter-duration.js",
+      "sha256": "f5786eabe5b4176ceec74ea5048ae5e5bac1830779d3e09c736c51da4b8f04fa",
+      "bytes": 5327
+    },
+    {
+      "path": "src/foundry/chapter-geometry.js",
+      "sha256": "7d95270d955f54a0f1c3df052678c03b046c753736702c0843674cf5daca3898",
+      "bytes": 9254
+    },
+    {
+      "path": "src/foundry/chapter-graph.js",
+      "sha256": "a1b61c5b96e329443d0f6a8d4722185a34cdbefa331047cb2abace817028a6b4",
+      "bytes": 4009
+    },
+    {
+      "path": "src/foundry/chapter-movement.js",
+      "sha256": "44dd670d83e6b4671333a623cd64471b5f152b85a577876adb53c48cb50cf5e7",
+      "bytes": 4042
+    },
+    {
+      "path": "src/foundry/chapter-player.css",
+      "sha256": "f0d248e1b93882bc0d0129855b1de9c24f49d155e881b7dcff81962be49bc6a6",
+      "bytes": 950
+    },
+    {
+      "path": "src/foundry/chapter-player.js",
+      "sha256": "5977191e663aa968a80cf068b7e9eb4ef5aeb70c23eb3b41a093f16981523873",
+      "bytes": 17759
+    },
+    {
+      "path": "src/foundry/chapter-run.js",
+      "sha256": "15418967761a17097133113462d25fe4e9162bc22df4a09136712df8b3395b5b",
+      "bytes": 16578
+    },
+    {
+      "path": "src/foundry/chapter-starter.js",
+      "sha256": "ef3937a0e9341a55936de80b52e9a297fbd1c88025cea6ea6b64e03e0de9fc9c",
+      "bytes": 3857
+    },
+    {
+      "path": "src/foundry/chapter.js",
+      "sha256": "0cc435b5a28f228124b0eeb3ba96e1718e50c808d18049bc2a8856b67597af69",
+      "bytes": 7311
+    },
+    {
+      "path": "src/foundry/district-editor.js",
+      "sha256": "2be0a23a93a512a771ec3e76f2662711a9e86a49dfa0b5777b08d272eff30e09",
+      "bytes": 6987
+    },
+    {
+      "path": "src/foundry/editor.js",
+      "sha256": "89295b4f067cca6e166f9b8f3983d8635bafd6bbd9b127467b4d11f5767ae96e",
+      "bytes": 4592
+    },
+    {
+      "path": "src/foundry/encounter-bindings.js",
+      "sha256": "8e4627c52b1e420e48a88b320b34c9459675aa9a2c4b10703876c7c68bfd3a3b",
+      "bytes": 2295
+    },
+    {
+      "path": "src/foundry/encounter-editor.js",
+      "sha256": "b797dacfa6d63f67c22fcf3b9703d0eb85813031147ca1e58ec237f6f2aa73e8",
+      "bytes": 5221
+    },
+    {
+      "path": "src/foundry/encounter-preview.js",
+      "sha256": "1bd644617a9daf7b8651b761b915f6bdfe7b9f7a2d6170566fca905406900aae",
+      "bytes": 1273
+    },
+    {
+      "path": "src/foundry/linked-chapter.js",
+      "sha256": "fbeb77b471a80b6a8b0ce1571100b819dd63c9ab098d50f51616cd5748f62c43",
+      "bytes": 1564
+    },
+    {
+      "path": "src/foundry/linked-data.js",
+      "sha256": "f138f2d567c3fd7ebd90fc471e7efb397c02401e0af8c7cce33dd25231dc9e86",
+      "bytes": 3683
+    },
+    {
+      "path": "src/foundry/linked-models.js",
+      "sha256": "9950df9115c8becb91d720c51b95a044f03c3827735a6f5831d3d9c5bb5ba5cd",
+      "bytes": 1759
+    },
+    {
+      "path": "src/foundry/material-finishes.js",
+      "sha256": "c115a7fb9ee9d29de3244a8e605882d9affbfc8e394d27b5810a1011f12ab6e6",
+      "bytes": 2542
+    },
+    {
+      "path": "src/foundry/opponent-bodies.js",
+      "sha256": "22fc1b0483e5418d8dcd4668d2cd4224a98d75853cb1ca15435ebc6e1a113c00",
+      "bytes": 701
+    },
+    {
+      "path": "src/foundry/opposition.js",
+      "sha256": "6a98364bd0260ff9c56ad9670d1f48be1e7b65400bd536ae78ec3afc53558a25",
+      "bytes": 3382
+    },
+    {
+      "path": "src/foundry/pack.js",
+      "sha256": "df5287672a759c2f57b1cc1f8e68eed372b60b4c27dfb9bad7f6d3a227c74738",
+      "bytes": 8501
+    },
+    {
+      "path": "src/foundry/render.js",
+      "sha256": "d30405c3687f7243c25eb9c52af2a2a09885992ebe8398627e4d07abd0c58b76",
+      "bytes": 797
+    },
+    {
+      "path": "src/foundry/run.js",
+      "sha256": "fd5aa04e8f2ebba8e5027e5e789abd85514b0c17c9ab60aeb31c135152ab325c",
+      "bytes": 1795
+    },
+    {
+      "path": "src/foundry/scene-assets.js",
+      "sha256": "d957b865d65cf2ca1a80941ea82d57386458378522361d32f84b9aedf5ca140a",
+      "bytes": 10411
+    },
+    {
+      "path": "src/foundry/scene-controls.js",
+      "sha256": "0185e0c9069d96f356e4c02650295e155d1718c7b54498714e56d472c54c9b41",
+      "bytes": 1618
+    },
+    {
+      "path": "src/foundry/scene-editor.js",
+      "sha256": "049458a2c383a32b08b0dee48bcf31e4478c9da789985da07e11b8c829347c89",
+      "bytes": 12923
+    },
+    {
+      "path": "src/foundry/scene-viewport.js",
+      "sha256": "f4743b03fecadc7c45f44da57cee5f36ad9dbcfb40db5435770f202a82daa868",
+      "bytes": 14861
+    },
+    {
+      "path": "src/foundry/solid-opposition.js",
+      "sha256": "f26ef795ffafa7968db4665062ff064c30659ef443d8b0a32bd215377aff723e",
+      "bytes": 3033
+    },
+    {
+      "path": "src/foundry/story-editor.js",
+      "sha256": "f6f434e14f198e40006a9cfd8dcb49fc471f0a224c3f5a940d0255d8c05f5dd8",
+      "bytes": 10116
+    },
+    {
+      "path": "src/foundry/studio.js",
+      "sha256": "63f9f2aaf1f90e0d8a1da4ed1beb5de4352678a5146ff627a48e556b41e35841",
+      "bytes": 12002
+    },
+    {
+      "path": "src/free-city/domain.js",
+      "sha256": "f748f0344607ceb5c5681f5b383e11aa70513e13da9f6c5a6804edcd381f3536",
+      "bytes": 26167
+    },
+    {
+      "path": "src/free-city/encounters.js",
+      "sha256": "9f96512c0d3f35e1d5eb53264646e761ddc4c18cb92b26624d27d28e77da78c0",
+      "bytes": 12299
+    },
+    {
+      "path": "src/free-city/math.js",
+      "sha256": "93075123ba637e41fccfa140574df66c6f9154d9ad222b90ddcd68caf2e04777",
+      "bytes": 2588
+    },
+    {
+      "path": "src/free-city/panel.js",
+      "sha256": "3ec01c5c7d2be30297c0a7d4fa36f50e218090b5a0b5d378fad0352b8f92ccf3",
+      "bytes": 15745
+    },
+    {
+      "path": "src/free-city/presentation.js",
+      "sha256": "e9cbb5bf0977f93f2399ecda434d1b6aab6c23888a57f8f13105cab32b4f70eb",
+      "bytes": 2517
+    },
+    {
+      "path": "src/free-city/world.js",
+      "sha256": "21a156e3723b5626216763bdb8c6cbe485b600bfeca31c737abbb0e8bc5ea73c",
+      "bytes": 4804
+    },
+    {
+      "path": "src/genesis/generator.js",
+      "sha256": "c1e7082ae14a0ee02dd291eea2ce10ba40e0184b959b7e0bf3254746db9d8059",
+      "bytes": 17830
+    },
+    {
+      "path": "src/genesis/integration.js",
+      "sha256": "999f7fe42ce7e7f278a38d47b820a3b1f23cb29b039fbbeaf70a2fe4a32dfd06",
+      "bytes": 5425
+    },
+    {
+      "path": "src/genesis/presentation.js",
+      "sha256": "e3b11750cf48c5bc4cecbc3353f8d31d048916ae53b60d8775159e3ef8b8d32e",
+      "bytes": 9148
+    },
+    {
+      "path": "src/genesis/progression.js",
+      "sha256": "0880f9b998b0ee67835a343e9f1fcdfe3206af1f3a9741a7ee56474c7a0101a0",
+      "bytes": 14257
+    },
+    {
+      "path": "src/genesis/scene-adapter.js",
+      "sha256": "a9fafe3891efa413be246c1b77e6988a9e8063bbb6d72d34585f42d092732039",
+      "bytes": 1440
+    },
+    {
+      "path": "src/genesis/workbench.js",
+      "sha256": "50e476cd40b4d4ec93da463d1757e422760c2be8823cd52b0a944cefbbb816ef",
+      "bytes": 5916
+    },
+    {
+      "path": "src/genesis/world-admission.js",
+      "sha256": "31a700d4d3fd6aad06ca1671ce9f036a96396aab2d51add782cbe87caa622483",
+      "bytes": 9961
+    },
+    {
+      "path": "src/hostile/actions.js",
+      "sha256": "4ab0b29a2abafcaaeaefb1da398e426647ebbe5cde8069096403faa4bf50d02f",
+      "bytes": 6811
+    },
+    {
+      "path": "src/hostile/catalogue.js",
+      "sha256": "3d4c2f0dffe503df1954858539ea3d7af38dd12002d3cd17add3cb5712966e8a",
+      "bytes": 5283
+    },
+    {
+      "path": "src/hostile/combat.js",
+      "sha256": "6f1b54a30069909c07f547befb40e20acae8751323429e5683cec26edec3184c",
+      "bytes": 11893
+    },
+    {
+      "path": "src/hostile/equipment.js",
+      "sha256": "4dd6a76ada00b040f2759dc3a6ddf4b79ae16d3a91d368a9c1c03afee1d3d7f0",
+      "bytes": 4218
+    },
+    {
+      "path": "src/hostile/geometry.js",
+      "sha256": "c2f20d25b0955bdfc46185ed66eb10193143f1c3d03b2707ab994a2985202f6d",
+      "bytes": 494
+    },
+    {
+      "path": "src/hostile/missions.js",
+      "sha256": "d0c73f1ba5315d58dbd768698ba9aabaf523ce979ab9bf7b97530a78d00e3c94",
+      "bytes": 6869
+    },
+    {
+      "path": "src/hostile/models.js",
+      "sha256": "f54d2f15a47d8276f95682df41c317dfc331858862402fd73d6aaf6a9944addb",
+      "bytes": 8449
+    },
+    {
+      "path": "src/hostile/presentation.js",
+      "sha256": "f12db493b557fb2bc12f2168f681a3e81eccb76a5d31dfb48b6ea1622f36b70e",
+      "bytes": 5228
+    },
+    {
+      "path": "src/hostile/ui.js",
+      "sha256": "f529cc44062821a99824b8e2d0df2e26be8337c512544b822978754428ba3911",
+      "bytes": 4539
+    },
+    {
+      "path": "src/lab/chapter-capacity.js",
+      "sha256": "2750b7c6b07c33a4f57b90ce18e0a3b9818272d82a07a39630bd9044796a9159",
+      "bytes": 3352
+    },
+    {
+      "path": "src/lab/chapter-fixtures.js",
+      "sha256": "a2d24c937c6d01e07bc9ad15e3a05ffbf96b66ba69704ff5ba968b904985ee06",
+      "bytes": 6934
+    },
+    {
+      "path": "src/lab/city-fixtures.js",
+      "sha256": "9cf7773217b60fcbab245002dafea7ce2645c6fa7d261fd9b42c6f3484d88695",
+      "bytes": 986
+    },
+    {
+      "path": "src/lab/city-performance.js",
+      "sha256": "672cd984f5be6031e3a58f2efa9fab0c972de10232c7c85cc0d9c2007d2f7f9a",
+      "bytes": 5251
+    },
+    {
+      "path": "src/lab/fixture.js",
+      "sha256": "a4c1565a324c33e0d6951ac9ae520885345aee4b79391c6a764a8a60d0c61203",
+      "bytes": 4940
+    },
+    {
+      "path": "src/lab/foundry-performance.js",
+      "sha256": "c6f30f8a7b14a885e70bbdda514dec0dbc7345b60679982e0f0f330b1306feba",
+      "bytes": 3508
+    },
+    {
+      "path": "src/lab/free-city-fixtures.js",
+      "sha256": "b75507878c6e268eec71ebbea39fa7822df1a5d3abc9e9f04b36b23562c43bcc",
+      "bytes": 12023
+    },
+    {
+      "path": "src/lab/free-city-performance.js",
+      "sha256": "e5e6d3fe4a18b80aea48f9043f8572a6e2e4c470ad7f760885beb8d78f5149f9",
+      "bytes": 6647
+    },
+    {
+      "path": "src/lab/genesis-route.js",
+      "sha256": "3d8976c308475c8b5a65725e7269bc0095df2c0bd65c0c3fc15f83f16e2b1bb9",
+      "bytes": 7684
+    },
+    {
+      "path": "src/lab/long-night-fixtures.js",
+      "sha256": "473745794261fa15e68c0a2fb19179e7aee86e3df71809333bb8b81c4e61eaba",
+      "bytes": 1067
+    },
+    {
+      "path": "src/lab/long-night-performance.js",
+      "sha256": "af00fc4e7327aad05d018853adbb506c0d27105f6de8893da11c2c767301183a",
+      "bytes": 3518
+    },
+    {
+      "path": "src/lab/long-night-route.js",
+      "sha256": "6e1e58220d8fba4f7c1903435e36872efda333beb0df09ee8a5f0e6a4f8ab911",
+      "bytes": 4997
+    },
+    {
+      "path": "src/lab/long-night-sources.js",
+      "sha256": "5e27bbcdf6568f6fd474057cc592da6cc60ad99b6a777f2e047629eb1853baf4",
+      "bytes": 1888
+    },
+    {
+      "path": "src/lab/machine-course-fixtures.js",
+      "sha256": "0ce883ab269701ba1408387e5244cf9d5edcf044893658de9fc3349005743a0c",
+      "bytes": 1502
+    },
+    {
+      "path": "src/lab/machine-fixtures.js",
+      "sha256": "0393edfb02c9164c4ffe388cb4210964b66a85f87b1e62e020ce8d96e180f146",
+      "bytes": 5196
+    },
+    {
+      "path": "src/lab/machine-performance.js",
+      "sha256": "640d85dc290f6e08bd1f7fcea2d0a6fd8f311689ee74eea65b7aadae241d2a48",
+      "bytes": 3364
+    },
+    {
+      "path": "src/lab/night-departure.js",
+      "sha256": "e50c513d8284d75c98c75f19342299158519e2fa52f3294b765ac6c23a39071e",
+      "bytes": 2061
+    },
+    {
+      "path": "src/lab/playability-detour-fixture.js",
+      "sha256": "25ea86ec36bd7f597d9ea6577fce06d2c947deb977ea852854121169d83808b0",
+      "bytes": 978
+    },
+    {
+      "path": "src/lab/playable-night-route.js",
+      "sha256": "f6781cbf18a42b1e6b3bb738529094fd91f78c8dc9e756431f009b4a1eb44d26",
+      "bytes": 5943
+    },
+    {
+      "path": "src/lab/profiles.js",
+      "sha256": "c850f06e4d6ab211220da85553c7ed4619d0226c20bd46a8b2442ef0883885bc",
+      "bytes": 843
+    },
+    {
+      "path": "src/lab/render.js",
+      "sha256": "56e1bd4bfd7e75f5a1a701631dfd1199efe0c05429f9e918748d7c604f043061",
+      "bytes": 4089
+    },
+    {
+      "path": "src/lab/trial-size.js",
+      "sha256": "44bfa702017b45c7c011c219ce935b55b6299781fb7a355208ef8c62a86a8a33",
+      "bytes": 1028
+    },
+    {
+      "path": "src/long-night/app.js",
+      "sha256": "ea7d855f47d4d377643c29d24f24cca8f0715434bc4e3501c15bc44d0c36246f",
+      "bytes": 10195
+    },
+    {
+      "path": "src/long-night/campaign.js",
+      "sha256": "5540f98b59fa7d14ffe114259cd0d3cbaef290b749857fb5c98dbc10fcffa691",
+      "bytes": 20504
+    },
+    {
+      "path": "src/long-night/content.js",
+      "sha256": "ef2f9e63793e63f5290dd557e28132b54961b176da2babd0d4e3f3e15ef01da4",
+      "bytes": 2297
+    },
+    {
+      "path": "src/long-night/journal.js",
+      "sha256": "1cf264ebc4ef1e74411b26e4f23c38f0c44cf5bf481190f63bcbee5ff289a406",
+      "bytes": 3148
+    },
+    {
+      "path": "src/long-night/services.js",
+      "sha256": "b69ca7efdd873dceae04c92f0a366cd2f04e551a87fd10bb1a95a99d26d97ab2",
+      "bytes": 3920
+    },
+    {
+      "path": "src/long-night/source.js",
+      "sha256": "63500dfc9d797c7385ed7efe9038ca5bc414f9356a2479e05d8067ca13f9450d",
+      "bytes": 2820
+    },
+    {
+      "path": "src/long-night/transfer.js",
+      "sha256": "639e9561d8c02090e8880a471d208172f0a71659b2567066c8f18c424dca7e27",
+      "bytes": 1638
+    },
+    {
+      "path": "src/machines/domain.js",
+      "sha256": "18ba0f52950c90b5f535c0edae00dcc19f5d70c07cb51cdd05750027e88ef6ae",
+      "bytes": 11866
+    },
+    {
+      "path": "src/machines/instruments.js",
+      "sha256": "9fee24a8598544b1e64a5b5973458c0fc921e87ae4c839a563bc51b18bb3f08e",
+      "bytes": 3493
+    },
+    {
+      "path": "src/machines/models.js",
+      "sha256": "05e57a803eec48834d85a9feb39c18f87f3fb44cfc840bfab2ada791595a13d3",
+      "bytes": 5046
+    },
+    {
+      "path": "src/machines/practice-ui.js",
+      "sha256": "a1e3555763bb5fa576b13110de95d885ddd7f45383540ffdbe6b635f4dcd42c2",
+      "bytes": 8667
+    },
+    {
+      "path": "src/machines/practice.js",
+      "sha256": "88ad3fb53a0bddf25e0095495b39958a219c8f172b623e28c0215b649e60cdbc",
+      "bytes": 7847
+    },
+    {
+      "path": "src/machines/sorties.js",
+      "sha256": "301f27b566e81d1a93acc9695f780418c2f8e16c26cc8dfcc9d04951441f77cf",
+      "bytes": 2016
+    },
+    {
+      "path": "src/machines/workshop.js",
+      "sha256": "141ba0baded1185b434fdb8fffb44ed8f798f422ff02eb63972ccf2c5bff4087",
+      "bytes": 7822
+    },
+    {
+      "path": "src/music/app.js",
+      "sha256": "cad927d456b30b75bf16f76e1d34e70eee88bf6cf0589662696f20fb4ed17528",
+      "bytes": 16258
+    },
+    {
+      "path": "src/music/events.js",
+      "sha256": "83d673c2d4527d9e22de17cee6d19fb1c2724a0aea39bb43b8391ace190cbae4",
+      "bytes": 4436
+    },
+    {
+      "path": "src/music/player.js",
+      "sha256": "48424648a09fff344305612e2fa315302de1e24c1af7b4970393cec6042a4039",
+      "bytes": 5920
+    },
+    {
+      "path": "src/music/score.js",
+      "sha256": "d94ed846523a4816e72d220f581432f7fdccb5e5e8d206d42921c25a469ae069",
+      "bytes": 5598
+    },
+    {
+      "path": "src/playability/actors.js",
+      "sha256": "3a64c0d189c6212659ce8fa394008adc65781f7f201e07529e2c018c72d69f71",
+      "bytes": 8248
+    },
+    {
+      "path": "src/playability/presentation.js",
+      "sha256": "62ec9cd7e38ed1d8031728c56c28c1b757334f7326a0e749abab8fa4323b3e60",
+      "bytes": 2279
+    },
+    {
+      "path": "src/playability/resources.js",
+      "sha256": "fed50a5724c1fe16ee387dfded77b31fc8e8019d98ee2ffe122b9215302c337e",
+      "bytes": 6803
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "4f3bbed9f1885b4fc081d72c2eb61df1ba35d6e76a2459c7aaef1921b961bf5a",
+      "bytes": 1130
+    },
+    {
+      "path": "src/signal/app.js",
+      "sha256": "57ac3c4e08a63352b1dc059adb31af8b0db4a18f2b65e9bc44bf86b1f550cc58",
+      "bytes": 14945
+    },
+    {
+      "path": "src/signal/save.js",
+      "sha256": "f7a1b98abe7693a0e9f803ef9eb986151a187597351bf573fb2bed7268a8a9ae",
+      "bytes": 3831
+    },
+    {
+      "path": "src/signal/state.js",
+      "sha256": "794ba013f5f36293b91a2e4305a81fc8066415c6ca274ba18862f6298049be4f",
+      "bytes": 11936
+    },
+    {
+      "path": "src/signal/story.js",
+      "sha256": "7a2e5c444c525808c120be4de58b557fda5a049935f8a1aef681d6c8658732c6",
+      "bytes": 3784
+    },
+    {
+      "path": "src/state.js",
+      "sha256": "3f74c105e22b2b49cad40d975cf03ed6108d3dee10cc2b1831004d3c888e6271",
+      "bytes": 3844
+    },
+    {
+      "path": "src/streets/app.js",
+      "sha256": "c56ec6e6a1793ebc19172d9f53bff04d8d099cad7e604bf341626909dfabced2",
+      "bytes": 6042
+    },
+    {
+      "path": "src/streets/scene.js",
+      "sha256": "8bcd912854776bbab7b26fc4df616c1bb8b493822646f70becccc93265427058",
+      "bytes": 1500
+    },
+    {
+      "path": "src/streets/state.js",
+      "sha256": "b2482145f657975fa58afd21e4669ae4442626a9f760a09d72a3413c4d5dd2a6",
+      "bytes": 6786
+    },
+    {
+      "path": "src/streets/view.js",
+      "sha256": "708ec733296f380c3ecd65c75edd15463ed02fb0a611a7f5ae41e48448149171",
+      "bytes": 1935
+    },
+    {
+      "path": "src/underworld/app.js",
+      "sha256": "267cd324b871eed2d7cd70fb17a4aeba554329a575d27238b0e864148676256c",
+      "bytes": 12761
+    },
+    {
+      "path": "src/underworld/economy.js",
+      "sha256": "6549816d630659becd68529b20e8e145d9faac1033e115538ab241df3dd2e5ea",
+      "bytes": 3936
+    },
+    {
+      "path": "src/underworld/save.js",
+      "sha256": "9194cb9e0de024517afe5efa6dccbab755086b70e4a44bda4a7b9ffe4b151f4c",
+      "bytes": 2898
+    },
+    {
+      "path": "src/underworld/state.js",
+      "sha256": "b4d6d50d8563111c4be125b3237d2bf8c77c220fecbab3ed2ee2cacb6d179ce1",
+      "bytes": 11336
+    },
+    {
+      "path": "style.css",
+      "sha256": "d5991b31ea7a95172438a692d8f6ad007ac35fad24469b5f3945c834b59ea2cd",
+      "bytes": 11624
+    },
+    {
+      "path": "vendor/LOCK.json",
+      "sha256": "c3317add65d769249ade51ac41725fae9e40b508b3f67997cb044472f732d56b",
+      "bytes": 7531
+    },
+    {
+      "path": "vendor/fpsjs/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "vendor/fpsjs/NOTICE",
+      "sha256": "1cadc42ae52cb677f340f32855541740628bc2774c5fd6fdc9b3526e2da12f46",
+      "bytes": 528
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/floor.js",
+      "sha256": "c103b4e8574481b5ce8a19093ee399a979f1be2a879dfb3f38e39b02197771df",
+      "bytes": 3761
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/scene.js",
+      "sha256": "4bdd43bd9e9c182343b9d49d71366e5781f1091cb7ae07a89a351218cfd56420",
+      "bytes": 5060
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/station.js",
+      "sha256": "46504ada37c95294746fba8ac492bae3db3c34f5b7a3364a78ccd6fe0b161ae1",
+      "bytes": 1934
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/view.js",
+      "sha256": "8bd4e8c0cbec24880562e4035c0b562576b30ea7047341ca6d3e9047d708af74",
+      "bytes": 2387
+    },
+    {
+      "path": "vendor/fpsjs/modules/hybrid/world.js",
+      "sha256": "5a5b7dc61d16813b218e0238a15e426943fb0cfe36481ece7eb9704384a9e656",
+      "bytes": 1702
+    },
+    {
+      "path": "vendor/fpsjs/modules/materials/program.js",
+      "sha256": "5ec051cc613129732a9cef293ec35eabf945d7a7ac2b3a1af9f202d3244d72b3",
+      "bytes": 1186
+    },
+    {
+      "path": "vendor/fpsjs/modules/proving-ground/clock.js",
+      "sha256": "64a204e9473b975f35d6c344a1e516dbdb483a58f49a31635dce1162b3f1c118",
+      "bytes": 836
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/orbit.js",
+      "sha256": "8a0e0c900c466f3b41167e8d1efdfcbe4de47d6c0336fcdad710bc299d2954e7",
+      "bytes": 2904
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/pass.js",
+      "sha256": "33d51473b74ed7b7a90d052ce1cb17a4bac107eb708cec6dd126a9bdaa29759d",
+      "bytes": 5002
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/sample.js",
+      "sha256": "b4e9659e2190e0c477123c1138d32d2eade5f76d7288701d6166cbad5893a578",
+      "bytes": 957
+    },
+    {
+      "path": "vendor/fpsjs/modules/radiance/splats.js",
+      "sha256": "55f79effbf8ea7365add10738a159ebe419c383ad96a7f19b2e72a8c43a339a6",
+      "bytes": 2863
+    },
+    {
+      "path": "vendor/fpsjs/modules/sdk/index.js",
+      "sha256": "247ad87f3dd32e949b8506b8799f38366af97989426a5fe664cea050d6032bda",
+      "bytes": 673
+    },
+    {
+      "path": "vendor/fpsjs/modules/sdk/mission.js",
+      "sha256": "6f5ce605517b9b8e35b97cbf841a2d6f0dc678ae492c5ad31642343ff9943a11",
+      "bytes": 3231
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/NOTICE",
+      "sha256": "3e00b198d9b7e8cf9aba1b6095caf815dd276bd7cff6c3e517927bf690c2c302",
+      "bytes": 15487
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/UPSTREAM-MANIFEST.json",
+      "sha256": "9e9bf9bec5af610c5e990112858610217ff200c419c518a53742f6c44ec17698",
+      "bytes": 4523
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/chip-audio/index.js",
+      "sha256": "7602c958dc91953e043cf11dd52c7b6e0274abba8e01841e6a30947be5ed6385",
+      "bytes": 9930
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/collision/index.js",
+      "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1",
+      "bytes": 12454
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/math/index.js",
+      "sha256": "4f4ebf0786b97342c11004b8830a535890b16693458a0436edb1fc581a411da7",
+      "bytes": 3042
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/render-packing/index.js",
+      "sha256": "c42239a5be626feb53f11243dddaa034821daaa7ca667741495420dca8558733",
+      "bytes": 2951
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/render-webgl/index.js",
+      "sha256": "b23b2c427d3bf8b29c991e3cf676bcda13bdffa9dae88bbb9f0f4594088aba2d",
+      "bytes": 7559
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/time/index.js",
+      "sha256": "de94c0bc04e6a269504c5742455ce114f824c2c0d9d59a2fd94555df5d9bb4a2",
+      "bytes": 2752
+    },
+    {
+      "path": "vendor/fpsjs/vendor/vanillajs/modules/vehicle-audio/index.js",
+      "sha256": "fae1d9d8a9c68cffc02deb5233baf66e8ce94085d813c6e71111f8c456e0b283",
+      "bytes": 6238
+    }
+  ],
+  "servedMatchesSourceAtStart": true,
+  "packageManifestSha256": "ec96755c418f994e771dea6f9b948554c67f1ca670afcd3cf6759b24cb740ea2",
+  "playwright": "1.56.0",
+  "driverSha256": "e4427b8bfb71f7c47c8cc8d24a10e2f2bdf3fa2a1a5de1a5b447b2c1f4048a83",
+  "viewport": {
+    "width": 960,
+    "height": 800
+  },
+  "branch": "guild",
+  "limitations": [
+    "Native keyboard route, not a human playthrough.",
+    "SwiftShader observations do not establish owner hardware performance."
+  ],
+  "chromium": "141.0.7390.37",
+  "initialLoad": {
+    "navigation": {
+      "name": "http://127.0.0.1:41807/Seclusion/",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 411.5,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.0",
+      "renderBlockingStatus": "non-blocking",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 0.09999999962747097,
+      "domainLookupStart": 3.900000000372529,
+      "domainLookupEnd": 4,
+      "connectStart": 4,
+      "secureConnectionStart": 0,
+      "connectEnd": 4.099999999627471,
+      "requestStart": 4.199999999254942,
+      "responseStart": 6.400000000372529,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 6.400000000372529,
+      "responseEnd": 7.599999999627471,
+      "transferSize": 23179,
+      "encodedBodySize": 22879,
+      "decodedBodySize": 22879,
+      "responseStatus": 200,
+      "serverTiming": [],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 14.5,
+      "domContentLoadedEventStart": 408.90000000037253,
+      "domContentLoadedEventEnd": 408.90000000037253,
+      "domComplete": 411.5,
+      "loadEventStart": 411.5,
+      "loadEventEnd": 411.5,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null
+    },
+    "readyMs": 430.09999999962747,
+    "heapBytes": 33100000
+  },
+  "observedMaxSpeed": {
+    "street": 8.64,
+    "air": 18.0
+  },
+  "interactionTicks": [
+    {
+      "key": "Escape",
+      "beforeTick": 16,
+      "afterTick": 16,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        0.0,
+        23.0
+      ],
+      "notice": "none",
+      "wallMs": 21.279758999298792
+    },
+    {
+      "key": "e",
+      "beforeTick": 453,
+      "afterTick": 456,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        2.847778,
+        23.880329
+      ],
+      "notice": "none",
+      "wallMs": 64.20227600028738
+    },
+    {
+      "key": "e",
+      "beforeTick": 520,
+      "afterTick": 531,
+      "beforeMode": "ground",
+      "afterMode": "street",
+      "position": [
+        0.0,
+        19.0
+      ],
+      "notice": "none",
+      "wallMs": 231.06453000036709
+    },
+    {
+      "key": "r",
+      "beforeTick": 3347,
+      "afterTick": 3348,
+      "beforeMode": "street",
+      "afterMode": "street",
+      "position": [
+        83.759619,
+        138.574467
+      ],
+      "notice": "reload-start",
+      "wallMs": 18.41093599978194
+    },
+    {
+      "key": "e",
+      "beforeTick": 3755,
+      "afterTick": 3762,
+      "beforeMode": "street",
+      "afterMode": "ground",
+      "position": [
+        86.5455,
+        170.996173
+      ],
+      "notice": "none",
+      "wallMs": 209.53443100006552
+    },
+    {
+      "key": "r",
+      "beforeTick": 6371,
+      "afterTick": 6374,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        175.397127,
+        169.06852
+      ],
+      "notice": "none",
+      "wallMs": 10.670179000953794
+    },
+    {
+      "key": "e",
+      "beforeTick": 6674,
+      "afterTick": 6677,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        173.218666,
+        182.641945
+      ],
+      "notice": "none",
+      "wallMs": 36.40923100101645
+    },
+    {
+      "key": "e",
+      "beforeTick": 6712,
+      "afterTick": 6717,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        173.218666,
+        182.641945
+      ],
+      "notice": "none",
+      "wallMs": 68.44592900051794
+    },
+    {
+      "key": "e",
+      "beforeTick": 9347,
+      "afterTick": 9355,
+      "beforeMode": "ground",
+      "afterMode": "street",
+      "position": [
+        83.9455,
+        170.996173
+      ],
+      "notice": "none",
+      "wallMs": 149.87896899947373
+    },
+    {
+      "key": "e",
+      "beforeTick": 12464,
+      "afterTick": 12472,
+      "beforeMode": "street",
+      "afterMode": "ground",
+      "position": [
+        2.674869,
+        24.740308
+      ],
+      "notice": "none",
+      "wallMs": 186.5326710012596
+    },
+    {
+      "key": "e",
+      "beforeTick": 12484,
+      "afterTick": 12488,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        3.046513,
+        24.36949
+      ],
+      "notice": "none",
+      "wallMs": 32.013136999012204
+    },
+    {
+      "key": "e",
+      "beforeTick": 13486,
+      "afterTick": 13496,
+      "beforeMode": "ground",
+      "afterMode": "air",
+      "position": [
+        5.0,
+        -23.4
+      ],
+      "notice": "none",
+      "wallMs": 227.72556699965207
+    },
+    {
+      "key": "r",
+      "beforeTick": 15511,
+      "afterTick": 15512,
+      "beforeMode": "air",
+      "afterMode": "air",
+      "position": [
+        227.425158,
+        225.453178
+      ],
+      "notice": "reload-start",
+      "wallMs": 17.523494998386013
+    },
+    {
+      "key": "e",
+      "beforeTick": 18304,
+      "afterTick": 18312,
+      "beforeMode": "air",
+      "afterMode": "ground",
+      "position": [
+        -81.4,
+        -172.0
+      ],
+      "notice": "none",
+      "wallMs": 209.61491100024432
+    },
+    {
+      "key": "r",
+      "beforeTick": 23936,
+      "afterTick": 23940,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        -137.943711,
+        -387.457633
+      ],
+      "notice": "none",
+      "wallMs": 82.46969199899468
+    },
+    {
+      "key": "r",
+      "beforeTick": 26881,
+      "afterTick": 26884,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        -322.0267,
+        -375.778039
+      ],
+      "notice": "none",
+      "wallMs": 16.105864000564907
+    },
+    {
+      "key": "e",
+      "beforeTick": 28163,
+      "afterTick": 28166,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        -344.126023,
+        -333.523212
+      ],
+      "notice": "none",
+      "wallMs": 29.433446001348784
+    },
+    {
+      "key": "e",
+      "beforeTick": 30129,
+      "afterTick": 30131,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        -344.0,
+        -333.0
+      ],
+      "notice": "none",
+      "wallMs": 37.34738300045137
+    },
+    {
+      "key": "e",
+      "beforeTick": 30247,
+      "afterTick": 30250,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        -338.255407,
+        -331.408742
+      ],
+      "notice": "none",
+      "wallMs": 24.743392001255415
+    },
+    {
+      "key": "e",
+      "beforeTick": 30396,
+      "afterTick": 30399,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        -344.0,
+        -333.0
+      ],
+      "notice": "none",
+      "wallMs": 11.726949996955227
+    },
+    {
+      "key": "e",
+      "beforeTick": 40156,
+      "afterTick": 40165,
+      "beforeMode": "ground",
+      "afterMode": "air",
+      "position": [
+        -84.0,
+        -172.0
+      ],
+      "notice": "none",
+      "wallMs": 138.5730900001363
+    },
+    {
+      "key": "e",
+      "beforeTick": 41694,
+      "afterTick": 41703,
+      "beforeMode": "air",
+      "afterMode": "ground",
+      "position": [
+        2.4,
+        -23.4
+      ],
+      "notice": "none",
+      "wallMs": 163.02204100065865
+    },
+    {
+      "key": "e",
+      "beforeTick": 42431,
+      "afterTick": 42435,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        2.983363,
+        23.638135
+      ],
+      "notice": "none",
+      "wallMs": 57.01101899830974
+    },
+    {
+      "key": "Escape",
+      "beforeTick": 42486,
+      "afterTick": 42486,
+      "beforeMode": "ground",
+      "afterMode": "ground",
+      "position": [
+        2.983363,
+        23.638135
+      ],
+      "notice": "none",
+      "wallMs": 9.72099900172907
+    }
+  ],
+  "combat": [
+    {
+      "target": "garage-watch",
+      "tick": 250,
+      "mode": "ground",
+      "health": "100",
+      "mag": "10",
+      "mountedMag": "",
+      "kills": "0",
+      "targetRemains": false
+    },
+    {
+      "target": "sortie-road",
+      "tick": 396,
+      "mode": "ground",
+      "health": "100",
+      "mag": "8",
+      "mountedMag": "",
+      "kills": "0",
+      "targetRemains": false
+    },
+    {
+      "target": "exchange-watch",
+      "tick": 706,
+      "mode": "street",
+      "health": "100",
+      "mag": "8",
+      "mountedMag": "10",
+      "kills": "0",
+      "targetRemains": false
+    },
+    {
+      "target": "hostile-district-3-building-1-patrol",
+      "tick": 2677,
+      "mode": "street",
+      "health": "100",
+      "mag": "8",
+      "mountedMag": "8",
+      "kills": "0",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-3-building-1-patrol",
+      "tick": 2694,
+      "mode": "street",
+      "health": "100",
+      "mag": "8",
+      "mountedMag": "6",
+      "kills": "0",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-3-building-1-patrol",
+      "tick": 2711,
+      "mode": "street",
+      "health": "100",
+      "mag": "8",
+      "mountedMag": "4",
+      "kills": "0",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-3-building-1-patrol",
+      "tick": 2729,
+      "mode": "street",
+      "health": "100",
+      "mag": "8",
+      "mountedMag": "2",
+      "kills": "1",
+      "targetRemains": false
+    },
+    {
+      "target": "breaker-road",
+      "tick": 3343,
+      "mode": "street",
+      "health": "100",
+      "mag": "8",
+      "mountedMag": "0",
+      "kills": "1",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-road",
+      "tick": 3406,
+      "mode": "street",
+      "health": "100",
+      "mag": "8",
+      "mountedMag": "10",
+      "kills": "1",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-road",
+      "tick": 3424,
+      "mode": "street",
+      "health": "100",
+      "mag": "8",
+      "mountedMag": "8",
+      "kills": "1",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-road",
+      "tick": 3442,
+      "mode": "street",
+      "health": "100",
+      "mag": "8",
+      "mountedMag": "6",
+      "kills": "2",
+      "targetRemains": false
+    },
+    {
+      "target": "breaker-guardian",
+      "tick": 6297,
+      "mode": "ground",
+      "health": "94",
+      "mag": "6",
+      "mountedMag": "",
+      "kills": "2",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-guardian",
+      "tick": 6311,
+      "mode": "ground",
+      "health": "94",
+      "mag": "5",
+      "mountedMag": "",
+      "kills": "2",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-guardian",
+      "tick": 6327,
+      "mode": "ground",
+      "health": "94",
+      "mag": "4",
+      "mountedMag": "",
+      "kills": "2",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-guardian",
+      "tick": 6341,
+      "mode": "ground",
+      "health": "94",
+      "mag": "3",
+      "mountedMag": "",
+      "kills": "2",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-guardian",
+      "tick": 6356,
+      "mode": "ground",
+      "health": "88",
+      "mag": "1",
+      "mountedMag": "",
+      "kills": "2",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-guardian",
+      "tick": 6371,
+      "mode": "ground",
+      "health": "88",
+      "mag": "0",
+      "mountedMag": "",
+      "kills": "2",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-guardian",
+      "tick": 6430,
+      "mode": "ground",
+      "health": "88",
+      "mag": "10",
+      "mountedMag": "",
+      "kills": "3",
+      "targetRemains": false
+    },
+    {
+      "target": "street-watch",
+      "tick": 12791,
+      "mode": "ground",
+      "health": "88",
+      "mag": "8",
+      "mountedMag": "",
+      "kills": "3",
+      "targetRemains": false
+    },
+    {
+      "target": "sortie-air",
+      "tick": 13422,
+      "mode": "ground",
+      "health": "88",
+      "mag": "6",
+      "mountedMag": "",
+      "kills": "3",
+      "targetRemains": false
+    },
+    {
+      "target": "hostile-district-3-building-0-patrol",
+      "tick": 14772,
+      "mode": "air",
+      "health": "88",
+      "mag": "6",
+      "mountedMag": "10",
+      "kills": "3",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-3-building-0-patrol",
+      "tick": 14789,
+      "mode": "air",
+      "health": "88",
+      "mag": "6",
+      "mountedMag": "8",
+      "kills": "3",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-3-building-0-patrol",
+      "tick": 14806,
+      "mode": "air",
+      "health": "88",
+      "mag": "6",
+      "mountedMag": "6",
+      "kills": "3",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-3-building-0-patrol",
+      "tick": 14824,
+      "mode": "air",
+      "health": "88",
+      "mag": "6",
+      "mountedMag": "4",
+      "kills": "4",
+      "targetRemains": false
+    },
+    {
+      "target": "breaker-air",
+      "tick": 15491,
+      "mode": "air",
+      "health": "88",
+      "mag": "6",
+      "mountedMag": "2",
+      "kills": "4",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-air",
+      "tick": 15508,
+      "mode": "air",
+      "health": "88",
+      "mag": "6",
+      "mountedMag": "0",
+      "kills": "4",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-air",
+      "tick": 15569,
+      "mode": "air",
+      "health": "88",
+      "mag": "6",
+      "mountedMag": "10",
+      "kills": "4",
+      "targetRemains": true
+    },
+    {
+      "target": "breaker-air",
+      "tick": 15586,
+      "mode": "air",
+      "health": "88",
+      "mag": "6",
+      "mountedMag": "8",
+      "kills": "5",
+      "targetRemains": false
+    },
+    {
+      "target": "hostile-district-0-building-2-patrol",
+      "tick": 22940,
+      "mode": "ground",
+      "health": "88",
+      "mag": "4",
+      "mountedMag": "",
+      "kills": "5",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-2-patrol",
+      "tick": 22955,
+      "mode": "ground",
+      "health": "85",
+      "mag": "3",
+      "mountedMag": "",
+      "kills": "5",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-2-patrol",
+      "tick": 22971,
+      "mode": "ground",
+      "health": "85",
+      "mag": "2",
+      "mountedMag": "",
+      "kills": "5",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-2-patrol",
+      "tick": 22985,
+      "mode": "ground",
+      "health": "85",
+      "mag": "1",
+      "mountedMag": "",
+      "kills": "6",
+      "targetRemains": false
+    },
+    {
+      "target": "hostile-district-0-building-3-patrol",
+      "tick": 23933,
+      "mode": "ground",
+      "health": "69",
+      "mag": "0",
+      "mountedMag": "",
+      "kills": "6",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-3-patrol",
+      "tick": 23988,
+      "mode": "ground",
+      "health": "61",
+      "mag": "10",
+      "mountedMag": "",
+      "kills": "6",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-3-patrol",
+      "tick": 24003,
+      "mode": "ground",
+      "health": "61",
+      "mag": "9",
+      "mountedMag": "",
+      "kills": "6",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-3-patrol",
+      "tick": 24017,
+      "mode": "ground",
+      "health": "61",
+      "mag": "8",
+      "mountedMag": "",
+      "kills": "6",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-3-patrol",
+      "tick": 24031,
+      "mode": "ground",
+      "health": "61",
+      "mag": "7",
+      "mountedMag": "",
+      "kills": "6",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-3-patrol",
+      "tick": 24047,
+      "mode": "ground",
+      "health": "61",
+      "mag": "5",
+      "mountedMag": "",
+      "kills": "6",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-3-patrol",
+      "tick": 24063,
+      "mode": "ground",
+      "health": "61",
+      "mag": "4",
+      "mountedMag": "",
+      "kills": "6",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-3-patrol",
+      "tick": 24077,
+      "mode": "ground",
+      "health": "61",
+      "mag": "3",
+      "mountedMag": "",
+      "kills": "6",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-3-patrol",
+      "tick": 24091,
+      "mode": "ground",
+      "health": "61",
+      "mag": "2",
+      "mountedMag": "",
+      "kills": "6",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-3-patrol",
+      "tick": 24105,
+      "mode": "ground",
+      "health": "61",
+      "mag": "1",
+      "mountedMag": "",
+      "kills": "7",
+      "targetRemains": false
+    },
+    {
+      "target": "hostile-district-0-building-0-patrol",
+      "tick": 26881,
+      "mode": "ground",
+      "health": "61",
+      "mag": "0",
+      "mountedMag": "",
+      "kills": "7",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-0-patrol",
+      "tick": 26933,
+      "mode": "ground",
+      "health": "61",
+      "mag": "10",
+      "mountedMag": "",
+      "kills": "7",
+      "targetRemains": true
+    },
+    {
+      "target": "hostile-district-0-building-0-patrol",
+      "tick": 26977,
+      "mode": "ground",
+      "health": "61",
+      "mag": "8",
+      "mountedMag": "",
+      "kills": "8",
+      "targetRemains": false
+    }
+  ],
+  "frameIntervals": {
+    "samples": 19636,
+    "medianMs": 33.39999999999418,
+    "p95Ms": 50.09999999997672,
+    "worstMs": 383.29999999999995,
+    "scope": "Active RAF intervals including native input automation and screenshots."
+  },
+  "workingSets": {
+    "visibleChunks": {
+      "minimum": 1,
+      "maximum": 63
+    },
+    "retainedChunks": {
+      "minimum": 16,
+      "maximum": 69
+    },
+    "submittedVertices": {
+      "minimum": 432,
+      "maximum": 175932
+    },
+    "retainedBytes": {
+      "minimum": 1233792,
+      "maximum": 4518720
+    },
+    "cpuGeometryBytes": {
+      "minimum": 9764928,
+      "maximum": 9764928
+    },
+    "nearbySites": {
+      "minimum": 0,
+      "maximum": 3
+    },
+    "totalChunks": {
+      "minimum": 76,
+      "maximum": 76
+    }
+  },
+  "memoryBeforeReload": 33100000,
+  "saveWallSeconds": 15.689944478999678,
+  "restoreWallSeconds": 16.062428590998024,
+  "environment": {
+    "width": 919,
+    "height": 517,
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "heap": 33100000
+  },
+  "travelMetres": {
+    "ground": 1901.882864449307,
+    "street": 465.5921564260273,
+    "air": 1095.1698811279273
+  },
+  "travelScope": "Sampled planar path lengths; excludes vertical lift/climb and vehicle handoff displacement.",
+  "wallSeconds": 745.0204280450016,
+  "simulatedSeconds": 708.1,
+  "files": [
+    {
+      "path": "after-load.json",
+      "bytes": 979087,
+      "sha256": "028f9ef77a4e63c49e762f64788981fa705dc131ff31b99239261a203edacf1b"
+    },
+    {
+      "path": "air-combat.png",
+      "bytes": 100626,
+      "sha256": "b1bda4ccc7aafcabe8ca26942b9e340ac8ae3d482a063dee976d5b092a9e0135"
+    },
+    {
+      "path": "before-save.json",
+      "bytes": 979087,
+      "sha256": "028f9ef77a4e63c49e762f64788981fa705dc131ff31b99239261a203edacf1b"
+    },
+    {
+      "path": "frame-intervals.json",
+      "bytes": 297671,
+      "sha256": "7b4c0b3ce1b58497ebef7b8ff3d8d9cef94b09c4cd086224de6acf39ca545625"
+    },
+    {
+      "path": "guardian.png",
+      "bytes": 75069,
+      "sha256": "51fc8a42653e363f0bd2817c6ef9f126214746d52bd8ac6f1a189fbabe97d33b"
+    },
+    {
+      "path": "live-guardian-video-frame-106.png",
+      "bytes": 354844,
+      "sha256": "4cde51b811d21f2d0db51b58c0212ac4e7ecf96610e24cb633bb226585f5a25b"
+    },
+    {
+      "path": "live-guardian-video-frame-107.5.png",
+      "bytes": 217353,
+      "sha256": "a28fc22a3f3e6e0973253fa847b3927b01a3e42803824baaf7cba8d3f5f6101e"
+    },
+    {
+      "path": "live-guardian-video-frame-108.5.png",
+      "bytes": 311849,
+      "sha256": "e872dbb28e7831109c84b64965a514651a3b4d43d41b071602dc40e7f4f45730"
+    },
+    {
+      "path": "live-guardian-video-frame-109.5.png",
+      "bytes": 328314,
+      "sha256": "4b4d0b33645301a342ab0fc7969773864fc595ea5849207f75a190f0c58715a6"
+    },
+    {
+      "path": "live-opponent-video-frame-107.png",
+      "bytes": 355301,
+      "sha256": "fdf3f91cdbff40926d476e58bf530332feceeba2bce44c5cb0a012c9049995c7"
+    },
+    {
+      "path": "live-opponent-video-frame-4.png",
+      "bytes": 640610,
+      "sha256": "377edca62d2a1f23f0e135fabd4530f9176880a36f80a7cedbe4c335473dcb46"
+    },
+    {
+      "path": "live-opponent-video-frame-5.png",
+      "bytes": 618844,
+      "sha256": "1e85f054954603950018e653cffc493e568c02554422944bd7162918d267b035"
+    },
+    {
+      "path": "operation-complete.png",
+      "bytes": 452118,
+      "sha256": "6e545975d8fc1659fd5ca19e7b4ac3235e0cd488aeba11a85bf087e5a879570e"
+    },
+    {
+      "path": "remote-recovery.png",
+      "bytes": 78491,
+      "sha256": "175bebaa1dd8161a752d33e077c8b55a14817555e99eb785920fffc579870619"
+    },
+    {
+      "path": "road-combat.png",
+      "bytes": 94009,
+      "sha256": "55db3f0cc1240b817f02ae243771fdde4e7db07e36dd022896287eb62a0075e8"
+    },
+    {
+      "path": "start.png",
+      "bytes": 423125,
+      "sha256": "a395b09d1ab70d41d52495dee4174e9f2d9c0173b65d83f0752218c4c00ea737"
+    },
+    {
+      "path": "underground-cipher.png",
+      "bytes": 80456,
+      "sha256": "66fc54b72ec686124e54079322ec03ab89202c713321f55e721ee18ebe243e75"
+    },
+    {
+      "path": "video/1b6d3711dc20e263867187a14483cb0f.webm",
+      "bytes": 68275425,
+      "sha256": "3bd2185259d39fd43030796fcf8425ff44e8bdce5f5f6afc637485a315de0d7e"
+    },
+    {
+      "path": "working-sets.json",
+      "bytes": 3243450,
+      "sha256": "19b053672dce73ba11a727ee2e63fb885b78b8ff1243f0856a286204766c9c0b"
+    }
+  ],
+  "source": {
+    "repository": "QSOLKCB/Seclusion",
+    "commit": "9c58cd8c4dc8e6c71b17c6ce3aca14556aed5443",
+    "tree": "283fef5a0331fd8db90446f0a0fb616cd6fb2cbe",
+    "worktreeStatus": "M README.md\n M ROADMAP-V2.md\n M ROADMAP.md\n M docs/evidence/sec-combat-001/current-foundry.json\n M docs/evidence/sec-combat-001/equipment-ui.json\n M docs/evidence/sec-combat-001/heavy-practice.png\n M docs/evidence/sec-combat-001/signal-practice.png\n?? docs/SEC-COMBAT-001.md\n?? docs/evidence/SEC-COMBAT-001-PUBLIC-RESOURCES.json\n?? docs/evidence/SEC-COMBAT-001-REGRESSION.json\n?? docs/evidence/sec-combat-001/current-foundry-3bced16.json\n?? docs/evidence/sec-combat-001/equipment-ui-3bced16.json\n?? scripts/hostile_checkpoint_acceptance.py"
+  },
+  "fullLocalReceiptSha256": "0fd9173c969c1096eb36fdeb4b9020996b2f5dd636b0f9dd5233cee2948a6bef",
+  "qualifiedRuntime": {
+    "commit": "4e5c7d1e853355af006710b6573b2650060241f4",
+    "tree": "679f3a8e10cae777c838208dbe17c6e213f537c7",
+    "zipSha256": "1f65957e93c01f682e3497f53e8509f1d39e2fd1d7d36b495d67d278341bf782"
+  },
+  "route": [
+    {
+      "action": "Fresh Hostile City twelve loaded and forty-eight reserve",
+      "wallSeconds": 1.6296317880005518,
+      "travelMetres": {
+        "ground": 0.0,
+        "street": 0.0,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "20",
+        "mode": "ground",
+        "x": "0",
+        "z": "23",
+        "yaw": "0",
+        "pitch": "0",
+        "speed": "0",
+        "health": "100",
+        "mag": "12",
+        "reserve": "48",
+        "shots": "0",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0",
+        "carZ": "19",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "0",
+        "hostileBranch": "",
+        "hostileKills": "0",
+        "hostileSequence": "0",
+        "hostileCollected": "",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Chose faction at physical Garage terminal",
+      "wallSeconds": 9.50653970500025,
+      "travelMetres": {
+        "ground": 3.224991347803887,
+        "street": 0.0,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "456",
+        "mode": "ground",
+        "x": "2.847778",
+        "z": "23.880329",
+        "yaw": "0.064",
+        "pitch": "0",
+        "speed": "0",
+        "health": "100",
+        "mag": "8",
+        "reserve": "48",
+        "shots": "4",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0",
+        "carZ": "19",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "1",
+        "hostileBranch": "guild",
+        "hostileKills": "0",
+        "hostileSequence": "1",
+        "hostileCollected": "",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 17.44517080500009,
+      "travelMetres": {
+        "ground": 7.649965751563189,
+        "street": 34.206335,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        54
+      ],
+      "state": {
+        "tick": "922",
+        "mode": "street",
+        "x": "0",
+        "z": "53.206335",
+        "yaw": "-2.821592654",
+        "pitch": "0",
+        "speed": "0",
+        "health": "100",
+        "mag": "8",
+        "reserve": "48",
+        "shots": "4",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0",
+        "carZ": "53.206335",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "1",
+        "hostileBranch": "guild",
+        "hostileKills": "0",
+        "hostileSequence": "1",
+        "hostileCollected": "",
+        "mountedMag": "10",
+        "mountedReserve": "48",
+        "mountedShots": "2",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 21.63641778800047,
+      "travelMetres": {
+        "ground": 7.649965751563189,
+        "street": 60.320668,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        80
+      ],
+      "state": {
+        "tick": "1173",
+        "mode": "street",
+        "x": "0",
+        "z": "79.320668",
+        "yaw": "-2.821592654",
+        "pitch": "0",
+        "speed": "0",
+        "health": "100",
+        "mag": "8",
+        "reserve": "48",
+        "shots": "4",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0",
+        "carZ": "79.320668",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "1",
+        "hostileBranch": "guild",
+        "hostileKills": "0",
+        "hostileSequence": "1",
+        "hostileCollected": "",
+        "mountedMag": "10",
+        "mountedReserve": "48",
+        "mountedShots": "2",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 28.650732519001394,
+      "travelMetres": {
+        "ground": 7.649965751563189,
+        "street": 108.499671,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        128
+      ],
+      "state": {
+        "tick": "1595",
+        "mode": "street",
+        "x": "0",
+        "z": "127.499671",
+        "yaw": "-2.821592654",
+        "pitch": "0",
+        "speed": "0",
+        "health": "100",
+        "mag": "8",
+        "reserve": "48",
+        "shots": "4",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0",
+        "carZ": "127.499671",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "1",
+        "hostileBranch": "guild",
+        "hostileKills": "0",
+        "hostileSequence": "1",
+        "hostileCollected": "",
+        "mountedMag": "10",
+        "mountedReserve": "48",
+        "mountedShots": "2",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 48.53058343900011,
+      "travelMetres": {
+        "ground": 7.649965751563189,
+        "street": 191.61375240064206,
+        "air": 0.0
+      },
+      "target": [
+        84,
+        128
+      ],
+      "state": {
+        "tick": "2787",
+        "mode": "street",
+        "x": "82.864585",
+        "z": "128.08019",
+        "yaw": "-0.581592654",
+        "pitch": "0",
+        "speed": "0",
+        "health": "100",
+        "mag": "8",
+        "reserve": "48",
+        "shots": "4",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "82.864585",
+        "carZ": "128.08019",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "1",
+        "hostileBranch": "guild",
+        "hostileKills": "1",
+        "hostileSequence": "1",
+        "hostileCollected": "",
+        "mountedMag": "2",
+        "mountedReserve": "48",
+        "mountedShots": "10",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 64.27118601199982,
+      "travelMetres": {
+        "ground": 7.649965751563189,
+        "street": 234.7827322460259,
+        "air": 0.0
+      },
+      "target": [
+        84,
+        172
+      ],
+      "state": {
+        "tick": "3731",
+        "mode": "street",
+        "x": "83.9455",
+        "z": "170.996173",
+        "yaw": "3.013592653",
+        "pitch": "-0.048",
+        "speed": "0",
+        "health": "100",
+        "mag": "8",
+        "reserve": "48",
+        "shots": "4",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "83.9455",
+        "carZ": "170.996173",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "2",
+        "hostileBranch": "guild",
+        "hostileKills": "2",
+        "hostileSequence": "1",
+        "hostileCollected": "",
+        "mountedMag": "6",
+        "mountedReserve": "36",
+        "mountedShots": "18",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Defeated guardian and recovered breaker key",
+      "wallSeconds": 114.23498072999973,
+      "travelMetres": {
+        "ground": 188.90521228327557,
+        "street": 234.7827322460259,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "6709",
+        "mode": "ground",
+        "x": "173.218666",
+        "z": "182.641945",
+        "yaw": "2.971312653",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "10",
+        "reserve": "36",
+        "shots": "14",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "83.9455",
+        "carZ": "170.996173",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "3",
+        "hostileBranch": "guild",
+        "hostileKills": "3",
+        "hostileSequence": "1",
+        "hostileCollected": "",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Collected physical guardian supply",
+      "wallSeconds": 114.38627846100098,
+      "travelMetres": {
+        "ground": 188.90521228327557,
+        "street": 234.7827322460259,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "6717",
+        "mode": "ground",
+        "x": "173.218666",
+        "z": "182.641945",
+        "yaw": "2.971312653",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "10",
+        "reserve": "60",
+        "shots": "14",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "83.9455",
+        "carZ": "170.996173",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "3",
+        "hostileBranch": "guild",
+        "hostileKills": "3",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 173.82810246900044,
+      "travelMetres": {
+        "ground": 369.53808621154224,
+        "street": 278.5007775927115,
+        "air": 0.0
+      },
+      "target": [
+        84,
+        128
+      ],
+      "state": {
+        "tick": "10282",
+        "mode": "street",
+        "x": "83.943737",
+        "z": "128.532176",
+        "yaw": "-3.119872654",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "10",
+        "reserve": "60",
+        "shots": "14",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "83.943737",
+        "carZ": "128.532176",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "4",
+        "hostileBranch": "guild",
+        "hostileKills": "3",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "6",
+        "mountedReserve": "36",
+        "mountedShots": "18",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 189.53170384999976,
+      "travelMetres": {
+        "ground": 369.53808621154224,
+        "street": 362.0606634476664,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        128
+      ],
+      "state": {
+        "tick": "11225",
+        "mode": "street",
+        "x": "0.588717",
+        "z": "128.012194",
+        "yaw": "-3.119872654",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "10",
+        "reserve": "60",
+        "shots": "14",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0.588717",
+        "carZ": "128.012194",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "4",
+        "hostileBranch": "guild",
+        "hostileKills": "3",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "6",
+        "mountedReserve": "36",
+        "mountedShots": "18",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 201.40165228800106,
+      "travelMetres": {
+        "ground": 369.53808621154224,
+        "street": 410.00814814494487,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        80
+      ],
+      "state": {
+        "tick": "11937",
+        "mode": "street",
+        "x": "0.070088",
+        "z": "80.304839",
+        "yaw": "-3.119872654",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "10",
+        "reserve": "60",
+        "shots": "14",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0.070088",
+        "carZ": "80.304839",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "4",
+        "hostileBranch": "guild",
+        "hostileKills": "3",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "6",
+        "mountedReserve": "36",
+        "mountedShots": "18",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 205.5558086580004,
+      "travelMetres": {
+        "ground": 369.53808621154224,
+        "street": 435.72339902264304,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        54
+      ],
+      "state": {
+        "tick": "12186",
+        "mode": "street",
+        "x": "0.064242",
+        "z": "54.60372",
+        "yaw": "-3.119872654",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "10",
+        "reserve": "60",
+        "shots": "14",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0.064242",
+        "carZ": "54.60372",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "4",
+        "hostileBranch": "guild",
+        "hostileKills": "3",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "6",
+        "mountedReserve": "36",
+        "mountedShots": "18",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road destination",
+      "wallSeconds": 210.18672272000003,
+      "travelMetres": {
+        "ground": 369.53808621154224,
+        "street": 465.5921564260273,
+        "air": 0.0
+      },
+      "target": [
+        0,
+        24
+      ],
+      "state": {
+        "tick": "12464",
+        "mode": "street",
+        "x": "0.074869",
+        "z": "24.740308",
+        "yaw": "-3.119872654",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "10",
+        "reserve": "60",
+        "shots": "14",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0.074869",
+        "carZ": "24.740308",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "4",
+        "hostileBranch": "guild",
+        "hostileKills": "3",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "6",
+        "mountedReserve": "36",
+        "mountedShots": "18",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Road interception complete and key delivered",
+      "wallSeconds": 210.65873385800114,
+      "travelMetres": {
+        "ground": 370.0630864514088,
+        "street": 465.5921564260273,
+        "air": 0.0
+      },
+      "state": {
+        "tick": "12488",
+        "mode": "ground",
+        "x": "3.046513",
+        "z": "24.36949",
+        "yaw": "-0.001112654",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "10",
+        "reserve": "60",
+        "shots": "14",
+        "credits": "0",
+        "airHull": "100",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0.074869",
+        "carZ": "24.740308",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "5",
+        "hostileBranch": "guild",
+        "hostileKills": "3",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Air destination",
+      "wallSeconds": 265.8643645150005,
+      "travelMetres": {
+        "ground": 420.8503327280968,
+        "street": 465.5921564260273,
+        "air": 375.31790996012654
+      },
+      "target": [
+        256,
+        256
+      ],
+      "state": {
+        "tick": "15794",
+        "mode": "air",
+        "x": "255.76413",
+        "z": "255.720075",
+        "yaw": "-2.048",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "6",
+        "reserve": "60",
+        "shots": "18",
+        "credits": "0",
+        "airHull": "60",
+        "airX": "255.76413",
+        "airZ": "255.720075",
+        "carX": "0.074869",
+        "carZ": "24.740308",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "6",
+        "hostileBranch": "guild",
+        "hostileKills": "5",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "8",
+        "mountedReserve": "36",
+        "mountedShots": "16",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Defeated airborne interceptor",
+      "wallSeconds": 266.2568261150009,
+      "travelMetres": {
+        "ground": 420.8503327280968,
+        "street": 465.5921564260273,
+        "air": 375.31790996012654
+      },
+      "state": {
+        "tick": "15819",
+        "mode": "air",
+        "x": "255.76413",
+        "z": "255.720075",
+        "yaw": "-2.048",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "6",
+        "reserve": "60",
+        "shots": "18",
+        "credits": "0",
+        "airHull": "60",
+        "airX": "255.76413",
+        "airZ": "255.720075",
+        "carX": "0.074869",
+        "carZ": "24.740308",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "6",
+        "hostileBranch": "guild",
+        "hostileKills": "5",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "8",
+        "mountedReserve": "36",
+        "mountedShots": "16",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Air destination",
+      "wallSeconds": 300.9731658060009,
+      "travelMetres": {
+        "ground": 420.8503327280968,
+        "street": 465.5921564260273,
+        "air": 921.7666163689628
+      },
+      "target": [
+        -84,
+        -172
+      ],
+      "state": {
+        "tick": "17902",
+        "mode": "air",
+        "x": "-84.067415",
+        "z": "-172.002106",
+        "yaw": "-2.048",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "6",
+        "reserve": "60",
+        "shots": "18",
+        "credits": "0",
+        "airHull": "60",
+        "airX": "-84.067415",
+        "airZ": "-172.002106",
+        "carX": "0.074869",
+        "carZ": "24.740308",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "6",
+        "hostileBranch": "guild",
+        "hostileKills": "5",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "8",
+        "mountedReserve": "36",
+        "mountedShots": "16",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Landed in remote district with the same resources",
+      "wallSeconds": 307.91177995199905,
+      "travelMetres": {
+        "ground": 420.8503327280968,
+        "street": 465.5921564260273,
+        "air": 921.7666163689628
+      },
+      "state": {
+        "tick": "18313",
+        "mode": "ground",
+        "x": "-81.4",
+        "z": "-172",
+        "yaw": "0",
+        "pitch": "0",
+        "speed": "0",
+        "health": "88",
+        "mag": "6",
+        "reserve": "60",
+        "shots": "18",
+        "credits": "0",
+        "airHull": "60",
+        "airX": "-84",
+        "airZ": "-172",
+        "carX": "0.074869",
+        "carZ": "24.740308",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "7",
+        "hostileBranch": "guild",
+        "hostileKills": "5",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Recovered underground cipher",
+      "wallSeconds": 507.7363239080005,
+      "travelMetres": {
+        "ground": 1185.8759898168792,
+        "street": 465.5921564260273,
+        "air": 921.7666163689628
+      },
+      "state": {
+        "tick": "30285",
+        "mode": "ground",
+        "x": "-338.255407",
+        "z": "-331.408742",
+        "yaw": "2.016",
+        "pitch": "0",
+        "speed": "0",
+        "health": "61",
+        "mag": "8",
+        "reserve": "36",
+        "shots": "40",
+        "credits": "0",
+        "airHull": "60",
+        "airX": "-84",
+        "airZ": "-172",
+        "carX": "0.074869",
+        "carZ": "24.740308",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "9",
+        "hostileBranch": "guild",
+        "hostileKills": "8",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "elevation": "-4.8"
+      }
+    },
+    {
+      "action": "Air destination",
+      "wallSeconds": 691.5057423479993,
+      "travelMetres": {
+        "ground": 1852.7578656032506,
+        "street": 465.5921564260273,
+        "air": 1095.1698811279273
+      },
+      "target": [
+        5,
+        -23.4
+      ],
+      "state": {
+        "tick": "41304",
+        "mode": "air",
+        "x": "5.066915",
+        "z": "-23.288054",
+        "yaw": "0",
+        "pitch": "0",
+        "speed": "0",
+        "health": "61",
+        "mag": "8",
+        "reserve": "36",
+        "shots": "40",
+        "credits": "0",
+        "airHull": "60",
+        "airX": "5.066915",
+        "airZ": "-23.288054",
+        "carX": "0.074869",
+        "carZ": "24.740308",
+        "guild": "0",
+        "syndicate": "0",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "9",
+        "hostileBranch": "guild",
+        "hostileKills": "8",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "8",
+        "mountedReserve": "36",
+        "mountedShots": "16",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Completed faction operation and received its reward",
+      "wallSeconds": 710.4233688870008,
+      "travelMetres": {
+        "ground": 1901.882864449307,
+        "street": 465.5921564260273,
+        "air": 1095.1698811279273
+      },
+      "state": {
+        "tick": "42435",
+        "mode": "ground",
+        "x": "2.983363",
+        "z": "23.638135",
+        "yaw": "0",
+        "pitch": "0",
+        "speed": "0",
+        "health": "100",
+        "mag": "8",
+        "reserve": "36",
+        "shots": "40",
+        "credits": "350",
+        "airHull": "60",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0.074869",
+        "carZ": "24.740308",
+        "guild": "2",
+        "syndicate": "-1",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "10",
+        "hostileBranch": "guild",
+        "hostileKills": "8",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "elevation": "0"
+      }
+    },
+    {
+      "action": "Save/Continue retains world, resources, operation and assets",
+      "wallSeconds": 745.0156268909996,
+      "travelMetres": {
+        "ground": 1901.882864449307,
+        "street": 465.5921564260273,
+        "air": 1095.1698811279273
+      },
+      "replayBytes": 979087,
+      "sha256": "028f9ef77a4e63c49e762f64788981fa705dc131ff31b99239261a203edacf1b",
+      "state": {
+        "tick": "42486",
+        "mode": "ground",
+        "x": "2.983363",
+        "z": "23.638135",
+        "yaw": "0",
+        "pitch": "0",
+        "speed": "0",
+        "health": "100",
+        "mag": "8",
+        "reserve": "36",
+        "shots": "40",
+        "credits": "350",
+        "airHull": "60",
+        "airX": "5",
+        "airZ": "-23.4",
+        "carX": "0.074869",
+        "carZ": "24.740308",
+        "guild": "2",
+        "syndicate": "-1",
+        "edition": "seclusion.hostile-city.v1",
+        "hostileStage": "10",
+        "hostileBranch": "guild",
+        "hostileKills": "8",
+        "hostileSequence": "1",
+        "hostileCollected": "breaker-guardian",
+        "mountedMag": "",
+        "mountedReserve": "",
+        "mountedShots": "",
+        "elevation": "0"
+      }
+    }
+  ],
+  "lastState": {
+    "tick": "42486",
+    "mode": "ground",
+    "x": "2.983363",
+    "z": "23.638135",
+    "yaw": "0",
+    "pitch": "0",
+    "speed": "0",
+    "health": "100",
+    "mag": "8",
+    "reserve": "36",
+    "shots": "40",
+    "credits": "350",
+    "airHull": "60",
+    "airX": "5",
+    "airZ": "-23.4",
+    "carX": "0.074869",
+    "carZ": "24.740308",
+    "guild": "2",
+    "syndicate": "-1",
+    "edition": "seclusion.hostile-city.v1",
+    "hostileStage": "10",
+    "hostileBranch": "guild",
+    "hostileKills": "8",
+    "hostileSequence": "1",
+    "hostileCollected": "breaker-guardian",
+    "mountedMag": "",
+    "mountedReserve": "",
+    "mountedShots": "",
+    "elevation": "0"
+  }
+}

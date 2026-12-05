@@ -648,3 +648,53 @@ The owner merged PR #27. Verified remote main is `a2b0eb861835fff402c91121882a76
 Hostile City is based on that Genesis review head. The latest authority remains `b0c670c`; late presentation-only recovery-message/visibility fixes at `b3a7337` passed seven targeted tests and independent source review. Frozen4e5c7d1 packaged equipment/Foundry/checkpoint browser checks passed18 checks in total; full native mixed-domain mission is still running. The1,000 public resource histories passed in372.730s at3bced16, receiptSHA `3b0c2cb88e4c0eafb72b0e17d10fde31213eadb6918cf0eae0260d7dc0841b03`. Complete sources, cycle records and qualification scope are committed.
 
 CI now preserves all inherited Bun/Python/vendor/kernel gates, generation and Genesis operation routes, and adds both complete faction routes, the1,000 public resource cycles, repeatable public UI fixtures, current equipment/Foundry/checkpoint browsers, native mission and complete Bun peer replay. The frozen Genesis browser remains manually executable at35acb17, alongside earlier manual reference workflows. No historical browser result is relabeled as a new run or qualified invariant reuse. The Pages deployment workflow tests the current campaign before a future owner-controlled deployment; no deployment is initiated by this change. Next: publish the third draft PR, inspect actualCI and finish final browser evidence.
+
+## Owner Genesis merge
+
+The owner merged PR #28 at `8265e9d4e4996984eef31b321927a90c41362089`; remote main tree is `9ddaee0c752f37b5035c8b097191f18e9916775b`, identical to qualified review head `35acb17`. All six verification jobs in 47497565236 passed, including the corrected native aircraft entry and exact Bun peer reconstruction; Pages PR validation 47497565227 also passed. The original aircraft-entry assertion failure remains preserved. Post-merge verification 47498629020 and Pages 47498628974 are running. Hostile City will target this merged main, not the removed predecessor review branch. No agent PR merge, tag or release was performed.
+
+The final hosted Genesis browser covered 520.2 m on foot, 1,298.0 m by road and 1,052.4 m by air in 419.45 simulated / 488.603 wall seconds. Aircraft entry required 458.4 ms in its recorded post-dispatch trace; the old 120 ms assumption was inadequate for that observed run. This does not prove the precise cause of the earlier failure. Both 564,486-byte exports matched Bun exactly. Hosted SwiftShader frame intervals were median 66.7 ms / p95 133.3 ms across 6,034 samples, not a 60 FPS or owner-hardware claim. Compact artifact and receipt hashes are recorded in SEC-WORLD-001-BROWSER.md.
+
+## Complete native Hostile City operation and independent peer
+
+On branch `codex/sec-combat-001-hostile-city`, evidence publication begins from
+`04c94fe69d79f0afe0c91e32cdfc14e93ac7c6c0`, tree
+`bbf6ac9f45ef4278f5a7ce0c06689ab579469709`. The completed packaged browser used
+runtime `4e5c7d1e853355af006710b6573b2650060241f4`, tree
+`679f3a8e10cae777c838208dbe17c6e213f537c7`, with true served/source runtime
+inventory equality. Producer `9c58cd8` had only the recorded concurrent non-runtime
+edits. Fresh New Game, native ground/road/air combat, facility key and physical
+guardian drop, remote clinic, underground cipher, return reward, ordinary
+36,000-tick continuation and Save/Continue all passed. No gameplay state was
+injected. Full browser receipt SHA-256:
+`0fd9173c969c1096eb36fdeb4b9020996b2f5dd636b0f9dd5233cee2948a6bef`.
+
+The route took 708.10 simulated / 745.02 wall seconds, covering 1,901.9 m on foot,
+465.6 m by road and 1,095.2 m by air. It defeated eight current opponents and
+finished Guild stage 10 with 350 credits, Guild +2 / Circuit −1, carried ammo
+8/36, road hull 34% and aircraft hull 60%. Both 979,087-byte exports restored
+exactly using the same package in Bun 1.4.5; common SHA-256
+`028f9ef77a4e63c49e762f64788981fa705dc131ff31b99239261a203edacf1b`.
+Bun peer receipt SHA-256:
+`0d9774e8f472f37dc92973740a2ee040c527200170c6638f80b022e3376b4913`.
+
+A supplementary verified public-command prefix of that browser history was loaded
+through the UI. Native movement approached the live guardian to five metres;
+native fire reduced its health from 20 to 18. Both actual screenshots and its
+exact Bun-restored export are retained. Genuine full recording, twenty-second
+combat excerpt, screenshots, frame samples, working sets and hashes are recorded
+in `SEC-COMBAT-001-BROWSER.md` and its four evidence JSON files. Earlier aiming-driver
+failures remain failed and preserved. The latest post-dispatch E helper received
+Python syntax validation; its full final execution is delegated to PR CI rather
+than claimed as this earlier local producer.
+
+Changed files at this boundary are the browser documentation, compact browser,
+peer, live-guardian and video receipts, six unchanged screenshots, and this shared
+recovery record. Root-owned roadmap and main combat-guide edits remain separate.
+Independent authority review and corrected WORLD CI evidence were committed earlier.
+Pending: third PR publication and exact-head CI, owner gameplay feedback, native
+hardware performance and upstream enhanced-rendering dependencies. Known limits:
+simple models/interiors, sparse areas, long remote foot return, cockpit text overlap,
+15.69-second save / 16.06-second browser validation. SwiftShader median 33.4 ms and
+p95 50.1 ms do not establish 60 FPS. Next: review the third PR's actual CI and act on
+concrete failures; do not merge, tag or release, or declare owner acceptance.
