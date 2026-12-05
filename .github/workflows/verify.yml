@@ -72,7 +72,53 @@ jobs:
           name: kernels-${{ matrix.suite }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: .evidence/
           include-hidden-files: true
+  # OPT-CRIT-001 / OPT-PAR-001: independent exact-head workloads run on
+  # separate runners; the full native mission retains its original check name.
   hostile-city:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/package_offline.py --out .evidence/sec-combat-001/seclusion.zip --extract .evidence/hostile-site
+      - run: python scripts/hostile_browser.py --package .evidence/hostile-site --out .evidence/sec-combat-001/browser --branch guild
+      - run: bun run scripts/hostile_replay_peer.mjs .evidence/hostile-site .evidence/sec-combat-001/browser .evidence/sec-combat-001/browser-peer.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hostile-city-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .evidence/
+          include-hidden-files: true
+  hostile-resources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun run scripts/hostile_resource_endurance.mjs --out .evidence/sec-combat-001/public-resources
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hostile-resources-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .evidence/
+          include-hidden-files: true
+  hostile-world:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -92,15 +138,52 @@ jobs:
       - run: bun run scripts/genesis_route_receipt.mjs
         env:
           SECLUSION_GENESIS_ROUTE_OUT: .evidence/sec-world-001/operations
-      - run: bun run scripts/hostile_resource_endurance.mjs --out .evidence/sec-combat-001/public-resources
-      - run: bun run scripts/hostile_route_receipt.mjs
-        env:
-          SECLUSION_HOSTILE_BRANCH: guild
-          SECLUSION_HOSTILE_ROUTE_OUT: .evidence/sec-combat-001/guild
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hostile-world-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .evidence/
+          include-hidden-files: true
+  hostile-circuit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: bun run scripts/hostile_route_receipt.mjs
         env:
           SECLUSION_HOSTILE_BRANCH: circuit
           SECLUSION_HOSTILE_ROUTE_OUT: .evidence/sec-combat-001/circuit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hostile-circuit-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .evidence/
+          include-hidden-files: true
+  hostile-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun run scripts/hostile_route_receipt.mjs
+        env:
+          SECLUSION_HOSTILE_BRANCH: guild
+          SECLUSION_HOSTILE_ROUTE_OUT: .evidence/sec-combat-001/guild
       - run: bun run scripts/hostile_ui_fixtures.mjs --out .evidence/sec-combat-001/ui-fixtures --checkpoint-source .evidence/sec-combat-001/guild/extraction.json
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
@@ -108,11 +191,9 @@ jobs:
       - run: python scripts/hostile_ui_acceptance.py --package .evidence/hostile-site --out .evidence/sec-combat-001/equipment --funded-save .evidence/sec-combat-001/guild/extraction.json --historical-save .evidence/sec-combat-001/ui-fixtures/heavy.json --historical-reloading-save .evidence/sec-combat-001/ui-fixtures/heavy-reloading.json
       - run: python scripts/hostile_checkpoint_acceptance.py --package .evidence/hostile-site --save .evidence/sec-combat-001/ui-fixtures/public-checkpoint.json --out .evidence/sec-combat-001/checkpoint
       - run: python scripts/hostile_foundry_acceptance.py --package .evidence/hostile-site --out .evidence/sec-combat-001/foundry
-      - run: python scripts/hostile_browser.py --package .evidence/hostile-site --out .evidence/sec-combat-001/browser --branch guild
-      - run: bun run scripts/hostile_replay_peer.mjs .evidence/hostile-site .evidence/sec-combat-001/browser .evidence/sec-combat-001/browser-peer.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: hostile-city-${{ github.event.pull_request.head.sha || github.sha }}
+          name: hostile-ui-${{ github.event.pull_request.head.sha || github.sha }}
           path: .evidence/
           include-hidden-files: true

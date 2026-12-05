@@ -26,6 +26,37 @@ def observed_aim_pulse(page, axis, before, begin, end):
         arg=tick, timeout=10000)
 
 
+def dispatch_combat(state, target_list, engage):
+    """Empty target sets cannot require a combat input transition."""
+    targets = target_list(state)
+    if not targets:
+        return False
+    engage(state, targets)
+    return True
+
+
+class WalkProgress:
+    """Bound active movement by simulated ticks and observable progress."""
+    def __init__(self, distance, tick):
+        self.budget = math.ceil(distance * 60 / 4.5 * 2) + 600
+        self.used = 0
+        self.last_tick = tick
+        self.best = distance
+        self.last_progress = 0
+
+    def observe(self, distance, tick):
+        self.used += max(0, tick - self.last_tick)
+        self.last_tick = tick
+        if distance < self.best - .25:
+            self.best = distance
+            self.last_progress = self.used
+        return self.used <= self.budget and self.used - self.last_progress <= 240
+
+    def resume(self, tick):
+        # Combat is separately bounded; do not charge its ticks to walking.
+        self.last_tick = tick
+
+
 def main():
     from city_browser import campaign_browser, ROOT
     from evidence_identity import source_identity
@@ -87,8 +118,7 @@ def main():
                 try:
                     while time.monotonic()<end:
                         d=state();check(d)
-                        if not fighting:fight()
-                        d=state()
+                        if not fighting and fight(d):d=state();check(d)
                         if predicate(d):return
                         keys(controller(d));wait()
                     controller_failure(label+' timed out')
@@ -96,11 +126,31 @@ def main():
             def pos(d):return [float(d['x']),float(d['z'])]
             def wrap(v):return math.atan2(math.sin(v),math.cos(v))
             def walk_direct(target):
-                def control(d):
-                    dx,dz=target[0]-float(d['x']),target[1]-float(d['z']);yaw=float(d['yaw'])
-                    f=-math.sin(yaw)*dx-math.cos(yaw)*dz;side=math.cos(yaw)*dx-math.sin(yaw)*dz
-                    return (['w' if f>0 else 's'] if abs(f)>.25 else [])+(['d' if side>0 else 'a'] if abs(side)>.25 else [])
-                until(lambda d:math.dist(pos(d),target)<.55,control,90,'walk '+str(target))
+                d=state();distance=math.dist(pos(d),target)
+                progress=WalkProgress(distance,int(d['tick']))
+                # A long waypoint is not equivalent to a short one. Keep an
+                # independent wall watchdog for a frozen or very slow browser.
+                deadline=time.monotonic()+max(90,30+4*distance/4.5)
+                try:
+                    while time.monotonic()<deadline:
+                        d=state();check(d);distance=math.dist(pos(d),target)
+                        if distance<.55:return True
+                        if not progress.observe(distance,int(d['tick'])):
+                            mark('Walk progress stalled or tick budget exhausted',target=target,remainingMetres=distance,movementTicks=progress.used)
+                            return False
+                        if fight(d):
+                            d=state();check(d);progress.resume(int(d['tick']))
+                            if math.dist(pos(d),target)<.55:return True
+                        dx,dz=target[0]-float(d['x']),target[1]-float(d['z']);yaw=float(d['yaw'])
+                        f=-math.sin(yaw)*dx-math.cos(yaw)*dz;side=math.cos(yaw)*dx-math.sin(yaw)*dz
+                        # Use the nearest of eight public movement directions.
+                        # A tiny lateral residual must not halve forward progress.
+                        threshold=max(.12,max(abs(f),abs(side))*(math.sqrt(2)-1))
+                        keys((['w' if f>0 else 's'] if abs(f)>threshold else [])+(['d' if side>0 else 'a'] if abs(side)>threshold else []))
+                        wait()
+                    mark('Walk wall watchdog exhausted',target=target,remainingMetres=math.dist(pos(state()),target),movementTicks=progress.used)
+                    return False
+                finally:keys()
             def stop():until(lambda d:abs(float(d['speed']))<.001,lambda d:['Space'],12,'brake')
             def road(target):
                 stop()
@@ -213,14 +263,20 @@ def main():
                     after=state()
                     trace.append({'tick':int(after['tick']),'yawError':dy,'pitchError':dp,'control':control,'axis':axis,'before':before,'after':float(after[axis])})
                 controller_failure('Native combat aim failed',target=identifier,attempts=trace)
-            def fight():
+            def fight(d=None):
+                if fighting:return False
+                d=state() if d is None else d
+                check(d)
+                return dispatch_combat(d,target_list,engage)
+
+            def engage(d,targets):
                 nonlocal fighting
-                if fighting:return
                 fighting=True
                 try:
                     for volley in range(180):
-                        d=state();check(d);targets=target_list(d)
-                        if not targets:return
+                        if volley:
+                            d=state();check(d);targets=target_list(d)
+                            if not targets:return
                         keys()
                         if d['mode']!='ground':stop()
                         identifier=targets[0][1]['id'];before=d
@@ -262,7 +318,14 @@ def main():
                 }""",target)
             def walk(target):
                 fight()
-                for point in foot_path(target):walk_direct(point)
+                # The original route is read-only and can become stale when a
+                # live opponent moves. Replan from the actual current pose only
+                # on bounded failure; never skip a waypoint or teleport.
+                for attempt in range(4):
+                    path=foot_path(target)
+                    if all(walk_direct(point) for point in path):return
+                    mark('Replan foot route',target=target,attempt=attempt+1)
+                controller_failure('Walk route exhausted '+str(target))
             def road_path(target,foot=False):
                 d=state();position=pos(d) if foot else [float(d['carX']),float(d['carZ'])]
                 return p.evaluate("async({position,target})=>{const {genesisWorld}=await import('./src/genesis/integration.js'),{genesisRoadPath}=await import('./src/lab/genesis-route.js');const world=genesisWorld({seed:2096});return genesisRoadPath({state:{vehicle:{position}},world,generatedWorld:world.generated},target)}",{'position':position,'target':target})
@@ -352,6 +415,8 @@ def main():
             report['travelMetres']=travel;report['travelScope']='Sampled planar path lengths; excludes vertical lift/climb and vehicle handoff displacement.';report['wallSeconds']=time.monotonic()-start;report['simulatedSeconds']=int(state()['tick'])/60;report['status']='pass'
     except Exception as error:report['status']='fail';report['error']=str(error);raise
     finally:
+        report['wallSeconds']=time.monotonic()-start
+        report['travelMetres']=travel
         report['files']=[{'path':str(f.relative_to(out)),'bytes':f.stat().st_size,'sha256':sha(f.read_bytes())} for f in sorted(out.rglob('*')) if f.is_file() and f.name!='manifest.json'];write()
     print(json.dumps({'status':report['status'],'out':str(out),'travelMetres':travel,'wallSeconds':report['wallSeconds']}))
 if __name__=='__main__':main()

@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from hostile_browser import aim_stick_fraction, observed_aim_pulse
+from hostile_browser import aim_stick_fraction, observed_aim_pulse, dispatch_combat, WalkProgress
 
 
 class HostileBrowserAimTests(unittest.TestCase):
@@ -71,3 +71,39 @@ class HostileBrowserAimTests(unittest.TestCase):
                     self.assertGreaterEqual(abs(units), 1)
                     self.assertLessEqual(abs(units), 4)
                     self.assertLessEqual(abs(units * .004 * 6), .096)
+
+
+class HostileBrowserMovementTests(unittest.TestCase):
+    def test_empty_combat_probe_preserves_held_movement(self):
+        held = {"w"}
+        state = {"tick": "24466", "mode": "ground"}
+        engage = Mock(side_effect=lambda *_: held.clear())
+        for _ in range(100):
+            self.assertFalse(dispatch_combat(state, lambda _: [], engage))
+        self.assertEqual(held, {"w"})
+        engage.assert_not_called()
+        targets = [object()]
+        self.assertTrue(dispatch_combat(state, lambda _: targets, engage))
+        engage.assert_called_once_with(state, targets)
+        self.assertEqual(held, set())
+
+    def test_long_walk_uses_simulated_progress_not_fixed_wall_duration(self):
+        walk = WalkProgress(212, 100)
+        for tick in range(160, 2921, 60):
+            distance = max(0, 212 - (tick - 100) * 4.5 / 60)
+            self.assertTrue(walk.observe(distance, tick))
+        self.assertGreater(walk.budget, 2820)
+        self.assertGreater(walk.used, 0)
+
+    def test_stall_rejected_and_combat_ticks_not_charged(self):
+        walk = WalkProgress(57.5, 24466)
+        self.assertTrue(walk.observe(57.5, 24586))
+        walk.resume(25000)
+        self.assertTrue(walk.observe(57.5, 25120))
+        self.assertFalse(walk.observe(57.5, 25121))
+
+    def test_progress_cannot_extend_total_movement_budget(self):
+        walk = WalkProgress(10, 0)
+        for tick in range(60, walk.budget, 60):
+            self.assertTrue(walk.observe(10 - tick / 100, tick))
+        self.assertFalse(walk.observe(-10, walk.budget + 1))
