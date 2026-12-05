@@ -17,9 +17,11 @@ import {initialSorties,advanceSortie} from '../machines/sorties.js';
 import {stepRoad} from './road.js';
 import {initialMachines,machineStats,machineCapacity,reduceMachineAction,assertMachines,MACHINE_ACTION_FORMAT} from '../machines/domain.js';
 export const MACHINE_RULES='seclusion.machine-garage.v1';
-const MACHINE_CONTENT='free-city.machine-garage.sorties.v1';
+const PREVIOUS_MACHINE_CONTENT='free-city.machine-garage.sorties.v1';
+const MACHINE_CONTENT='free-city.machine-garage.sorties.v2';
 const cityEdition=edition=>edition===FREE_CITY_RULES||edition===MACHINE_RULES;
-const contentFor=edition=>edition===MACHINE_RULES?MACHINE_CONTENT:FREE_CITY_CONTENT;
+const contentFor=edition=>edition===MACHINE_RULES?MACHINE_CONTENT:cityEdition(edition)?FREE_CITY_CONTENT:CONTENT;
+const compatibleContent=(edition,content)=>content===contentFor(edition)||(edition===MACHINE_RULES&&content===PREVIOUS_MACHINE_CONTENT);
 function fittedProfile(s,kind){
  const machines=s.machines;
  return machines?machineStats(machines.assets[machines.active[kind]].equipped):null;
@@ -40,8 +42,10 @@ export function admitCityCommand(c){
  const row=[];for(let i=0;i<10;i++){const n=Object.getOwnPropertyDescriptor(c,i)?.value,max=i===9?14:i===2||i===3?127:1;if(!Number.isInteger(n)||n<((i>=4&&i<8)||i===9?0:-max)||n>max)throw RangeError('Invalid tick input');row.push(n===0?0:n);}return row;
 }
 export class Seclusion {
- #state;#commands=[];#seed;#fault=null;#edition;#anchor=null;#transactions=0;#space=historicalSpatial;#world=world;#segment=0;#segmentStart=0;#journalBytes=0;#anchorBytes=4;#context=null;#catalogue=null;
- constructor(seed=2096,edition=RULES){
+ #state;#commands=[];#seed;#fault=null;#edition;#content;#anchor=null;#transactions=0;#space=historicalSpatial;#world=world;#segment=0;#segmentStart=0;#journalBytes=0;#anchorBytes=4;#context=null;#catalogue=null;
+ constructor(seed=2096,edition=RULES,content=contentFor(edition)){
+  if(!compatibleContent(edition,content))throw Error('Unsupported city content');
+  this.#content=content;
   if(![RULES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,MACHINE_RULES].includes(edition))throw Error('Unknown city edition');this.#edition=edition;
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw RangeError('Invalid seed');
   if(cityEdition(edition)){this.#world=FREE_CITY_WORLD;this.#space=freeSpatial;}
@@ -62,11 +66,14 @@ export class Seclusion {
   if(previous instanceof Seclusion&&previous.#edition===MACHINE_RULES)throw Error('Use Machine Garage continuation for this edition');
   return Seclusion.#continueCity(previous,FREE_CITY_RULES);
  }
- static continueMachines(previous){return Seclusion.#continueCity(previous,MACHINE_RULES);}
- static #continueCity(previous,edition){
+ static continueMachines(previous,content=MACHINE_CONTENT){
+  if(previous instanceof Seclusion&&previous.#content===MACHINE_CONTENT&&content===PREVIOUS_MACHINE_CONTENT)throw Error('Cannot downgrade machine content');
+  return Seclusion.#continueCity(previous,MACHINE_RULES,content);
+ }
+ static #continueCity(previous,edition,content=contentFor(edition)){
   if(!(previous instanceof Seclusion)||previous.fault||!['running','complete','timeout','checkpoint'].includes(previous.state.phase)||previous.state.health===0||previous.state.aircraft.hull===0)throw Error('Expected a viable verified campaign');
   if(cityEdition(previous.#edition)&&previous.#segment>=FREE_CITY_SEGMENTS-1)throw RangeError('Free City continuation limit');
-  const run=new Seclusion(previous.#seed,edition),s=previous.state;
+  const run=new Seclusion(previous.#seed,edition,content),s=previous.state;
   run.#segment=cityEdition(previous.#edition)?previous.#segment+1:0;
   run.#segmentStart=s.tick;run.#anchor=previous.exportRun();run.#anchorBytes=bytes(run.#anchor);
   run.#state=freeze({...s,gear:s.gear??initialGear(),patrols:s.patrols??initialPatrols(),freeCity:s.freeCity??initialFreeCity(previous.#seed),encounters:s.encounters??initialEncounters(),phase:'running',notice:'city-continued',...(edition===MACHINE_RULES?{machines:s.machines??initialMachines(),sorties:s.sorties??initialSorties()}:{})});
@@ -107,7 +114,7 @@ export class Seclusion {
  }
  #budget(record,next){
   if(!cityEdition(this.#edition))return;
-  const metadata={rules:this.#edition,engine:ENGINE,content:contentFor(this.#edition),math:FREE_CITY_MATH.id,seed:this.#seed,segment:this.#segment,startTick:this.#segmentStart,anchor:null,commands:[],result:next};
+  const metadata={rules:this.#edition,engine:ENGINE,content:this.#content,math:FREE_CITY_MATH.id,seed:this.#seed,segment:this.#segment,startTick:this.#segmentStart,anchor:null,commands:[],result:next};
   const added=record===null?0:bytes(JSON.stringify(record))+(this.#commands.length?1:0),local=bytes(JSON.stringify(metadata))+this.#journalBytes+added;
   if(local+this.#anchorBytes-4>FREE_CITY_MAX_BYTES)throw new ReplayCapacityError('Replay byte budget reached for this history. Save or export the last accepted state.');
   if(local>MAX_BYTES)throw new ReplayCapacityError('Replay byte budget reached for this segment. Save or export, then continue if history capacity remains.');
@@ -210,8 +217,10 @@ export class Seclusion {
   if(math)pitch=math.angle(pitch);
   if(s.freeCity&&use&&['out-of-reach','landing-rejected'].includes(notice))interactedSite=resolveCityInteraction(s,this.cityContext);
   // Interaction consumes the tick before weapon actions. Mounted combat is versioned in v7.
+  const mountedHull=mode==='air'?aircraft.hull:vehicle.hull;
+  const mountedCombat=Boolean(sorties)&&mode!=='ground'&&(mountedHull>0||this.#content===PREVIOUS_MACHINE_CONTENT);
   if(gear){
-   const enabled=!action&&!use&&(mode==='ground'||Boolean(sorties)),spec=stats(gear.equipped);
+   const enabled=!action&&!use&&(mode==='ground'||mountedCombat),spec=stats(gear.equipped);
    // Service transactions can add reserve during this tick; weaponTick owns the cooldown decrement.
    const result=weaponTick({...weapon,cooldown:s.weapon.cooldown},gear,{fire:enabled&&fire,reload:enabled&&reload},spec);
    gear=result.gear;weapon=result.weapon;
@@ -226,7 +235,7 @@ export class Seclusion {
    if(reload){const amount=Math.min(6-weapon.mag,weapon.reserve);weapon.mag+=amount;weapon.reserve-=amount;if(amount)notice='reloaded';}
    else if(fire&&weapon.cooldown===0){if(weapon.mag===0)notice='empty';else{weapon.mag--;weapon.shots++;weapon.cooldown=12;notice='shot';if(annex.guardHP>0&&shotHits(position,yaw,pitch,annex.doorOpen,vehicle.position,this.#world)){annex.guardHP--;notice=annex.guardHP?'guard-hit':'guard-down';}}}
   }
-  if(sorties&&mode!=='ground'){
+  if(mountedCombat){
    const air=mode==='air',kind=air?'air':'road';
    const origin=[position[0],air?aircraft.altitude:1.59,position[1]];
    const result=advanceSortie(sorties,kind,origin,sortieShot,this.#world);
@@ -273,18 +282,18 @@ export class Seclusion {
   }catch(error){this.#fault=error;throw error;}
   this.#budget(c,next);this.#append(c);this.#state=next;return next;
  }
- exportRun(){if(cityEdition(this.#edition))return JSON.stringify({rules:this.#edition,engine:ENGINE,content:contentFor(this.#edition),math:FREE_CITY_MATH.id,seed:this.#seed,segment:this.#segment,startTick:this.#segmentStart,anchor:this.#anchor?JSON.parse(this.#anchor):null,commands:this.#commands,result:this.#state});if(this.#edition!==RULES)return JSON.stringify({rules:this.#edition,engine:ENGINE,content:CONTENT,seed:this.#seed,anchor:this.#anchor?JSON.parse(this.#anchor):null,commands:this.#commands,result:this.#state});return JSON.stringify({rules:RULES,engine:ENGINE,content:CONTENT,seed:this.#seed,commands:this.#commands,result:this.#state});}
+ exportRun(){if(cityEdition(this.#edition))return JSON.stringify({rules:this.#edition,engine:ENGINE,content:this.#content,math:FREE_CITY_MATH.id,seed:this.#seed,segment:this.#segment,startTick:this.#segmentStart,anchor:this.#anchor?JSON.parse(this.#anchor):null,commands:this.#commands,result:this.#state});if(this.#edition!==RULES)return JSON.stringify({rules:this.#edition,engine:ENGINE,content:CONTENT,seed:this.#seed,anchor:this.#anchor?JSON.parse(this.#anchor):null,commands:this.#commands,result:this.#state});return JSON.stringify({rules:RULES,engine:ENGINE,content:CONTENT,seed:this.#seed,commands:this.#commands,result:this.#state});}
 }
 export function restoreRun(text){
  if(typeof text!=='string'||text.length>FREE_CITY_MAX_BYTES||new TextEncoder().encode(text).length>FREE_CITY_MAX_BYTES)throw RangeError('Replay byte limit');
  const r=JSON.parse(text);
  if(cityEdition(r?.rules)){
-  if(!fields(r,['rules','engine','content','math','seed','segment','startTick','anchor','commands','result'])||r.engine!==ENGINE||r.content!==contentFor(r.rules)||r.math!==FREE_CITY_MATH.id||!Number.isInteger(r.seed)||r.seed<0||r.seed>0xffffffff||!Number.isInteger(r.segment)||r.segment<0||r.segment>=FREE_CITY_SEGMENTS||!Number.isInteger(r.startTick)||r.startTick<0||r.startTick>MAX_TICKS*FREE_CITY_SEGMENTS||!Array.isArray(r.commands)||r.commands.length>MAX_TICKS+4096)throw Error('Invalid Free City replay');
+  if(!fields(r,['rules','engine','content','math','seed','segment','startTick','anchor','commands','result'])||r.engine!==ENGINE||!compatibleContent(r.rules,r.content)||r.math!==FREE_CITY_MATH.id||!Number.isInteger(r.seed)||r.seed<0||r.seed>0xffffffff||!Number.isInteger(r.segment)||r.segment<0||r.segment>=FREE_CITY_SEGMENTS||!Number.isInteger(r.startTick)||r.startTick<0||r.startTick>MAX_TICKS*FREE_CITY_SEGMENTS||!Array.isArray(r.commands)||r.commands.length>MAX_TICKS+4096)throw Error('Invalid Free City replay');
   // Bound ancestry before recursive verification; no trusted checkpoint snapshots.
   let depth=0,parent=r;while(cityEdition(parent?.rules)){if(++depth>FREE_CITY_SEGMENTS)throw Error('Free City ancestry limit');parent=parent.anchor;}
   if(r.anchor!==null&&(![RULES,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,r.rules].includes(r.anchor?.rules)||r.anchor.seed!==r.seed))throw Error('Invalid Free City predecessor');
   const resume=r.rules===MACHINE_RULES?Seclusion.continueMachines:Seclusion.continueFreeCity;
-  const run=r.anchor?resume(restoreRun(JSON.stringify(r.anchor))):new Seclusion(r.seed,r.rules);
+  const run=r.anchor?resume(restoreRun(JSON.stringify(r.anchor)),r.content):new Seclusion(r.seed,r.rules,r.content);
   if(run.segment.index!==r.segment||run.segment.startTick!==r.startTick)throw Error('Missing or mismatched Free City predecessor');
   for(const c of r.commands){if(Array.isArray(c))run.step(c);else if(r.rules===MACHINE_RULES&&c?.format===MACHINE_ACTION_FORMAT){if(!run.machineAction(c).ok)throw Error('Rejected machine history');}else if(c?.format==='seclusion.city-action.v1'){if(!run.cityAction(c).ok)throw Error('Rejected city history');}else if(!fields(c,['op','loadout'])||!run.equipment(c.op,c.loadout).ok)throw Error('Rejected equipment history');}
   if(JSON.stringify(run.state)!==JSON.stringify(r.result))throw Error('Free City replay state mismatch');return run;

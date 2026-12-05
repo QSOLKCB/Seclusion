@@ -13,7 +13,7 @@ const course = (id, kind, title, instructions) => Object.freeze({id, kind, title
 export const COURSES = Object.freeze([
   course('sprint','road','Brake line','Accelerate through the speed gate at 6 m/s or faster, then stop inside the finish circle.'),
   course('slalom','road','Switchyard slalom','Steer through the numbered gates in order. Cut speed before the tighter turns.'),
-  course('obstacles','road','Freight lane','Pass either side of the freight stacks. Collect the numbered gates without striking a stack.'),
+  course('obstacles','road','Freight lane','Collect all three gates in order. Steer around the stacks to protect your hull. The scorecard records each impact.'),
   course('landing','air','Vertical check','Climb above the launch pad to the flight marker, then descend and stop on the same pad.'),
   course('air-gates','air','Survey gates','Fly the numbered beacons in order at the displayed heights.'),
   course('interception','air','Signal intercept','Climb and face the moving signal at its marked height. Fire a practice pulse within 18 m. Two contacts complete the run.')

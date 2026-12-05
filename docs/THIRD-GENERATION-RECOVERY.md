@@ -11,6 +11,8 @@
 | Packaged browser and GPU | The workshop, practice courses and standalone Armoury path passed. The workshop qualification register has SHA-256 `0ea80ff3959a1a8f8f0ac5ddc4742d75028a9b3d488040b07b914dc774afcc27` and links the 16 SwiftShader and 16 native RTX 5060 Ti trials. |
 | Independent review | The reviewer found that normal mounted fire was masked at input admission, and that leaving the workshop expanded while entering the Armoury range could interrupt the HUD. Prior raw-command sortie tests and separate workshop/Armoury runs missed these player paths. The corrective boundary requires both packaged mounted engagements and round-trip range use with the workshop expanded. |
 
+The exact-head GitHub review also found that a destroyed road vehicle could fire. On the corrected rules, the post-movement hull determines eligibility for both outgoing shots and incoming drone pulses. The v7 decoder retains the first published sortie rules for older recordings. The Freight Lane instructions now describe its gates and impact scoring.
+
 ## SEC-206 machine domain boundary
 
 Core commit `f8e7650d8a3613e372aa6048b9420113cd27692b`, tree `a1f62b5dee2334f3be2a89f10dd0c812562fe017`, contains the machine domain, v7 vault, replay dispatch and shared movement kernels. For the exact file inventory run `git diff --name-status 956c7a9 f8e7650`. The detached `seclusion-sec206-core` checkout passed the eight machine-domain/gameplay tests and a two-cycle end-to-end ownership probe with real road and VTOL controls. The independent integration audit exercised 21 rejection cases and preserved v3–v6 receipts. Its local SHA-256 is `66be20b34202f4d506dc59d4f739ddc751838af92dc08b47da5a210e9b6f0a96`.
