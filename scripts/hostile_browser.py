@@ -40,7 +40,7 @@ def main():
                 for k in desired-held:p.keyboard.down(k)
                 held=desired
             def wait():p.wait_for_timeout(45)
-            def mark(label,**extra):report['route'].append({'action':label,'state':state(),'wallSeconds':time.monotonic()-start,'travelMetres':dict(travel),**extra});write()
+            def mark(event,**extra):report['route'].append({'action':event,'state':state(),'wallSeconds':time.monotonic()-start,'travelMetres':dict(travel),**extra});write()
             def press(k):
                 keys();before=state();started=time.monotonic();p.keyboard.press(k)
                 if k=='Escape':p.wait_for_function("document.querySelector('#state').textContent.startsWith('Paused')")
@@ -149,6 +149,12 @@ def main():
                     origin=[float(d['x']),float(d['altitude']) if d['mode']=='air' else float(d['elevation'])+1.59,float(d['z'])]
                     delta=[body['position'][i]-origin[i] for i in range(3)];length=math.sqrt(sum(n*n for n in delta))
                     yaw=math.atan2(-delta[0],-delta[2]);pitch=math.asin(delta[1]/length)
+                    actual_yaw=float(d['yaw']);actual_pitch=float(d['pitch']);cos=math.cos(actual_pitch)
+                    direction=[-math.sin(actual_yaw)*cos,math.sin(actual_pitch),-math.cos(actual_yaw)*cos]
+                    # Admit the actual ray against the unmodified physical body.
+                    # A moving nearby drone need not have its centre stationary
+                    # for a legitimate shot to intersect it.
+                    if rayhit(origin,direction,body,length+5)!=math.inf:return True
                     dy=wrap(yaw-float(d['yaw']));dp=pitch-float(d['pitch'])
                     if abs(dy)<.018 and abs(dp)<.014:return True
                     desired=[]
