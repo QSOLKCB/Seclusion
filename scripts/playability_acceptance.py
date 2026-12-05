@@ -21,6 +21,11 @@ def main():
             'driverSha256':sha(Path(__file__).read_bytes()),'packageManifestSha256':sha((args.package/'PACKAGE-MANIFEST.json').read_bytes()),
             'playwright':importlib.metadata.version('playwright'),'route':[],
             'limitations':['Software rendering is not owner hardware performance.','Automated direct route is not owner acceptance.']}
+    package_manifest=json.loads((args.package/'PACKAGE-MANIFEST.json').read_text())
+    runtime=[r for r in package_manifest['files'] if r['path'].startswith(('src/','vendor/')) or r['path'] in ('index.html','style.css')]
+    report['runtimeFiles']=runtime
+    report['servedMatchesSourceAtStart']=all((ROOT/r['path']).exists() and sha((ROOT/r['path']).read_bytes())==r['sha256'] for r in runtime)
+    assert all(sha((args.package/r['path']).read_bytes())==r['sha256'] for r in package_manifest['files']), 'Package manifest byte mismatch'
     start_time=time.monotonic()
     def write():(out/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     write()
