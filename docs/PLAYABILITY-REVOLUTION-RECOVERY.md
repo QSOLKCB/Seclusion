@@ -423,3 +423,49 @@ This documentation boundary changes the review, receipt, screenshots and this
 recovery record only. Whole-city native browser observations are being recorded
 separately by the browser agent; CI/PR publication and owner acceptance remain
 the lead agent's next steps. No merge, tag, release or donor modification occurred.
+
+## Genesis packaged route and review boundary
+
+Branch `codex/sec-world-001-genesis` is stacked after Playability PR #27, whose
+review head is `0c0e89b8a92b54711dc2a33789e85e5f47b7bfee`. Its verification
+47492819154 and Pages PR-validation 47492819191 passed; no merge, tag or release
+occurred. The sampled Genesis documentary boundary is
+`3986d07eef5a59020728eb02234d966b235bbd9c`, tree
+`aa2534601f2c9e074ad979a582bf933218c4009b`. The actual tested runtime remains
+`809473758782fd65e2b4b060b5634006ab852705`, tree
+`a8ff3e676be41e2a664b12681e4eea7e846a7f71`. All later changes are drivers/evidence.
+
+Completed: finite four-district city, physical generation admission, connected
+interiors/maintenance lifts, road/air facilities, four operations, finite supplies,
+portable repairs, salvage, depot recovery, v11 history, bounded visual/collision
+working sets, Foundry editing/import/export/playtest, current navigation and sound.
+The final package SHA-256 is
+`c180e8c85e3efe9d1527572d3d4fde630729f1b5b83f90e7b8717b197b330272`.
+Both browser producers checked its bytes against the served runtime.
+
+The full native-input browser route passed 414.25 simulated / 430.489 wall seconds,
+covering interior/underground recovery, multiple road districts, two airborne
+surveys, remote landing and exact save/Continue. Two 557,039-byte exports matched
+Bun byte for byte. The 11-check Foundry route, edited-world restart, import races
+and three complete generator peer comparisons also passed. Exact receipts,
+images, video paths, environment and hashes are in SEC-WORLD-001-BROWSER.md and
+SEC-WORLD-001-REVIEW.md. Independent review closed the reported interaction and
+immutability findings; author and independent scopes remain distinguished.
+
+Frozen source `409471b` passed 232 Bun tests / 44 files, 12 Python tests and
+25 vendor files. Later targeted spatial/cache, basement, audio and browser results
+are separately recorded. The complete four-operation public-command route covers
+73,363 ticks and two explicit continuations, about 20 min 23 s, with exact replay.
+Measured conservative queries and a private bounded immutable static-pose cache
+retain 6,000 canonical per-tick hashes and that complete replay; final local
+reconstruction was 24.285 s versus the measured 85.571 s reference. Concurrent
+load limits timing comparisons. This is still a material long-save cost.
+
+This documentation increment adds the regression inventory and current acceptance
+status. CI for the stacked Genesis PR is pending. Known limits: simple native
+visuals, open spaces, small map labels at the tested viewport, explicit 36,000-tick
+segment continuation, long-history loading cost, and unaccepted owner experience.
+Next: publish the stacked review PR, inspect actual CI and correct failures.
+Hostile City work is isolated in `codex/sec-combat-001-hostile-city` at a separate
+worktree rooted at the frozen runtime. No donor edits or unfinished-user-work
+discard occurred. Reconstruction remains blocked on the audited upstream releases.

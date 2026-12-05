@@ -84,9 +84,14 @@ interest. A 64-metre collision index selects conservative static candidates;
 128-metre rendering groups activate independently of gameplay. Retained visual
 resources are finite. No rendering boundary changes authoritative simulation.
 
-Whole-city native browser traversal, final optimized-package evidence and exact
-PR-head CI are still in progress at this documentation boundary. Genuine current
-screenshots and observations are linked from the review and later browser receipt.
+[Final packaged native-input traversal](SEC-WORLD-001-BROWSER.md) passed against
+clean optimized runtime `809473758782fd65e2b4b060b5634006ab852705`: 509.6 m on foot,
+1,297.3 m by road and 1,052.0 m by air in 414.25 simulated / 430.489 wall seconds.
+Both 557,039-byte exported histories reconstructed exactly in pinned Bun. Five
+genuine screenshots, full local video and a 60-second excerpt are recorded.
+SwiftShader at 919×517 / DPR 1 observed median 16.7 ms / p95 50 ms across 17,160
+frame intervals; this does not establish owner hardware performance. Browser
+save/Continue took 5.43 / 5.79 seconds. Exact PR-head CI is pending.
 Do not interpret a generation test or perspective preview as completed gameplay
 acceptance. Failed air-layer objective admission, basement vehicle interaction,
 stale import and driver attempts are preserved with their corrections.
