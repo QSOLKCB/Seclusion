@@ -56,14 +56,14 @@ function hud(){
   const s=range.state,c=range.scorecard;
   $('objective').textContent=s.phase==='clear'?'Range clear · Return to Armoury':'Disable the four signal targets';
   $('state').textContent=(active?'Live':'Paused')+' · Range · '+s.tick;
-  Object.assign($('state').dataset,{range:'true',tick:s.tick,shots:c.shots,hits:c.hits,phase:s.phase,yaw:s.yaw,pitch:s.pitch});
+  Object.assign($('state').dataset,{range:'true',tick:s.tick,shots:c.shots,hits:c.hits,phase:s.phase,yaw:s.yaw,pitch:s.pitch,mag:s.weapon.mag,reserve:s.weapon.reserve,reloadLeft:s.gear.reloadLeft,heat:s.gear.heat,notice:s.notice});
   $('combat').textContent='AMMO '+s.weapon.mag+'/'+s.weapon.reserve+' · HEAT '+s.gear.heat;
   $('district').textContent='CALIBRATION GALLERY';$('vehicle').textContent=c.hits+' hits · '+c.accuracy+'% · '+c.score+' points';
   for(const id of ['economy','prices','flight'])$(id).textContent='';
   $('play').textContent=active?'Pause':'Resume range';$('play').disabled=!rangeView||ended()||rangeFault;
-  $('hint').textContent='WASD move · Mouse aim · Fire / R reload · Esc pause';$('map').hidden=true;$('weapon-status').textContent='PRACTICE · '+s.weapon.mag+' / '+s.weapon.reserve;$('supply-hint').textContent='';return;
+  $('hint').textContent='WASD move · Mouse aim · Fire / R reload · Esc pause';$('map').hidden=true;$('weapon-status').textContent=(run.state.hostile?hostileWeaponStats(s.gear.equipped).label+' · ':'PRACTICE · ')+s.weapon.mag+' / '+s.weapon.reserve+(run.state.hostile?' · '+combatReadiness(s,true):'');$('supply-hint').textContent='';return;
  }
- $('map').hidden=false;$('state').dataset.range='false';$('world-map-open').hidden=!run.state.genesis;$('night-nav').hidden=Boolean(run.state.genesis);$('night-heading').closest('section').hidden=Boolean(run.state.genesis);
+ $('map').hidden=false;$('state').dataset.range='false';delete $('state').dataset.hits;$('world-map-open').hidden=!run.state.genesis;$('night-nav').hidden=Boolean(run.state.genesis);$('night-heading').closest('section').hidden=Boolean(run.state.genesis);
  const s=run.state,v=s.vehicle,m=s.mission.status,a=s.aircraft;
  const el=$('state');el.textContent=(ended()?s.phase.toUpperCase():active?'Live':'Paused')+' · tick '+s.tick+' · '+s.mode.toUpperCase();
  Object.assign(el.dataset,{tick:s.tick,mode:s.mode,yaw:s.yaw,pitch:s.pitch,speed:s.mode==='air'?a.speed:v.speed,z:s.position[1],contract:m,credits:s.credits,notice:s.notice,x:s.position[0],carZ:v.position[1],carX:v.position[0],carYaw:v.yaw,airYaw:a.yaw,annex:s.annex.status,guard:s.annex.guardHP,health:s.health,mag:s.weapon.mag,reserve:s.weapon.reserve,shots:s.weapon.shots,altitude:a.altitude,airMission:a.mission,airHull:a.hull,airX:a.position[0],airZ:a.position[1],xp:s.economy.xp,rank:rank(s.economy),guild:s.economy.factions.guild,syndicate:s.economy.factions.syndicate,salvageAnnex:s.economy.salvage.annex,salvageSurvey:s.economy.salvage.survey,logs:s.story.logs,connected:s.story.connected,progress:s.story.progress,failures:s.story.failures,decoded:s.story.decoded,ending:s.story.ending??'',district:s.district,finale:s.finale,phase:s.phase,roadJammer:s.sorties?.road.hp??'',airJammer:s.sorties?.air.hp??'',city:Boolean(s.freeCity),citySequence:s.freeCity?.nextSequence??'',completedContracts:s.freeCity?.contracts.filter(c=>c.status==='COMPLETED').length??0,patrols:s.patrols?.filter(p=>p.hp).length??0});
@@ -80,7 +80,7 @@ function hud(){
  $('prices').textContent='Car repair '+repairPrice(e,v.hull)+' CR · VTOL repair '+repairPrice(e,a.hull)+' CR · Ammo 24 CR · Treatment 20 CR';
  updateJournal(s.story);audioHUD(s);
  if(s.hostile)Object.assign(el.dataset,{hostileStage:s.hostile.mission.stage,hostileBranch:s.hostile.mission.branch??'',hostileKills:s.hostile.kills,hostileSequence:s.hostile.nextSequence,hostileActors:JSON.stringify(s.hostile.actors.map(a=>({id:a.id,classId:a.classId,position:a.position,hp:a.hp,status:a.status}))),hostileCollected:s.hostile.collected.join(',')});
- $('combat').textContent='HP '+s.health+' · '+(s.mode==='ground'?'AMMO ':'CARRIED AMMO ')+s.weapon.mag+'/'+s.weapon.reserve+(s.hostile?' · DISABLED '+s.hostile.kills+' · SENTRY ':' · SENTRY ')+s.annex.guardHP+'/3'+(s.patrols?' · PATROLS '+s.patrols.filter(p=>p.hp).length+'/'+s.patrols.length:'');$('weapon').hidden=s.mode!=='ground';
+ $('combat').textContent='HP '+s.health+' · '+(s.mode==='ground'?'AMMO ':'CARRIED AMMO ')+s.weapon.mag+'/'+s.weapon.reserve+(s.hostile?' · DISABLED '+s.hostile.kills+' · SENTRY ':' · SENTRY ')+s.annex.guardHP+'/3'+(s.patrols?' · PATROLS '+s.patrols.filter(p=>p.hp).length+'/'+s.patrols.length:'');if(s.hostile)$('combat').textContent='HP '+s.health+' · '+(s.mode==='ground'?'AMMO ':'CARRIED AMMO ')+s.weapon.mag+'/'+s.weapon.reserve+' · '+s.hostile.kills+' units disabled';$('weapon').hidden=s.mode!=='ground';
  $('map').dataset.contacts=JSON.stringify(actorBodies(s));
  const mounted=s.playability&&s.mode!=='ground'?s.playability.mounted[s.mode==='air'?'air':'road']:null;
  const currentWeapon=mounted??s.weapon;
@@ -121,7 +121,7 @@ function drawMap(){if(!ctx)return;if(run.state.genesis){drawGenesisMap(map,run);
 }
 function draw(){
  if(range){rangeView?.draw(range,controls?.input.precision);instruments.draw(range.state,{reduced,loadout:appearance(range.state.gear.equipped)});return;}
- view?.draw(run.state,{camera:run.state.playability&&run.state.mode!=='ground'?[0,0]:controls?.input.camera,precision:controls?.input.precision});
+ view?.draw(run.state,{camera:run.state.playability&&run.state.mode!=='ground'?[0,0]:controls?.input.camera,precision:controls?.input.precision,objective:currentObjective(run)});
  const target=currentObjective(run),mount=run.state.genesis?{destination:{title:target?.label??'Garage 09 · city routes complete',position:target?.position??GARAGE},contacts:actorBodies(run.state).map(b=>[b.position[0],b.position[2]])}:null;
  instruments.draw(run.state,{reduced,loadout:run.state.gear?appearance(run.state.gear.equipped):{},mount});drawMap();if(view?.genesis)$('view').dataset.workingSet=JSON.stringify(view.genesis.metrics);if(view?.hostile)$('view').dataset.hostileSet=JSON.stringify(view.hostile.metrics);
 }
@@ -134,7 +134,8 @@ function mountedWeapons(){
  return s.mode==='street'?s.vehicle.hull>0:s.mode==='air'&&s.aircraft.hull>0;
 }
 function tick(){if(ended())return;
- if(range){const before=range.state,s=range.step(controls.input.command('ground'));instruments.observe(before,s,controls.input.precision);return;}
+ if(range){const before=range.state,s=range.step(controls.input.command('ground'));instruments.observe(before,s,controls.input.precision,{impact:s.hits>before.hits});
+  if(run.state.hostile){const effects=[];if(s.weapon.shots>before.weapon.shots)effects.push('shot-'+s.gear.equipped.frame);if(s.hits>before.hits)effects.push('hit');if(s.gear.reloadLeft>before.gear.reloadLeft||s.weapon.mag>before.weapon.mag)effects.push('reload');if(['empty','no-reserve','cooling'].includes(s.notice)&&s.notice!==before.notice)effects.push('error');audio.effects(effects);if(s.notice!==before.notice&&messages[s.notice])report(messages[s.notice]);}return;}
  const before=run.state;let s;
  try{s=run.step(controls.input.command(before.mode,mountedWeapons(),Boolean(before.playability)));}
  catch(e){
@@ -145,7 +146,7 @@ function tick(){if(ended())return;
  if(s.hostile?.mission.stage===0&&s.notice!==before.notice&&s.notice==='Garage terminal: choose Guild relief or Black Circuit disclosure.')choiceRequested=true;
  instruments.observe(before,s,controls.input.precision);if(s.mode!==before.mode)controls.resetMode();audio.observe(before,s);if(messages[s.notice])report(messages[s.notice]);else if(s.hostile&&s.notice!==before.notice&&s.notice!=='none')report(s.notice.startsWith('genesis-')?s.notice.replace('genesis-','').replaceAll('-',' '):s.notice);else if(s.genesis&&s.notice!==before.notice)report(s.notice.replace('genesis-','').replaceAll('-',' '));}
 // The first animation frame after each resume establishes the time baseline.
-function loop(now){if(!active)return;try{const elapsed=(now-(previous??now))/1000;invariant(Number.isFinite(elapsed)&&elapsed>=0,'INV-TIME-002','Frame elapsed');clock.advance(Math.min(elapsed,.1),tick);previous=now;if(!range&&run.state.hostile&&run.state.phase==='checkpoint'){run=Seclusion.continueHostile(run);controls.reset();instruments.reset();clock.reset();clock.setPaused(false);previous=null;report('Journey continued. Progress and resources retained.');}draw();hud();if(!range&&choiceRequested){choiceRequested=false;hostileUI.openChoice();return;}if(ended()){pause();report(range?'Practice finished. Return to the Armoury to compare scorecards.':run.state.phase==='complete'?'Campaign complete. Export your verified run or save.':run.state.phase==='dead'?run.state.hostile?'Courier down. Recover at Garage 09 below.':'Courier down. Export or restart.':run.state.phase==='crashed'?run.state.hostile?'Aircraft disabled. Recover at Garage 09 below.':'Aircraft disabled. Export or restart.':run.state.phase==='checkpoint'?'Segment complete. Save, then use Continue in the Free City panel.':'Tick budget exhausted. Export or restart.');}else frame=requestAnimationFrame(loop);}catch(e){fail(e);}}
+function loop(now){if(!active)return;try{const elapsed=(now-(previous??now))/1000;invariant(Number.isFinite(elapsed)&&elapsed>=0,'INV-TIME-002','Frame elapsed');clock.advance(Math.min(elapsed,.1),tick);previous=now;if(!range&&run.state.hostile&&run.state.phase==='checkpoint'){run=Seclusion.continueHostile(run);clock.reset();clock.setPaused(false);previous=null;report('Journey continued. Progress and resources retained.');}draw();hud();if(!range&&choiceRequested){choiceRequested=false;hostileUI.openChoice();return;}if(ended()){pause();report(range?'Practice finished. Return to the Armoury to compare scorecards.':run.state.phase==='complete'?'Campaign complete. Export your verified run or save.':run.state.phase==='dead'?run.state.hostile?'Courier down. Recover at Garage 09 below.':'Courier down. Export or restart.':run.state.phase==='crashed'?run.state.hostile?'Aircraft disabled. Recover at Garage 09 below.':'Aircraft disabled. Export or restart.':run.state.phase==='checkpoint'?'Segment complete. Save, then use Continue in the Free City panel.':'Tick budget exhausted. Export or restart.');}else frame=requestAnimationFrame(loop);}catch(e){fail(e);}}
 function graphics(){try{view=new StreetView(canvas,{profile:graphicsProfile,geometry:run.world,freeCity:Boolean(run.state.freeCity),generatedWorld:run.generatedWorld,hostileCatalogue:run.hostileCatalogue});draw();hud();}catch(e){view?.dispose();view=null;fail(e);}}
 $('play').addEventListener('pointerdown',e=>{if(active&&e.button===0&&e.isPrimary)e.preventDefault();});
 function toggle(){

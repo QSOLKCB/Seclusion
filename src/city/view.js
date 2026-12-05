@@ -64,7 +64,7 @@ export class StreetView {
  #encounterMeshes(){
   return this.encounterMeshes??=ENCOUNTERS.map(d=>new RigidMesh(this.renderer,encounterModel(d.kind),{retain:true}));
  }
- draw(s,{camera=[0,0],precision=false}={}){
+ draw(s,{camera=[0,0],precision=false,objective=null}={}){
   const r=this.renderer,v=s.vehicle,street=s.mode==='street',air=s.mode==='air',a=s.aircraft;
   if(s.machines){
    const road=s.machines.assets[s.machines.active.road].equipped;
@@ -77,7 +77,7 @@ export class StreetView {
   }
   const q=orientation(s.yaw+camera[0],s.pitch+camera[1]);invariant(unitQuaternion(q),'INV-MATH-001','Camera orientation');
   const eye=[s.position[0],s.playability?(air?a.altitude:1.59+(s.genesis?.elevation??0)):(air?a.altitude+.2:street?1.38:1.59),s.position[1]],fov=precision&&!street&&!air?.76:1.12;
-  r.begin(eye,q,{fog:s.genesis?.0025:.012,fov});if(!s.genesis||s.genesis.layer==='surface'&&Math.hypot(eye[0],eye[2])<250)this.surfaces.draw(eye,q,fov);this.genesis?.draw(s,eye);if(a.mission==='ready')r.draw(this.ring);
+  r.begin(eye,q,{fog:s.genesis?.0025:.012,fov});if(!s.genesis||s.genesis.layer==='surface'&&Math.hypot(eye[0],eye[2])<250)this.surfaces.draw(eye,q,fov);this.genesis?.draw(s,eye,objective);if(a.mission==='ready')r.draw(this.ring);
   if(!air)this.craft.draw(a.position[0],a.altitude,a.position[1],a.yaw);
   if(!s.annex.doorOpen)r.draw(this.door);if(s.annex.guardHP>0)r.draw(this.guard);else if(s.annex.status==='breach')r.draw(this.loot);
   if(!street)this.car.draw(v.position[0],0,v.position[1],v.yaw);

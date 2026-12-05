@@ -1,0 +1,64 @@
+{
+  "format": "seclusion.reconstruction-dependency-review.v1",
+  "observedAt": "2026-12-05T07:53:19.732042+00:00",
+  "access": "Read-only; no donor edits or fetch mutations.",
+  "local": [
+    {
+      "repository": "VANILLAJS",
+      "path": "/home/trent/VANILLAJS",
+      "origin": "https://github.com/QSOLKCB/VANILLAJS",
+      "head": "75c5ffce268632195692489bbb218eb71b8dd4dc",
+      "tree": "50dbf6682d29d23229861afb96987c312b4e0464",
+      "status": "",
+      "inspectedFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "ROADMAP.md",
+          "sha256": "8b69d3f2a54fbed81dbcef3578a460438eacbdd0061229b8d62ac40dd8c52c75"
+        },
+        {
+          "path": "docs/THIRD-DIMENSION-RECOVERY.md",
+          "sha256": "4b86d9073a3dc7a96ff5bee4066d4bd706d12890dfeb8b13d7f7ab4a2d0c50cb"
+        }
+      ]
+    },
+    {
+      "repository": "FPSJS",
+      "path": "/home/trent/FPSJS",
+      "origin": "https://github.com/QSOLKCB/FPSJS",
+      "head": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+      "tree": "7c4f84b6f368af0b7de52ef162b44dcf80e48c688f9b94c069898da8277bea00",
+      "status": "",
+      "inspectedFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "ROADMAP.md",
+          "sha256": "ae7a94e0068a0b7656f780e3068e133e2a50d6b150e9c2bdc7bfa4108d697e41"
+        }
+      ]
+    }
+  ],
+  "remote": [
+    {
+      "repository": "VANILLAJS",
+      "main": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "release": "v3.5.0",
+      "releaseCommit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+      "url": "https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.5.0"
+    },
+    {
+      "repository": "FPSJS",
+      "main": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+      "release": "v1.0.0",
+      "releaseCommit": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+      "url": "https://github.com/QSOLKCB/FPSJS/releases/tag/v1.0.0"
+    }
+  ],
+  "decision": "Blocked: released Three.js interoperability, GLB/glTF admission, caller-time skeletal animation, enhanced material/light contracts and compatible FPSJS consumer API are unavailable. Retain native renderer and existing pinned dependency closure."
+}

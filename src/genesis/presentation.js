@@ -62,7 +62,7 @@ export class GenesisView {
   }
   this.cpuBytes=[...this.groups.values()].reduce((n,g)=>n+g.data.length*8,0);
  }
- draw(state,eye){
+ draw(state,eye,objective=null){
   const layer=state.genesis?.layer??'surface',radius=state.mode==='air'?440:220,r=this.renderer;
   let visible=0,vertices=0,retained=0,bytes=0,nearby=0;
   for(const g of this.groups.values()){
@@ -78,6 +78,12 @@ export class GenesisView {
    if(!['ammo','medical','repair','salvage','trading'].includes(p.kind))continue;
    let mesh=this.supplies.get(p.id);if(!mesh){mesh=new RigidMesh(r,p.kind==='trading'?stationMesh():supplyMesh(p.kind),{retain:true});this.supplies.set(p.id,mesh);}
    mesh.draw(p.position[0],p.elevation,p.position[1],0);nearby++;vertices+=mesh.mesh.count;
+  }
+  // A current operation marker uses the same admitted destination as the map.
+  // It is only a visual bracket; it grants no interaction through walls.
+  if(state.hostile&&objective&&(objective.layer===layer||objective.mode==='air'&&state.mode==='air')&&Math.hypot(objective.position[0]-eye[0],objective.position[1]-eye[2])<160){
+   if(!this.objectiveMesh){const data=[];for(const x of [-.65,.65])boxVertices([x,1.65,0],[.09,.8,.09],[1,.8,.3],data);boxVertices([0,2.08,0],[1.4,.09,.09],[1,.8,.3],data);this.objectiveMesh=new RigidMesh(r,data,{retain:true});}
+   this.objectiveMesh.draw(objective.position[0],objective.elevation-(objective.mode==='air'?1.65:0),objective.position[1],0);vertices+=this.objectiveMesh.mesh.count;
   }
   this.metrics={visibleChunks:visible,retainedChunks:retained,submittedVertices:vertices,retainedBytes:bytes,cpuGeometryBytes:this.cpuBytes,nearbySites:nearby,totalChunks:this.groups.size};
  }
