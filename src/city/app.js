@@ -117,7 +117,8 @@ function drawMap(){if(!ctx)return;if(run.state.genesis){drawGenesisMap(map,run);
 function draw(){
  if(range){rangeView?.draw(range,controls?.input.precision);instruments.draw(range.state,{reduced,loadout:appearance(range.state.gear.equipped)});return;}
  view?.draw(run.state,{camera:run.state.playability&&run.state.mode!=='ground'?[0,0]:controls?.input.camera,precision:controls?.input.precision});
- instruments.draw(run.state,{reduced,loadout:run.state.gear?appearance(run.state.gear.equipped):{}});drawMap();if(view?.genesis)$('view').dataset.workingSet=JSON.stringify(view.genesis.metrics);
+ const target=currentObjective(run),mount=run.state.genesis?{destination:{title:target?.label??'Garage 09 · city routes complete',position:target?.position??GARAGE},contacts:actorBodies(run.state).map(b=>[b.position[0],b.position[2]])}:null;
+ instruments.draw(run.state,{reduced,loadout:run.state.gear?appearance(run.state.gear.equipped):{},mount});drawMap();if(view?.genesis)$('view').dataset.workingSet=JSON.stringify(view.genesis.metrics);
 }
 function pause(){audio.pause();active=false;cancelAnimationFrame(frame);clock.setPaused(true);controls?.reset();hud();cityPanel?.refresh(true);}
 function fail(e){if(e instanceof InvariantError||run.fault){if(range)rangeFault=true;else faulted=true;importId++;}pause();report(String(e.message||e));}
