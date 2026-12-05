@@ -9,8 +9,17 @@ export function trackFor(s){
 }
 export function planTick(before,after){
  const track=trackFor(after),effects=[];
- if(after.weapon.shots>before.weapon.shots||Object.entries(after.playability?.mounted??{}).some(([k,w])=>w.shots>(before.playability?.mounted[k]?.shots??w.shots)))effects.push('shot');
+ if(after.hostile){
+  if(after.weapon.shots>before.weapon.shots)effects.push('shot-'+after.gear.equipped.frame);
+  for(const [kind,w] of Object.entries(after.playability.mounted))if(w.shots>before.playability.mounted[kind].shots)effects.push('shot-'+after.hostile.rigs[kind]);
+ }else if(after.weapon.shots>before.weapon.shots||Object.entries(after.playability?.mounted??{}).some(([k,w])=>w.shots>(before.playability?.mounted[k]?.shots??w.shots)))effects.push('shot');
  if(after.notice==='jammer-hit'||after.notice==='jammer-down'||after.annex.guardHP<before.annex.guardHP||after.patrols?.some((p,i)=>p.hp<before.patrols?.[i]?.hp)||after.encounters?.some((p,i)=>p.id!=='escort-hauler'&&p.hp<before.encounters?.[i]?.hp))effects.push('hit');
+ if(after.hostile){
+  if(after.hostile.actors.some(a=>a.hp<(before.hostile?.actors.find(b=>b.id===a.id)?.hp??a.hp))&&!effects.includes('hit'))effects.push('hit');
+  if(after.hostile.kills>(before.hostile?.kills??after.hostile.kills))effects.push('hostile-down');
+  if(after.hostile.collected.length>(before.hostile?.collected.length??after.hostile.collected.length))effects.push('supply-take');
+  if(after.hostile.mission.stage!==before.hostile.mission.stage||after.hostile.mission.branch!==before.hostile.mission.branch)effects.push('mission');
+ }
  if(after.health<before.health)effects.push('hurt');
  if(after.weapon.mag>before.weapon.mag&&after.weapon.reserve<before.weapon.reserve||Object.entries(after.playability?.mounted??{}).some(([k,w])=>w.mag>(before.playability?.mounted[k]?.mag??w.mag)&&w.reserve<before.playability.mounted[k].reserve)||after.playability&&after.notice==='reload-start')effects.push('reload');
  if(after.playability&&after.playability.collected.length>before.playability.collected.length||after.genesis&&after.genesis.collected.length>before.genesis.collected.length)effects.push('trade');

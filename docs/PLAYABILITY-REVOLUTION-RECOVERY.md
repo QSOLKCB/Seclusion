@@ -383,3 +383,29 @@ Changed app/index/package, generated-map presentation and new hostile UI adapter
 Exploratory dirty-source packaged Chromium smoke reached the physical terminal, but a transient notice could disappear during multiple fixed ticks before opening its dialog. That failure is retained at `.evidence/sec-combat-001/ui-smoke-1/log.txt`; UI now records the interaction edge during the tick. Final browser verification is pending the enemy-view/audio integration. No gameplay acceptance or green final qualification is claimed.
 
 Genesis draft PR #28 is open at `6e19b0196e52b931b0f861bff3c6a1c4f49d71d5` after Playability #27. Its CI is pending; main remains `f0aebdab95b5c8f64ac6580a8e6fadd090a5ad7c`. Next: rerun packaged current UI, complete mixed-domain mission, audit collisions/resources/recovery, bind final browser/replay evidence and exact-head CI.
+
+## HOSTILE CITY original models and feedback boundary
+
+Branch `codex/sec-combat-001-hostile-city`; sampled predecessor commit
+`6410ca79664b14c265a47af6523dc8a06044d291`, tree `5e2548764a6c1adc4032db6025d128b327438d6c`.
+Original seven-class models were committed at `dfb55b6`. Completed in this
+boundary: native StreetView integration, all 35 actor slots, finite visible
+drops, four mounted silhouettes, reload/readiness readouts, hit/defeat markers
+and eight original weapon-profile sound cues. Modified paths: city/view.js,
+city/presentation.js, hostile/models.js, music/events.js, music/score.js and
+new hostile-feedback tests. Other authors' authority/route edits remain intact.
+
+Executed 18 targeted/inherited Bun tests, 0 failed, 3.90 seconds. Log SHA-256
+`7aa51f4c97a004524d1672c5cd45b282af3a258f935f7d61a5765f10b51596f7`. Native packaged asset inspection completed in
+1.082 seconds with Chromium 141 / SwiftShader and released all 21 owned buffers;
+raw receipt SHA-256
+`d0481a80e2ba3e2a6bded517312dd7abcdfa206aba04f63c32540e4d30cadeaa`.
+Actual screenshots and model/package hashes are retained in
+`docs/evidence/sec-combat-001`. Earlier failed download navigation and
+back-facing/obscured-indicator observations remain under `.evidence`.
+
+Unfinished: integrated public gameplay browser route, final exact-head
+regressions/CI and independent authority review. These asset observations do
+not establish gameplay acceptance or owner hardware performance. No owner
+acceptance, merge, tag or release is claimed. Next: inspect actual combat in
+the packaged game and correct any readability or lifecycle defects found.

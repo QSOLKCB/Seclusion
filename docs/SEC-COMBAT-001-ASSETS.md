@@ -63,3 +63,25 @@ Limitations: these are deliberately modest native box models, without skeletal
 animation, textures or enhanced lighting. Screenshots are not owner acceptance
 or native-hardware performance evidence. Integrated gameplay visibility,
 audio and final packaged combat acceptance remain separate required gates.
+
+## Integrated combat presentation
+
+`StreetView` now owns the bounded hostile view and draws it from the exact
+campaign pose. Four original mounted profiles have different parked geometry
+and operator silhouettes: paired road emitters, broad arc-projector housing,
+winged aircraft pulse pair and a long narrow signal lance. The cockpit reads
+magazine capacity, reserve, reload progress and readiness directly from that
+rig's state, including immediately after loading an unfinished reload.
+
+Handheld and mounted profile shots select eight different original synthesized
+cues. Actor HP reductions create hit feedback; defeat adds a short gold marker
+and disable cue; a collected physical drop plays a supply cue. All events are
+state deltas, never animation callbacks. Historical cue order remains unchanged
+and the original 13 PCM buffers match the executed `23bc2eb` producer aggregate
+SHA-256 `a34335460206f75ed8289cea0d2c4d507bd011408866c5dba51fa000d766f09d`.
+
+Executed the five targeted/inherited suites `hostile-feedback`,
+`hostile-presentation`, `music`, `free-city-feedback` and `combat-feedback`:
+18 passed, 0 failed, 6,919 assertions, 3.90 seconds. The gameplay browser route
+and owner evaluation remain outstanding; the asset screenshots above are not
+substitutes for either.

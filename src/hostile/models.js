@@ -106,3 +106,27 @@ export function hostileDropModel(kind){
  add([0,.38,0],[.06,.35,.06],c);add([0,.60,0],[.34,.10,.10],c);
  return Object.freeze(data);
 }
+
+// Four original owned mounts. These are cosmetic loadout indicators only;
+// ammunition, aim and hits come from the independent authoritative rig ledger.
+export function hostileMountedModel(profile){
+ const data=[],add=(p,s,c)=>boxVertices(p,s,c,data);
+ if(!['road-pulse','road-projector','air-pulse','air-lance'].includes(profile))throw TypeError('Unknown mounted presentation');
+ add([0,0,0],[.64,.24,.55],paint.dark);
+ if(profile==='road-projector'){
+  add([0,.24,-.26],[.72,.40,.95],paint.ochre);
+  for(const z of [-.37,-.62,-.87])add([0,.26,z],[.81,.46,.10],paint.amber);
+  add([0,.26,-1.01],[.61,.31,.10],paint.dark);
+ }else if(profile==='air-lance'){
+  add([0,.19,-.37],[.37,.28,1.18],paint.metal);
+  for(const x of [-.20,.20])add([x,.31,-.54],[.07,.07,1.45],paint.cyan);
+  add([0,.19,-1.13],[.25,.22,.33],paint.light);
+  add([0,.19,-1.32],[.13,.11,.04],paint.cyan);
+ }else{
+  const air=profile==='air-pulse',width=air?.36:.18;
+  add([0,.18,-.12],[.50,.22,.70],paint.metal);
+  if(air)add([0,.10,-.2],[1.05,.10,.48],paint.light);
+  for(const x of [-width,width]){add([x,.16,-.65],[.14,.16,.78],paint.dark);add([x,.16,-1.05],[.20,.21,.10],air?paint.cyan:[.48,.95,.81]);}
+ }
+ return Object.freeze(data);
+}
