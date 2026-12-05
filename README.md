@@ -15,6 +15,19 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
+## Hostile City · v1.9.0 candidate
+
+**New Game** starts with a loaded **12 / 48 pulse carbine**, an armed car and an aircraft in Stillwater’s four connected districts. Approach the gold Garage 09 terminal and press **E** to choose a Guild relief operation or Black Circuit disclosure. Fight through a supply facility, clear its road interceptor, fly to the far district, explore a clinic or security facility, and recover an underground routing cipher before returning.
+
+Seven original hostile classes have distinct silhouettes, movement and combat behavior. Four handheld instruments and four mounted profiles offer different damage, speed, range, magazine, heat and reload trade-offs. Enemy supplies, city caches, depot services and defeat recovery share the same recorded resource state. **WASD** moves, mouse aims, **LMB** fires, **RMB** focuses, **R** reloads and **E** interacts. **Space** brakes, **Q/Z** changes altitude, and **M** opens the city map.
+
+[Hostile City player guide and qualification](docs/SEC-COMBAT-001.md) · [Owner playthrough checklist](docs/GAMEPLAY-001.md) · [Foundry world workbench](foundry/genesis.html) · [Recovery](docs/PLAYABILITY-REVOLUTION-RECOVERY.md)
+
+Existing campaigns retain their recorded edition; Load Game offers explicit validated continuation. Historical verification remains available in the vault. Current correctness, packaged browser qualification and owner acceptance are recorded separately. Enhanced graphics are [blocked on qualified engine releases](docs/SEC-VISUAL-001-BLOCKED.md); this candidate uses the native renderer.
+
+<details>
+<summary>Previous candidate history and evidence</summary>
+
 ## Genesis · v1.8.0 candidate
 
 **New Game** opens a finite 1,024 × 1,024 metre city with four connected districts, accessible rooms, maintenance lifts, motor depots and landing aprons. Your car faces the north gate. Board with **E**, drive with **WASD**, brake with **Space**, and open the city map with **M**. Follow the gold objective marker to recover supplies, reconnect aerial carriers, repair an underground relay and link the district depots.
@@ -27,8 +40,6 @@ Foundry accepts a seed and bounded generation settings, displays the admitted ro
 
 Generator qualification accepted 1,000 city seeds and 64 individual districts, with 32 intentional budget rejections recorded separately. The complete four-operation public-command route took 20 min 23 s of simulation. These are automated results, not a human pacing or enjoyment claim. Generated opposition belongs to Hostile City; enhanced graphics remain [blocked on released engine capabilities](docs/PLAYABILITY-UPSTREAM.md). Final packaged traversal and peer replay checks passed; exact-head CI and owner acceptance are tracked in the evidence guide.
 
-<details>
-<summary>Previous candidate history and evidence</summary>
 
 > **The Armoury · v1.3.0 candidate.** Four fictional frames, a modification laboratory, isolated seeded practice, replayed service transactions and a v4 campaign vault. [Implementation and acceptance](docs/SEC-204.md).
 
