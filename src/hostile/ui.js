@@ -33,7 +33,7 @@ export function bindHostileControls({getRun,pause,transact,report,resume}){
   const run=getRun(),s=current();$('hostile-controls').hidden=!s;$('mounted-loadout').hidden=!s;
   if(!s){if(choice.open)choice.close();return;}
   const h=s.hostile,mission=h.mission,t=run.hostileObjectives[mission.stage];
-  $('hostile-choice-open').hidden=mission.stage!==0;$('hostile-recover').hidden=!(['dead','crashed'].includes(s.phase)||s.vehicle.hull===0);$('hostile-recover').textContent=s.phase==='running'?'Recover disabled vehicle · return to Garage 09':'Recover at Garage 09';
+  $('hostile-choice-open').hidden=mission.stage!==0;$('hostile-recover').hidden=!(['dead','crashed'].includes(s.phase)||s.phase==='running'&&s.vehicle.hull===0);$('hostile-recover').textContent=s.phase==='running'?'Recover disabled vehicle · return to Garage 09':'Recover at Garage 09';
   $('hostile-operation').textContent=mission.completed?'Breaker Line complete · '+(mission.branch==='guild'?'Guild clinics supplied':'Circuit evidence published')+' · '+mission.rewardEarned+' CR':(mission.branch==='guild'?'Guild relief':mission.branch==='circuit'?'Circuit disclosure':'Breaker Line')+' · '+(t?.label??'Explore Stillwater');
   const at=s.phase==='running'&&s.mode==='ground'&&s.genesis.layer==='surface'&&mission.stage===0&&Math.hypot(s.position[0]-3.2,s.position[1]-24)<=1.6&&run.world.queries.clearGround(s.position,[3.2,24],0);
   $('hostile-choice-location').textContent=at?'Garage terminal connected. Choose your operation.':'Approach the Garage 09 terminal on foot to choose a route.';
