@@ -1,0 +1,273 @@
+{
+  "format": "seclusion.playability-donors.v1",
+  "observedAtUtc": "2026-12-05T06:31:48.606505+00:00",
+  "scope": "Read-only prerequisite research; no donor modifications, imports or new donor executable qualification.",
+  "donors": [
+    {
+      "repository": "QSOLKCB/VANILLAJS",
+      "localPath": "/home/trent/VANILLAJS",
+      "origin": "https://github.com/QSOLKCB/VANILLAJS",
+      "head": "3842d9fb020198aa675c4b7d161d10372963184f",
+      "tree": "40b648f2e56963a51b06a880a1285e933a8c8f4e",
+      "objectFormat": "sha1",
+      "worktreeStatus": [
+        "M .github/workflows/flight-lab.yml",
+        " M .github/workflows/lab-endurance.yml",
+        " M AGENTS.md",
+        " M docs/CI_INVARIANT_002.md",
+        " M docs/CI_INVARIANT_002_AUTHORITY.md",
+        " M scripts/alien-math-live-tooling.json",
+        " M scripts/alien_math_bundle.py",
+        " M scripts/browser-package-provenance.mjs",
+        " M scripts/browser-producer-review.mjs",
+        " M scripts/browser-receipt-authority.mjs",
+        " M scripts/browser-receipt-codec.mjs",
+        " M scripts/browser-suite-cache.mjs",
+        " M scripts/build.js",
+        " M scripts/ci-authority-probe.mjs",
+        " M scripts/lab-endurance-cache.mjs",
+        " M scripts/verify-offline.js",
+        " M scripts/verify_alien_math_006.py",
+        " M tests/browser-package-provenance.test.js",
+        " M tests/browser-producer-review.test.js",
+        " M tests/browser-receipt-codec.test.js",
+        " M tests/ci-authority-probe.test.js",
+        " M tests/lab-endurance-cache.test.js",
+        " M tests/test_alien_math_bundle.py",
+        " M tests/test_alien_math_live_admission.py",
+        "?? evidence/CI-INVARIANT-002/14919427452.zip",
+        "?? evidence/CI-INVARIANT-002/14919539148.zip",
+        "?? evidence/CI-INVARIANT-002/ci-review-fixes/",
+        "?? evidence/CI-INVARIANT-002/flight-historical-artifacts.json",
+        "?? evidence/CI-INVARIANT-002/flight-historical-jobs.json",
+        "?? evidence/CI-INVARIANT-002/owner-authority-unit.log",
+        "?? scripts/lab-endurance-identity.mjs",
+        "?? scripts/public-documents.json",
+        "?? scripts/public-documents.mjs",
+        "?? tests/browser-owner-authority.test.js",
+        "?? tests/ci-workflow-authority.test.js",
+        "?? tests/lab-endurance-identity.test.js",
+        "?? tests/public-documents.test.js"
+      ],
+      "license": "Apache-2.0",
+      "inspected": [
+        {
+          "revision": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+          "tree": "ee9f7e103ff43aeea67a29f77033ec94ac087c5c",
+          "files": [
+            {
+              "path": "LICENSE",
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "path": "NOTICE",
+              "sha256": "3e00b198d9b7e8cf9aba1b6095caf815dd276bd7cff6c3e517927bf690c2c302"
+            },
+            {
+              "path": "modules/geometry/index.js",
+              "sha256": "186c7e4a930deece17a7b6f739f796ab75b0e0381631364ce6f7928a0544c8e2"
+            },
+            {
+              "path": "modules/navigation/index.js",
+              "sha256": "d565333fcc9ffa024ba261697f520fd34ef95ecb7e31d9d614b4dd9ec3f4a5ed"
+            },
+            {
+              "path": "modules/collision/index.js",
+              "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+            },
+            {
+              "path": "modules/scene-graph/index.js",
+              "sha256": "3bc148011cf382c4e35fbea17a1df5ff5aef5caef305d3bc7c323b8986e02c16"
+            },
+            {
+              "path": "modules/creator-interop/index.js",
+              "sha256": "472abec525cb292a89fc3dad41f649ca039c6600b8f1fe78d06434bd4905bea8"
+            }
+          ]
+        },
+        {
+          "revision": "3842d9fb020198aa675c4b7d161d10372963184f",
+          "tree": "40b648f2e56963a51b06a880a1285e933a8c8f4e",
+          "files": [
+            {
+              "path": "README.md",
+              "sha256": "2a1c92c24757958c662d72710ec17969005988fe59fb792bc9a5eb180c9bef29"
+            },
+            {
+              "path": "ROADMAP.md",
+              "sha256": "0a3250a69e534c7a624fbed74550fd94eb56355c16a69f3592fc665cc5d13cb1"
+            },
+            {
+              "path": "docs/CI_INVARIANT_002.md",
+              "sha256": "aabadf1a05bd1b2c46e7e544aaf20db13371a0e3e0533cec3b2e85ac6377930b"
+            },
+            {
+              "path": "docs/THIRD-DIMENSION-RECOVERY.md",
+              "sha256": "ad9d1e63f427f89ccf6b298c2193372362b3379e50759db70499209506c5d98c"
+            },
+            {
+              "path": "scripts/browser-suite-cache.mjs",
+              "sha256": "9ea7482497de32db95bf8a145c6974045ee6257b7dbe499854781faba42573b1"
+            },
+            {
+              "path": "scripts/browser-receipt-authority.mjs",
+              "sha256": "776324f97d9335e7a2f5b4b45579423c836ec50038f06baa5e2adb07f8e6aa32"
+            },
+            {
+              "path": "scripts/browser-receipt-codec.mjs",
+              "sha256": "b523f25afbd2f4b528df722e990f084253670af636dfa74dda492d5df5405ea6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "QSOLKCB/FPSJS",
+      "localPath": "/home/trent/FPSJS",
+      "origin": "https://github.com/QSOLKCB/FPSJS",
+      "head": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+      "tree": "7c4f84b6f368af0b7de52ef162b44dcf80e48c688f9b94c069898da8277bea00",
+      "objectFormat": "sha256",
+      "worktreeStatus": [],
+      "license": "Apache-2.0",
+      "inspected": [
+        {
+          "revision": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+          "tree": "7c4f84b6f368af0b7de52ef162b44dcf80e48c688f9b94c069898da8277bea00",
+          "files": [
+            {
+              "path": "LICENSE",
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "path": "NOTICE",
+              "sha256": "1cadc42ae52cb677f340f32855541740628bc2774c5fd6fdc9b3526e2da12f46"
+            },
+            {
+              "path": "docs/SDK.md",
+              "sha256": "8360db8f74cbd329f59be1315ddb798502af46be6ceb385184e445a181891758"
+            },
+            {
+              "path": "modules/sdk/index.js",
+              "sha256": "247ad87f3dd32e949b8506b8799f38366af97989426a5fe664cea050d6032bda"
+            },
+            {
+              "path": "modules/hybrid/floor.js",
+              "sha256": "c103b4e8574481b5ce8a19093ee399a979f1be2a879dfb3f38e39b02197771df"
+            },
+            {
+              "path": "modules/hybrid/world.js",
+              "sha256": "5a5b7dc61d16813b218e0238a15e426943fb0cfe36481ece7eb9704384a9e656"
+            },
+            {
+              "path": "modules/hybrid/view.js",
+              "sha256": "8bd4e8c0cbec24880562e4035c0b562576b30ea7047341ca6d3e9047d708af74"
+            },
+            {
+              "path": "modules/hybrid/scene.js",
+              "sha256": "4bdd43bd9e9c182343b9d49d71366e5781f1091cb7ae07a89a351218cfd56420"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "QSOLKCB/OPT",
+      "localPath": "/home/trent/OPT",
+      "origin": "https://github.com/QSOLKCB/OPT",
+      "head": "071fedcae596f7254bbd47bbd1c55e168c5fcfd3",
+      "tree": "dbea3b449b5d1f8785182813bb1410c1f83e00ca",
+      "objectFormat": "sha1",
+      "worktreeStatus": [],
+      "license": "Apache-2.0",
+      "inspected": [
+        {
+          "revision": "071fedcae596f7254bbd47bbd1c55e168c5fcfd3",
+          "tree": "dbea3b449b5d1f8785182813bb1410c1f83e00ca",
+          "files": [
+            {
+              "path": "LICENSE",
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "path": "optimizations/OPT-INV-001-invariant-driven-reuse.md",
+              "sha256": "34ca6dc977e0f15e31f534a9183a33597782cde7a4008bf9012a8667e8ec7efc"
+            },
+            {
+              "path": "optimizations/OPT-ID-001-semantic-identity-before-reuse.md",
+              "sha256": "244c7ddabf8ad644e445da9890a5b1fef3efb6ee98c131e9044e0c9a67d889db"
+            },
+            {
+              "path": "optimizations/OPT-ENV-001-execution-capability-bound-identity.md",
+              "sha256": "dd8193dfdebd6d635ee27354716663e77373995422b83b528a4fc318656b77f5"
+            },
+            {
+              "path": "optimizations/OPT-LIFE-001-workload-completion-boundaries.md",
+              "sha256": "e590e4de24f05910bbc8649e10e17b4e0a952e608205f7f18a1b2fe9bd581aad"
+            },
+            {
+              "path": "optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md",
+              "sha256": "ebefc85be68cb5fbb94b680ad50d81ef8bb97dc4cb10794baa19eb050539b5ab"
+            },
+            {
+              "path": "optimizations/OPT-TRUST-001-integrity-is-not-authenticity.md",
+              "sha256": "19d490b736c4e3ee1ce16baf15f3be638b84741bc44982ee1827330f76d13619"
+            },
+            {
+              "path": "optimizations/OPT-REDUCE-001-early-working-set-reduction.md",
+              "sha256": "6f8ebc3bd9d9b2e84c7fd03f002fea47657f8ee8cf431c267c75dc521899d3dc"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "remoteReadOnlyObservations": [
+    {
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/releases/latest",
+      "tag": "v3.5.0",
+      "commit": "9d95d74b355ec17add32db0b55f0f71130f9c004",
+      "publishedAt": "2026-11-22T21:39:02Z"
+    },
+    {
+      "url": "https://api.github.com/repos/QSOLKCB/VANILLAJS/branches/main",
+      "commit": "3a825cfb1b4eb674e299a6ae4f0fbecb47dbdfff",
+      "tree": "9544dfaf1eb59508136a1fc1c553e65f99d034f2"
+    },
+    {
+      "url": "https://api.github.com/repos/QSOLKCB/FPSJS/releases/latest",
+      "tag": "v1.0.0",
+      "commit": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+      "publishedAt": "2026-12-03T04:17:02Z"
+    },
+    {
+      "url": "https://api.github.com/repos/QSOLKCB/FPSJS/branches/main",
+      "commit": "f0cc54bb5b9df01b3a65ea1c90f3cbedb43050e12c1107b0c112890bff8862e7",
+      "tree": "7c4f84b6f368af0b7de52ef162b44dcf80e48c688f9b94c069898da8277bea00"
+    }
+  ],
+  "qualification": {
+    "vendorIntegrity": {
+      "command": "uv run --offline --no-project python scripts/verify_vendor.py",
+      "exit": 0,
+      "files": 25
+    },
+    "selectedPinnedByteComparison": {
+      "method": "git show sourceCommit:sourcePath compared byte-for-byte with every selected vendor/LOCK.json entry",
+      "files": 25,
+      "mismatches": [],
+      "exit": 0
+    },
+    "newDonorTests": "NOT RUN",
+    "newBrowserWorkloads": "NOT RUN",
+    "newCapabilityQualification": "NOT RUN",
+    "historicalEvidenceReuse": "NONE",
+    "sourceImports": [],
+    "assetImports": []
+  },
+  "decisions": {
+    "VANILLAJS": "Retain existing v3.5.0 closure. StaticAABBIndex/navigation are available candidates requiring separate bounded integration; no released PROC or enhanced pipeline observed.",
+    "FPSJS": "Retain existing SDK1.0.0. HybridView supports native reference rendering; no qualified Third Dimension backend observed.",
+    "OPT": "Apply complete semantic/environment/producer identity and exact lifecycle methodology; no cache admission or transferable speedup claimed."
+  }
+}
