@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import subprocess
 import time
-from city_browser import campaign_browser
+from city_browser import campaign_browser, ROOT
 from evidence_identity import source_identity, environment
 
 
@@ -31,6 +31,11 @@ def main():
               'playwright': importlib.metadata.version('playwright'), 'checks': [],
               'fixture': 'Replay a historical completed Guild city; explicitly continue under current city rules; import that verified departure through the public Night Dispatch file control.',
               'limitations': ['SwiftShader, not native hardware performance.', 'Automated checks do not establish owner enjoyment.', 'Controller input is simulated through the browser Gamepad API.', 'Headless CDP may emit a cancelling mouse warp; trusted deltas are recorded and a separately labelled controlled relative event verifies command admission.']}
+    package_manifest = json.loads((package / 'PACKAGE-MANIFEST.json').read_text())
+    runtime = [entry for entry in package_manifest['files'] if entry['path'].startswith(('src/','vendor/','long-night/')) or entry['path'] in ('index.html','style.css')]
+    report['runtimeFiles'] = runtime
+    report['servedMatchesSourceAtStart'] = all((ROOT / entry['path']).exists() and digest((ROOT / entry['path']).read_bytes()) == entry['sha256'] for entry in runtime)
+    assert all(digest((package / entry['path']).read_bytes()) == entry['sha256'] for entry in package_manifest['files']), 'Package manifest byte mismatch'
     def write():
         (out / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n')
     def check(name, **evidence):
