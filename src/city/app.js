@@ -73,7 +73,7 @@ function hud(){
  const e=s.economy;$('economy').textContent='RANK '+rank(e)+' · XP '+e.xp+' · GUILD '+e.factions.guild+' · BLACK CIRCUIT '+e.factions.syndicate+' · CARGO '+cargoUnits(s)+'/'+machineCapacity(s)+' ['+(s.inventory.join(', ')||'empty')+'] · SALVAGE '+e.salvage.annex+'/'+e.salvage.survey;
  $('prices').textContent='Car repair '+repairPrice(e,v.hull)+' CR · VTOL repair '+repairPrice(e,a.hull)+' CR · Ammo 24 CR · Treatment 20 CR';
  updateJournal(s.story);audioHUD(s);
- $('combat').textContent='HP '+s.health+' · AMMO '+s.weapon.mag+'/'+s.weapon.reserve+' · SENTRY '+s.annex.guardHP+'/3'+(s.patrols?' · PATROLS '+s.patrols.filter(p=>p.hp).length+'/'+s.patrols.length:'');$('weapon').hidden=s.mode!=='ground';
+ $('combat').textContent='HP '+s.health+' · '+(s.mode==='ground'?'AMMO ':'CARRIED AMMO ')+s.weapon.mag+'/'+s.weapon.reserve+' · SENTRY '+s.annex.guardHP+'/3'+(s.patrols?' · PATROLS '+s.patrols.filter(p=>p.hp).length+'/'+s.patrols.length:'');$('weapon').hidden=s.mode!=='ground';
  $('map').dataset.contacts=JSON.stringify(actorBodies(s));
  const mounted=s.playability&&s.mode!=='ground'?s.playability.mounted[s.mode==='air'?'air':'road']:null;
  const currentWeapon=mounted??s.weapon;
