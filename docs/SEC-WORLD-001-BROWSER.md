@@ -147,3 +147,45 @@ checkpoint HUD fields; it preserves the entire served runtime inventory and bind
 the full local receipt. Browser success is newly executed evidence for this
 package. No historical browser result is represented as a new execution here.
 Exact PR-head CI remains a separate result.
+
+## CI aircraft-entry correction
+
+The first PR-head CI run at `6e19b0196e52b931b0f861bff3c6a1c4f49d71d5`
+failed the browser's aircraft-entry assertion after its road, interior, basement
+and delivery checks passed. The [failed run](https://github.com/QSOLKCB/Seclusion/actions/runs/47495699428)
+is retained as failed evidence. Its last recorded position was approximately
+`[2.591078, -22.925847]`, 2.455 metres from the aircraft: the actual geometry and
+interaction rule admit boarding there. The old driver waited a fixed 120 ms after
+E. The receipt did not capture the command's admission tick, so it cannot establish
+the exact cause of that failure. A premature assertion is the supported hypothesis,
+not a proven gameplay defect or invented root cause.
+
+The driver now samples the tick **after** native key dispatch, waits for a later
+authoritative tick and explicitly waits for aircraft mode within a bounded ten
+seconds. It records the interaction ticks and preserves a failure replay and
+screenshot. The gameplay range, collision rules and required mode assertion are
+unchanged. A diagnostic name collision that previously prevented failure capture
+was also corrected. These changes are in `8c4ce8f`, `5480e65` and `35acb17`.
+
+A complete local rerun with the first observed-tick correction passed: 414.717
+simulated seconds, 431.000 wall seconds, ground 512.4 m, road 1,297.1 m and air
+1,053.0 m. Its two 557,808-byte exports matched exactly in Bun. The receipt captured
+168.9 ms for car reboarding and 286.5 ms for aircraft boarding; that demonstrates
+why a fixed 120-ms wait is unsuitable, without proving the earlier CI cause.
+The final post-dispatch wait also passed a focused clean-profile aircraft route
+with an explicitly injected 250-ms browser main-thread delay: command dispatch
+was observed at tick 710 and aircraft mode at tick 711. That delay tests the driver
+wait and is not a gameplay or performance claim.
+
+The failed CI ZIP (50,687,611 bytes) remains at
+`.evidence/sec-world-001/ci-first-6e19b019/artifact.zip`, SHA-256
+`af347b3c8b08ebbcdaad5f27b580aca87d5dc0b18e69229bbda6789fdda01b6a`.
+The complete local rerun receipt hash is
+`ce9e47926df500f37cb137fa0ed3dfbd330ecd305c8827c5a8b12013a0b7fa81`;
+its Bun peer receipt hash is
+`c9ceba7e8f38517ffc9331c84a36c854c74126a4334d326f5cb88bf1c9ed5d38`.
+The focused post-dispatch boarding receipt hash is
+`58b8b7db01b93b8f5a665627bdcae05a47f1e67698ed480c50c5c5c3e93e76f0`.
+
+Exact-head CI for `35acb17fede48704aa658e448add3ac87f47ba4f` is recorded separately
+from these local executions.
