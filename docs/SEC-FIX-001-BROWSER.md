@@ -127,3 +127,41 @@ failure receipt is preserved. Explicit fixed-grid mounted aiming in commit
 semantics were not changed. `acceptance-final-3` qualified the driver against
 an older runtime and correctly reported source mismatch; it is superseded by
 the exact-runtime evidence above. No failed or old run is labelled current PASS.
+
+## CI driver correction and declared 960×800 workload
+
+PR verification runs 47491769492 (`82e2f98`) and 47491879937 (`728a21f`)
+both failed before depletion because the old keyboard-hold driver could not
+settle pitch to its 0.04 rad tolerance on the slower runner. Both failures remain
+failures. The first complete artifact and logs are preserved under
+`.evidence/sec-fix-001/independent-core-review/`; its artifact hash and review
+scope are in [the independent core review](SEC-FIX-001-CORE-REVIEW.md).
+
+The driver now uses a coarse native key hold followed by bounded short native
+taps, logs actual aim attempts and keeps the same 0.04 rad tolerance. It also
+realigns beside the car after travel before pressing E; an earlier local attempt
+correctly failed when approximate-heading drift left the player at 3.210 m,
+outside the unchanged 3.2 m boarding range. No synthetic aim or authoritative
+state injection was added. All collision, hit, ammunition and continuity
+assertions remain. A subsequent 1280×900 local run passed.
+
+The CI workload now explicitly declares a **960×800 desktop viewport** to reduce
+software-rendered frame batching; this is a changed measurement environment,
+not evidence that the engine became faster. A new local qualification at clean
+`1c13c0f499599a962fa7b3638e139a74610d51a7`, tree
+`dfaf0e37e96ab3e11d8300d8aa3ddf9ae10de03d`, passed the complete root route and
+1,008-tick opponent detour against the same frozen runtime package. The served
+runtime still matched source. [Its browser receipt](SEC-FIX-001-CI-BROWSER.json)
+has SHA-256 `267dcd03762914aba5d1ded26df9c73cdb2eaa6e95b8eb38ec828268e3e05d3c`.
+All four exports again restored exactly in Bun 1.4.5; [peer receipt](SEC-FIX-001-CI-PEER.json)
+SHA-256 `eab621114b4ffbaa2063a701091e05861d17c56f0e7ee76c7fa1d0215df6b3cd`.
+
+The root route took 40.817 simulated / 46.741 wall seconds. Its 919×517 canvas,
+DPR 1, SwiftShader observation comprised 1,026 intervals: median 33.4 ms,
+p95 66.7 ms and worst 366.7 ms. At most five native aim corrections were needed
+per target in this execution. These automation-inclusive intervals still do not
+establish 60 FPS or owner hardware performance. The genuine local recording
+`acceptance-adaptive-960/video/b9b8e0b2a24451a82a41172ea85c6752.webm` under
+`.evidence/sec-fix-001/` has SHA-256
+`a4babdf0531c3d575bee997b4ed512453643c5719d362a3687a75042abe9c83c`.
+Fresh remote CI remains pending when recording this local result.
