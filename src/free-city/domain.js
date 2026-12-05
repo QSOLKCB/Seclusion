@@ -175,7 +175,7 @@ export function reduceCityAction(state,raw,context){
   if(record.siteId==='circuit-contact')return reject('This counter has no service bay.');
   let fee,patch={};
   if(record.service==='ammo'){
-   if(state.weapon.reserve>18)return reject('Reserve ammunition is full.');
+   if(state.weapon.reserve>(state.playability?90:18))return reject('Reserve ammunition is full.');
    fee=24;patch.weapon={...state.weapon,reserve:state.weapon.reserve+6};
   }else if(record.service==='medical'){
    if(state.health===100)return reject('No treatment is needed.');

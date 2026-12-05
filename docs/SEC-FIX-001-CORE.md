@@ -28,12 +28,15 @@ Static geometry and unoccupied machines occlude shots. A neutral convoy blocks
 fire but cannot be damaged by the player.
 
 Ammo, medical and road repair pickups use stable world identities and **E**
-within 1.6 metres plus a clear world segment. The first ammo box is beside the
+within 1.6 metres plus a clear world segment. Mounted-cell crates additionally
+require the owned road/air machine within eight clear metres. The first ammo box is beside the
 starter garage. Supplies are finite and disappear only after a successful
 transfer. Full health/hull or unavailable capacity retains the item. The
 emergency station behind the garage terminal uses a deliberately replenishable
 policy: only a completely depleted handheld pool can receive six reserve
-rounds; only an empty mounted pool can receive twelve reserve rounds. Each
+rounds; only an empty mounted pool belonging to a stopped, unoccupied machine within
+eight clear metres can receive twelve reserve rounds. The remote aircraft is
+never replenished from the garage station. Each
 claim and every issued round enters the same replayed ledger. No fee, hostile
 encounter, save reload or passage of wall-clock time is required. Further claims
 require spending the previous rounds. This repeatable recovery rule is explicit
