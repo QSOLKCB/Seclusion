@@ -57,6 +57,7 @@ def main():
                 got.value.save_as(destination)
                 return json.loads(destination.read_text())
             baseline = exported('initial-spec.json')
+            baseline_id = identity()
             assert baseline['spec']['size'] == 1024 and baseline['spec']['districts'] == 4
             check('initial four-district preview is admitted', report=page.locator('#report').inner_text(), identity=identity())
             page.locator('#seed').fill('17')
@@ -108,6 +109,25 @@ def main():
             page.wait_for_function('(expected)=>document.querySelector("#identity").textContent===expected', arg=edited_id)
             assert exported('roundtrip-spec.json') == edited
             check('restore generated box then import recreates edited world', identity=identity())
+            # Controlled browser I/O scheduling makes the async import race
+            # reproducible. It delays File.text only; simulation is untouched.
+            page.evaluate("""()=>{window.originalFileText=File.prototype.text;File.prototype.text=function(){if(this.name==='delayed.json')return new Promise((resolve,reject)=>{window.releaseImport=()=>originalFileText.call(this).then(resolve,reject)});return originalFileText.call(this);};}""")
+            page.locator('#import').set_input_files({'name':'delayed.json','mimeType':'application/json','buffer':json.dumps(baseline).encode()})
+            page.wait_for_function("typeof window.releaseImport==='function'")
+            page.locator('#revert').click()
+            reverted_id=identity();assert reverted_id!=edited_id
+            page.evaluate('async()=>{await releaseImport();window.releaseImport=null}')
+            page.wait_for_timeout(30)
+            assert identity()==reverted_id, 'Stale import replaced a newer accepted edit'
+            page.locator('#import').set_input_files({'name':'delayed.json','mimeType':'application/json','buffer':json.dumps(baseline).encode()})
+            page.wait_for_function("typeof window.releaseImport==='function'")
+            page.locator('#heading').focus();page.keyboard.press('ArrowRight')
+            page.evaluate('async()=>{await releaseImport();window.releaseImport=null}')
+            page.wait_for_function('(expected)=>document.querySelector("#identity").textContent===expected',arg=baseline_id)
+            page.evaluate('File.prototype.text=window.originalFileText')
+            page.locator('#import').set_input_files(out/'edited-spec.json')
+            page.wait_for_function('(expected)=>document.querySelector("#identity").textContent===expected',arg=edited_id)
+            check('controlled delayed import rejects stale publication while camera controls remain independent')
             page.locator('.world-previews').screenshot(path=out/'generated-city-preview.png')
             report['graphics'] = page.locator('#perspective').evaluate("""canvas=>{const gl=canvas.getContext('webgl'),ext=gl.getExtension('WEBGL_debug_renderer_info');return {width:canvas.width,height:canvas.height,dpr:devicePixelRatio,renderer:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),vendor:gl.getParameter(ext?ext.UNMASKED_VENDOR_WEBGL:gl.VENDOR),heapBytes:performance.memory?.usedJSHeapSize??null};}""")
             specs=[{'seed':0,'roadDensity':1,'interiorDensity':1}, {'seed':2096}, {'seed':4294967295,'roadDensity':3,'interiorDensity':3,'resourceDensity':3}]
@@ -148,12 +168,15 @@ def main():
             saved=page.evaluate("localStorage.getItem('seclusion.campaign.v11')")
             assert saved and json.loads(saved)['version']==11
             (out/'playtest-save.json').write_text(saved)
+            peer=subprocess.run(['bun','-e',"const {decodeSave,encodeSave}=await import(process.argv[1]);const text=await Bun.file(process.argv[2]).text();if(encodeSave(decodeSave(text))!==text)throw Error('Edited-world V8 save differs after Bun verification');",(package/'src/city/save.js').as_uri(),str(out/'playtest-save.json')],capture_output=True,text=True,timeout=60,check=False)
+            (out/'save-peer.stdout').write_text(peer.stdout);(out/'save-peer.stderr').write_text(peer.stderr)
+            assert peer.returncode==0,peer.stderr
             page.reload();page.locator('#continue-game').click()
             page.wait_for_function('(tick)=>document.querySelector("#state").dataset.tick===tick',arg=played['tick'])
             restored=state()
             for key in ['world','tick','x','z','mag','reserve','shots','layer','elevation']:
                 assert restored[key]==played[key],key
-            check('edited world save resumes with exact resources and pose', after=restored, saveSha256=digest(saved.encode()))
+            check('edited world save verifies exactly in Bun and resumes with exact resources and pose', after=restored, saveSha256=digest(saved.encode()))
             report['status']='passed'
     except BaseException as error:
         report['status']='failed';report['error']=repr(error)
