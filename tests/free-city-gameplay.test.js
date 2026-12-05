@@ -4,7 +4,7 @@ import {Seclusion,FREE_CITY_RULES,restoreRun} from '../src/city/state.js';
 import {CITY_ACTION_FORMAT,CONTRACTS,cargoUnits} from '../src/free-city/domain.js';
 import {FREE_CITY_SITES} from '../src/free-city/world.js';
 import {C} from '../src/lab/fixture.js';
-import {freeCityPlaythrough,fundedGarage,job,accept,visit,interact,cityAction,completeContract} from '../src/lab/free-city-fixtures.js';
+import {freeCityPlaythrough,fundedGarage,job,accept,visit,interact,cityAction,completeContract,walkTo,kill} from '../src/lab/free-city-fixtures.js';
 
 for(const faction of ['guild','circuit'])test('all eight Free City contracts complete through public gameplay after the '+faction+' original ending',()=>{
  const result=freeCityPlaythrough({faction}),{run}=result,s=run.state;
@@ -56,4 +56,30 @@ test('new campaign optional courier job is playable independently from the origi
  assert.equal(run.state.mission.status,'available');assert.equal(run.state.annex.status,'locked');assert.equal(run.state.story.ending,null);
  assert.equal(run.state.credits,CONTRACTS.find(c=>c.template==='courier').reward);assert.equal(job(run,'courier').status,'COMPLETED');assert.equal(cargoUnits(run.state),0);
  assert.equal(run.cityContext.canReach(run.state,'garage09'),true);assert.equal(FREE_CITY_SITES.garage09.mode,'ground');
+},10000);
+
+
+test('salvage can be recovered by clearing the occupied West Works lane on the outbound run',()=>{
+ const run=new Seclusion(2096,FREE_CITY_RULES);
+ accept(run,'salvage');
+ const patrol=()=>run.state.patrols.find(p=>p.id==='west-works');
+ const health=run.state.health;
+ assert.ok(patrol().hp>0);
+ walkTo(run,[-24,44]);
+ assert.ok(patrol().cooldown>0);
+ assert.ok(run.state.health<health);
+ kill(run,'west-works',{patrol:true});
+ assert.equal(patrol().hp,0);
+ assert.equal(job(run,'salvage').stage,0);
+ visit(run,'salvage-yard');interact(run,'salvage-yard');
+ assert.equal(job(run,'salvage').stage,1);
+ assert.equal(run.state.freeCity.sealedCargo[0].kind,'salvage-case');
+ visit(run,'east-market');
+ const credits=run.state.credits;
+ interact(run,'east-market');
+ assert.equal(job(run,'salvage').status,'COMPLETED');
+ assert.equal(run.state.credits,credits+CONTRACTS.find(d=>d.template==='salvage').reward);
+ assert.equal(run.state.freeCity.sealedCargo.length,0);
+ const replay=run.exportRun();
+ assert.equal(restoreRun(replay).exportRun(),replay);
 },10000);

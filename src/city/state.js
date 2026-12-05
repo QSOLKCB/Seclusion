@@ -18,6 +18,7 @@ import {FREE_CITY_WORLD,FREE_CITY_CONTENT,FREE_CITY_SITES} from '../free-city/wo
 import {initialFreeCity,reduceCityAction,resolveCityInteraction,advanceCity,quoteTrade,cargoUnits,activeMissionActors,assertFreeCity,catalogueFor} from '../free-city/domain.js';
 import {initialEncounters,encounterHitDistance,stepEncounters,assertEncounters,reconcileEncounters} from '../free-city/encounters.js';
 export const FREE_CITY_RULES='seclusion.free-city.v1',FREE_CITY_MAX_BYTES=8*1024*1024,FREE_CITY_SEGMENTS=8;
+export class ReplayCapacityError extends RangeError {}
 const freeSpatial=createSpatial(FREE_CITY_WORLD,FREE_CITY_MATH),bytes=text=>new TextEncoder().encode(text).length;
 
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -92,7 +93,8 @@ export class Seclusion {
   if(this.#edition!==FREE_CITY_RULES)return;
   const metadata={rules:FREE_CITY_RULES,engine:ENGINE,content:FREE_CITY_CONTENT,math:FREE_CITY_MATH.id,seed:this.#seed,segment:this.#segment,startTick:this.#segmentStart,anchor:null,commands:[],result:next};
   const added=record===null?0:bytes(JSON.stringify(record))+(this.#commands.length?1:0),local=bytes(JSON.stringify(metadata))+this.#journalBytes+added;
-  if(local>MAX_BYTES||local+this.#anchorBytes-4>FREE_CITY_MAX_BYTES)throw RangeError('Replay byte budget reached; export and continue within the admitted history limit.');
+  if(local+this.#anchorBytes-4>FREE_CITY_MAX_BYTES)throw new ReplayCapacityError('Replay byte budget reached for this history. Save or export the last accepted state.');
+  if(local>MAX_BYTES)throw new ReplayCapacityError('Replay byte budget reached for this segment. Save or export, then continue if history capacity remains.');
  }
  #append(record){if(this.#edition===FREE_CITY_RULES)this.#journalBytes+=bytes(JSON.stringify(record))+(this.#commands.length?1:0);this.#commands.push(record);}
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {GroundClock} from '../../vendor/fpsjs/modules/sdk/index.js';
-import {Seclusion,verifyCity,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,FREE_CITY_MAX_BYTES} from './state.js';
+import {Seclusion,ReplayCapacityError,verifyCity,ARMOURY_RULES,PATROL_RULES,FREE_CITY_RULES,FREE_CITY_MAX_BYTES} from './state.js';
 import {verifySignal} from '../signal/state.js';
 import {bindInput} from './device.js';
 import {invariant,InvariantError} from './invariants.js';
@@ -107,7 +107,13 @@ function fail(e){if(e instanceof InvariantError||run.fault){if(range)rangeFault=
 function render(){try{draw();}catch(e){fail(e);}}
 function tick(){if(ended())return;
  if(range){const before=range.state,s=range.step(controls.input.command('ground'));instruments.observe(before,s,controls.input.precision);return;}
- const before=run.state;let s;try{s=run.step(controls.input.command(before.mode));}catch(e){faulted=true;importId++;throw e;}
+ const before=run.state;let s;
+ try{s=run.step(controls.input.command(before.mode));}
+ catch(e){
+  // Capacity rejection happens before publication. The accepted run can still be saved.
+  if(!(e instanceof ReplayCapacityError)){faulted=true;importId++;}
+  throw e;
+ }
  instruments.observe(before,s,controls.input.precision);if(s.mode!==before.mode)controls.resetMode();audio.observe(before,s);if(messages[s.notice])report(messages[s.notice]);}
 // The first animation frame after each resume establishes the time baseline.
 function loop(now){if(!active)return;try{const elapsed=(now-(previous??now))/1000;invariant(Number.isFinite(elapsed)&&elapsed>=0,'INV-TIME-002','Frame elapsed');clock.advance(Math.min(elapsed,.1),tick);previous=now;draw();hud();if(ended()){pause();report(range?'Practice finished. Return to the Armoury to compare scorecards.':run.state.phase==='complete'?'Campaign complete. Export your verified run or save.':run.state.phase==='dead'?'Courier down. Export or restart.':run.state.phase==='crashed'?'Aircraft disabled. Export or restart.':run.state.phase==='checkpoint'?'Segment complete. Save, then use Continue in the Free City panel.':'Tick budget exhausted. Export or restart.');}else frame=requestAnimationFrame(loop);}catch(e){fail(e);}}

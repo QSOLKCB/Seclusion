@@ -8,6 +8,43 @@ import time
 from city_browser import OUT, campaign_browser
 from evidence_identity import source_identity, environment
 
+def verify_quota_recovery(page):
+    # Force one metadata-size check on a real tick. The separate history stress
+    # gate saturates actual journal bytes and verifies the aggregate limit.
+    slot = "seclusion.campaign.v6"
+    read_slot = "key => localStorage.getItem(key)"
+    before = page.evaluate(read_slot, slot)
+    tick = page.locator("#state").get_attribute("data-tick")
+    assert before is not None
+    page.evaluate("""() => {
+        const encode = TextEncoder.prototype.encode;
+        TextEncoder.prototype.encode = function(input) {
+            if (input?.startsWith('{"rules":"seclusion.free-city.v1"') && input.includes('"commands":[]')) {
+                TextEncoder.prototype.encode = encode;
+                return {length: 3 * 1024 * 1024};
+            }
+            return encode.call(this, input);
+        };
+    }""")
+    page.locator("#play").press("Enter")
+    page.wait_for_function("document.querySelector('#status').textContent.includes('Replay byte budget')")
+    assert page.locator("#state").inner_text().startswith("Paused")
+    assert page.locator("#state").get_attribute("data-tick") == tick
+    page.locator("#vault").evaluate("el => el.open = true")
+    page.click("#save-local")
+    assert page.locator("#status").inner_text().startswith("Campaign saved")
+    assert page.evaluate(read_slot, slot) == before
+    page.click("#free-city-link")
+    page.click("#city-continue")
+    page.locator("#vault").evaluate("el => el.open = true")
+    page.click("#save-local")
+    continued = json.loads(page.evaluate(read_slot, slot))["replay"]
+    assert continued["anchor"] == json.loads(before)["replay"]
+    assert continued["startTick"] == int(tick)
+    return {"tick": int(tick), "admission": "injected segment byte limit",
+            "save": "last accepted bytes preserved", "continuation": continued["segment"]}
+
+
 source = source_identity()
 report = {"format":"seclusion.free-city.browser.v1", "source":source, "environment":environment(), "status":"running", "workload":"sec-205-native-courier.v1"}
 OUT.mkdir(exist_ok=True)
@@ -139,6 +176,7 @@ try:
             assert page.locator('#status').inner_text().startswith('Campaign restored')
             assert page.locator('#state').get_attribute('data-city') == ('true' if key.endswith('v6') else 'false')
         result['slotSelection'] = 'Patrol primary and backup and Free City primary loaded with both editions present'
+        result['quotaRecovery'] = verify_quota_recovery(page)
         assert source_identity() == source, "Source changed during browser execution"
         report.update(result, status='pass')
         print(json.dumps(result))

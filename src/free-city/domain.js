@@ -35,7 +35,7 @@ export const CONTRACTS=own([
   objectives:[objective('deliver','exchange-contact',{cargo:'exchange-pouch'}),objective('return','garage09')]},
  {template:'salvage',title:'West Verge Recovery',type:'Salvage recovery',issuer:'east-market',faction:'guild',minimumReputation:-10,
   reward:55,xp:10,reputation:1,prerequisite:null,payload:null,deadline:null,actors:[],
-  description:'Recover the marked salvage case at the west verge. Nearby security patrols remain hostile.',
+  description:'Recover the marked salvage case at the west verge. The West Works patrol guards the road to the yard. Find a way around it or clear the lane.',
   objectives:[objective('collect','salvage-yard',{cargo:'salvage-case'}),objective('return','east-market')]},
  {template:'recon',title:'High Signal',type:'Reconnaissance',issuer:'vtol-market',faction:'guild',minimumReputation:-10,
   reward:70,xp:15,reputation:1,prerequisite:'aircraft',payload:null,deadline:null,actors:[],
