@@ -233,3 +233,30 @@ Next: complete current chapter receipt and PR CI, then reconcile its final head
 into `codex/sec-world-001-genesis`. That separate worktree currently contains
 finite graph-first generation work; authoritative world integration and visual
 working sets are in progress. No world qualification is claimed yet.
+
+## GENESIS generator boundary
+
+Branch `codex/sec-world-001-genesis`, sampled predecessor
+`728a21f51148da453c3637017d4bdf2807d18aa9`, tree
+`33b026c811cd430471edac684b53c8c90ae5098b`. The generator increment adds
+`src/genesis/generator.js`, `world-admission.js`, `scene-adapter.js`,
+`tests/genesis-generator.test.js`, `scripts/genesis_generation_receipt.mjs` and
+`docs/SEC-WORLD-001-GENERATION.md`.
+
+Completed: seeded finite graph-first city construction, four themes, physically
+connected rooms and underground return spaces, roads/garages/pads/supply sites,
+bounded manual box edits, strict post-edit admission and conservative collision
+buckets. Seven targeted Bun tests passed with 1,235 assertions. The initial
+development sweep accepted 1,000 city and 64 single-district seeds, reproduced
+all worlds identically and rejected 32 intentional low-budget cases. Its file
+digest helper required correction, so that attempt is retained rather than
+claimed as qualified hash evidence. A fresh committed-source receipt is next.
+
+An independent default merged-core probe admitted all 86 road edges with a
+radius-two sweep and the opened `[0,56]` to `[0,80]` gateway against 79 retained
+core boxes. This is a targeted source probe, not packaged browser acceptance.
+Other agents' uncommitted authoritative integration and presentation work is
+preserved. No generated-world browser result, duration, CI pass, owner
+acceptance, PR, merge, tag or release is claimed by this increment. Next:
+execute the corrected seed receipt, qualify merged routes, then support the
+packaged ground/road/air and Foundry acceptance run.
