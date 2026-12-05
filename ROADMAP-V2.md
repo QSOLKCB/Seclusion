@@ -5,8 +5,8 @@ The owner's **Playability Revolution** supersedes the earlier proposed expansion
 
 | Dependency order | Candidate | Current boundary |
 | --- | --- | --- |
-| SEC-FIX-001 · PLAYABILITY | v1.7.1 | Corrections implemented; packaged acceptance, final CI and owner playthrough tracked in recovery |
-| SEC-WORLD-001 · GENESIS | v1.8.0 | Substantial finite seeded city and interior generation; implementation outstanding |
+| SEC-FIX-001 · PLAYABILITY | v1.7.1 | PR #27 open; packaged acceptance and exact-head CI passed; owner playthrough outstanding |
+| SEC-WORLD-001 · GENESIS | v1.8.0 | Finite city, interiors and mixed-domain operations implemented; final browser/CI qualification in progress |
 | SEC-COMBAT-001 · HOSTILE CITY | v1.9.0 | Varied opponents, equipment, resources and substantial mixed-domain operations; implementation outstanding |
 | SEC-VISUAL-001 · RECONSTRUCTION | v2.0.0 | Blocked on released qualified Third Dimension/FPSJS presentation capabilities |
 
