@@ -159,7 +159,10 @@ function service(id){
   try{
     if(!run.act(id)){pause('Transaction limit reached. Export this shift or restart.');return;}
     const item=KITS[id], charge=s.credits-run.state.credits;
-    status='';draw();
+    status='';
+    // Driving already has a scheduled draw. Submitting another whole scene
+    // per equipment key can stall the clock during rapid switches.
+    if(!active)draw();
     if(item){
       const note=item.name+(id==='repair'?' · Hull '+run.state.vehicle.hull:' fitted')+(charge?'  −'+charge+' CR':'');
       if(desk.open)showDesk(run.state,run.world,tab,note);

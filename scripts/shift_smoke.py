@@ -361,7 +361,8 @@ def night_fares(page, base, out, checks):
     for key, weapon in (('x', 'pulse'), ('2', 'arc'), ('1', 'pulse'), ('x', 'arc')):
         press(key)
         page.wait_for_selector(f'#road[data-weapon="{weapon}"]')
-        assert state()['credits'] == fitted['credits']
+        changed = state()
+        assert changed['active'] == 'true' and changed['credits'] == fitted['credits']
     page.keyboard.down('f')
     try:
         page.wait_for_function("n => +document.querySelector('#road').dataset.shots > n",
