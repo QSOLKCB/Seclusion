@@ -2,6 +2,7 @@
 import {GroundClock} from '../../vendor/fpsjs/modules/sdk/index.js';
 import {MachineAudio} from '../music/player.js';
 import {Shift,MAX_TICKS} from './run.js';
+import {saveShift,SLOT,BACKUP} from './save.js';
 import {DISTRICTS,districtAt} from './world.js';
 import {directions,drawMap} from './map.js';
 import {drivingInput} from './controls.js';
@@ -9,7 +10,6 @@ import {openView} from './view.js';
 
 const $=id=>document.getElementById(id);
 const road=$('road'), menu=$('menu'), atlas=$('atlas');
-const slot='seclusion.shift.v1', backup=slot+'.backup';
 const clock=new GroundClock(), audio=new MachineAudio();
 let run=new Shift(), view=null, hood=false, active=false, busy=false, last=null, debt=0;
 let sound=false, status='', expires=0, generation=0;
@@ -169,20 +169,14 @@ $('save').onclick=async()=>{
   busy=true;
   const token=generation;
   try{
-    const previous=localStorage.getItem(slot);
-    if(previous!==null){
-      say('Checking previous shift before backup…');
-      try{await Shift.restoreAsync(previous);}
-      catch{throw Error('Existing recording is invalid. Kept both slots intact. Export this shift instead.');}
-      if(token!==generation || previous!==localStorage.getItem(slot))throw Error('Save changed during backup.');
-      localStorage.setItem(backup,previous);
-    }
-    localStorage.setItem(slot,run.export());say('Shift saved on this device.');
+    say('Checking previous shift and backup…');
+    await saveShift(localStorage,run,()=>token===generation);
+    if(token===generation)say('Shift saved on this device.');
   }catch(error){say('Save failed. '+error.message);}
   finally{busy=false;}
 };
-$('load').onclick=()=>restore(()=>localStorage.getItem(slot));
-$('backup').onclick=()=>restore(()=>localStorage.getItem(backup));
+$('load').onclick=()=>restore(()=>localStorage.getItem(SLOT));
+$('backup').onclick=()=>restore(()=>localStorage.getItem(BACKUP));
 $('export').onclick=()=>{
   const link=document.createElement('a');
   link.download='stillwater-'+run.world.seed+'-'+run.state.tick+'.json';
@@ -229,7 +223,7 @@ window.addEventListener('pagehide',e=>{
 window.addEventListener('pageshow',e=>{if(e.persisted)pause();});
 if(install(run)){
   if(new URL(location.href).searchParams.has('load')){
-    pause();restore(()=>localStorage.getItem(slot));
+    pause();restore(()=>localStorage.getItem(SLOT));
   }else if(document.hasFocus())resume();
   else pause();
 }

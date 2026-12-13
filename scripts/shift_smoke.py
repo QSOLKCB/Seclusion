@@ -168,6 +168,47 @@ def drive(page, base, out, checks):
     assert state() == restored
     checks['portableSha256'] = digest(recording)
 
+    # Protect even a malformed backup, then create two distinct valid slots.
+    page.evaluate("""([key,a,b]) => {
+        localStorage.setItem(key,a);
+        localStorage.setItem(key+'.backup',b);
+    }""", [SLOT, raw, corrupt])
+    page.click('#save')
+    page.wait_for_function("document.querySelector('#message').textContent.includes('Invalid backup')")
+    slots = "key => [localStorage.getItem(key),localStorage.getItem(key+'.backup')]"
+    assert page.evaluate(slots, SLOT) == [raw, corrupt]
+    page.evaluate("key => localStorage.removeItem(key+'.backup')", SLOT)
+    page.click('#remix')
+    wait("d.active === 'true' && d.seed !== v", saved['seed'])
+    press('Escape')
+    paused()
+    page.click('#save')
+    page.wait_for_function("document.querySelector('#message').textContent.startsWith('Shift saved')")
+    before_failure = page.evaluate(slots, SLOT)
+    assert before_failure[0] != raw and before_failure[1] == raw
+
+    # Simulate a quota failure after the backup write. Only the primary
+    # setItem throws. The original method is restored in this isolated page.
+    press('Escape')
+    wait("d.active === 'true' && +d.tick > v", json.loads(before_failure[0])['result']['tick'])
+    press('Escape')
+    paused()
+    page.evaluate("""key => {
+        window.realWrite = Storage.prototype.setItem;
+        Storage.prototype.setItem = function(k,v) {
+            if(k===key) throw new DOMException('Simulated quota', 'QuotaExceededError');
+            return window.realWrite.call(this,k,v);
+        };
+    }""", SLOT)
+    try:
+        page.click('#save')
+        page.wait_for_function("document.querySelector('#message').textContent.includes('Simulated quota')")
+        assert page.evaluate(slots, SLOT) == before_failure
+        checks['quotaRollback'] = True
+    finally:
+        page.evaluate("Storage.prototype.setItem = window.realWrite")
+
+
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
