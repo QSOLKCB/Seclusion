@@ -71,3 +71,39 @@ body:has(.city)>header{display:none}
 @media(max-width:680px){.main-menu{grid-template-columns:1fr;padding:14px;gap:8px}.weapon-status{bottom:8px;left:8px;max-width:66%}.supply-hint{left:8px;top:46px}}
 
 #world-map{width:min(800px,94vw);max-height:94vh;background:#0c1923;color:#dfefea;border:1px solid #64858a}#world-map::backdrop{background:#02080cbb}#world-map-canvas{display:block;width:min(100%,65vh);height:auto;margin:auto}#world-map p{max-width:70ch}
+
+/* Open Streets. The campaign and its historical links remain in normal flow. */
+.opening{min-height:100svh;position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#100f21;color:#fff8de}
+.opening:before,.opening:after{content:"";position:absolute;inset:0;z-index:-1}
+.opening:before{background:url("./assets/open-streets.webp") no-repeat right center / 100% max(100%,56.25vw)}
+.opening:after{background:linear-gradient(90deg,#0a0b1afc 0%,#0c0c20c9 27%,transparent 58%),linear-gradient(0deg,#100f21 0%,transparent 24%,transparent 84%,#100f2196)}
+.splash{margin:46px 5.6vw 76px}
+.splash h1,.splash h2{font:1000 clamp(44px,7.25vw,148px)/1 Arial,sans-serif;transform:skewX(-12deg) scaleX(.92);transform-origin:left;text-transform:uppercase;margin:0;letter-spacing:-.06em;text-shadow:0 .044em #eb5269,0 .09em #390e36;-webkit-text-stroke:.026em}
+.splash h2{color:#ffcb31;font-size:clamp(28px,3.9vw,76px);letter-spacing:.005em;display:flex;align-items:center;gap:.24em;margin-top:.25em;text-shadow:0 .06em #7c252c}
+.splash h2:before{content:"";width:1.6em;height:.7em;background:repeating-conic-gradient(transparent 0 25%,#ffcb31 0 50%) 0 0/.35em .35em}
+.splash p{font-size:clamp(17px,1.55vw,30px);line-height:1.48;font-weight:550;letter-spacing:-.02em;color:#eeeaf3;margin:1.4em 0 1.7em;text-shadow:1px 2px 4px #060615}
+.splash a{font:700 clamp(14px,1.2vw,22px) monospace;color:#eeeaf3;text-decoration:none}
+.splash a:hover,.splash a:focus-visible{color:#ffcf39;text-decoration:underline}
+.splash a span{margin-left:12px}
+.choices{display:flex;align-items:center;gap:22px;margin-bottom:1.5em}
+#drive{color:#121323;background:#ffcf39;padding:.8em 1.5em;text-transform:uppercase;font:900 italic clamp(19px,1.65vw,30px) Arial,sans-serif;box-shadow:-4px 5px #b54242;transform:skewX(-7deg);letter-spacing:-.025em}
+#drive span{font-style:normal;font-size:.8em;letter-spacing:-.12em}
+#drive:hover,#drive:focus-visible{background:#fff8de;text-decoration:none}
+.cityline{position:absolute;inset:auto 5.6vw 5vh;display:flex;align-items:center;gap:20px;text-transform:uppercase;font:700 clamp(12px,1.05vw,22px) monospace;letter-spacing:.12em}
+.cityline span{flex:1;height:1px;background:#eeeaf358}
+@media(max-aspect-ratio:7/5){
+  .opening:before{background-size:120% 100%}
+  .opening:after{background:linear-gradient(90deg,#100f21 0%,#100f21c4 30%,transparent 65%),linear-gradient(0deg,#100f21 0%,transparent 37%,transparent 62%,#100f21)}
+}
+@media(max-aspect-ratio:1/1){
+  .opening{align-items:end}
+  .opening:before{background-position:95% top;background-size:auto 60svh}
+  .opening:after{background:linear-gradient(0deg,#100f21 0%,#100f21 41%,transparent 61%)}
+  .splash{margin:43svh 6vw max(50px,6svh);padding-bottom:3svh}
+  .splash h1{font-size:14.1vw}
+  .splash h2{font-size:7.7vw}
+  .splash p{margin:1em 0 1.2em;font-size:clamp(15px,3.6vw,22px)}
+  .cityline{inset:auto 6vw 2.8svh;letter-spacing:0;gap:5px;font-size:clamp(9px,2.45vw,14px)}
+}
+
+.opening[hidden]{display:none}

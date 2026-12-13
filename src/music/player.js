@@ -51,12 +51,24 @@ export class MachineAudio {
  observe(before,after){
   if(this.#context?.state!=='running'||this.#muted||this.#status!=='ready'){this.pause();return;}
   try{
-   const p=planTick(before,after),c=this.#context;
-   if(!this.#music||this.#music.id!==p.track||!this.#anchor||after.tick<this.#anchor.tick||Math.abs((after.tick-this.#anchor.tick)/60-(c.currentTime-this.#anchor.time))>.20){
+   this.#mix(planTick(before,after),after.tick);
+  }catch{this.#fail();}
+ }
+ // Share the same bounded street loop without constructing fake campaign state.
+ drive(tick,speed){
+  if(this.#context?.state!=='running'||this.#muted||this.#status!=='ready'){this.pause();return;}
+  try{
+   this.#mix({track:'street',engine:'street',offsetTicks:tick%TRACKS.street.loopTicks,
+    rate:.75+Math.abs(speed)/46,effects:[]},tick);
+  }catch{this.#fail();}
+ }
+ #mix(p,tick){
+   const c=this.#context;
+   if(!this.#music||this.#music.id!==p.track||!this.#anchor||tick<this.#anchor.tick||Math.abs((tick-this.#anchor.tick)/60-(c.currentTime-this.#anchor.time))>.20){
     this.#stop(this.#music?.source);this.#music=null;
     if(this.#trackCache?.id!==p.track)this.#trackCache={id:p.track,buffer:this.#buffer(renderTrack(p.track),2)};
     this.#music={id:p.track,source:this.#source(this.#trackCache.buffer,this.#musicBus,{loop:true,offset:p.offsetTicks/60})};
-    this.#anchor={tick:after.tick,time:c.currentTime};
+    this.#anchor={tick,time:c.currentTime};
    }
    if(this.#engine?.id!==p.engine){
     this.#stop(this.#engine?.source);this.#engine=null;
@@ -64,7 +76,6 @@ export class MachineAudio {
    }
    if(this.#engine)this.#engine.source.playbackRate.value=p.rate;
    for(const id of p.effects)this.#playEffect(id);
-  }catch{this.#fail();}
  }
  // Other authoritative modes may request the same original, bounded effects
  // without projecting their simulation into a second city's state schema.
