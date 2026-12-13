@@ -33,3 +33,14 @@ test('Shift clock bounds debt and rejects gaps or invalid time before ticking',(
   assert.ok(step(8100));
   assert.equal(ticks,96);
 });
+
+test('Two seconds of debt is inclusive even with a fractional frame timestamp',()=>{
+  for(const offset of [0,.3,1/3,1e6+.3]){
+    const clock=new ShiftClock();
+    let ticks=0;
+    for(const t of [0,2000,3000,3000])assert.ok(clock.advance(t+offset,()=>ticks++));
+    assert.equal(ticks,180);
+    assert.equal(clock.advance(5000.001+offset,()=>ticks++),false);
+    assert.equal(ticks,180);
+  }
+});

@@ -270,3 +270,18 @@ test('1000 pulse and cooldown cycles keep traffic, effects and recorded input bo
   }
   assert.ok(kills>=20);
 },20000);
+
+test('1000 independent restores of moving cabs preserve all state and command bytes',()=>{
+  for(let seed=2096;seed<2106;seed++){
+    const run=new Shift(seed);
+    for(let tick=0;tick<18;tick++)run.step(chase);
+    assert.equal(run.state.shots,2);
+    assert.ok(run.state.vehicle.position[1]<0);
+    const original=run.export();
+    for(let cycle=0;cycle<100;cycle++){
+      const restored=Shift.restore(original);
+      assert.equal(restored.export(),original);
+      assert.deepEqual(restored.state,run.state);
+    }
+  }
+},60000);
