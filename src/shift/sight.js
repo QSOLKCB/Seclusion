@@ -10,6 +10,16 @@ function label(g,x,y,text,color){
   g.fillText(text,x,y);
 }
 
+// At most one pulse can fire per tick. A later miss must cancel an old
+// confirmation even when the previous hit was less than 17 ticks ago.
+export function shotFeedback({tick,effects}){
+  const shot=effects.findLast(e=>e.kind==='shot' && tick-e.tick<17);
+  const hit=shot && effects.find(e=>e.kind==='hit' && e.tick===shot.tick);
+  if(!hit)return {hit:false,text:shot && tick-shot.tick<5?'PULSE':''};
+  const down=effects.some(e=>e.kind==='blast' && e.tick===hit.tick && e.position===hit.position);
+  return {hit:true,text:down?'DOWN +30':'HIT +5'};
+}
+
 // This projects accepted state only. A reticle never authorizes a hit.
 export function drawSight(canvas,state,world,aim,project){
   const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -29,10 +39,8 @@ export function drawSight(canvas,state,world,aim,project){
   const cx=Math.max(22,Math.min(w-22,w*u)),cy=h*v;
   const labelX=Math.max(67,Math.min(w-67,cx));
   const r=lock?Math.max(17,Math.min(h*.073,h/range)):15;
-  const hit=state.effects.findLast(e=>e.kind==='hit' && state.tick-e.tick<17);
-  const down=hit && state.effects.some(e=>e.kind==='blast' && e.tick===hit.tick && e.position===hit.position);
+  const {hit,text}=shotFeedback(state);
   const hurt=state.effects.findLast(e=>e.kind==='incoming' && state.tick-e.tick<25);
-  const shot=state.effects.findLast(e=>e.kind==='shot' && state.tick-e.tick<5);
   const tint=hit?gold:lock?rose:ice;
   const ready=state.nextPulse<=state.tick;
   // Dark outline stays legible against both the sun and unlit facades.
@@ -62,8 +70,7 @@ export function drawSight(canvas,state,world,aim,project){
       g.fillStyle=i<lock.hp?rose:'#544860';g.fillRect(start+1,cy-r-12,10,4);
     }
   }
-  if(hit)label(g,labelX,cy+r+17,down?'DOWN +30':'HIT +5',gold);
-  if(shot && !hit)label(g,labelX,cy+r+17,'PULSE',ice);
+  if(text)label(g,labelX,cy+r+17,text,hit?gold:ice);
   if(hurt){
     const [a,b]=hurt.from, yaw=state.vehicle.yaw;
     const angle=Math.atan2(a-x,z-b)+yaw;

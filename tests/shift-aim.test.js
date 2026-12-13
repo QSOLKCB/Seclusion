@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import {test} from 'bun:test';
 import assert from 'node:assert/strict';
+import {shotFeedback} from '../src/shift/sight.js';
+import {drivingInput} from '../src/shift/controls.js';
 import {Shift} from '../src/shift/run.js';
 import {AIM_LIMIT,AIM_UNIT,sight,sightLine} from '../src/shift/aim.js';
 
@@ -62,4 +64,54 @@ test('Manual hits match the sight, respect cooldown and do not change steering o
   assert.ok(Math.hypot(...beam.position)<144);
   assert.ok(run.world.clearGround(beam.from,beam.position,0));
   assert.equal(run.world.clearGround(beam.from,beam.position.map(n=>n*1.01),0),false);
+});
+
+test('A miss clears the previous hit marker immediately, even during rapid fire',()=>{
+  const run=new Shift();
+  const fire=aim=>run.step({forward:0,steer:0,brake:false,fire:true,aim});
+  assert.deepEqual(shotFeedback(fire(-19)),{hit:true,text:'HIT +5'});
+  for(let i=0;i<8;i++)assert.ok(shotFeedback(fire(167)).hit);
+  assert.deepEqual(shotFeedback(fire(167)),{hit:false,text:'PULSE'});
+  assert.equal(run.state.hits,1);
+  for(let i=0;i<5;i++)fire(167);
+  assert.deepEqual(shotFeedback(run.state),{hit:false,text:''});
+  const blast={kind:'blast',tick:1,position:[-5,-60]};
+  const effects=[{...blast,kind:'shot'},{...blast,kind:'hit'},blast];
+  assert.deepEqual(shotFeedback({effects,tick:17}),{hit:true,text:'DOWN +30'});
+  assert.deepEqual(shotFeedback({effects,tick:18}),{hit:false,text:''});
+});
+
+test('A deflected right stick cannot block driving or override assist on cockpit entry',()=>{
+  const pad={mapping:'standard',buttons:[],axes:[0,0,.4]};
+  const props={window:new EventTarget(),document:{querySelectorAll:()=>[]},navigator:{getGamepads:()=>[pad]}};
+  const originals=Object.fromEntries(Object.keys(props).map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+  try{
+    Object.assign(globalThis,props);
+    const road=Object.assign(new EventTarget(),{clientWidth:1280,clientHeight:800});
+    const input=drivingInput(road,()=>true);
+    input.command();
+    pad.buttons[7]={pressed:true};
+    assert.equal(input.command().forward,1);
+    pad.axes[2]=.2;
+    input.setCockpit(true);
+    assert.equal(input.command().forward,1);
+    assert.equal(input.aim,undefined);
+    pad.axes[2]=0;
+    input.command();
+    pad.axes[2]=.8;
+    input.command();
+    assert.ok(input.aim>0);
+    input.assist();
+    input.command();
+    assert.equal(input.aim,undefined);
+    pad.buttons[7].pressed=false;
+    input.reset();
+    assert.equal(input.command().forward,0);
+    assert.equal(input.aim,undefined);
+  }finally{
+    for(const key of Object.keys(props)){
+      if(originals[key])Object.defineProperty(globalThis,key,originals[key]);
+      else delete globalThis[key];
+    }
+  }
 });

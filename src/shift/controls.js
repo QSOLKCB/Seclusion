@@ -1,23 +1,24 @@
 // SPDX-License-Identifier: Apache-2.0
 import {sightLine} from './aim.js';
 
+const AIM_DEAD_ZONE=.16;
 const actions=['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Space','KeyF'];
 
 export function drivingInput(road,active,toggle,view,map,combat) {
   const keys=new Set(), pointers=new Map();
-  let padReady=false,started=false,changed=false,fireTap=false;
+  let padReady=false,aimReady=false,started=false,changed=false,fireTap=false;
   let cockpit=false,aim,tapAim,steer=0;
   const projection=()=>sightLine(road.clientWidth/(road.clientHeight||1));
   function reset(){
     keys.clear();pointers.clear();padReady=false;fireTap=false;
-    aim=tapAim=undefined;steer=0;
+    aimReady=false;aim=tapAim=undefined;steer=0;
   }
   function setCockpit(enabled){
     keys.delete('KeyQ');keys.delete('KeyE');
-    aim=tapAim=undefined;fireTap=false;
+    aimReady=false;aim=tapAim=undefined;fireTap=false;
     cockpit=enabled;
   }
-  function assist(){aim=undefined;}
+  function assist(){aimReady=false;aim=undefined;}
   function point(e){
     if(!cockpit || !active() || (e.pointerType!=='mouse' && pointers.get(e.pointerId)!=='KeyF'))return;
     const {left,width,height}=road.getBoundingClientRect();
@@ -71,13 +72,19 @@ export function drivingInput(road,active,toggle,view,map,combat) {
     started=start;changed=change;
     const held=new Set([...keys,...pointers.values()]);
     const stick=pad?.axes[0]??0, right=pad?.axes[2]??0;
-    if(pad && !start && Math.abs(stick)<.3 && Math.abs(right)<.3 && ![0,2,6,7].some(down))padReady=true;
+    if(pad && !start && Math.abs(stick)<.3 && ![0,2,6,7].some(down))padReady=true;
     if(padReady && pad) {
       if(stick<-.3)held.add('KeyA');
       if(stick>.3)held.add('KeyD');
       if(cockpit && active() && Number.isFinite(right)){
-        if(Math.abs(right)>.16)aim=projection().aimAt(Math.sign(right)*(Math.abs(right)-.16)/.84);
-        if(down(11))aim=undefined;
+        // Arm aiming separately so a held stick cannot capture the sight
+        // on entry or prevent driving while in chase or hood view.
+        if(down(11))assist();
+        else if(Math.abs(right)<=AIM_DEAD_ZONE)aimReady=true;
+        else if(aimReady){
+          const u=Math.sign(right)*(Math.abs(right)-AIM_DEAD_ZONE)/(1-AIM_DEAD_ZONE);
+          aim=projection().aimAt(u);
+        }
       }
       for(const [i,key] of [[0,'KeyF'],[2,'Space'],[6,'KeyS'],[7,'KeyW']])if(down(i))held.add(key);
     }
