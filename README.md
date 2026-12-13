@@ -17,15 +17,17 @@
 
 ## Open Streets
 
-**Start shift** puts you behind the wheel of a combat taxi on a six-lane boulevard. Drive through the gold ring, take your passenger to the teal ring and collect your fare. The first trip is straight ahead. Turn right at Radio Arcade for the next pickup or head out along the diagonal beltway.
+**Start shift** puts you behind the wheel of Cab 09. Drive straight through the gold ring to pick up Vera Lux, then through the teal ring at Radio Arcade. That first trip pays enough to upgrade the cab. Press **B** to pick your next passenger or go off duty and explore.
 
-![The yellow taxi on the starting boulevard, with traffic, an approaching interceptor and the first passenger marker](docs/images/open-streets.webp)
+![Vera Lux aboard Cab 09 on the way to Radio Arcade, passing a wreck on Neon Mile](docs/images/night-ride.webp)
+
+Only passenger deliveries earn credits. Take a local fare without a scratch, race an express deadline or keep quiet for a bigger tip. Firing alerts patrols for four seconds. Open the **G** garage between rides for new weapons, brakes, armour, overdrive or repairs. Save up to buy the cab and keep more of each fare. **X** cycles owned weapons.
 
 **WASD** or arrows drive, **Space** brakes and **F** or left click fires at red cars ahead. **C** changes between hood and chase views. **M** opens the city map. **Esc** opens the pause menu to save or start another layout. Select the speaker for music and effects.
 
 Select **Cockpit view** or press **V** to drive from inside Cab 09. Move the mouse or hold **Q / E** to aim across the windscreen, click or press **F** to fire, and press **R** to return to aim assist. [See the dashboard and save compatibility](docs/OPEN-STREETS.md#combat-cockpit).
 
-The 4,096 × 4,096 m city has 16 districts, 32 stops and about 143 km of roads. A shift lasts up to 30 simulated minutes. Its score and local recordings stay separate from the story. [Play and verify Open Streets](docs/OPEN-STREETS.md) · [See the map](docs/images/open-streets-map.webp)
+The 4,096 × 4,096 m city has 16 districts, 32 stops and about 143 km of roads. Cash and upgrades survive towing and saved games for the current 30-minute shift. Starting a fresh shift resets them. The story has separate saves. [Fares, garage and controls](docs/OPEN-STREETS.md) · [See the map](docs/images/open-streets-map.webp)
 
 ## Story campaign · Hostile City
 

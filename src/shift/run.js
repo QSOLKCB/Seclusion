@@ -4,13 +4,20 @@ import {invariant} from '../city/invariants.js';
 import {FREE_CITY_MATH as math} from '../free-city/math.js';
 import {AIM_LIMIT} from './aim.js';
 import {createCity} from './world.js';
+import {ACTIONS,startNight,checkNight,meter,transact} from './fares.js';
 import {populate,stepTraffic,checkTraffic} from './traffic.js';
 
 const RULES='seclusion.shift.v1', CONTENT='stillwater-roads.v1', ENGINE='fpsjs-1.0.0/vanillajs-3.5.0';
-const AIM_RULES='seclusion.shift.v2';
+const AIM_RULES='seclusion.shift.v2', NIGHT='seclusion.shift.v3';
+export const MAX_ACTIONS=4096;
+// A tow requires a breakdown after the last recovery. A driver is protected
+// from traffic for 180 ticks and wall impacts alone take over 100 ticks to
+// drain a full hull. Keep tow tokens independent of dispatch changes.
+const TOW_LIMIT=1080;
 export const MAX_TICKS=30*60*60;
 const RECORD_OVERHEAD=32768;
 export const MAX_RECORDING_BYTES=4*MAX_TICKS+RECORD_OVERHEAD;
+export const IMPORT_LIMIT=MAX_RECORDING_BYTES+(MAX_ACTIONS+TOW_LIMIT)*2;
 const profile={maxSpeed:42,acceleration:.44,braking:1.1,turn:.036,impactScale:.09};
 const codes='0123456789abcdefghijklmnopqrstuvwxyz';
 
@@ -47,16 +54,23 @@ function encode(command,aim) {
 
 // Validate the complete stream and its decoded tick count before simulation.
 function decode({rules,commands,result}) {
-  const extended=rules===AIM_RULES, ticks=result?.tick;
+  const night=rules===NIGHT, extended=rules===AIM_RULES, ticks=result?.tick;
   if (typeof commands!=='string' || !Number.isInteger(ticks) || ticks<0 || ticks>MAX_TICKS ||
-      commands.length<ticks || commands.length>ticks*(extended ? 4 : 1) ||
-      extended!==commands.includes('~')) throw TypeError('Invalid shift history');
+      commands.length<ticks || commands.length>(night?4*ticks+2*(MAX_ACTIONS+TOW_LIMIT):ticks*(extended?4:1)) ||
+      (!night && extended!==commands.includes('~'))) throw TypeError('Invalid shift history');
   const steps=[];
+  let actions=0,tows=0;
   for (let i=0; i<commands.length;) {
+    if(night && commands[i]==='!'){
+      const action=ACTIONS[codes.indexOf(commands[i+1])];
+      if(!action || (action==='tow'?++tows>TOW_LIMIT:++actions>MAX_ACTIONS))throw TypeError('Invalid shift transaction');
+      steps.push({action});i+=2;
+      continue;
+    }
     const manual=commands[i]==='~';
     if (manual) i++;
     const command=codes.indexOf(commands[i++]);
-    if (command<0 || steps.length>=ticks) throw TypeError('Invalid shift command');
+    if (command<0 || steps.length-actions-tows>=ticks) throw TypeError('Invalid shift command');
     let aim;
     if (manual) {
       const high=codes.indexOf(commands[i++]), low=codes.indexOf(commands[i++]);
@@ -66,7 +80,7 @@ function decode({rules,commands,result}) {
     }
     steps.push({command,aim});
   }
-  if (steps.length!==ticks) throw TypeError('Shift tick count mismatch');
+  if (steps.length-actions-tows!==ticks) throw TypeError('Shift tick count mismatch');
   return steps;
 }
 
@@ -82,15 +96,21 @@ function fare(s,world) {
   s.target=(s.target+1)%world.stops.length;
 }
 
-function commit(s,world,previous=null) {
+function phase(s) {
+  if(!s.vehicle.hull)return s.offers && s.tick<MAX_TICKS?'stranded':'wrecked';
+  return s.tick===MAX_TICKS?'complete':'running';
+}
+
+function commit(s,world,previous=null,action=null) {
   const v=s.vehicle;
-  invariant(s.tick===(previous ? previous.tick+1 : 0) && s.tick<=MAX_TICKS &&
-    s.phase===(!v.hull?'wrecked':s.tick===MAX_TICKS?'complete':'running'),
+  invariant(s.tick===(previous ? previous.tick+Number(!action) : 0) && s.tick<=MAX_TICKS &&
+    s.phase===phase(s),
     'SHIFT-TICK','Invalid shift transition');
   invariant(v.position.every(Number.isFinite) && Number.isFinite(v.yaw) &&
-    v.speed>=-3 && v.speed<=profile.maxSpeed && Number.isInteger(v.hull) && v.hull>=0 && v.hull<=100 &&
+    v.speed>=-3 && v.speed<=(s.parts?.includes('motor')?50:profile.maxSpeed) && Number.isInteger(v.hull) && v.hull>=0 && v.hull<=100 &&
     world.clearGround(v.position,v.position,2),'SHIFT-CAR','Invalid cab pose or hull');
-  invariant(s.target===(s.fares*2 + Number(s.carrying))%world.stops.length &&
+  if(s.offers)checkNight(s,world,previous,action);
+  else invariant(s.target===(s.fares*2 + Number(s.carrying))%world.stops.length &&
     s.credits===s.fares*150 + s.hits*5 + s.kills*25 && s.hits<=s.shots &&
     (!previous || s.fares===previous.fares+Number(previous.carrying && !s.carrying)),
     'SHIFT-LEDGER','Fare or payout mismatch');
@@ -109,39 +129,80 @@ function advance(previous,world,command,aim) {
   // Allow a tight turn away from a wall, even from a standing start.
   const pivot=steer && Math.abs(car.speed)<1;
   const start=pivot ? {...car,yaw:math.wrap(car.yaw-steer*.034)} : car;
+  const tuning=previous.parts?{...profile,
+    ...(previous.parts.includes('motor')?{acceleration:.6,maxSpeed:50}:{}),
+    ...(previous.parts.includes('brakes')?{braking:1.65}:{})}:profile;
   const {vehicle,notice}=stepRoad(start,{forward,steer:pivot?0:steer,brake:brake || forward<0 && car.speed>0},
-    (a,b)=>world.clearGround(a,b,2),math,profile);
+    (a,b)=>world.clearGround(a,b,2),math,tuning);
   const s={...previous,tick,vehicle,actors:previous.actors.slice(),
-    effects:previous.effects.filter(e=>tick-e.tick<30)};
+    effects:previous.effects.filter(e=>tick-e.tick<(previous.offers && e.kind==='blast'?120:30))};
   if (s.vulnerable===null && (vehicle.speed || fire)) s.vulnerable=tick+180;
   if (notice==='impact' && car.speed) s.effects.push({kind:'impact',position:car.position,tick});
   stepTraffic(s,world,car.position,fire,aim);
-  if (vehicle.hull) fare(s,world);
-  else vehicle.speed=0;
-  s.credits=s.fares*150+s.hits*5+s.kills*25;
-  s.phase=!vehicle.hull?'wrecked':tick===MAX_TICKS?'complete':'running';
+  if(s.offers){
+    if(vehicle.hull)meter(s,world);
+    else s.effects.push({kind:'blast',tick,model:'cab',variant:0,position:vehicle.position,yaw:vehicle.yaw,speed:car.speed});
+  }else{
+    if(vehicle.hull)fare(s,world);
+    s.credits=s.fares*150+s.hits*5+s.kills*25;
+  }
+  if(!vehicle.hull)vehicle.speed=0;
+  s.phase=phase(s);
   return commit(s,world,previous);
 }
 
 export class Shift {
   #world;
   #state;
+  #start;
   #initial;
   #history='';
+  #actions=0;
   #fault=null;
 
-  constructor(seed=2096) {
+  static night(seed=2096){return new Shift(seed,NIGHT);}
+
+  constructor(seed=2096,edition=RULES) {
+    if(edition!==RULES && edition!==NIGHT)throw TypeError('Unknown shift edition');
     this.#world=createCity(seed);
     const vehicle={position:this.#world.spawn,yaw:0,speed:0,hull:100};
     const s={tick:0,phase:'running',rng:seed,serial:0,vehicle,actors:[],effects:[],
       vulnerable:null,nextPulse:0,shots:0,hits:0,kills:0,credits:0,fares:0,carrying:false,target:0};
+    if(edition===NIGHT)Object.assign(s,startNight(this.#world));
     populate(s,this.#world);
     this.#state=commit(s,this.#world);
+    this.#start=this.#state;
     this.#initial=checksum(this.#state);
   }
   get world() { return this.#world; }
   get state() { return this.#state; }
   get fault() { return this.#fault; }
+
+  // The start snapshot is frozen and belongs to this exact world and edition.
+  // Only an explicit new drive can discard a latched fault.
+  restart(){
+    if(this.#fault)throw this.#fault;
+    this.#state=this.#start;
+    this.#history='';
+    this.#actions=0;
+  }
+
+  act(id){
+    if(this.#fault)throw this.#fault;
+    if(id==='tow'?this.#state.tows>=TOW_LIMIT:this.#actions>=MAX_ACTIONS)return false;
+    try{
+      const next=transact(this.#state,id);
+      if(!next)return false;
+      const accepted=commit(next,this.#world,this.#state,id);
+      this.#history+='!'+codes[ACTIONS.indexOf(id)];
+      if(id!=='tow')this.#actions++;
+      this.#state=accepted;
+      return true;
+    }catch(error){
+      this.#fault=error;
+      throw error;
+    }
+  }
 
   step(input) { return this.#step(admit(input)); }
   #step({command,aim}) {
@@ -159,26 +220,30 @@ export class Shift {
   }
 
   export() {
-    const rules=this.#history.includes('~') ? AIM_RULES : RULES;
+    const rules=this.#state.offers?NIGHT:this.#history.includes('~') ? AIM_RULES : RULES;
     const data={rules,content:CONTENT,engine:ENGINE,seed:this.#world.seed,initial:this.#initial,
       commands:this.#history,result:this.#state};
     return JSON.stringify({...data,checksum:checksum(data)});
   }
 
   static *#replay(text) {
-    if (typeof text!=='string' || text.length>MAX_RECORDING_BYTES) throw RangeError('Shift save size exceeded');
+    if (typeof text!=='string' || text.length>IMPORT_LIMIT) throw RangeError('Shift save size exceeded');
     if (/[^\x20-\x7e]/.test(text)) throw TypeError('Expected an ASCII shift recording');
     const data=JSON.parse(text);
-    if (![RULES,AIM_RULES].includes(data?.rules) || data.content!==CONTENT || data.engine!==ENGINE ||
+    if (data?.rules!==NIGHT && text.length>MAX_RECORDING_BYTES)throw RangeError('Shift save size exceeded');
+    if (![RULES,AIM_RULES,NIGHT].includes(data?.rules) || data.content!==CONTENT || data.engine!==ENGINE ||
         !Number.isInteger(data.seed) || data.seed<0 || data.seed>0xffffffff ||
         (data.rules===RULES && text.length>MAX_TICKS+RECORD_OVERHEAD))
       throw TypeError('Invalid shift recording');
     const steps=decode(data);
-    const shift=new Shift(data.seed);
+    const shift=new Shift(data.seed,data.rules===NIGHT?NIGHT:RULES);
     if (data.initial!==shift.#initial) throw Error('Shift start mismatch');
+    let processed=0;
     for (const step of steps) {
-      shift.#step(step);
-      if (shift.state.tick%120===0) yield;
+      if(step.action){
+        if(!shift.act(step.action))throw Error('Rejected shift transaction');
+      }else shift.#step(step);
+      if (++processed%120===0) yield;
     }
     // Only replayed state is returned. Reject extra fields and changed results.
     if (shift.export()!==text) throw Error('Shift replay mismatch');

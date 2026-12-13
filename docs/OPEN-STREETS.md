@@ -1,6 +1,45 @@
 # Open Streets
 
-Select **Start shift** at the main menu or serve the checkout and open [the driving page](../shift/). The first gold pickup is 65 m straight ahead. Hold **W** and **F** to clear the first boulevard. Drive through the teal drop at Radio Arcade. Brake as the marker changes, turn right, then head east to Night Market. A fare pays 150 CR and restores up to 30 hull. Pulse hits score 5 CR and taking out a hostile car scores 25 CR. Credits are the shift score.
+## Night Fares
+
+Select **Start shift** or open [the driving page](../shift/). Hold **W** to drive straight through the gold pickup 65 m ahead. Vera Lux needs a ride to Radio Arcade. Keep going until you reach the teal drop. You can make the trip without firing. It pays 220 CR plus a possible 50 CR tip. At the first drop you can afford either rapid fire or armour.
+
+**B** or the passenger portrait pauses the shift and opens dispatch. Choose any offer before boarding. The gold squares on the map mark the other pickups. Only the selected ring boards a passenger. Go off duty to turn off the route and explore. You can also end a ride early without pay. Return to dispatch whenever you like.
+
+![Three riders with different routes, pay and optional tips on the dispatch screen](images/night-fares.webp)
+
+Each delivery restores up to 25 hull and brings three new offers. The base is 140 CR plus 10 per 100 m of straight-line distance rounded to the nearest 100 m. The quoted price includes 40 CR for your first drop in each district. Detours are up to you.
+
+| Passenger | Extra tip | From pickup through drop-off |
+| --- | ---: | --- |
+| Local | 50 CR | Keep your hull intact. |
+| Express | 80 CR | Arrive before the timer runs out. |
+| Quiet | 100 CR | Keep your finger off the trigger. |
+
+Missing a tip still pays the quoted fare. Hits and takedowns pay nothing. Firing alerts nearby interceptors for four seconds after the last shot. Stop firing to let the alert expire. Rammers can still give chase at close range.
+
+### Garage
+
+Press **G** or tap **Garage** between rides. Buy in any order. Purchases take effect immediately and last for this shift. **X** or the weapon name cycles through owned weapons, even with a passenger aboard. **1**, **2** and **3** select Pulse, Arc and Nova directly.
+
+| Upgrade | CR | Effect |
+| --- | ---: | --- |
+| Pulse | Included | Steady cyan bursts |
+| Arc | 180 | Fast violet discharges |
+| Nova | 450 | Four times the damage per burst with a longer recharge |
+| Street brakes | 140 | 50% more braking power |
+| Armour | 220 | Halves incoming fire and traffic damage, rounded up. Wall impacts still hurt. |
+| Overdrive | 320 | Stronger acceleration and 180 km/h top speed |
+| Bodywork | 60 | Repairs up to 50 hull |
+| Buy the cab | 1,500 | Free towing and an extra 50 CR per delivery |
+
+A wreck strands the cab. **Tow** restores the hull in place, ends the current ride without pay and costs up to 75 CR. It keeps the equipment you bought. If you're broke, towing is free.
+
+![The disabled cab sheds wheels and panels on Neon Mile](images/night-wreck.webp)
+
+The breakup uses ten sections of each original car mesh, including four wheels. Their spin, bounce, sparks, smoke and scorch marks are cosmetic. The view draws at most eight recent wrecks with two seconds of debris per wreck and respects reduced motion. The cab's final animation runs with the simulation stopped. Enable **Sound** for ten locally synthesized stereo cues, including distinct shots, hits, impacts, incoming fire, wrecks, boarding, payment and fitting. Set music and effects separately in the pause menu.
+
+## Driving and saving
 
 **WASD** or arrows drive. Hold **Space** to brake and **F** or left click to fire. Tap **C** to switch cameras, **M** to pause over the city map and **Esc** to open the menu. On touch screens use the steering, fire, reverse and go buttons. The speaker enables local sound. A standard controller uses the left stick, triggers, A, X and Start. The cab can pivot while stopped. Traffic starts moving immediately. Damage from other cars starts three seconds after the first drive or shot.
 
@@ -8,11 +47,11 @@ Select **Start shift** at the main menu or serve the checkout and open [the driv
 
 Take any route. The white marker is your cab. The local radar rotates with it and marks threats in red. The full map keeps north up. The arrow suggests the next turn, while the distance is a straight line to the stop. Off the road network the guide may show only a bearing. The outer barrier encloses one continuous map. A fresh layout changes the side streets, building sites and traffic seed.
 
-A wreck or 30 simulated minutes ends the shift. The pause menu shows time left. Use **Save shift** before leaving, restarting or selecting **New layout**. **Load shift** verifies every recorded input before replacing the current run. Under **Controls, sound & backups**, export a portable recording, load a backup or import a file. Saving checks the primary and any backup before rotating either. If a primary write fails, the game tries to restore the previous backup and reports any failure. Browser storage cannot guarantee atomic updates across two keys. If either slot is damaged, export the recovered drive to a file. The game leaves the damaged bytes in place. Storage is origin-specific and may be unavailable or cleared.
+A shift ends after 30 simulated minutes. A fresh shift resets money, gear and ownership. The pause menu shows time left. Use **Save shift** before leaving, restarting or selecting **New layout**. **Load shift** verifies every recorded input before replacing the current run. Under **Controls, sound & backups**, export a portable recording, load a backup or import a file. Saving checks the primary and any backup before rotating either. If a primary write fails, the game tries to restore the previous backup and reports any failure. Browser storage cannot guarantee atomic updates across two keys. If either slot is damaged, export the recovered drive to a file. The game leaves the damaged bytes in place. Storage is origin-specific and may be unavailable or cleared.
 
 ## Combat cockpit
 
-Choose **Cockpit view** on the title screen or press **V** while driving. The sight button also switches views. Press **V** again to return to the previous chase or hood view. You stay in the same taxi with the same passenger, score and traffic.
+Choose **Cockpit view** on the title screen or press **V** while driving. The sight button also switches views. Press **V** again to return to the previous chase or hood view. You stay in the same taxi with the same passenger, balance and traffic.
 
 ![Cab 09 at the first pickup with the sight tracking a gunner](images/combat-cockpit.webp)
 
@@ -20,19 +59,21 @@ Choose **Cockpit view** on the title screen or press **V** while driving. The si
 
 On touch screens, drag across the windshield to aim and fire, then tap **Manual** for assist. On a standard gamepad use **Y** to change view, the right stick to aim, **A** to fire and the right stick button to restore assist.
 
-The sight shows the type, distance and health of the selected car. Gold marks a hit. A red arc points toward incoming fire. The wheel turns with your input. Watch the instruments for speed, hull and pulse charge.
+The sight shows the type, distance and health of the selected car. Gold marks a hit. A red arc points toward incoming fire. The wheel turns with your input. Watch the instruments for speed, hull and weapon charge.
 
 ### Recording compatibility
 
-Camera selection is local to the view. Older v1 recordings load and re-export unchanged. The first manually aimed fire input creates a v2 recording, even during cooldown. Older builds cannot load v2. Both use the same shift slot, and saving preserves the previous valid drive as a backup. Export your drive before switching builds.
+Night Fares uses **v3** for new shifts. Purchases, rider selection, release, off-duty driving, weapon changes and towing are recorded in order alongside driving inputs. A transaction uses `!` followed by one base-36 index into `ACTIONS` in `src/shift/fares.js`. It consumes no driving tick or cooldown. The limit is 4,096 ordinary transactions plus a separate allowance of 1,080 tows and a total of 475,120 bytes. An invalid or unaffordable transaction rejects the recording. Older builds cannot load v3. Export before switching builds.
+
+Use [classic mode](../shift/?classic) for the original circuit. Loading a v1 or v2 recording also selects those rules. A fare pays 150 CR and restores up to 30 hull, hits score 5 CR and takedowns score 25 CR. A wreck ends a classic shift. Camera selection is local to the view. A v1 drive stays v1 until the first manual firing input, even during cooldown, which creates a v2 recording. All three versions share a save slot and backup. Return to the title screen and select **Start shift** for Night Fares.
 
 Each firing command can specify a horizontal bearing in quarter degrees from −240 to +240 steps. Positive turns right. The glass limits travel to the visible width or 60 degrees on either side, whichever is smaller. The preview and simulation share the same query. The shot uses the cab pose after that tick's movement. Manual selection favours the most aligned visible hostile within five degrees or 1.1 m of the sight line. Ties prefer nearer targets, then slot order. The range stays under 145 m. Buildings block fire.
 
-The v2 stream retains ordinary one-byte commands and prefixes a manual command with `~`, followed by its fire command and two lowercase base-36 digits for the bearing plus 240. The decoder verifies version, command boundaries, fire bit, bearing and tick count before replay. Both formats cap the drive at 108,000 ticks. Maximum file sizes are 140,768 bytes for v1 and 464,768 bytes for v2. A failed import leaves the accepted run unchanged. The tests in `shift-aim-replay.test.js` and `shift-aim.test.js` cover the archived Chromium recording, malformed input, all bearings, mixed versions, walls, cooldown, projection and target choice. The packaged browser test adds a cockpit drive and manual export/import after the original checks.
+The v2 and v3 streams retain ordinary one-byte commands and prefix a manual command with `~`, followed by its fire command and two lowercase base-36 digits for the bearing plus 240. The decoder verifies version, command boundaries, fire bit, bearing and tick count before replay. All formats cap the drive at 108,000 ticks. Maximum file sizes are 140,768 bytes for v1 and 464,768 bytes for v2. A failed import leaves the accepted run unchanged. The tests in `shift-aim-replay.test.js` and `shift-aim.test.js` cover the archived Chromium recording, malformed input, all bearings, mixed versions, walls, cooldown, projection and target choice. The packaged browser test adds a cockpit drive and manual export/import after the original checks.
 
 ## Scope and integration
 
-The existing Hostile City seed starts on foot inside a 96 m core with a single road gate to a 1,024 m city. Open Streets starts in the middle of a 4,096 m square with no interior walls between districts. There are 17 through roads per axis, 24 or 36 m wide, each 3,968 m long. A 28 m wide diagonal circuit adds four legs of 1,504 × √2 m. The total is 143.42 km of centre lines, excluding alleys and shortcuts. The city is finite, with no procedural streaming. The cab has one handling profile. Twenty traffic cars, five rammers and five ranged interceptors circulate near it. Retired or distant cars are replaced with fresh identities. The rest of the city does not simulate persistent traffic.
+The existing Hostile City seed starts on foot inside a 96 m core with a single road gate to a 1,024 m city. Open Streets starts in the middle of a 4,096 m square with no interior walls between districts. There are 17 through roads per axis, 24 or 36 m wide, each 3,968 m long. A 28 m wide diagonal circuit adds four legs of 1,504 × √2 m. The total is 143.42 km of centre lines, excluding alleys and shortcuts. The city is finite, with no procedural streaming. Twenty traffic cars, five rammers and five ranged interceptors circulate near it. Retired or distant cars are replaced with fresh identities. The rest of the city does not simulate persistent traffic.
 
 This driving edition has its own ledger and recording format. It reuses the campaign road step, Genesis spatial queries, Free City numerical grid, Machine Music, FPSJS GroundClock and VANILLAJS collision and audio. Editing Genesis v1 bounds or forcing boarding in the existing campaign would reinterpret old replays. The story, Foundry campaign editors, historical saves and mission progression keep their own rules. Arcade earnings cannot enter the campaign.
 
@@ -40,17 +81,22 @@ Three.js r180 draws the street edition only. [Dependency audit](../DONORS.md#ope
 
 ## Boundaries and tests
 
-One `Shift` owns the accepted state. Coordinates are X/Z metres, Y up, yaw 0 toward negative Z. The simulation rounds position and speed to 10⁻⁶ and yaw to 10⁻⁹ radians. Each 60 Hz tick processes cab motion, swept vehicle contacts, pulse, actor moves in stable slot order, replacement, then fare and terminal checks. The UI admits up to 60 ticks per frame in bounded clock slices. Remaining debt carries forward. More than two seconds of debt including the incoming frame pauses with a message. Traffic, navigation and the renderer share the same lot bounds.
+One `Shift` owns the accepted state. Coordinates are X/Z metres, Y up, yaw 0 toward negative Z. The simulation rounds position and speed to 10⁻⁶ and yaw to 10⁻⁹ radians. Each 60 Hz tick processes cab motion, swept vehicle contacts, firing, actor moves in stable slot order, replacement, then fare and terminal checks. The UI admits up to 60 ticks per frame in bounded clock slices. Remaining debt carries forward. More than two seconds of debt including the incoming frame pauses with a message. Traffic, navigation and the renderer share the same lot bounds.
 
 | Contract | Predicate and enforcement | Regression |
 | --- | --- | --- |
 | SHIFT-CLOCK | Each FPSJS slice must report zero dropped time. A violation stops the frame before drawing and exposes recovery. Invalid or excessive frame time pauses before any tick. | `shift-clock.test.js` covers repeated 10–1,000 ms frames, bounded catch-up, gaps and resets. |
 | SHIFT-CITY | Seed is a uint32. The lot budget and cab footprints at all stops are checked before the immutable city is returned. Invalid input rejects construction. | `shift-world.test.js` covers sweeps, five seeds, bounds, mutation and routing detours. |
 | SHIFT-SPAWN, SHIFT-FLEET, SHIFT-ACTOR | Placement requires a clear lane. Publication requires 30 unique live IDs with legal roles, finite positions, non-increasing health per ID and no cab overlap. | `shift-run.test.js` covers blocked pulses, replacement, overlapping bodies, fatal pileups and resurrection. |
-| SHIFT-TICK, SHIFT-CAR | One accepted command advances one bounded tick. Hull, speed and swept pose must be legal before publication. Wreck and completion are terminal. | Wreck, impact, reverse, malformed command and numerical fault fixtures. |
-| SHIFT-LEDGER | Before commit the current stop must follow the fare count and occupancy. Credits equal the sum of fares, hits and takedowns. | Two-trip replay, all 16 districts, 17th fare and tampered save fixtures. |
+| SHIFT-TICK, SHIFT-CAR | One accepted driving command advances one bounded tick. Hull, speed and swept pose must be legal before publication. Wreck and completion are terminal. | Wreck, impact, reverse, malformed command and numerical fault fixtures. |
+| SHIFT-LEDGER | In classic mode the current stop must follow the fare count and occupancy. Credits equal the sum of fares, hits and takedowns. | Two-trip replay, all 16 districts, 17th fare and tampered save fixtures. |
+| SHIFT-OFFERS | At construction and each new dispatch, three distinct riders and six unique stops must agree with district, distance, price, tip and timer. Reject invalid offers before publication. | `shift-fares.test.js` corrupts a price and destination and cycles 1,000 choices. |
+| SHIFT-PAYOUT | A completed ride pays the quoted base and eligible tip once, marks the drop district and restores up to 25 hull before commit. Reject a mismatched receipt. | First drop, tip boundaries, district repeat and eight-fare drive in `shift-fares.test.js`. |
+| SHIFT-METER | Before each v3 tick or transaction commits, check passenger and target, balance against receipts and spending, equipped parts, patrol timer and tow count. Reject discrepancies. | Invalid ledger and gear, unaffordable service, tow, duplicate purchase and replay tampering in `shift-fares.test.js`. |
 
-Internal tick failure latches the error and retains the last frozen state and command history. The browser stops input and sound and offers export, load and restart. A shift stores a maximum of 108,000 commands, engine and content identities, seed, initial checksum, full result and recording checksum. FNV-1a detects accidental changes only. Restore requires exact canonical replay. Graphics never authorize rewards. Each view owns its geometry, materials, textures and renderer, disposing shared resources once on replacement or context loss.
+Internal tick or transaction failure latches the error and retains the last frozen state and command history. The browser stops input and sound and offers export, load and restart. A shift stores a maximum of 108,000 driving commands, engine and content identities, seed, initial checksum, full result and recording checksum. FNV-1a detects accidental changes only. Restore requires exact canonical replay. Graphics never authorize rewards. Each view owns its geometry, materials, textures and renderer, disposing shared resources once on replacement or context loss.
+
+**Restart** resets a healthy shift to its own frozen starting snapshot and clears the command history and transaction count. The exact same city object, edition and live renderer stay installed. The next draw projects the starting cab, traffic, riders, route and effects. A new layout, a latched fault or a missing view follows the full installation path. The restart regression compares both editions with fresh drives and exhausts the transaction budget before resetting it. The browser test restarts after a purchase and verifies that the exported drive can be loaded again.
 
 ## Reproduction
 
@@ -66,6 +112,10 @@ uv run --no-project --with playwright==1.56.0 python scripts/shift_smoke.py --pa
 ```
 
 Optional vehicle inspection uses a separate clean [FOUNDRY v1.0.0 checkout](https://github.com/QSOLKCB/FOUNDRY/tree/366eeb755ec2dfcaad4fa8af287f48352a447064). Run `bun run scripts/shift_assets.mjs ../FOUNDRY`. The script verifies the SHA-256 of its standalone Apache-2.0 `foundry/glb.js` inspector before use. It builds transient in-memory GLBs from Seclusion’s own vertex streams and tests bounds, normals, distinct geometry and colour hashes, and the compact budget. [Seven inspected models](evidence/open-streets/vehicles.json). This does not qualify material equivalence or import GLBs at runtime.
+
+The packaged check first drives the unchanged classic scoring and cockpit scenarios through `?classic`. It then starts the default shift from the title, selects passengers, checks that the Arc is initially unaffordable, completes a ride, buys and fires the Arc, restarts and restores the purchase from a byte-identical recording. The long Bun drive in `shift-fares.test.js` uses seed 2096 and the public route guidance for up to 54,000 ticks. During tuning, pursuing every cab made long Quiet fares hard to finish. The patrol alert, reduced low-profile collision damage and drop-off repairs let the driver choose when to draw attention.
+
+### Historical Open Streets evidence
 
 Base `9269266c8a1d45c4721149e38a99d54e2ad42b8f`, tree `e373aea790dede94e86882c6ef77b9d9e26707f6`. At clean runtime `9dd3d77a64b885fff924a9cb909bec3154e9743e`, tree `008e160d912ce2ba91dae5ecc1a3d234151a56ce`, Python passed 25 tests and 28 vendor files verified. The packaged browser check exited 0 on Chromium 141.0.7390.37, V8 and SwiftShader under `/Seclusion/`. [Browser receipt](evidence/open-streets/manifest.json) and [857-tick drive](evidence/open-streets/shift.json). Bun replayed the export byte for byte. The browser test covers the first fare, combat, controls, map, audio activation, resize, blur, pause, device loss, save/load, corruption, export, new layout and import. The unmodified story gates remain in CI. Native GPU performance, physical controllers, owner playthrough and release approval remain unverified.
 

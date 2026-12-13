@@ -229,6 +229,7 @@ test('Injected numerical fault halts before publication and retains the verified
     Math.sin=sin;
   }
   assert.throws(()=>run.step(idle),error=>error===run.fault);
+  assert.throws(()=>run.restart(),error=>error===run.fault);
   assert.equal(run.state,state);
   assert.equal(run.export(),accepted);
   assert.equal(Shift.restore(accepted).step(drive).tick,2);

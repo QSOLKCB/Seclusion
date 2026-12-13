@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {KITS} from './fares.js';
 import {sight} from './aim.js';
 import {invariant} from '../city/invariants.js';
 import {FREE_CITY_MATH as math} from '../free-city/math.js';
@@ -82,13 +83,23 @@ function touches(a,b,p) {
 function remove(s,i) {
   const a=s.actors[i];
   if (a.kind!=='traffic') s.kills++;
-  s.effects.push({kind:'blast',position:a.position,tick:s.tick});
+  s.effects.push({kind:'blast',position:a.position,tick:s.tick,
+    ...(s.offers?{model:a.kind,variant:a.kind==='traffic'?i%4:0,yaw:a.yaw,speed:a.speed}:{})});
   s.actors[i]=null;
+}
+
+function damage(s,amount){
+  const loss=s.parts?.includes('armor')?Math.ceil(amount/2):amount;
+  s.vehicle.hull=Math.max(0,s.vehicle.hull-loss);
+  return loss;
 }
 
 function crash(s,i) {
   const a=s.actors[i], v=s.vehicle;
-  if (s.tick>=s.vulnerable) v.hull=Math.max(0,v.hull-(a.kind==='ram'?8:3));
+  if (s.tick>=s.vulnerable){
+    const loss=a.kind==='ram'?8:3;
+    damage(s,s.offers && s.hotUntil<=s.tick?(a.kind==='ram'?3:1):loss);
+  }
   v.speed=math.scalar(v.speed*.63);
   s.effects.push({kind:'impact',position:v.position,tick:s.tick});
   remove(s,i);
@@ -112,20 +123,26 @@ function firePulse(s,world,aim) {
     position=end(clear);
   }
   s.shots++;
-  s.effects.push({kind:'shot',position,from,tick:s.tick});
-  s.nextPulse=s.tick+9;
+  const kit=KITS[s.weapon??'pulse'];
+  s.effects.push({kind:'shot',position,from,tick:s.tick,...(s.weapon?{weapon:s.weapon}:{})});
+  s.nextPulse=s.tick+kit.delay;
+  if(s.offers)s.hotUntil=s.tick+240;
   if (target<0) return;
   s.hits++;
   s.effects.push({kind:'hit',position,tick:s.tick});
   const a=s.actors[target];
-  if (a.hp===1) remove(s,target);
-  else s.actors[target]={...a,hp:a.hp-1};
+  if (a.hp<=kit.damage) remove(s,target);
+  else s.actors[target]={...a,hp:a.hp-kit.damage};
 }
 
 function advance(s,world,i) {
   const a=s.actors[i], p=a.position, car=s.vehicle.position;
   const d=distance(p,car);
-  const hunt=a.kind!=='traffic' && s.vulnerable!==null && d<107 && world.clearGround(p,car,2);
+  // In a low profile cab only close encounters become pursuits. Firing
+  // alerts nearby interceptors. Classic recordings always use full range.
+  const alert=!s.offers || s.hotUntil>s.tick;
+  const hunt=a.kind!=='traffic' && s.vulnerable!==null &&
+    (alert?d<107:a.kind==='ram' && d<16) && world.clearGround(p,car,2);
   let dx,dz,speed=a.speed,sign=a.sign,nextFire=a.nextFire;
   if (hunt) {
     dx=car[0]-p[0]; dz=car[1]-p[1];
@@ -133,8 +150,8 @@ function advance(s,world,i) {
       if (d<31) speed=0;
       if (d<78 && s.tick>=s.vulnerable && s.tick>=nextFire) {
         nextFire=s.tick+150;
-        s.vehicle.hull=Math.max(0,s.vehicle.hull-4);
-        s.effects.push({kind:'incoming',from:p,position:car,tick:s.tick});
+        const loss=damage(s,4);
+        s.effects.push({kind:'incoming',from:p,position:car,tick:s.tick,...(s.offers?{loss}:{})});
       }
     }
   } else {
