@@ -227,7 +227,19 @@ def main():
             assert digest(package / file['path']) == file['sha256'], file['path']
         with campaign_browser(package, viewport={'width': 1280, 'height': 800}) as (page, base):
             report['chromium'] = page.context.browser.version
-            drive(page, base, out, report['checks'])
+            try:
+                drive(page, base, out, report['checks'])
+            except Exception:
+                try:
+                    report['failureState'] = page.evaluate("""() => ({
+                        ...document.querySelector('#road')?.dataset,
+                        message: document.querySelector('#message')?.textContent,
+                        focused: document.hasFocus(), hidden: document.hidden
+                    })""")
+                    page.screenshot(path=out / 'failure.png', timeout=5000)
+                except Exception as diagnostic:
+                    report['diagnosticError'] = repr(diagnostic)
+                raise
         report['status'] = 'passed'
     except BaseException as error:
         report.update(status='failed', error=repr(error))

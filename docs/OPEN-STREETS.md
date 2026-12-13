@@ -20,10 +20,11 @@ Three.js r180 draws the street edition only. [Dependency audit](../DONORS.md#ope
 
 ## Boundaries and tests
 
-One `Shift` owns the accepted state. Coordinates are X/Z metres, Y up, yaw 0 toward negative Z. The simulation rounds position and speed to 10⁻⁶ and yaw to 10⁻⁹ radians. Each 60 Hz tick processes cab motion, swept vehicle contacts, pulse, actor moves in stable slot order, replacement, then fare and terminal checks. The UI admits up to 20 ticks per frame in bounded clock slices. Remaining debt carries forward. A gap exceeding two seconds pauses with a message. Traffic, navigation and the renderer share the same lot bounds.
+One `Shift` owns the accepted state. Coordinates are X/Z metres, Y up, yaw 0 toward negative Z. The simulation rounds position and speed to 10⁻⁶ and yaw to 10⁻⁹ radians. Each 60 Hz tick processes cab motion, swept vehicle contacts, pulse, actor moves in stable slot order, replacement, then fare and terminal checks. The UI admits up to 60 ticks per frame in bounded clock slices. Remaining debt carries forward. More than two seconds of debt including the incoming frame pauses with a message. Traffic, navigation and the renderer share the same lot bounds.
 
 | Contract | Predicate and enforcement | Regression |
 | --- | --- | --- |
+| SHIFT-CLOCK | Each FPSJS slice must report zero dropped time. A violation stops the frame before drawing and exposes recovery. Invalid or excessive frame time pauses before any tick. | `shift-clock.test.js` covers repeated 10–1,000 ms frames, bounded catch-up, gaps and resets. |
 | SHIFT-CITY | Seed is a uint32. The lot budget and cab footprints at all stops are checked before the immutable city is returned. Invalid input rejects construction. | `shift-world.test.js` covers sweeps, five seeds, bounds, mutation and routing detours. |
 | SHIFT-SPAWN, SHIFT-FLEET, SHIFT-ACTOR | Placement requires a clear lane. Publication requires 30 unique live IDs with legal roles, finite positions, non-increasing health per ID and no cab overlap. | `shift-run.test.js` covers blocked pulses, replacement, overlapping bodies, fatal pileups and resurrection. |
 | SHIFT-TICK, SHIFT-CAR | One accepted command advances one bounded tick. Hull, speed and swept pose must be legal before publication. Wreck and completion are terminal. | Wreck, impact, reverse, malformed command and numerical fault fixtures. |
@@ -54,3 +55,10 @@ During development the first circuit missed two districts. Adding a western leg 
 ### Backup review correction
 
 Review at `ff7d7b4` found that rotation could silently replace a malformed backup or discard the last good backup if the primary write failed. `shift-save.test.js` covers both failures, concurrent edits during verification, repeated saves and rollback failure. The packaged browser gate also tests corrupt backup handling and a simulated quota error on the primary write. The linked browser receipt predates those added checks.
+
+
+### Slow frame correction
+
+The first two GitHub Pages checks timed out during the first fare on SwiftShader. At the original 20 ticks per frame, sustained frames over 333 ms could accumulate enough debt to trigger an interruption even while the game was in focus. The local two-core probe saw frames over 500 ms. The revised clock processes up to one second in 15 small slices while retaining the two-second interruption limit. The browser check retains the same timeouts and driving assertions and captures state and a screenshot on failure.
+
+Static scenery is grouped into 384 m tiles by instance centre. Three.js computes conservative spheres across each group's complete transformed geometry, including roads and facades that cross tile boundaries. This reduces submission of offscreen geometry without changing city collision, road lengths or traffic. The flat ground uses 64 subdivisions per axis with the same 128 texture repeats.

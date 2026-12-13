@@ -129,21 +129,28 @@ function facades(){
 
 // Bake fixed transforms by material. Bounding spheres are derived by Three
 // from the complete instance set. Simulation never reads these meshes.
-function batch(scene, geometry, material) {
-  const records=[];
+function batch(scene, geometry, material, tiled=true) {
+  const groups=new Map();
   return {
     add(x,y,z,w,h,d,color=0xffffff,yaw=0,pitch=0){
       const m=new T.Matrix4().makeRotationFromEuler(new T.Euler(pitch,yaw,0,'YXZ'));
       m.scale(new T.Vector3(w,h,d)).setPosition(x,y,z);
-      records.push([m,color]);
+      // Partition by centre for submission, never for visibility. Three
+      // computes each batch sphere from all its transformed vertices, so a
+      // facade, rail or road crossing a tile boundary still gets drawn.
+      const key=tiled ? Math.floor(x/384)+','+Math.floor(z/384) : 'all';
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push([m,color]);
     },
     finish(){
-      const mesh=new T.InstancedMesh(geometry,material,records.length);
-      records.forEach(([m,color],i)=>{
-        mesh.setMatrixAt(i,m);
-        mesh.setColorAt(i,new T.Color(color));
-      });
-      scene.add(mesh);
+      for (const records of groups.values()){
+        const mesh=new T.InstancedMesh(geometry,material,records.length);
+        records.forEach(([m,color],i)=>{
+          mesh.setMatrixAt(i,m);
+          mesh.setColorAt(i,new T.Color(color));
+        });
+        scene.add(mesh);
+      }
     }
   };
 }
@@ -163,7 +170,7 @@ export function buildStreets(scene,world) {
   scene.add(dome);
   const floor=asphalt(false);
   floor.wrapS=floor.wrapT=T.RepeatWrapping;floor.repeat.set(128,128);
-  const ground=new T.Mesh(new T.PlaneGeometry(4096,4096,128,128),new T.MeshBasicMaterial({map:floor}));
+  const ground=new T.Mesh(new T.PlaneGeometry(4096,4096,64,64),new T.MeshBasicMaterial({map:floor}));
   ground.rotation.x=-Math.PI/2;
   scene.add(ground);
   const cube=new T.BoxGeometry(), plane=new T.PlaneGeometry();
@@ -182,7 +189,7 @@ export function buildStreets(scene,world) {
   })}));
   const markings=batch(scene,plane,new T.MeshBasicMaterial());
   const signs=['ARCADE','TURBINE','MOTEL','TRANSIT','NOVA','DRIVE','RADIO 09','BAZAAR']
-    .map(s=>batch(scene,plane,new T.MeshBasicMaterial({map:billboard(s)})));
+    .map(s=>batch(scene,plane,new T.MeshBasicMaterial({map:billboard(s)}),false));
   const flat=(b,x,z,w,d,yaw=0,tint=0xffffff,y=.025)=>b.add(x,y,z,w,d,1,tint,yaw,-Math.PI/2);
   for (const [i,x] of world.axes.entries()) {
     const w=width(i);

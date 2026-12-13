@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import {GroundClock} from '../../vendor/fpsjs/modules/sdk/index.js';
+import {ShiftClock} from './clock.js';
 import {MachineAudio} from '../music/player.js';
 import {Shift,MAX_TICKS} from './run.js';
 import {saveShift,SLOT,BACKUP} from './save.js';
@@ -10,8 +10,8 @@ import {openView} from './view.js';
 
 const $=id=>document.getElementById(id);
 const road=$('road'), menu=$('menu'), atlas=$('atlas');
-const clock=new GroundClock(), audio=new MachineAudio();
-let run=new Shift(), view=null, hood=false, active=false, busy=false, last=null, debt=0;
+const clock=new ShiftClock(), audio=new MachineAudio();
+let run=new Shift(), view=null, hood=false, active=false, busy=false;
 let sound=false, status='', expires=0, generation=0;
 const input=drivingInput(road,()=>active,toggle,changeCamera,map);
 const cues={shot:'shot-road-pulse',blast:'hostile-down',pickup:'transfer',delivery:'trade',hit:'hit',impact:'impact',incoming:'hurt'};
@@ -67,7 +67,7 @@ function draw(){
 function stop(){
   active=false;
   road.dataset.active=false;
-  input.reset();audio.pause();clock.setPaused(true);last=null;debt=0;
+  input.reset();audio.pause();clock.reset();
 }
 function pause(message=''){
   stop();atlas.close();
@@ -82,7 +82,7 @@ function pause(message=''){
 function resume(){
   if(!view || busy || run.fault || run.state.phase!=='running' || document.hidden || !document.hasFocus())return;
   menu.close();atlas.close();
-  input.reset();clock.setPaused(false);last=null;active=true;
+  input.reset();clock.reset();active=true;
   road.dataset.active=true;road.focus();
 }
 function toggle(){
@@ -109,19 +109,9 @@ function frame(now){
   try {
     const command=input.command();
     if(active){
-      const dt=(now-(last??now))/1000;
-      last=now;
-      if(!Number.isFinite(dt)||dt<0||dt+debt>2) {
+      if(!clock.advance(now,()=>{if(run.state.phase==='running')tick(command);})){
         pause('Frame interruption. Resume to continue.');
-      } else {
-        // Keep unprocessed time across frames. Each GroundClock slice is
-        // smaller than its five-step drop boundary. At most 20 ticks/frame.
-        debt+=dt;
-        for(let i=0;i<5 && debt>0 && run.state.phase==='running';i++){
-          const slice=Math.min(debt,4/60);
-          clock.advance(slice,()=>{if(run.state.phase==='running')tick(command);});
-          debt-=slice;
-        }
+      }else{
         draw();
         if(run.state.phase!=='running')pause();
       }
