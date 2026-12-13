@@ -15,7 +15,19 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-## Hostile City · v1.9.0 candidate
+## Open Streets
+
+**Start shift** puts you behind the wheel of a combat taxi on a six-lane boulevard. Drive through the gold ring, take your passenger to the teal ring and collect your fare. The first trip is straight ahead. Turn right at Radio Arcade for the next pickup or head out along the diagonal beltway.
+
+![The yellow taxi on the starting boulevard, with traffic, an approaching interceptor and the first passenger marker](docs/images/open-streets.webp)
+
+**WASD** or arrows drive, **Space** brakes and **F** or left click fires at red cars ahead. **C** changes between hood and chase views. **M** opens the city map. **Esc** opens the pause menu to save or start another layout. Select the speaker for music and effects.
+
+The 4,096 × 4,096 m city has 16 districts, 32 stops and about 143 km of roads. A shift lasts up to 30 simulated minutes. Its score and local recordings stay separate from the story. [Play and verify Open Streets](docs/OPEN-STREETS.md) · [See the map](docs/images/open-streets-map.webp)
+
+## Story campaign · Hostile City
+
+Choose **Story campaign & tools** below the driving menu to reach the existing game, saves and editors.
 
 **New Game** starts with a loaded **12 / 48 pulse carbine**, an armed car and an aircraft in Stillwater’s four connected districts. Approach the gold Garage 09 terminal and press **E** to choose a Guild relief operation or Black Circuit disclosure. Fight through a supply facility, clear its road interceptor, fly to the far district, explore a clinic or security facility, and recover an underground routing cipher before returning.
 
@@ -98,6 +110,8 @@ A contract might start at the garage, take the player through a hostile district
 - **Local persistence:** versioned saves, import/export, recovery and replay verification.
 
 ## The engine
+
+Open Streets uses the offline Three.js r180 presentation modules from FOUNDRY v1.0.0. FPSJS supplies the fixed clock. Driving, collision and audio reuse Seclusion’s VANILLAJS integration. FOUNDRY can also inspect the seven original car models offline. [Pins and notices](DONORS.md#open-streets--threejs-via-foundry)
 
 | Project | Intended responsibility |
 | --- | --- |
@@ -200,7 +214,7 @@ The SEC-010 candidate adds a connected northern city and original campaign concl
 uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/. Enable audio and start the campaign; adjust music and effects independently, mute or export original tracks to stereo WAV. See [SEC-007](docs/SEC-007.md). Open [City Foundry](foundry/) to author, validate, export and playtest districts and missions; see [SEC-008](docs/SEC-008.md). Foundry replays and content remain separate from the campaign. Historical references: [SEC-001](foundation/), [SEC-002](streets/), [SEC-003](boots/), [SEC-004](air/), [SEC-005](underworld/), [SEC-006](signal/). The [Machine Music reference](music/) retains v2 saves. The root supports seven campaign replay formats and separate v3 saves, with projection-gated migration. Four connected districts in a bounded city; no multiplayer or cloud services. Larger city/content/tools remain post-release work subject to owner acceptance.
+Open http://127.0.0.1:8000/ and choose **Start shift** for Open Streets (WebGL 2), or **Story campaign & tools** for the earlier game. In the campaign, enable audio and start playing, then adjust music and effects independently, mute or export original tracks to stereo WAV. See [SEC-007](docs/SEC-007.md). Open [City Foundry](foundry/) to author, validate, export and playtest districts and missions; see [SEC-008](docs/SEC-008.md). Foundry replays and content remain separate from the campaign. Historical references: [SEC-001](foundation/), [SEC-002](streets/), [SEC-003](boots/), [SEC-004](air/), [SEC-005](underworld/), [SEC-006](signal/). The [Machine Music reference](music/) retains v2 saves. The root supports seven campaign replay formats and separate v3 saves, with projection-gated migration. Four connected districts in a bounded city; no multiplayer or cloud services. Larger city/content/tools remain post-release work subject to owner acceptance.
 
 ## License
 

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Open Streets · Seclusion</title>
+  <link rel="stylesheet" href="../src/shift/shift.css">
+</head>
+<body>
+  <main id="screen">
+    <canvas id="road" tabindex="0" aria-label="Stillwater taxi. Drive with WASD or arrows. Hold F to fire. Escape pauses."></canvas>
+    <div id="damage"></div>
+    <header>
+      <div class="meter stats"><span class="checker"></span><b id="bank">0 CR</b><span id="tally">0 fares</span></div>
+      <div class="meter job">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path id="bearing" d="M12 1 22 22 12 17 2 22Z"/></svg>
+        <div><small id="order">Pick up</small><b id="stop">Garage 09</b></div><strong id="distance"></strong>
+      </div>
+      <nav aria-label="Driving controls">
+        <button id="camera" title="Camera (C)" aria-label="Change camera"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+        <button id="sound" title="Toggle sound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="speaker" d="m16 9 6 6m0-6-6 6"/></svg></button>
+        <button id="pause" title="Pause (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="4"/></svg></button>
+      </nav>
+    </header>
+    <button id="map" title="City map (M)"><canvas id="radar" width="360" height="360" aria-label="Local radar"></canvas><span id="district"></span></button>
+    <output id="notice" aria-live="polite"></output>
+    <div class="meter dash">
+      <div><b id="speed">0</b> km/h</div>
+      <div class="bar"><i id="health"></i></div>
+      <div><span id="hull"></span><span id="kills"></span></div>
+    </div>
+    <footer><kbd>WASD</kbd> Drive <kbd>Space</kbd> Brake <kbd>F</kbd> Fire <kbd>C</kbd> View <kbd>M</kbd> Map <kbd>Esc</kbd> Menu</footer>
+    <section id="touch" aria-label="Touch driving">
+      <button data-key="KeyA" aria-label="Left">◀</button><button data-key="KeyD" aria-label="Right">▶</button>
+      <button data-key="KeyF">Fire</button><button data-key="KeyS">Rev</button><button data-key="KeyW">Go</button>
+    </section>
+    <dialog id="atlas">
+      <div><h2>Stillwater</h2><button id="close-map">Back to cab</button></div>
+      <canvas id="city" width="1024" height="1024" aria-label="North-up map of Stillwater and the current destination"></canvas>
+      <p id="map-label"></p>
+    </dialog>
+    <dialog id="menu">
+      <div class="stripe"><span class="checker"></span> Seclusion &nbsp;/&nbsp; Open Streets</div>
+      <h1 id="heading">Shift paused</h1>
+      <strong id="remaining"></strong>
+      <p>Drive through gold rings to pick up passengers. Drop them at teal rings for 150 CR and up to 30 hull. Hold fire to hit red cars ahead.</p>
+      <div class="buttons">
+        <button id="resume" class="primary">Resume</button><button id="open-map">City map</button>
+        <button id="save">Save shift</button><button id="load">Load shift</button>
+      </div>
+      <details>
+        <summary>Controls, sound &amp; backups</summary>
+        <p>WASD or arrows to drive. Space brakes. F or left click fires. C switches view. M opens the map. Esc pauses or resumes. On a standard controller use the left stick, triggers, A to fire, X to brake and Start to pause.</p>
+        <label>Music <input id="music" type="range" min="0" max="100" value="26"></label>
+        <label>Effects <input id="fx" type="range" min="0" max="100" value="42"></label>
+        <div class="buttons"><button id="export">Export shift</button><button id="import">Import shift</button>
+          <button id="backup">Load backup</button><button id="restore-view">Retry 3D</button></div>
+        <input id="file" type="file" hidden accept=".json,application/json">
+      </details>
+      <p id="message" role="status"></p>
+      <div class="links"><button id="restart">Restart</button><button id="remix">New layout</button><a href="../">Main menu</a></div>
+    </dialog>
+    <noscript>Enable JavaScript to drive. <a href="../">Back to Seclusion</a></noscript>
+  </main>
+  <script type="module" src="../src/shift/app.js"></script>
+</body>
+</html>

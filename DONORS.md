@@ -115,3 +115,36 @@ Proposed upstream work, not implemented: a general FPSJS bounded encounter/navig
 ## Machine Garage, Foundry II and Long Night
 
 The Machine Garage register records the inspected vehicle candidates, exact file identities, licenses and the decision to defer the walker. Foundry II uses the approved FPSJS scene contract with an original editor and content format. Long Night uses the same verified engine files and original Foundry-authored districts, characters, encounter models and fiction. Its local development and qualification introduced no new external runtime, assets or upstream changes. [Machine Garage register](docs/SEC-206-DONORS.json) · [Foundry II register](docs/SEC-207-DONORS.json) · [Long Night content and authoring](docs/SEC-208.md)
+
+## Open Streets · Three.js via FOUNDRY
+
+**Direct pinned reuse for presentation only.** Open Streets uses the Three.js r180
+WebGL renderer and core pair qualified by [QSOLKCB/FOUNDRY v1.0.0](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/vendor/lock.json).
+Seclusion retains simulation and collision ownership. The procedural scene needs
+WebGL 2 and native ES modules. The renderer imports and re-exports only the adjacent
+`./three.core.min.js`. No package installation, network loader, GLB pipeline,
+FOUNDRY SDK, model, texture or gameplay code is included in this import.
+The campaign's FPSJS and VANILLAJS pins remain unchanged.
+
+The read-only FOUNDRY source was commit `366eeb755ec2dfcaad4fa8af287f48352a447064`,
+tree `015edbcb3c06ab736c0fbb940e5660d6e431a6d9`. The [original Three.js source](https://github.com/mrdoob/three.js/tree/0af9729d0c143a86a1d725d6e2c3ad83301f3f34)
+was commit `0af9729d0c143a86a1d725d6e2c3ad83301f3f34`, tree
+`3142d44c747f730863ebb156255a423e95b44c35`. All three files were copied unchanged
+from the same destination paths in FOUNDRY. Their original MIT terms permit
+redistribution with the copyright and permission notices retained in
+[vendor/three/LICENSE](vendor/three/LICENSE). Seclusion keeps its Apache-2.0 license.
+
+| Three.js source | FOUNDRY and Seclusion path | Bytes |
+| --- | --- | ---: |
+| `LICENSE` | `vendor/three/LICENSE` | 1,081 |
+| `build/three.core.min.js` | `vendor/three/build/three.core.min.js` | 381,124 |
+| `build/three.module.min.js` | `vendor/three/build/three.module.min.js` | 338,908 |
+
+At import, the upstream GitHub tree entries matched the FOUNDRY Git blobs.
+Recomputed SHA-256 digests and byte counts matched FOUNDRY's `vendor/lock.json`.
+[Seclusion's lock](vendor/LOCK.json) records both pins and the file digests.
+Run `python3 scripts/verify_vendor.py` to check the exact inventory and bytes
+offline. A local Playwright 1.56.0 check under `/Seclusion/` loaded both modules,
+confirmed a shared `Mesh` constructor and rendered a red box with the expected
+centre pixel in Chromium 141.0.7390.37 on SwiftShader. This check covers the
+dependency pair alone. Gameplay and device acceptance remain separate.

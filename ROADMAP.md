@@ -6,6 +6,10 @@ This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All vers
 
 The current owner-directed sequence is [Playability → Genesis → Hostile City → Reconstruction](ROADMAP-V2.md). The owner merged Playability PR #27 and Genesis PR #28; Hostile City is in final qualification. Reconstruction is blocked on qualified upstream presentation releases. All remain subject to owner review and gameplay acceptance.
 
+## Open Streets review candidate
+
+[Open Streets](docs/OPEN-STREETS.md) puts a driving-first shift at the main entrance, with a larger city, traffic, pursuits and repeatable fares. It preserves the three-domain story and its historical recordings. Packaged browser and replay evidence is in the guide. Native hardware, independent review and owner acceptance are separate gates.
+
 ## Release map
 
 | Candidate | Mission | Depends on | Status |

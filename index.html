@@ -1,7 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seclusion · 1.9.0 candidate</title><link rel="stylesheet" href="./style.css"></head>
-<body><header><img src="./assets/seclusion-banner.svg" alt="Seclusion — Three domains. One world. No escape."></header>
-<main class="city"><div class="mast"><div><h1>Seclusion</h1><p class="sub">Stillwater City · A courier, a car, a way through</p></div><nav><a href="#free-city" id="free-city-link">Free City</a> · <a href="#workshop" id="workshop-link">Machine Garage</a> · <a href="#armoury" id="armoury-link">Armoury</a> · <a id="night-nav" href="./long-night/">Long Night</a></nav></div>
+<body>
+<section class="opening" aria-labelledby="game-name">
+  <div class="splash">
+    <h1 id="game-name">Seclusion</h1>
+    <h2>Open Streets</h2>
+    <p>Pick up fares. Fight off interceptors.<br>Take any road across Stillwater.</p>
+    <div class="choices">
+      <a id="drive" href="./shift/">Start shift <span aria-hidden="true">❯❯</span></a>
+      <a id="resume-shift" href="./shift/?load" hidden>Load shift</a>
+    </div>
+    <a href="#campaign">Story campaign &amp; tools <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="cityline">Stillwater &nbsp; / &nbsp; 2096 <span></span> 16 districts &nbsp; • &nbsp; 143 km of roads</div>
+</section>
+<script type="module" src="./src/shift/title.js"></script>
+<main class="city" id="campaign"><div class="mast"><div><h1>Story campaign</h1><p class="sub">Stillwater City · A courier, a car, a way through</p></div><nav><a href="#free-city" id="free-city-link">Free City</a> · <a href="#workshop" id="workshop-link">Machine Garage</a> · <a href="#armoury" id="armoury-link">Armoury</a> · <a id="night-nav" href="./long-night/">Long Night</a></nav></div>
 <section class="main-menu" aria-label="Main menu"><div><p class="eyebrow">DISPATCH 09</p><h2>Your next shift starts here.</h2><p>Choose who gets Stillwater’s stolen records. A loaded pulse carbine, an armed car and an aircraft await you. Find the gold Garage terminal to begin.</p></div><div class="menu-actions"><button id="new-game">New Game</button><button id="continue-game">Continue Game</button><button id="menu-settings">Settings</button><button id="menu-load">Load Game</button><button id="menu-creator">Creator Tools</button><button id="menu-practice">Practice</button></div></section>
 <details class="panel" id="creator-tools"><summary>Creator Tools</summary><p><a href="./foundry/genesis.html">Genesis · generate and explore a city</a> · <a href="./foundry/studio.html">Foundry II · create and playtest campaigns</a> · <a href="./foundry/">City Foundry · original city editor</a></p></details>
 <section id="game"><section class="viewport"><canvas id="view" width="960" height="540" tabindex="0" aria-label="First-person street and vehicle view"></canvas><output id="objective" class="mission">Accept dispatch.</output><canvas id="instruments" aria-hidden="true"></canvas><output id="weapon-status" class="weapon-status" aria-live="polite"></output><output id="supply-hint" class="supply-hint"></output><span class="reticle" aria-hidden="true">+</span><div id="cockpit" hidden aria-hidden="true">COURIER // 09</div><div id="weapon" aria-hidden="true"><span></span></div><canvas id="map" width="120" height="208" aria-label="District map: amber garage, cyan checkpoint"></canvas></section>
