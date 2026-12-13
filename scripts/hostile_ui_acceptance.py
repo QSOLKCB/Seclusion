@@ -122,8 +122,16 @@ def main():
                 try:page.wait_for_function('(n)=>Number(document.querySelector("#state").dataset.shots)>=n',arg=previous+2)
                 finally:page.mouse.up(button='left')
                 fired=state();assert int(fired['shots'])>=3
-                page.keyboard.press('r');page.wait_for_function("Number(document.querySelector('#state').dataset.reloadLeft)>0")
-                assert 'Reloading' in page.locator('#weapon-status').inner_text()
+                page.keyboard.press('r')
+                # A separate browser round trip can land after the reload ends.
+                # Sample the label on the first observed positive timer. A wrong
+                # label must fail immediately, even if a later frame corrects it.
+                observed=page.wait_for_function("""() => {
+                    const state = document.querySelector('#state').dataset;
+                    const left = Number(state.reloadLeft);
+                    return left > 0 && {left, tick: state.tick, label: document.querySelector('#weapon-status').innerText};
+                }""").json_value()
+                assert 'Reloading' in observed['label'], observed
                 page.wait_for_function("Number(document.querySelector('#state').dataset.reloadLeft)===0")
                 reloaded=state();assert int(reloaded['mag'])==spec['capacity'] and int(reloaded['reserve'])==48-int(reloaded['shots'])
                 pause();start_keyboard();level_camera();pause();stopped=state();page.wait_for_timeout(100);assert state()['tick']==stopped['tick']
