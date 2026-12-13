@@ -206,7 +206,7 @@ def drive(page, base, out, checks):
         assert page.evaluate(slots, SLOT) == before_failure
         checks['quotaRollback'] = True
     finally:
-        page.evaluate("Storage.prototype.setItem = window.realWrite")
+        page.evaluate("() => { Storage.prototype.setItem = window.realWrite; delete window.realWrite; }")
 
 
 
