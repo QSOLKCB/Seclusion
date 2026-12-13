@@ -93,3 +93,31 @@ input{accent-color:var(--gold)}
   #atlas{width:min(95vw,104dvh)}#city{width:56dvh}
 }
 @media(prefers-reduced-motion:reduce){#damage{display:none}}
+
+#dashboard,#sight,#aim-tip{display:none;position:absolute;pointer-events:none}
+#dashboard,#sight{inset:0;width:100%;height:100%}
+.cockpit #dashboard,.cockpit #sight,.cockpit #aim-tip{display:block}
+.cockpit .dash,.cockpit footer{display:none}
+.cockpit #road{cursor:none}
+.cockpit #map{border-color:#574a6c;border-radius:4px;box-shadow:0 0 0 5px #0c0d1a,0 -8px #746687;bottom:2.2vh;width:clamp(92px,min(14vw,22vh),206px)}
+#aim-tip{pointer-events:auto;border:0;right:22px;top:70px;color:#dfdff7;font:bold 11px monospace;background:var(--glass);padding:7px 10px}
+#aim-mode{color:var(--ice);text-transform:uppercase;letter-spacing:.08em;margin-right:5px}
+@media(max-width:980px){#aim-tip span{display:none}#aim-tip{right:9px;top:64px}#aim-mode{margin:0}}
+@media(max-width:695px){
+  .stats{position:absolute;top:49px;left:0;height:26px}
+  .job{justify-self:start;grid-column:1/3}
+}
+@media(max-width:420px){
+  .job{gap:4px;padding:5px 4px}.job b{font-size:11px;max-width:92px}.job svg{width:18px}
+  nav{gap:2px}nav button{width:33px;height:33px;padding:6px}
+  #aim-tip{top:54px}
+}
+@media(max-width:360px){.job b{max-width:72px}nav button{width:30px}}
+@media(pointer:coarse){
+  .cockpit{--pedals:calc(18px + clamp(50px,14vw,72px) + env(safe-area-inset-bottom))}
+  .cockpit #dashboard{height:calc(100% - var(--pedals))}
+  .cockpit #map{bottom:calc(8px + var(--pedals));width:min(21vw,17vh)}
+  .cockpit #district{font-size:8px}
+  .cockpit #touch{background:#111023;inset-inline:0;bottom:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+  #aim-tip span{display:none}
+}

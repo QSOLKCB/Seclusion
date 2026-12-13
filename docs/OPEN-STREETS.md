@@ -10,13 +10,33 @@ Take any route. The white marker is your cab. The local radar rotates with it an
 
 A wreck or 30 simulated minutes ends the shift. The pause menu shows time left. Use **Save shift** before leaving, restarting or selecting **New layout**. **Load shift** verifies every recorded input before replacing the current run. Under **Controls, sound & backups**, export a portable recording, load a backup or import a file. Saving checks the primary and any backup before rotating either. If a primary write fails, the game tries to restore the previous backup and reports any failure. Browser storage cannot guarantee atomic updates across two keys. If either slot is damaged, export the recovered drive to a file. The game leaves the damaged bytes in place. Storage is origin-specific and may be unavailable or cleared.
 
+## Combat cockpit
+
+Choose **Cockpit view** on the title screen or press **V** while driving. The sight button also switches views. Press **V** again to return to the previous chase or hood view. You stay in the same taxi with the same passenger, score and traffic.
+
+![Cab 09 at the first pickup with the sight tracking a gunner](images/combat-cockpit.webp)
+
+**Assist** starts on. Hold **F** to fire at the nearest visible hostile ahead. To pick another target without turning, move your mouse left or right across the glass or hold **Q** or **E**. The mount follows the road height automatically. Click or hold **F** to fire. Press **R** to restore assist. Pausing also clears manual aim. No pointer lock is needed.
+
+On touch screens, drag across the windshield to aim and fire, then tap **Manual** for assist. On a standard gamepad use **Y** to change view, the right stick to aim, **A** to fire and the right stick button to restore assist.
+
+The sight shows the type, distance and health of the selected car. Gold marks a hit. A red arc points toward incoming fire. The wheel turns with your input. Watch the instruments for speed, hull and pulse charge.
+
+### Recording compatibility
+
+Camera selection is local to the view. Older v1 recordings load and re-export unchanged. The first manually aimed fire input creates a v2 recording, even during cooldown. Older builds cannot load v2. Both use the same shift slot, and saving preserves the previous valid drive as a backup. Export your drive before switching builds.
+
+Each firing command can specify a horizontal bearing in quarter degrees from −240 to +240 steps. Positive turns right. The glass limits travel to the visible width or 60 degrees on either side, whichever is smaller. The preview and simulation share the same query. The shot uses the cab pose after that tick's movement. Manual selection favours the most aligned visible hostile within five degrees or 1.1 m of the sight line. Ties prefer nearer targets, then slot order. The range stays under 145 m. Buildings block fire.
+
+The v2 stream retains ordinary one-byte commands and prefixes a manual command with `~`, followed by its fire command and two lowercase base-36 digits for the bearing plus 240. The decoder verifies version, command boundaries, fire bit, bearing and tick count before replay. Both formats cap the drive at 108,000 ticks. Maximum file sizes are 140,768 bytes for v1 and 464,768 bytes for v2. A failed import leaves the accepted run unchanged. The tests in `shift-aim-replay.test.js` and `shift-aim.test.js` cover the archived Chromium recording, malformed input, all bearings, mixed versions, walls, cooldown, projection and target choice. The packaged browser test adds a cockpit drive and manual export/import after the original checks.
+
 ## Scope and integration
 
 The existing Hostile City seed starts on foot inside a 96 m core with a single road gate to a 1,024 m city. Open Streets starts in the middle of a 4,096 m square with no interior walls between districts. There are 17 through roads per axis, 24 or 36 m wide, each 3,968 m long. A 28 m wide diagonal circuit adds four legs of 1,504 × √2 m. The total is 143.42 km of centre lines, excluding alleys and shortcuts. The city is finite, with no procedural streaming. The cab has one handling profile. Twenty traffic cars, five rammers and five ranged interceptors circulate near it. Retired or distant cars are replaced with fresh identities. The rest of the city does not simulate persistent traffic.
 
 This driving edition has its own ledger and recording format. It reuses the campaign road step, Genesis spatial queries, Free City numerical grid, Machine Music, FPSJS GroundClock and VANILLAJS collision and audio. Editing Genesis v1 bounds or forcing boarding in the existing campaign would reinterpret old replays. The story, Foundry campaign editors, historical saves and mission progression keep their own rules. Arcade earnings cannot enter the campaign.
 
-Three.js r180 draws the street edition only. [Dependency audit](../DONORS.md#open-streets--threejs-via-foundry). WebGL 2 is required. A missing context exposes retry and main menu actions. This scoped adapter leaves the larger [Reconstruction proposal](SEC-VISUAL-001-BLOCKED.md) open. All models, surfaces, signs and skyline here are original code. The title image is a staged render of these meshes. The two documentation images are WebP conversions of the packaged Chromium drive. No commercial game assets, third-party models or external textures are used.
+Three.js r180 draws the street edition only. [Dependency audit](../DONORS.md#open-streets--threejs-via-foundry). WebGL 2 is required. A missing context exposes retry and main menu actions. This scoped adapter leaves the larger [Reconstruction proposal](SEC-VISUAL-001-BLOCKED.md) open. All models, surfaces, signs and skyline here are original code. The title image is a staged render of these meshes. The documentation images are WebP conversions of local Chromium runs. No commercial game assets, third-party models or external textures are used.
 
 ## Boundaries and tests
 
@@ -30,7 +50,7 @@ One `Shift` owns the accepted state. Coordinates are X/Z metres, Y up, yaw 0 tow
 | SHIFT-TICK, SHIFT-CAR | One accepted command advances one bounded tick. Hull, speed and swept pose must be legal before publication. Wreck and completion are terminal. | Wreck, impact, reverse, malformed command and numerical fault fixtures. |
 | SHIFT-LEDGER | Before commit the current stop must follow the fare count and occupancy. Credits equal the sum of fares, hits and takedowns. | Two-trip replay, all 16 districts, 17th fare and tampered save fixtures. |
 
-Internal tick failure latches the error and retains the last frozen state and command history. The browser stops input and sound and offers export, load and restart. A shift stores a maximum of 108,000 single-character commands, engine and content identities, seed, initial checksum, full result and recording checksum. FNV-1a detects accidental changes only. Restore requires exact canonical replay. Graphics never authorize rewards. Each view owns its geometry, materials, textures and renderer, disposing shared resources once on replacement or context loss.
+Internal tick failure latches the error and retains the last frozen state and command history. The browser stops input and sound and offers export, load and restart. A shift stores a maximum of 108,000 commands, engine and content identities, seed, initial checksum, full result and recording checksum. FNV-1a detects accidental changes only. Restore requires exact canonical replay. Graphics never authorize rewards. Each view owns its geometry, materials, textures and renderer, disposing shared resources once on replacement or context loss.
 
 ## Reproduction
 

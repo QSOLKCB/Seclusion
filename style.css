@@ -85,7 +85,10 @@ body:has(.city)>header{display:none}
 .splash a{font:700 clamp(14px,1.2vw,22px) monospace;color:#eeeaf3;text-decoration:none}
 .splash a:hover,.splash a:focus-visible{color:#ffcf39;text-decoration:underline}
 .splash a span{margin-left:12px}
-.choices{display:flex;align-items:center;gap:22px;margin-bottom:1.5em}
+.choices{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;margin-bottom:1.5em}
+#cockpit-shift{display:inline-flex;gap:7px;align-items:center;text-shadow:0 1px 4px #100f21}
+#cockpit-shift svg{color:#ffcf39}
+@media(max-width:400px){.choices{column-gap:14px}.choices #drive{padding-inline:18px}#cockpit-shift{font-size:13px}}
 #drive{color:#121323;background:#ffcf39;padding:.8em 1.5em;text-transform:uppercase;font:900 italic clamp(19px,1.65vw,30px) Arial,sans-serif;box-shadow:-4px 5px #b54242;transform:skewX(-7deg);letter-spacing:-.025em}
 #drive span{font-style:normal;font-size:.8em;letter-spacing:-.12em}
 #drive:hover,#drive:focus-visible{background:#fff8de;text-decoration:none}

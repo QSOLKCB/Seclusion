@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {sight} from './aim.js';
 import {invariant} from '../city/invariants.js';
 import {FREE_CITY_MATH as math} from '../free-city/math.js';
 
@@ -93,31 +94,20 @@ function crash(s,i) {
   remove(s,i);
 }
 
-function firePulse(s,world) {
-  const {position:from,yaw}=s.vehicle;
-  const dx=-Math.sin(yaw), dz=-Math.cos(yaw);
-  let target=-1,range=145;
-  for (let i=0; i<s.actors.length; i++) {
-    const a=s.actors[i];
-    if (!a || a.kind==='traffic') continue;
-    const d=distance(a.position,from);
-    const forward=dx*(a.position[0]-from[0])+dz*(a.position[1]-from[1]);
-    if (d<range && forward>=.91*d && world.clearGround(from,a.position,0)) {
-      target=i;
-      range=d;
-    }
-  }
+function firePulse(s,world,aim) {
+  const from=s.vehicle.position;
+  const {target,dx,dz,range}=sight(s,world,aim);
   const end = d => math.point([from[0]+dx*d,from[1]+dz*d]);
   let position;
   if (target>=0) position=s.actors[target].position;
   else {
     // Stop a missed beam at the first wall as well.
-    let clear=0;
+    let clear=0,blocked=range;
     if (world.clearGround(from,end(range),0)) clear=range;
-    else while (range-clear>.1) {
-      const mid=(range+clear)/2;
+    else while (blocked-clear>.1) {
+      const mid=(blocked+clear)/2;
       if (world.clearGround(from,end(mid),0)) clear=mid;
-      else range=mid;
+      else blocked=mid;
     }
     position=end(clear);
   }
@@ -166,12 +156,12 @@ function advance(s,world,i) {
   s.actors[i]={...a,position,yaw,sign,nextFire};
 }
 
-export function stepTraffic(s,world,from,fire) {
+export function stepTraffic(s,world,from,fire,aim) {
   // Resolve every body swept by this one motion, even on a fatal pileup.
   for (let i=0; i<POPULATION; i++) {
     if (touches(from,s.vehicle.position,s.actors[i].position)) crash(s,i);
   }
-  if (fire && s.vehicle.hull && s.tick>=s.nextPulse) firePulse(s,world);
+  if (fire && s.vehicle.hull && s.tick>=s.nextPulse) firePulse(s,world,aim);
   for (let i=0; i<POPULATION && s.vehicle.hull; i++) {
     if (s.actors[i]) advance(s,world,i);
   }

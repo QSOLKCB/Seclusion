@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, codex/sec-205-free-city, codex/sec-206-machine-garage, codex/sec-207-foundry-ii, codex/sec-fix-001-playability, codex/sec-world-001-genesis, codex/sec-combat-001-hostile-city]
+    branches: [main, codex/sec-205-free-city, codex/sec-206-machine-garage, codex/sec-207-foundry-ii, codex/sec-fix-001-playability, codex/sec-world-001-genesis, codex/sec-combat-001-hostile-city, codex/open-streets]
   workflow_dispatch:
 
 permissions:
