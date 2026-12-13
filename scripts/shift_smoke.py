@@ -314,6 +314,16 @@ def night_fares(page, base, out, checks):
     page.wait_for_selector('#sound[aria-pressed="true"]')
     night['sound'] = True
 
+    # The pause menu advertises the same shortcuts as the in-cab controls.
+    for key, panel in (('b', '#offers'), ('g', '#parts')):
+        press('Escape')
+        page.locator('#menu').wait_for(state='visible')
+        tick = state()['tick']
+        open_desk(key)
+        assert page.locator('#menu').is_hidden() and desk.locator(panel).is_visible()
+        assert state()['tick'] == tick
+        close_desk()
+
     for choice in ('1', '0'):
         open_desk('b')
         if choice == '1':
@@ -348,6 +358,10 @@ def night_fares(page, base, out, checks):
     assert desk.is_visible() and fitted['active'] == 'false' and fitted['tick'] == paid['tick']
     assert int(fitted['credits']) == int(paid['credits']) - 180
     close_desk()
+    for key, weapon in (('x', 'pulse'), ('2', 'arc'), ('1', 'pulse'), ('x', 'arc')):
+        press(key)
+        page.wait_for_selector(f'#road[data-weapon="{weapon}"]')
+        assert state()['credits'] == fitted['credits']
     page.keyboard.down('f')
     try:
         page.wait_for_function("n => +document.querySelector('#road').dataset.shots > n",

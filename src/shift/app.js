@@ -184,7 +184,7 @@ desk.addEventListener('click',e=>{
   if(row && !row.disabled)service(row.dataset.service);
 });
 window.addEventListener('keydown',e=>{
-  if(e.repeat || e.ctrlKey || e.altKey || e.metaKey || (!active && !desk.open) || !run.state.offers)return;
+  if(e.repeat || e.ctrlKey || e.altKey || e.metaKey || (!active && !desk.open && !menu.open) || !run.state.offers)return;
   if(e.code==='KeyG' || e.code==='KeyB'){
     const next=e.code==='KeyG'?'garage':'fares';
     if(desk.open && tab===next)resume();else openDesk(next);
