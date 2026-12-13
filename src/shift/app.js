@@ -241,6 +241,13 @@ function install(candidate) {
 
 function restart(remix){
   if(busy)return;
+  // Keep the live GPU resources when the exact same immutable city remains
+  // installed. The next frame redraws every dynamic object from tick zero.
+  if(!remix && view && !run.fault){
+    run.restart();generation++;crashAt=null;status='';
+    resume();
+    return;
+  }
   const seed=remix?(run.world.seed+1)>>>0:run.world.seed;
   if(install(run.state.offers?Shift.night(seed):new Shift(seed)))resume();
 }

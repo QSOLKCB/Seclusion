@@ -96,6 +96,8 @@ One `Shift` owns the accepted state. Coordinates are X/Z metres, Y up, yaw 0 tow
 
 Internal tick or transaction failure latches the error and retains the last frozen state and command history. The browser stops input and sound and offers export, load and restart. A shift stores a maximum of 108,000 driving commands, engine and content identities, seed, initial checksum, full result and recording checksum. FNV-1a detects accidental changes only. Restore requires exact canonical replay. Graphics never authorize rewards. Each view owns its geometry, materials, textures and renderer, disposing shared resources once on replacement or context loss.
 
+**Restart** resets a healthy shift to its own frozen starting snapshot and clears the command history and transaction count. The exact same city object, edition and live renderer stay installed. The next draw projects the starting cab, traffic, riders, route and effects. A new layout, a latched fault or a missing view follows the full installation path. The restart regression compares both editions with fresh drives and exhausts the transaction budget before resetting it. The browser test restarts after a purchase and verifies that the exported drive can be loaded again.
+
 ## Reproduction
 
 Use Bun 1.4.5 (JavaScriptCore), Python 3 and Playwright 1.56.0 with Chromium. Use fresh output directories for each attempt.

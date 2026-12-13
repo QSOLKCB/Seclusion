@@ -204,6 +204,29 @@ test('1000 fare changes preserve the city, clock, equipment and cash, including 
   assert.equal(Shift.restore(run.export()).export(),run.export());
 });
 
+test('Restart restores the original city and edition, clears purchases, aim, history and the action budget',()=>{
+  const run=firstFare();
+  assert.ok(run.act('arc'));
+  run.step({...combat,aim:8});
+  for(const drive of [Shift.restore(run.export()),new Shift(0xffffffff)]){
+    const world=drive.world, night=!!drive.state.offers;
+    const initial=night?Shift.night(world.seed):new Shift(world.seed);
+    drive.step({...combat,aim:-2});
+    drive.restart();
+    assert.equal(drive.world,world);
+    assert.equal(drive.export(),initial.export());
+    if(night){
+      for(let i=0;i<MAX_ACTIONS;i++)assert.ok(drive.act('fare'+(1+i%2)));
+      reject(drive,'roam');
+      drive.restart();
+      assert.ok(drive.act('roam'));
+      drive.restart();
+    }
+    for(let i=0;i<40;i++)assert.deepEqual(drive.step(go),initial.step(go));
+    assert.equal(drive.export(),initial.export());
+  }
+});
+
 test('An open-ended drive visits three fare types, earns the cab and replays with purchased upgrades',()=>{
   const run=Shift.night(2096), seen=new Set(), bought=[];
   const goals=['arc','armor','motor','brakes','nova','title'];

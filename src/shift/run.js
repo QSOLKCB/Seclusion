@@ -154,6 +154,7 @@ function advance(previous,world,command,aim) {
 export class Shift {
   #world;
   #state;
+  #start;
   #initial;
   #history='';
   #actions=0;
@@ -170,11 +171,21 @@ export class Shift {
     if(edition===NIGHT)Object.assign(s,startNight(this.#world));
     populate(s,this.#world);
     this.#state=commit(s,this.#world);
+    this.#start=this.#state;
     this.#initial=checksum(this.#state);
   }
   get world() { return this.#world; }
   get state() { return this.#state; }
   get fault() { return this.#fault; }
+
+  // The start snapshot is frozen and belongs to this exact world and edition.
+  // Only an explicit new drive can discard a latched fault.
+  restart(){
+    if(this.#fault)throw this.#fault;
+    this.#state=this.#start;
+    this.#history='';
+    this.#actions=0;
+  }
 
   act(id){
     if(this.#fault)throw this.#fault;
