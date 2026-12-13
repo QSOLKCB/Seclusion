@@ -2,6 +2,7 @@
 import * as T from '../../vendor/three/build/three.module.min.js';
 import {buildStreets, paint} from './streetscape.js';
 import {makeCar} from './vehicles.js';
+import {sightLine} from './aim.js';
 
 function halo() {
   return paint(128,128,g=>{
@@ -91,6 +92,32 @@ function effects(scene) {
   };
 }
 
+// An open-sided interior replaces the opaque exterior shell from the
+// driver's eye. Keep the cowl at cab scale so it shares the street lighting.
+function bonnet(){
+  const group=new T.Group();
+  const light=new T.MeshBasicMaterial({color:0x65ffeb});
+  const paint=new T.MeshPhongMaterial({color:0xffb815,shininess:24});
+  const trim=new T.MeshPhongMaterial({color:0x1e2033});
+  const steel=new T.MeshPhongMaterial({color:0x535474});
+  function panel(mat,x,y,z,w,h,d){
+    const part=new T.Mesh(new T.BoxGeometry(w,h,d),mat);
+    part.position.set(x,y,z);
+    group.add(part);
+  }
+  panel(paint,0,.855,-1.29,1.86,.15,1.04);
+  panel(trim,0,.946,-1.28,.42,.04,.9);
+  for(const side of [-1,1]){
+    panel(trim,side*.25,.94,-1.28,.035,.03,1);
+    panel(paint,side*.84,.95,-1.31,.16,.08,1);
+    panel(steel,side*.62,.973,-1.31,.255,.1,.81);
+    panel(trim,side*.62,1.03,-1.31,.218,.05,.72);
+    panel(light,side*.62,1.06,-1.52,.135,.015,.21);
+    for(let i=0;i<6;i++)panel(steel,side*.62,1.064,-1.31+.052*i,.18,.024,.024);
+  }
+  return {group,light};
+}
+
 export function openView(canvas,world,initial) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.08,1080);
@@ -111,7 +138,8 @@ export function openView(canvas,world,initial) {
     sun.position.set(-6,10,4);
     scene.add(sun,new T.HemisphereLight(0xcde6ff,0x9979ea,2));
     const glow=halo(),cab=vehicle('cab',0,glow),goal=destination();
-    scene.add(cab,goal.group);
+    const nose=bonnet(), anchor=new T.Vector3();
+    scene.add(cab,nose.group,goal.group);
     // Slots retain their role on respawn. A prototype owns the shared
     // geometry and materials for each exact body and paint combination.
     const models=new Map();
@@ -129,9 +157,17 @@ export function openView(canvas,world,initial) {
       renderer.setSize(Math.round(w*scale),Math.round(h*scale),false);
       camera.aspect=w/h;camera.updateProjectionMatrix();
     }
-    function draw(state,hood){
+    function draw(state,mode){
+      const inside=mode==='cockpit';
       const {position:[x,z],yaw,speed}=state.vehicle;
       cab.position.set(x,0,z);cab.rotation.y=yaw;
+      cab.visible=!inside;
+      nose.group.visible=inside;
+      if(inside){
+        nose.group.position.copy(cab.position);
+        nose.group.rotation.y=yaw;
+        nose.light.color.setHex(state.nextPulse-state.tick>5?0xffffff:0x65ffeb);
+      }
       state.actors.forEach(({position,yaw},i)=>{
         fleet[i].position.set(position[0],0,position[1]);
         fleet[i].rotation.y=yaw;
@@ -139,16 +175,22 @@ export function openView(canvas,world,initial) {
       goal.update(world.stops[state.target],state);
       updateFX(state);
       const rear=[x+Math.sin(yaw)*7,z+Math.cos(yaw)*7];
-      const cockpit=hood||!world.clearGround([x,z],rear,.45);
-      const fov=(camera.aspect<1?75:59)+Math.max(0,speed)*.14;
+      const hood=mode==='hood'||!inside&&!world.clearGround([x,z],rear,.45);
+      const fov=inside?sightLine(camera.aspect).fov:(camera.aspect<1?75:59)+Math.max(0,speed)*.14;
       if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
-      if(cockpit)camera.position.set(x-.45*Math.sin(yaw),1.54,z-.45*Math.cos(yaw));
+      if(inside)camera.position.set(x,1.405,z);
+      else if(hood)camera.position.set(x-.45*Math.sin(yaw),1.54,z-.45*Math.cos(yaw));
       else camera.position.set(rear[0],3.5,rear[1]);
-      camera.rotation.set(cockpit?-.065:-.17,yaw,0,'YXZ');
+      camera.rotation.set(inside||hood?-.065:-.17,yaw,0,'YXZ');
       sky.position.copy(camera.position);
       renderer.render(scene,camera);
+      return inside?'cockpit':hood?'hood':'chase';
     }
     resize();
-    return {draw,resize,dispose};
+    function project(x,y,z){
+      anchor.set(x,y,z).project(camera);
+      return [(1+anchor.x)/2,(1-anchor.y)/2];
+    }
+    return {draw,resize,dispose,project};
   } catch(error){dispose();throw error;}
 }

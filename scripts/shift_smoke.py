@@ -1,4 +1,4 @@
-"""Drive the first fare in packaged Chromium through the public controls."""
+"""Check the first fare, recovery and cockpit combat through packaged Chromium."""
 import argparse
 import hashlib
 import json
@@ -208,6 +208,74 @@ def drive(page, base, out, checks):
     finally:
         page.evaluate("() => { Storage.prototype.setItem = window.realWrite; delete window.realWrite; }")
 
+    # A fresh cockpit drive must leave both verified slots untouched. The
+    # original keyboard-only drive above still exports a v1 recording.
+    assert json.loads(raw)['rules'] == 'seclusion.shift.v1'
+    page.set_viewport_size({'width': 1280, 'height': 800})
+    page.goto(base)
+    page.click('#cockpit-shift')
+    page.wait_for_url(base + 'shift/?view=cockpit')
+    road.wait_for()
+    wait("d.active === 'true' && d.camera === 'cockpit' && +d.tick > 0")
+    cockpit = checks['cockpit'] = {'start': state()}
+    assert cockpit['start']['aim'] == 'assist'
+    assert page.locator('#dashboard').is_visible() and page.locator('#sight').is_visible()
+    page.screenshot(path=out / 'cockpit.png')
+    press('v')
+    wait("d.camera === 'chase'")
+    assert not page.locator('#dashboard').is_visible()
+    page.click('#combat')
+    wait("d.camera === 'cockpit'")
+    box = road.bounding_box()
+    page.mouse.move(box['x'] + .78 * box['width'], box['y'] + .48 * box['height'])
+    wait("+d.aim > 0 && +d.aim <= 240")
+    aimed = state()
+    assert aimed['shots'] == cockpit['start']['shots']
+    page.mouse.down()
+    try:
+        wait("+d.shots > v", int(aimed['shots']))
+        manual = cockpit['manual'] = state()
+        assert 0 < int(manual['aim']) <= 240
+    finally:
+        page.mouse.up()
+    press('r')
+    wait("d.aim === 'assist'")
+    assisted = state()
+    page.keyboard.down('w')
+    page.keyboard.down('f')
+    try:
+        wait("d.carrying === 'true' && +d.shots > v[0] && +d.hits > v[1]",
+             [int(assisted['shots']), int(assisted['hits'])], timeout=120000)
+        cockpit['pickup'] = state()
+        assert cockpit['pickup']['camera'] == 'cockpit' and cockpit['pickup']['aim'] == 'assist'
+        press('Escape')
+    finally:
+        page.keyboard.up('f')
+        page.keyboard.up('w')
+    paused()
+    recorded = state()
+    with page.expect_download() as download:
+        page.locator('#menu summary').click()
+        page.click('#export')
+    recording = out / 'cockpit.json'
+    download.value.save_as(recording)
+    data = json.loads(recording.read_text())
+    assert data['rules'] == 'seclusion.shift.v2'
+    assert data['result']['tick'] == int(recorded['tick'])
+    # The first v2 command must carry the bearing shown during the mouse shot.
+    start = data['commands'].index('~') + 2
+    assert int(data['commands'][start:start + 2], 36) - 240 == int(manual['aim'])
+    press('Escape')
+    wait("d.active === 'true' && +d.tick > v", int(recorded['tick']))
+    press('Escape')
+    paused()
+    page.locator('#file').set_input_files(recording)
+    wait("d.active === 'false' && d.tick === v", recorded['tick'])
+    replayed = cockpit['restored'] = state()
+    for key in ('seed', 'tick', 'x', 'z', 'carrying', 'fares', 'hull', 'shots', 'hits', 'kills', 'credits'):
+        assert replayed[key] == recorded[key], key
+    cockpit['portableSha256'] = digest(recording)
+    assert page.evaluate(slots, SLOT) == before_failure
 
 
 def main():

@@ -23,6 +23,8 @@
 
 **WASD** or arrows drive, **Space** brakes and **F** or left click fires at red cars ahead. **C** changes between hood and chase views. **M** opens the city map. **Esc** opens the pause menu to save or start another layout. Select the speaker for music and effects.
 
+Select **Cockpit view** or press **V** to drive from inside Cab 09. Move the mouse or hold **Q / E** to aim across the windscreen, click or press **F** to fire, and press **R** to return to aim assist. [See the dashboard and save compatibility](docs/OPEN-STREETS.md#combat-cockpit).
+
 The 4,096 × 4,096 m city has 16 districts, 32 stops and about 143 km of roads. A shift lasts up to 30 simulated minutes. Its score and local recordings stay separate from the story. [Play and verify Open Streets](docs/OPEN-STREETS.md) · [See the map](docs/images/open-streets-map.webp)
 
 ## Story campaign · Hostile City

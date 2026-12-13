@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 import {ShiftClock} from './clock.js';
 import {MachineAudio} from '../music/player.js';
-import {Shift,MAX_TICKS} from './run.js';
+import {Shift,MAX_TICKS,MAX_RECORDING_BYTES} from './run.js';
 import {saveShift,SLOT,BACKUP} from './save.js';
 import {DISTRICTS,districtAt} from './world.js';
 import {directions,drawMap} from './map.js';
 import {drivingInput} from './controls.js';
+import {drawDashboard} from './dashboard.js';
+import {drawSight} from './sight.js';
 import {openView} from './view.js';
 
 const $=id=>document.getElementById(id);
@@ -13,7 +15,9 @@ const road=$('road'), menu=$('menu'), atlas=$('atlas');
 const clock=new ShiftClock(), audio=new MachineAudio();
 let run=new Shift(), view=null, hood=false, active=false, busy=false;
 let sound=false, status='', expires=0, generation=0;
-const input=drivingInput(road,()=>active,toggle,changeCamera,map);
+let cockpit=new URL(location.href).searchParams.get('view')==='cockpit';
+const input=drivingInput(road,()=>active,toggle,changeCamera,map,toggleCockpit);
+input.setCockpit(cockpit);
 const cues={shot:'shot-road-pulse',blast:'hostile-down',pickup:'transfer',delivery:'trade',hit:'hit',impact:'impact',incoming:'hurt'};
 const say=message=>{$('message').textContent=message;};
 function flash(message,duration=100){status=message;expires=run.state.tick+duration;}
@@ -34,11 +38,19 @@ function tick(command) {
 function draw(){
   if(!view)return;
   const s=run.state, v=s.vehicle, guide=directions(run.world,s);
-  view.draw(s,hood);
+  const camera=view.draw(s,cockpit?'cockpit':hood?'hood':'chase');
+  document.body.classList.toggle('cockpit',cockpit);
+  $('combat').setAttribute('aria-pressed',String(cockpit));
+  if(cockpit){
+    drawDashboard($('dashboard'),s,input.steer);
+    const lock=drawSight($('sight'),s,run.world,input.aim,view.project);
+    road.dataset.lock=lock??'';
+    $('aim-mode').textContent=input.aim===undefined?'Assist':'Manual';
+  }else road.dataset.lock='';
   const el=road.dataset;
   Object.assign(el,{active,tick:s.tick,seed:run.world.seed,x:v.position[0],z:v.position[1],
     hull:v.hull,kills:s.kills,credits:s.credits,shots:s.shots,fares:s.fares,carrying:s.carrying,
-    actors:s.actors.length,hostiles:s.actors.filter(a=>a.kind!=='traffic').length,camera:hood?'hood':'chase'});
+    actors:s.actors.length,hostiles:s.actors.filter(a=>a.kind!=='traffic').length,camera,aim:input.aim??'assist',hits:s.hits});
   $('bank').textContent=s.credits+' CR';
   $('tally').textContent=s.fares+(s.fares===1?' fare':' fares');
   $('order').textContent=s.carrying?'Drop off':'Pick up';
@@ -103,7 +115,13 @@ function map(){
   }
 }
 function changeCamera(){
+  if(cockpit)return toggleCockpit();
   hood=!hood;road.focus();draw();
+}
+function toggleCockpit(){
+  if(!active)return;
+  cockpit=!cockpit;input.setCockpit(cockpit);
+  road.focus();draw();
 }
 function frame(now){
   try {
@@ -178,7 +196,7 @@ $('file').onchange=()=>{
   const file=$('file').files[0];
   $('file').value='';
   if(file)restore(()=>{
-    if(file.size>MAX_TICKS+32768)throw Error('Shift recording too large.');
+    if(file.size>MAX_RECORDING_BYTES)throw Error('Shift recording too large.');
     return file.text();
   });
 };
@@ -193,6 +211,8 @@ $('sound').onclick=async()=>{
   $('speaker').setAttribute('d',sound?'M16 8q4 4 0 8M19 5q7 7 0 14':'m16 9 6 6m0-6-6 6');
   if(active)road.focus();
 };
+$('combat').onclick=toggleCockpit;
+$('aim-tip').onclick=()=>{input.assist();road.focus();};
 $('pause').onclick=toggle;$('resume').onclick=resume;$('camera').onclick=changeCamera;
 $('open-map').onclick=$('map').onclick=$('close-map').onclick=map;
 $('restart').onclick=()=>restart(false);$('remix').onclick=()=>restart(true);

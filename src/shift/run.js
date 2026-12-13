@@ -2,11 +2,15 @@
 import {stepRoad} from '../city/road.js';
 import {invariant} from '../city/invariants.js';
 import {FREE_CITY_MATH as math} from '../free-city/math.js';
+import {AIM_LIMIT} from './aim.js';
 import {createCity} from './world.js';
 import {populate,stepTraffic,checkTraffic} from './traffic.js';
 
 const RULES='seclusion.shift.v1', CONTENT='stillwater-roads.v1', ENGINE='fpsjs-1.0.0/vanillajs-3.5.0';
+const AIM_RULES='seclusion.shift.v2';
 export const MAX_TICKS=30*60*60;
+const RECORD_OVERHEAD=32768;
+export const MAX_RECORDING_BYTES=4*MAX_TICKS+RECORD_OVERHEAD;
 const profile={maxSpeed:42,acceleration:.44,braking:1.1,turn:.036,impactScale:.09};
 const codes='0123456789abcdefghijklmnopqrstuvwxyz';
 
@@ -19,15 +23,51 @@ function checksum(value) {
   return (hash>>>0).toString(16).padStart(8,'0');
 }
 
-// A fixed alphabet stores one of 3 × 3 × 2 × 2 admitted commands per tick.
-function encode(input) {
-  if (!input || Object.getPrototypeOf(input)!==Object.prototype || Reflect.ownKeys(input).length!==4)
+function admit(input) {
+  if (!input || Object.getPrototypeOf(input)!==Object.prototype ||
+      Reflect.ownKeys(input).length!==(Object.hasOwn(input,'aim') ? 5 : 4))
     throw TypeError('Expected throttle, steering, brake and fire');
   const read=k=>Object.getOwnPropertyDescriptor(input,k)?.value;
   const forward=read('forward'), steer=read('steer'), brake=read('brake'), fire=read('fire');
+  const aim=read('aim');
   if (![-1,0,1].includes(forward) || ![-1,0,1].includes(steer) ||
       typeof brake!=='boolean' || typeof fire!=='boolean') throw RangeError('Invalid driving command');
-  return forward+1 + 3*(steer+1) + 9*Number(brake) + 18*Number(fire);
+  if (Object.hasOwn(input,'aim') && (!fire || !Number.isInteger(aim) || Math.abs(aim)>AIM_LIMIT))
+    throw RangeError('Invalid aimed fire command');
+  const command=forward+1 + 3*(steer+1) + 9*Number(brake) + 18*Number(fire);
+  return {command,aim:aim===0 ? 0 : aim};
+}
+
+// Each ordinary tick retains its v1 byte. An explicit bearing adds a prefix
+// and two biased base-36 digits, so straight ahead differs from auto-aim.
+function encode(command,aim) {
+  if (aim===undefined) return codes[command];
+  return '~'+codes[command]+(aim+AIM_LIMIT).toString(36).padStart(2,'0');
+}
+
+// Validate the complete stream and its decoded tick count before simulation.
+function decode({rules,commands,result}) {
+  const extended=rules===AIM_RULES, ticks=result?.tick;
+  if (typeof commands!=='string' || !Number.isInteger(ticks) || ticks<0 || ticks>MAX_TICKS ||
+      commands.length<ticks || commands.length>ticks*(extended ? 4 : 1) ||
+      extended!==commands.includes('~')) throw TypeError('Invalid shift history');
+  const steps=[];
+  for (let i=0; i<commands.length;) {
+    const manual=commands[i]==='~';
+    if (manual) i++;
+    const command=codes.indexOf(commands[i++]);
+    if (command<0 || steps.length>=ticks) throw TypeError('Invalid shift command');
+    let aim;
+    if (manual) {
+      const high=codes.indexOf(commands[i++]), low=codes.indexOf(commands[i++]);
+      aim=high*36+low-AIM_LIMIT;
+      if (command<18 || high<0 || low<0 || aim>AIM_LIMIT)
+        throw TypeError('Invalid aimed fire recording');
+    }
+    steps.push({command,aim});
+  }
+  if (steps.length!==ticks) throw TypeError('Shift tick count mismatch');
+  return steps;
 }
 
 function fare(s,world) {
@@ -62,7 +102,7 @@ function commit(s,world,previous=null) {
   return Object.freeze(s);
 }
 
-function advance(previous,world,command) {
+function advance(previous,world,command,aim) {
   const tick=previous.tick+1, forward=command%3-1, steer=Math.floor(command/3)%3-1;
   const brake=Math.floor(command/9)%2===1, fire=command>=18;
   const car=previous.vehicle;
@@ -75,7 +115,7 @@ function advance(previous,world,command) {
     effects:previous.effects.filter(e=>tick-e.tick<30)};
   if (s.vulnerable===null && (vehicle.speed || fire)) s.vulnerable=tick+180;
   if (notice==='impact' && car.speed) s.effects.push({kind:'impact',position:car.position,tick});
-  stepTraffic(s,world,car.position,fire);
+  stepTraffic(s,world,car.position,fire,aim);
   if (vehicle.hull) fare(s,world);
   else vehicle.speed=0;
   s.credits=s.fares*150+s.hits*5+s.kills*25;
@@ -103,13 +143,13 @@ export class Shift {
   get state() { return this.#state; }
   get fault() { return this.#fault; }
 
-  step(input) { return this.#step(encode(input)); }
-  #step(command) {
+  step(input) { return this.#step(admit(input)); }
+  #step({command,aim}) {
     if (this.#fault) throw this.#fault;
     if (this.#state.phase!=='running') throw Error('Shift ended');
     try {
-      const next=advance(this.#state,this.#world,command);
-      this.#history+=codes[command];
+      const next=advance(this.#state,this.#world,command,aim);
+      this.#history+=encode(command,aim);
       this.#state=next;
       return next;
     } catch (error) {
@@ -119,23 +159,25 @@ export class Shift {
   }
 
   export() {
-    const data={rules:RULES,content:CONTENT,engine:ENGINE,seed:this.#world.seed,initial:this.#initial,
+    const rules=this.#history.includes('~') ? AIM_RULES : RULES;
+    const data={rules,content:CONTENT,engine:ENGINE,seed:this.#world.seed,initial:this.#initial,
       commands:this.#history,result:this.#state};
     return JSON.stringify({...data,checksum:checksum(data)});
   }
 
   static *#replay(text) {
-    if (typeof text!=='string' || text.length>MAX_TICKS+32768) throw RangeError('Shift save size exceeded');
+    if (typeof text!=='string' || text.length>MAX_RECORDING_BYTES) throw RangeError('Shift save size exceeded');
+    if (/[^\x20-\x7e]/.test(text)) throw TypeError('Expected an ASCII shift recording');
     const data=JSON.parse(text);
-    if (data?.rules!==RULES || data.content!==CONTENT || data.engine!==ENGINE || !Number.isInteger(data.seed) ||
-        data.seed<0 || data.seed>0xffffffff ||
-        typeof data.commands!=='string' || data.commands.length>MAX_TICKS ||
-        /[^0-9a-z]/.test(data.commands) || data.commands.length!==data.result?.tick)
+    if (![RULES,AIM_RULES].includes(data?.rules) || data.content!==CONTENT || data.engine!==ENGINE ||
+        !Number.isInteger(data.seed) || data.seed<0 || data.seed>0xffffffff ||
+        (data.rules===RULES && text.length>MAX_TICKS+RECORD_OVERHEAD))
       throw TypeError('Invalid shift recording');
+    const steps=decode(data);
     const shift=new Shift(data.seed);
     if (data.initial!==shift.#initial) throw Error('Shift start mismatch');
-    for (const c of data.commands) {
-      shift.#step(codes.indexOf(c));
+    for (const step of steps) {
+      shift.#step(step);
       if (shift.state.tick%120===0) yield;
     }
     // Only replayed state is returned. Reject extra fields and changed results.
