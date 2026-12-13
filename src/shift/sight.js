@@ -12,11 +12,12 @@ function label(g,x,y,text,color){
 
 // At most one pulse can fire per tick. A later miss must cancel an old
 // confirmation even when the previous hit was less than 17 ticks ago.
-export function shotFeedback({tick,effects}){
+export function shotFeedback({tick,effects,offers}){
   const shot=effects.findLast(e=>e.kind==='shot' && tick-e.tick<17);
   const hit=shot && effects.find(e=>e.kind==='hit' && e.tick===shot.tick);
-  if(!hit)return {hit:false,text:shot && tick-shot.tick<5?'PULSE':''};
+  if(!hit)return {hit:false,text:shot && tick-shot.tick<5?(shot.weapon??'pulse').toUpperCase():''};
   const down=effects.some(e=>e.kind==='blast' && e.tick===hit.tick && e.position===hit.position);
+  if(offers)return {hit:true,text:down?'DOWN':'HIT'};
   return {hit:true,text:down?'DOWN +30':'HIT +5'};
 }
 
@@ -80,7 +81,7 @@ export function drawSight(canvas,state,world,aim,project){
     g.lineWidth=9;g.strokeStyle=ink;g.stroke();
     g.lineWidth=5;g.strokeStyle=rose;g.stroke();
     g.restore();
-    label(g,w/2,h*.65,'INCOMING  −4',rose);
+    label(g,w/2,h*.65,'INCOMING  −'+(hurt.loss??4),rose);
   }
   return lock?.id;
 }

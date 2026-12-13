@@ -60,16 +60,25 @@ export function drawMap(canvas,world,state,guide,full) {
       g.fillStyle='#c3c7ec';g.fillText(DISTRICTS[i],x,z);
     }
   }
+  if(state.offers && !state.carrying){
+    for(const [i,a] of state.offers.entries()){
+      if(!state.roaming && i===state.selected)continue;
+      const [x,z]=world.stops[a.pickup].position;
+      g.fillStyle='#ffcf39';g.fillRect(x-(full?28:6),z-(full?28:6),full?56:12,full?56:12);
+    }
+  }
   g.beginPath();
-  for(const [a,b] of guide.route)g.lineTo(a,b);
+  if(!state.roaming)for(const [a,b] of guide.route)g.lineTo(a,b);
   g.lineWidth=(full?7:5)/scale;g.strokeStyle=color;g.stroke();
   if(!full)for(const a of state.actors) {
     const threat=a.kind!=='traffic';
     g.beginPath();g.arc(...a.position,threat?9:5,0,Math.PI*2);
     g.fillStyle=threat?'#ff425e':'#bac4db';g.fill();
   }
-  g.beginPath();g.arc(...guide.stop.position,full?54:15,0,Math.PI*2);
-  g.fillStyle=color;g.fill();
+  if(!state.roaming){
+    g.beginPath();g.arc(...guide.stop.position,full?54:15,0,Math.PI*2);
+    g.fillStyle=color;g.fill();
+  }
   g.translate(x,z);
   g.rotate(-yaw);
   g.scale(1/scale,1/scale);

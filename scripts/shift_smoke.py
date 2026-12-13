@@ -1,4 +1,4 @@
-"""Check the first fare, recovery and cockpit combat through packaged Chromium."""
+"""Exercise classic drives and a Night Fares purchase through packaged Chromium."""
 import argparse
 import hashlib
 import json
@@ -35,11 +35,11 @@ def drive(page, base, out, checks):
         page.wait_for_timeout(200)
         assert state()['tick'] == tick, 'Paused cab advanced'
 
-    page.goto(base)
+    page.goto(base + '?classic')
     page.wait_for_function("!document.querySelector('#play').disabled")
     page.screenshot(path=out / 'root.png')
     page.click('#drive')
-    page.wait_for_url(base + 'shift/')
+    page.wait_for_url(base + 'shift/?classic')
     road.wait_for()
     wait("d.active === 'true' && +d.tick > 0")
     initial = checks['start'] = state()
@@ -212,9 +212,9 @@ def drive(page, base, out, checks):
     # original keyboard-only drive above still exports a v1 recording.
     assert json.loads(raw)['rules'] == 'seclusion.shift.v1'
     page.set_viewport_size({'width': 1280, 'height': 800})
-    page.goto(base)
+    page.goto(base + '?classic')
     page.click('#cockpit-shift')
-    page.wait_for_url(base + 'shift/?view=cockpit')
+    page.wait_for_url(base + 'shift/?view=cockpit&classic')
     road.wait_for()
     wait("d.active === 'true' && d.camera === 'cockpit' && +d.tick > 0")
     cockpit = checks['cockpit'] = {'start': state()}
@@ -278,6 +278,115 @@ def drive(page, base, out, checks):
     assert page.evaluate(slots, SLOT) == before_failure
 
 
+def night_fares(page, base, out, checks):
+    night = checks['night'] = {}
+    press = page.keyboard.press
+    road = page.locator('#road')
+    desk = page.locator('#desk')
+    arc = desk.locator('[data-service="arc"]')
+
+    def state():
+        return road.evaluate('canvas => ({...canvas.dataset})')
+
+    def open_desk(key):
+        press(key)
+        desk.wait_for(state='visible')
+        assert state()['active'] == 'false'
+
+    def close_desk():
+        press('Escape')
+        desk.wait_for(state='hidden')
+        page.wait_for_selector('#road[data-active="true"]')
+
+    # Remove only the two classic slots created in this isolated test context.
+    page.evaluate("""key => {
+        localStorage.removeItem(key);
+        localStorage.removeItem(key + '.backup');
+    }""", SLOT)
+    page.goto(base)
+    page.click('#drive')
+    page.wait_for_url(base + 'shift/')
+    page.wait_for_selector('#road[data-active="true"]')
+    initial = night['start'] = state()
+    assert initial['weapon'] == 'pulse' and initial['selected'] == '0'
+    assert initial['credits'] == initial['fares'] == '0' and initial['carrying'] == 'false'
+    page.click('#sound')
+    page.wait_for_selector('#sound[aria-pressed="true"]')
+    night['sound'] = True
+
+    for choice in ('1', '0'):
+        open_desk('b')
+        if choice == '1':
+            page.screenshot(path=out / 'night-fares.png')
+        desk.locator(f'[data-service="fare{choice}"]').click()
+        desk.wait_for(state='hidden')
+        page.wait_for_selector(f'#road[data-active="true"][data-selected="{choice}"]')
+        night['fare' + choice] = state()
+    open_desk('g')
+    assert arc.is_disabled()
+    close_desk()
+
+    page.keyboard.down('w')
+    page.keyboard.down('f')
+    try:
+        page.wait_for_selector('#road[data-carrying="true"]', timeout=120000)
+        pickup = night['pickup'] = state()
+        assert pickup['credits'] == pickup['fares'] == '0' and int(pickup['shots']) > 0
+        page.screenshot(path=out / 'night-passenger.png')
+        page.wait_for_selector('#road[data-fares="1"]', timeout=120000)
+        open_desk('g')
+    finally:
+        page.keyboard.up('f')
+        page.keyboard.up('w')
+    paid = night['delivery'] = state()
+    assert paid['carrying'] == 'false' and int(paid['credits']) in (220, 270)
+    assert arc.is_enabled()
+    page.screenshot(path=out / 'night-garage.png')
+    arc.click()
+    page.wait_for_selector('#road[data-weapon="arc"]')
+    fitted = night['fitted'] = state()
+    assert desk.is_visible() and fitted['active'] == 'false' and fitted['tick'] == paid['tick']
+    assert int(fitted['credits']) == int(paid['credits']) - 180
+    close_desk()
+    page.keyboard.down('f')
+    try:
+        page.wait_for_function("n => +document.querySelector('#road').dataset.shots > n",
+                               arg=int(fitted['shots']))
+        press('Escape')
+    finally:
+        page.keyboard.up('f')
+    page.locator('#menu').wait_for(state='visible')
+    saved = night['saved'] = state()
+    assert saved['weapon'] == 'arc' and saved['credits'] == fitted['credits']
+    with page.expect_download() as download:
+        page.locator('#menu summary').click()
+        page.click('#export')
+    recording = out / 'night.json'
+    download.value.save_as(recording)
+    data = json.loads(recording.read_text())
+    assert data['rules'] == 'seclusion.shift.v3'
+    assert data['result']['tick'] == int(saved['tick'])
+
+    # Restart first, so a rejected or ineffective import cannot pass on stale state.
+    page.click('#restart')
+    page.wait_for_selector('#road[data-active="true"][data-weapon="pulse"][data-credits="0"]')
+    press('Escape')
+    page.locator('#menu').wait_for(state='visible')
+    page.locator('#file').set_input_files(recording)
+    page.wait_for_selector('#road[data-active="false"][data-weapon="arc"]')
+    restored = night['restored'] = state()
+    for key in ('seed', 'tick', 'x', 'z', 'hull', 'shots', 'hits', 'kills', 'credits',
+                'weapon', 'selected', 'fares', 'carrying'):
+        assert restored[key] == saved[key], key
+    # Check the full recording too, including passenger offers and transaction order.
+    with page.expect_download() as replay:
+        if not page.locator('#export').is_visible():
+            page.locator('#menu summary').click()
+        page.click('#export')
+    night['portableSha256'] = digest(recording)
+    assert digest(replay.value.path()) == night['portableSha256']
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--package', type=Path, required=True)
@@ -297,6 +406,7 @@ def main():
             report['chromium'] = page.context.browser.version
             try:
                 drive(page, base, out, report['checks'])
+                night_fares(page, base, out, report['checks'])
             except Exception:
                 try:
                     report['failureState'] = page.evaluate("""() => ({

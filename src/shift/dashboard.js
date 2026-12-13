@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {KITS} from './fares.js';
 // Stillwater cab 09. Presentation only. The windscreen remains transparent.
 const ink = '#090918', gold = '#ffcb36', aqua = '#69ffde', red = '#ff525f';
 const digits = ['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
@@ -127,7 +128,9 @@ function systems(g,state,small) {
     }
   }
   meter(38,'HULL',hull+'%',hull/100,hull<30?red:aqua);
-  meter(99,'PULSE',remaining?'CHARGE':'READY',1-remaining/9,gold);
+  const kit=KITS[state.weapon??'pulse'];
+  const delay=KITS[state.effects.findLast(e=>e.kind==='shot')?.weapon??'pulse'].delay;
+  meter(99,kit.name.toUpperCase(),remaining?'CHARGE':'READY',1-remaining/delay,kit.color);
 }
 
 function panel(g,w,state,steer,compact,small) {

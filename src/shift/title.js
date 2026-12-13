@@ -8,3 +8,9 @@ window.addEventListener('pageshow',()=>{
     document.getElementById('resume-shift').hidden=localStorage.getItem('seclusion.shift.v1')===null;
   }catch{ /* Local storage is optional. The pause menu reports save failures. */ }
 });
+
+// Keep the original edition available for archived drives.
+if(params.has('classic')){
+  document.getElementById('drive').href='./shift/?classic';
+  document.getElementById('cockpit-shift').href='./shift/?view=cockpit&classic';
+}

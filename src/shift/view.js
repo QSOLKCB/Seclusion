@@ -2,6 +2,9 @@
 import * as T from '../../vendor/three/build/three.module.min.js';
 import {buildStreets, paint} from './streetscape.js';
 import {makeCar} from './vehicles.js';
+import {effects} from './destruction.js';
+import {waitingRiders} from './riders.js';
+import {KITS} from './fares.js';
 import {sightLine} from './aim.js';
 
 function halo() {
@@ -55,41 +58,6 @@ function destination() {
     arrow.rotation.y=state.vehicle.yaw;
     arrow.position.y=6+.42*Math.cos(state.tick*.09);
   }};
-}
-
-function effects(scene) {
-  const point=new T.Vector3(), pose=new T.Object3D(), color=new T.Color();
-  const sparks=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial(),512);
-  sparks.frustumCulled=false;
-  scene.add(sparks);
-  return state=>{
-    let n=0;
-    const add=hex=>{
-      if(n>=sparks.instanceMatrix.count) return;
-      pose.updateMatrix();
-      sparks.setMatrixAt(n,pose.matrix);
-      sparks.setColorAt(n++,color.setHex(hex));
-    };
-    for (const {kind,position:[x,z],from,tick} of state.effects) {
-      const age=state.tick-tick, t=age/30;
-      if(from && age<5){
-        pose.position.set((from[0]+x)/2,1.24,(from[1]+z)/2);
-        pose.lookAt(point.set(x,1.24,z));
-        pose.scale.set(.11,.11,Math.hypot(x-from[0],z-from[1]));
-        add(kind==='incoming'?0xff2356:0x69fffc);
-      }
-      if(!['blast','hit','impact'].includes(kind)) continue;
-      const burst=kind==='blast';
-      for(let i=0;i<(burst?32:8);i++){
-        const a=i*2.4, r=(burst?6:2)*t, size=(burst?.82:.32)*(1-t);
-        pose.position.set(x+r*Math.sin(a),1+3.4*t*(i%6)-8*t*t,z+r*Math.cos(a));
-        pose.rotation.set(i+a,t+a,i*t);pose.scale.set(size,size,size);
-        add(i%2 ? 0xff691f : 0xffe873);
-      }
-    }
-    sparks.count=n;
-    if(n){sparks.instanceMatrix.needsUpdate=true;sparks.instanceColor.needsUpdate=true;}
-  };
 }
 
 // An open-sided interior replaces the opaque exterior shell from the
@@ -149,7 +117,7 @@ export function openView(canvas,world,initial) {
       return models.get(key).clone();
     });
     scene.add(...fleet);
-    const updateFX=effects(scene);
+    const updateFX=effects(scene), riders=waitingRiders(scene,world);
     function resize(){
       const {clientWidth:w,clientHeight:h}=canvas;
       if(!w||!h)return;
@@ -157,31 +125,39 @@ export function openView(canvas,world,initial) {
       renderer.setSize(Math.round(w*scale),Math.round(h*scale),false);
       camera.aspect=w/h;camera.updateProjectionMatrix();
     }
-    function draw(state,mode){
-      const inside=mode==='cockpit';
+    function draw(state,mode,aftermath=0){
+      const wreck=!!state.offers && !state.vehicle.hull;
+      const inside=mode==='cockpit' && !wreck;
       const {position:[x,z],yaw,speed}=state.vehicle;
       cab.position.set(x,0,z);cab.rotation.y=yaw;
-      cab.visible=!inside;
+      cab.visible=!inside && !wreck;
       nose.group.visible=inside;
       if(inside){
         nose.group.position.copy(cab.position);
         nose.group.rotation.y=yaw;
-        nose.light.color.setHex(state.nextPulse-state.tick>5?0xffffff:0x65ffeb);
+        const kit=KITS[state.weapon??'pulse'];
+        nose.light.color.set(state.nextPulse-state.tick>kit.delay-4?'#ffffff':kit.color);
       }
       state.actors.forEach(({position,yaw},i)=>{
         fleet[i].position.set(position[0],0,position[1]);
         fleet[i].rotation.y=yaw;
       });
+      goal.group.visible=!state.roaming && !wreck;
       goal.update(world.stops[state.target],state);
-      updateFX(state);
+      riders(state);
+      updateFX(aftermath?{...state,tick:state.tick+aftermath}:state);
       const rear=[x+Math.sin(yaw)*7,z+Math.cos(yaw)*7];
-      const hood=mode==='hood'||!inside&&!world.clearGround([x,z],rear,.45);
+      const hood=!wreck && (mode==='hood'||!inside&&!world.clearGround([x,z],rear,.45));
       const fov=inside?sightLine(camera.aspect).fov:(camera.aspect<1?75:59)+Math.max(0,speed)*.14;
       if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
-      if(inside)camera.position.set(x,1.405,z);
+      if(wreck){
+        const clear=world.clearGround([x,z],rear,.45);
+        camera.position.set(clear?rear[0]:x,clear?4.8:9,clear?rear[1]:z);
+        camera.lookAt(x,1,z);
+      }else if(inside)camera.position.set(x,1.405,z);
       else if(hood)camera.position.set(x-.45*Math.sin(yaw),1.54,z-.45*Math.cos(yaw));
       else camera.position.set(rear[0],3.5,rear[1]);
-      camera.rotation.set(inside||hood?-.065:-.17,yaw,0,'YXZ');
+      if(!wreck)camera.rotation.set(inside||hood?-.065:-.17,yaw,0,'YXZ');
       sky.position.copy(camera.position);
       renderer.render(scene,camera);
       return inside?'cockpit':hood?'hood':'chase';

@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 import {TRACKS,RATE,renderTrack,effect,enginePCM} from './score.js';
 import {planTick} from './events.js';
+import {SHIFT_EFFECTS,shiftEffect} from './shift-sfx.js';
 export const MAX_EFFECT_VOICES=8;
+const externalCues=['shot','reload','hit','hurt','error','impact','transfer','mission','trade',
+ 'shot-service','shot-pulse','shot-heavy','shot-signal','shot-road-pulse','shot-road-projector',
+ 'shot-air-pulse','shot-air-lance','hostile-down','supply-take',...SHIFT_EFFECTS];
 const close=c=>{try{Promise.resolve(c.close()).catch(()=>{});}catch{}};
 const gainValue=n=>Math.min(1,Math.max(0,Number.isFinite(n)?n:0));
 export class MachineAudio {
@@ -43,7 +47,10 @@ export class MachineAudio {
   try{v.buffer=buffer;v.loop=loop;v.playbackRate.value=rate;v.connect(bus);v.start(c.currentTime,offset);return v;}catch(error){this.#stop(v);throw error;}
  }
  #playEffect(id){
-  if(!this.#effectCache.has(id))this.#effectCache.set(id,this.#buffer(effect(id).renderAll(),2,.12));
+  if(!this.#effectCache.has(id)){
+   const buffer=SHIFT_EFFECTS.includes(id)?this.#buffer(shiftEffect(id),2):this.#buffer(effect(id).renderAll(),2,.12);
+   this.#effectCache.set(id,buffer);
+  }
   if(this.#voices.size>=MAX_EFFECT_VOICES){const first=this.#voices.values().next().value;this.#voices.delete(first);this.#stop(first);}
   const v=this.#source(this.#effectCache.get(id),this.#fxBus);
   this.#voices.add(v);v.onended=()=>{this.#voices.delete(v);this.#stop(v);};
@@ -81,8 +88,14 @@ export class MachineAudio {
  // without projecting their simulation into a second city's state schema.
  effects(ids){
   if(this.#context?.state!=='running'||this.#muted||this.#status!=='ready')return;
-  if(!Array.isArray(ids)||ids.length>8||ids.some(id=>!['shot','reload','hit','hurt','error','impact','transfer','mission','trade','shot-service','shot-pulse','shot-heavy','shot-signal','shot-road-pulse','shot-road-projector','shot-air-pulse','shot-air-lance','hostile-down','supply-take'].includes(id)))throw TypeError('Invalid sound effect events');
-  try{for(const id of ids)this.#playEffect(id);}catch{this.#fail();}
+  if(!Array.isArray(ids)||ids.length>MAX_EFFECT_VOICES)throw TypeError('Invalid sound effect events');
+  const admitted=[];
+  for(let i=0;i<ids.length;i++){
+   const id=Object.getOwnPropertyDescriptor(ids,i)?.value;
+   if(!externalCues.includes(id))throw TypeError('Invalid sound effect events');
+   admitted.push(id);
+  }
+  try{for(const id of admitted)this.#playEffect(id);}catch{this.#fail();}
  }
  pause(){this.#stop(this.#music?.source);this.#stop(this.#engine?.source);this.#music=this.#engine=this.#anchor=null;for(const v of this.#voices)this.#stop(v);this.#voices.clear();}
  disable(){

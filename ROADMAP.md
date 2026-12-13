@@ -8,7 +8,7 @@ The current owner-directed sequence is [Playability → Genesis → Hostile City
 
 ## Open Streets review candidate
 
-[Open Streets](docs/OPEN-STREETS.md) puts a driving-first shift at the main entrance, with a larger city, traffic, pursuits and repeatable fares. It preserves the three-domain story and its historical recordings. Packaged browser and replay evidence is in the guide. Native hardware, independent review and owner acceptance are separate gates.
+[Open Streets](docs/OPEN-STREETS.md) puts a driving-first shift at the main entrance. Night Fares adds a choice of passengers, optional tips, off-duty driving, a garage funded by fares and recovery after a wreck. It preserves the three-domain story and historical driving rules. Native hardware, independent review and owner acceptance are separate gates.
 
 ## Release map
 
