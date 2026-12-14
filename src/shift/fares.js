@@ -6,6 +6,7 @@ export const KITS=Object.freeze({
   pulse:{name:'Pulse',cost:0,delay:9,damage:1,color:'#68f5e2',detail:'Standard issue · steady fire'},
   arc:{name:'Arc',cost:180,delay:5,damage:1,color:'#c794ff',detail:'Rapid fire · 12 bursts per second'},
   nova:{name:'Nova',cost:450,delay:24,damage:4,color:'#ff994b',detail:'Heavy burst · 4× damage, slow recharge'},
+  comet:{name:'Comet',cost:950,delay:72,damage:4,color:'#a7ff57',detail:'Twin missile launcher · locks up to two clear hostiles · 1.2 s recharge'},
   brakes:{name:'Street brakes',cost:140,detail:'50% more braking power'},
   armor:{name:'Armour',cost:220,detail:'Halves fire and traffic damage, rounded up'},
   motor:{name:'Overdrive',cost:320,detail:'Faster starts · 180 km/h top speed'},
@@ -13,7 +14,7 @@ export const KITS=Object.freeze({
   title:{name:'Buy the cab',cost:1500,detail:'Own Cab 09 · free tows and +50 CR per fare'}
 });
 for(const item of Object.values(KITS))Object.freeze(item);
-export const ACTIONS=Object.freeze(['fare0','fare1','fare2','release',...Object.keys(KITS),'tow','roam']);
+export const ACTIONS=Object.freeze(['fare0','fare1','fare2','release','pulse','arc','nova','brakes','armor','motor','repair','title','tow','roam','comet']);
 const TIPS=[50,80,100];
 const distance=(world,a,b)=>Math.hypot(...world.stops[a].position.map((v,i)=>v-world.stops[b].position[i]));
 const district=(world,i)=>districtAt(world.stops[i].position);
@@ -92,6 +93,8 @@ export function actionCost(s,id){
 
 export function rejection(s,id){
   if(!s.offers || !ACTIONS.includes(id))return 'Unknown service';
+  if(id==='comet' && !s.afterglow)return 'Unknown service';
+  if(id==='comet' && s.fares<5)return 'Unlock at 5 fares · '+s.fares+'/5';
   if(id==='tow')return s.phase==='stranded'?'':'Cab is not stranded';
   if(s.phase!=='running')return 'Shift unavailable';
   if(id==='roam')return s.carrying?'Passenger aboard':s.roaming?'Off duty':'';
@@ -150,6 +153,8 @@ function checkOffers(offers,world){
 
 export function checkNight(s,world,previous,action){
   if(s.offers!==previous?.offers)checkOffers(s.offers,world);
+  invariant(!s.parts.includes('comet') || (s.afterglow===true && s.fares>=5),
+    'SHIFT-COMET','Launcher requires five deliveries in Afterglow');
   const offer=s.offers[s.selected];
   const pay=previous && !action && previous.carrying && !s.carrying;
   let delta=0;

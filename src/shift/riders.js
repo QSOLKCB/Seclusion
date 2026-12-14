@@ -26,6 +26,23 @@ export const RIDERS=Object.freeze([
   rider('Rafe Bloom',66,'Pump keeper','You take cash? My bank is underwater.',2,0xb0c1d6,0x68dcff)
 ]);
 
+// Keep numeric district identities stable for all archived shifts.
+// Visiting workers rotate through the express, quiet and local slots.
+const guests=Object.freeze([
+  rider('Malik Flux',38,'Memory courier','Meter running? My memories are rented.',3,0x6056d5,0x71ff91),
+  rider('Tess Ion',41,'Tunnel surveyor','I found a station below the last stop.',1,0xe36729,0xffda59),
+  rider('Jax Okoro',47,'Synth mechanic','The arm works. It just hates my music.',2,0x384360,0xff854e),
+  rider('Rei Static',30,'Pirate host','Wave at the sky. We’re live in orbit.',0,0x44c8f2,0xf960ce),
+  rider('Vik Serrano',29,'Holo boxer','The black eye is a paid placement.',1,0xf34360,0x57e9ff),
+  rider('Zia Coil',55,'Drone shepherd','If the flock follows us, keep driving.',3,0xf5cfea,0xff7e97)
+]);
+export const CAST=Object.freeze([...RIDERS,...guests].map((r,i)=>Object.freeze({...r,
+  gender:[1,3,4,7,9,11,13,15,16,18,20].includes(i)?'man':'woman'})));
+export function passengerId(state,slot=state.selected){
+  return state.afterglow && slot===(state.fares+1)%3
+    ? RIDERS.length+state.fares%guests.length : state.offers[slot].rider;
+}
+
 const ink=0x100f26, midnight=0x242039, steel=0x535778, mist=0xb6ccdc, white=0xfff5df;
 const skinTones=[
   [0x903952,0xe48172,0xffc597,0xffe8c2],
@@ -83,12 +100,18 @@ const cuts=[
   [[8,19,5,8,10,5,25,5,31,9,28,16,25,10,21,14,20,10,12,18],[8,11,9,7,15,6,12,9]],
   [[8,17,7,9,12,4,25,4,31,10,26,14,12,13,11,17],[9,10,10,6,19,5,15,8]],
   [[9,23,4,14,6,7,12,6,16,2,26,4,31,9,28,12,21,8,16,14,15,11,11,17],[6,14,7,9,13,7,17,4,14,9]],
-  [[9,18,5,11,8,11,7,6,16,7,21,11,25,7,30,9,28,13,24,10,21,13,12,10],[8,8,13,8,18,10,11,9]]
+  [[9,18,5,11,8,11,7,6,16,7,21,11,25,7,30,9,28,13,24,10,21,13,12,10],[8,8,13,8,18,10,11,9]],
+  [[10,14,9,6,13,6,16,2,25,2,31,7,26,11,17,9],[12,8,17,3,26,4,18,6]],
+  [[6,28,5,9,12,4,27,5,32,13,21,10,10,18,11,29],[7,16,7,9,14,6,10,12]],
+  [[9,14,9,8,16,4,25,5,29,10,16,9],[10,11,15,6,22,6,16,7]],
+  [[6,24,6,13,4,5,16,8,25,2,34,6,27,14,26,10,11,14],[11,10,24,4,31,5,22,7]],
+  [[12,12,15,5,18,7,20,1,24,5,31,2,27,11],[16,9,21,4,24,7,22,8]],
+  [[6,20,6,7,12,4,19,6,24,3,31,9,28,15,23,9,12,13],[8,11,11,6,17,7,12,9]]
 ];
 
 function bust(p,index) {
-  const {box,shape}=p, {skin,hair,coat}=RIDERS[index], [deep,shadow,face,lit]=skinTones[skin];
-  const bright=shine(coat), broad=[0,3,4,9,13,15].includes(index);
+  const {box,shape}=p, {skin,hair,coat}=CAST[index], [deep,shadow,face,lit]=skinTones[skin];
+  const bright=shine(coat), broad=[0,3,4,9,13,15,16,18,20].includes(index);
   if(index===5 || index===10) for(const x of index===5?[3,25]:[5]) {
     box(ink,x,3,11,10);box(shade(hair),x+1,4,9,8);box(hair,x+2,3,7,6);box(shine(hair),x+2,4,4,1);
   }
@@ -132,6 +155,21 @@ function bust(p,index) {
       box(color,x+1,y+1,6,2);box(white,x+2,y+1,2,1);
     }
   }
+  if(index===16){
+    box(ink,10,14,21,6);box(coat,10,16,21,2);box(white,23,16,5,1);
+    for(let x=13;x<=25;x+=4)box(coat,x,20,1,2);
+  }
+  if(index===17)goggles(8,coat);
+  if(index===18){
+    shape(hair,11,19,18,26,25,25,28,21,27,29,21,33,13,29);
+    box(ink,22,13,9,9);box(steel,23,14,7,7);box(coat,24,15,5,5);box(white,25,16,2,2);
+  }
+  if(index===20){
+    box(steel,11,20,5,6);box(steel,25,20,4,6);box(steel,15,26,11,4);
+    for(let x=16;x<26;x+=3)box(coat,x,27,2,2);
+    box(ink,21,14,8,5);box(hair,22,16,6,1);
+  }
+  if(index===21)goggles(14,coat);
   if(index===0 || index===3)goggles(8,index===0?coat:mist);
   if(index===2 || index===9)goggles(15,index===2?0x44edff:coat);
   if(index===3 || index===13 || index===15) {
@@ -150,7 +188,7 @@ function bust(p,index) {
     for(const x of [17,20,23])box(coat,x,24,2,2);
     if(index===12)for(const x of [11,25]){box(ink,x,22,5,6);box(mist,x+1,23,3,4);}
   }
-  if(index===6 || index===8) {
+  if(index===6 || index===8 || index===19) {
     box(ink,6,13,5,10);box(coat,7,14,4,8);box(white,7,15,1,4);
     box(ink,9,16,2,4);box(midnight,9,22,2,3);box(ink,10,25,7,1);box(coat,15,24,3,2);
     box(white,27,19,1,2);box(coat,26,20,3,1);
@@ -168,9 +206,13 @@ function bust(p,index) {
 
 export function drawPortrait(canvas,index) {
   if (!Number.isInteger(index) || !RIDERS[index]) throw RangeError('Unknown rider');
+  drawPassenger(canvas,index);
+}
+export function drawPassenger(canvas,index) {
+  if (!Number.isInteger(index) || !CAST[index]) throw RangeError('Unknown passenger');
   canvas.width=canvas.height=80;
   const g=canvas.getContext('2d'), pixels=g.createImageData(80,80);
-  const art=pen(pixels.data,80,0,0,2), tint=shade(RIDERS[index].coat);
+  const art=pen(pixels.data,80,0,0,2), tint=shade(CAST[index].coat);
   art.box(midnight,0,0,40,40);
   art.shape(tint,0,20,20,0,40,0,40,20,20,40,0,40);
   for(let y=1;y<40;y+=3)art.box(midnight,0,y,40,1);
@@ -182,7 +224,7 @@ const frameWidth=80, frameHeight=172;
 function hailing(data,index,phase) {
   const x=phase*frameWidth, width=frameWidth*2;
   const {box,shape}=pen(data,width,x,0,1,true);
-  const {coat,skin}=RIDERS[index], glove=skinTones[skin][2];
+  const {coat,skin}=CAST[index], glove=skinTones[skin][2];
   for(const foot of [23,43]){
     const lean=foot<40 ? -3 : 4;
     shape(ink,foot,91,foot+15,91,foot+12+lean,167,foot+lean,167);
@@ -237,13 +279,14 @@ export function waitingRiders(scene,world) {
       const {person,map}=slot, offer=state.offers?.[i];
       person.visible=Boolean(offer && !state.carrying);
       if(!person.visible)return;
-      if(slot.rider!==offer.rider){
+      const id=passengerId(state,i);
+      if(slot.rider!==id){
         const data=map.image.data;
         data.fill(0);
-        hailing(data,offer.rider,0);
-        hailing(data,offer.rider,1);
+        hailing(data,id,0);
+        hailing(data,id,1);
         map.needsUpdate=true;
-        slot.rider=offer.rider;
+        slot.rider=id;
       }
       // Wait outside the pickup circle. The first stop is mid-block. At a
       // junction stand diagonally outside both regular +/-5 m traffic lanes.

@@ -15,7 +15,12 @@
   <a href="LICENSE">Apache-2.0</a>
 </p>
 
-## Open Streets
+## Open Streets · Afterglow
+
+![Cab 09 at sunset with neon shopfronts and the elevated train](docs/images/afterglow.jpg)
+
+**Esc → Controls, sound & backups** opens the driver setup. Try Balanced steering, change controller layout, or switch to lighter Retro graphics. Enable sound and press **N** to change chiptunes. Six visiting riders join the district regulars. Traffic now yields during patrol alerts and blocks fire from both directions. After five deliveries, the garage offers the **Comet** twin missile launcher for 950 CR.
+
 
 **Start shift** puts you behind the wheel of Cab 09. Drive straight through the gold ring to pick up Vera Lux, then through the teal ring at Radio Arcade. That first trip pays enough to upgrade the cab. Press **B** to pick your next passenger or go off duty and explore.
 

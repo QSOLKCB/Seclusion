@@ -24,6 +24,32 @@ PROFILES = {
 }
 
 
+def observe_reload(page):
+    """Retain the first positive HUD sample even if the keypress round trip outlasts it."""
+    probe = page.evaluate_handle("""() => {
+        const state = document.querySelector('#state');
+        const status = document.querySelector('#weapon-status');
+        const probe = {first: null};
+        // The HUD publishes the timer and label synchronously. Observe after
+        // that update, before another frame can change either value.
+        probe.observer = new MutationObserver(() => {
+            const left = Number(state.dataset.reloadLeft);
+            if (left > 0) {
+                probe.first = {left, tick: state.dataset.tick, label: status.innerText};
+                probe.observer.disconnect();
+            }
+        });
+        probe.observer.observe(state, {attributeFilter: ['data-reload-left']});
+        return probe;
+    }""")
+    try:
+        page.keyboard.press('r')
+        return page.wait_for_function('probe => probe.first', arg=probe).json_value()
+    finally:
+        probe.evaluate('probe => probe.observer.disconnect()')
+        probe.dispose()
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--package',type=Path,default=Path(os.environ.get('SECLUSION_PACKAGE_ROOT','.')))
@@ -122,15 +148,7 @@ def main():
                 try:page.wait_for_function('(n)=>Number(document.querySelector("#state").dataset.shots)>=n',arg=previous+2)
                 finally:page.mouse.up(button='left')
                 fired=state();assert int(fired['shots'])>=3
-                page.keyboard.press('r')
-                # A separate browser round trip can land after the reload ends.
-                # Sample the label on the first observed positive timer. A wrong
-                # label must fail immediately, even if a later frame corrects it.
-                observed=page.wait_for_function("""() => {
-                    const state = document.querySelector('#state').dataset;
-                    const left = Number(state.reloadLeft);
-                    return left > 0 && {left, tick: state.tick, label: document.querySelector('#weapon-status').innerText};
-                }""").json_value()
+                observed=observe_reload(page)
                 assert 'Reloading' in observed['label'], observed
                 page.wait_for_function("Number(document.querySelector('#state').dataset.reloadLeft)===0")
                 reloaded=state();assert int(reloaded['mag'])==spec['capacity'] and int(reloaded['reserve'])==48-int(reloaded['shots'])

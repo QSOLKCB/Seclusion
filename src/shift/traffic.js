@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {KITS} from './fares.js';
-import {sight} from './aim.js';
+import {sight,crossing} from './aim.js';
 import {invariant} from '../city/invariants.js';
 import {FREE_CITY_MATH as math} from '../free-city/math.js';
 
@@ -102,12 +102,16 @@ function crash(s,i) {
   }
   v.speed=math.scalar(v.speed*.63);
   s.effects.push({kind:'impact',position:v.position,tick:s.tick});
-  remove(s,i);
+  // A civilian contact still slows the cab. Recycle the slot without
+  // awarding a kill or playing the hostile breakup and explosion.
+  if(s.afterglow && a.kind==='traffic')s.actors[i]=null;
+  else remove(s,i);
 }
 
 function firePulse(s,world,aim) {
   const from=s.vehicle.position;
-  const {target,dx,dz,range}=sight(s,world,aim);
+  const {target,dx,dz,range,hold}=sight(s,world,aim);
+  if(hold)return;
   const end = d => math.point([from[0]+dx*d,from[1]+dz*d]);
   let position;
   if (target>=0) position=s.actors[target].position;
@@ -129,6 +133,16 @@ function firePulse(s,world,aim) {
   if(s.offers)s.hotUntil=s.tick+240;
   if (target<0) return;
   s.hits++;
+  // One trigger, charge and hit receipt. Both locks are resolved
+  // against the same snapshot, before any removals or replacements.
+  if(s.weapon==='comet'){
+    const second=sight(s,world,aim,target).target;
+    if(second>=0){
+      const other=s.actors[second].position;
+      s.effects.push({kind:'trail',from,position:other,tick:s.tick,weapon:'comet'});
+      remove(s,second);
+    }
+  }
   s.effects.push({kind:'hit',position,tick:s.tick});
   const a=s.actors[target];
   if (a.hp<=kit.damage) remove(s,target);
@@ -148,7 +162,7 @@ function advance(s,world,i) {
     dx=car[0]-p[0]; dz=car[1]-p[1];
     if (a.kind==='gunner') {
       if (d<31) speed=0;
-      if (d<78 && s.tick>=s.vulnerable && s.tick>=nextFire) {
+      if (d<78 && s.tick>=s.vulnerable && s.tick>=nextFire && (!s.afterglow || !crossing(s,p,car))) {
         nextFire=s.tick+150;
         const loss=damage(s,4);
         s.effects.push({kind:'incoming',from:p,position:car,tick:s.tick,...(s.offers?{loss}:{})});
@@ -156,7 +170,11 @@ function advance(s,world,i) {
     }
   } else {
     if (p[a.axis]*sign>=world.axes.at(-1)) sign=-sign;
-    const drift=a.lane-p[1-a.axis];
+    // Move toward the outside of the existing lane near an alert.
+    // Keep the same speed, collision sweeps and actor budget.
+    const yieldLane=s.afterglow && a.kind==='traffic' && alert && d<115;
+    const shoulder=yieldLane?(a.axis?-1:1)*a.sign*4:0;
+    const drift=a.lane+shoulder-p[1-a.axis];
     dx=a.axis ? drift : sign*12;
     dz=a.axis ? sign*12 : drift;
   }
@@ -165,7 +183,7 @@ function advance(s,world,i) {
   let position=p;
   if (speed && world.clearGround(p,q,2)) {
     if (touches(p,q,car)) {
-      if (s.vulnerable!==null) return crash(s,i);
+      if (s.vulnerable!==null && !(s.afterglow && a.kind==='traffic')) return crash(s,i);
     } else if (!s.actors.some((b,j)=>b && i!==j && touches(p,q,b.position))) {
       position=q;
     }

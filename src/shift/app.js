@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import {ShiftClock} from './clock.js';
+import {preferences,browse} from './preferences.js';
+import {TRACKS} from '../music/score.js';
+import {sight} from './aim.js';
 import {MachineAudio} from '../music/player.js';
 import {Shift,MAX_TICKS,IMPORT_LIMIT} from './run.js';
 import {saveShift,SLOT,BACKUP} from './save.js';
@@ -10,7 +13,7 @@ import {drawDashboard} from './dashboard.js';
 import {drawSight} from './sight.js';
 import {KITS,actionCost,rejection} from './fares.js';
 import {showDesk,radio} from './desk.js';
-import {RIDERS} from './riders.js';
+import {CAST,passengerId} from './riders.js';
 import {openView} from './view.js';
 
 const $=id=>document.getElementById(id);
@@ -19,24 +22,49 @@ const clock=new ShiftClock(), audio=new MachineAudio();
 const classic=new URL(location.href).searchParams.has('classic');
 const desk=$('desk'), classicHelp=$('help').textContent;
 let tab='fares',crashAt=null;
-let run=classic?new Shift():Shift.night(), view=null, hood=false, active=false, busy=false;
+const legacy=new URL(location.href).searchParams.has('night');
+let run=classic?new Shift():legacy?Shift.night():Shift.afterglow(), view=null, hood=false, active=false, busy=false;
 let sound=false, status='', expires=0, generation=0;
 let cockpit=new URL(location.href).searchParams.get('view')==='cockpit';
-const input=drivingInput(road,()=>active,toggle,changeCamera,map,toggleCockpit);
+const options=preferences();
+const stations=['street','relay','glass','shift'];
+function tune(tick){
+  return options.station==='mix'?stations[Math.floor(tick/3600)%stations.length]:options.station;
+}
+function nextStation(){
+  const field=$('station');
+  field.value=stations[(stations.indexOf(tune(run.state.tick))+1)%stations.length];
+  field.dispatchEvent(new Event('input'));
+  flash('Radio 09 · '+TRACKS[field.value].title+(sound?'':' · Sound off'),150);
+}
+function padAction(id,key){
+  if(id==='menu'){
+    if(!busy && document.hasFocus() && !document.hidden)browse(key,toggle);
+    return;
+  }
+  if(id==='cycle')cycle();
+  else if(id==='radio')nextStation();
+  else openDesk(id);
+}
+const input=drivingInput(road,()=>active,toggle,changeCamera,map,toggleCockpit,padAction,options);
 input.setCockpit(cockpit);
-const cue=e=>e.kind==='shot'?'cab-'+(e.weapon??'pulse'):e.kind==='delivery'?'cab-paid':'cab-'+e.kind;
+function cue(e){
+  if(e.kind==='trail')return 'shot-air-lance';
+  if(e.kind==='shot')return e.weapon==='comet'?'shot-heavy':'cab-'+(e.weapon??'pulse');
+  return e.kind==='delivery'?'cab-paid':'cab-'+e.kind;
+}
 const say=message=>{$('message').textContent=message;};
 function flash(message,duration=100){status=message;expires=run.state.tick+duration;}
 
 // Project only the street music and engine parameters. The simulation emits
 // its own discrete cues and has no dependency on audio initialization.
 function tick(command) {
-  const s=run.step(input.consume(command));
-  if (sound) audio.drive(s.tick,s.vehicle.speed);
+  const s=run.step(input.consume(command,run.state.vehicle.speed));
+  if (sound) audio.drive(s.tick,s.vehicle.speed,tune(s.tick));
   const events=s.effects.filter(e=>e.tick===s.tick);
   if(sound && events.length)audio.effects(events.slice(-8).map(cue));
   for(const e of events) {
-    if(e.kind==='pickup')flash(s.offers?'“'+RIDERS[s.offers[s.selected].rider].line+'”':'Passenger aboard · Follow the teal route',180);
+    if(e.kind==='pickup')flash(s.offers?'“'+CAST[passengerId(s)].line+'”':'Passenger aboard · Follow the teal route',180);
     if(e.kind==='delivery')flash(s.offers?'Fare paid  +'+e.total+' CR  ·  G for garage':'Fare paid  +150 CR  ·  Hull serviced',210);
     if(e.kind==='blast' && !status)flash('Vehicle down',32);
   }
@@ -78,7 +106,9 @@ function draw(aftermath=0){
   if(s.tick>=expires)status='';
   const seconds=Math.ceil((MAX_TICKS-s.tick)/60);
   $('remaining').textContent=Math.floor(seconds/60)+' min '+String(seconds%60).padStart(2,'0')+' s left';
-  $('notice').textContent=status||(seconds<=60?seconds+' s left in this shift':'');
+  const waiting=s.afterglow && (input.firing || s.weapon==='comet') && s.nextPulse<=s.tick
+    ?sight(s,run.world,input.aim).hold:'';
+  $('notice').textContent=waiting||status||(seconds<=60?seconds+' s left in this shift':'');
   drawMap($('radar'),run.world,s,guide,false);
   if(atlas.open) {
     drawMap($('city'),run.world,s,guide,true);
@@ -193,7 +223,8 @@ window.addEventListener('keydown',e=>{
     if(desk.open && tab===next)resume();else openDesk(next);
   }else if(active){
     if(e.code==='KeyX')cycle();
-    const id={Digit1:'pulse',Digit2:'arc',Digit3:'nova'}[e.code];
+    if(e.code==='KeyN')nextStation();
+    const id={Digit1:'pulse',Digit2:'arc',Digit3:'nova',Digit4:'comet'}[e.code];
     if(id && run.state.parts.includes(id) && id!==run.state.weapon)service(id);
   }
 });
@@ -229,7 +260,7 @@ function install(candidate) {
   const previous=run;
   stop();view?.dispose();view=null;
   try{
-    view=openView(road,candidate.world,candidate.state);
+    view=openView(road,candidate.world,candidate.state,options);
     run=candidate;generation++;crashAt=null;status='';clock.reset();draw();
     return true;
   }catch(error){
@@ -249,7 +280,7 @@ function restart(remix){
     return;
   }
   const seed=remix?(run.world.seed+1)>>>0:run.world.seed;
-  if(install(run.state.offers?Shift.night(seed):new Shift(seed)))resume();
+  if(install(run.state.afterglow?Shift.afterglow(seed):run.state.offers?Shift.night(seed):new Shift(seed)))resume();
 }
 async function restore(source){
   if(busy)return;
@@ -293,11 +324,13 @@ $('file').onchange=()=>{
 };
 function levels(){audio.setLevels($('music').value/100,$('fx').value/100,!sound);}
 $('music').oninput=$('fx').oninput=levels;
-$('sound').onclick=async()=>{
+$('detail').addEventListener('input',()=>{view?.resize();draw();});
+$('listen').onclick=$('sound').onclick=async()=>{
   if(sound){sound=false;audio.disable();}
   else if(await audio.enable())sound=true;
   else flash('Audio unavailable');
   levels();
+  $('listen').textContent=sound?'Mute sound':'Enable sound';
   $('sound').setAttribute('aria-pressed',String(sound));
   $('speaker').setAttribute('d',sound?'M16 8q4 4 0 8M19 5q7 7 0 14':'m16 9 6 6m0-6-6 6');
   if(active)road.focus();

@@ -8,7 +8,8 @@ import {ACTIONS,startNight,checkNight,meter,transact} from './fares.js';
 import {populate,stepTraffic,checkTraffic} from './traffic.js';
 
 const RULES='seclusion.shift.v1', CONTENT='stillwater-roads.v1', ENGINE='fpsjs-1.0.0/vanillajs-3.5.0';
-const AIM_RULES='seclusion.shift.v2', NIGHT='seclusion.shift.v3';
+const AIM_RULES='seclusion.shift.v2', NIGHT='seclusion.shift.v3', AFTERGLOW='seclusion.shift.v4';
+const metered=rules=>rules===NIGHT || rules===AFTERGLOW;
 export const MAX_ACTIONS=4096;
 // A tow requires a breakdown after the last recovery. A driver is protected
 // from traffic for 180 ticks and wall impacts alone take over 100 ticks to
@@ -54,7 +55,7 @@ function encode(command,aim) {
 
 // Validate the complete stream and its decoded tick count before simulation.
 function decode({rules,commands,result}) {
-  const night=rules===NIGHT, extended=rules===AIM_RULES, ticks=result?.tick;
+  const night=metered(rules), extended=rules===AIM_RULES, ticks=result?.tick;
   if (typeof commands!=='string' || !Number.isInteger(ticks) || ticks<0 || ticks>MAX_TICKS ||
       commands.length<ticks || commands.length>(night?4*ticks+2*(MAX_ACTIONS+TOW_LIMIT):ticks*(extended?4:1)) ||
       (!night && extended!==commands.includes('~'))) throw TypeError('Invalid shift history');
@@ -135,7 +136,7 @@ function advance(previous,world,command,aim) {
   const {vehicle,notice}=stepRoad(start,{forward,steer:pivot?0:steer,brake:brake || forward<0 && car.speed>0},
     (a,b)=>world.clearGround(a,b,2),math,tuning);
   const s={...previous,tick,vehicle,actors:previous.actors.slice(),
-    effects:previous.effects.filter(e=>tick-e.tick<(previous.offers && e.kind==='blast'?120:30))};
+    effects:previous.effects.filter(e=>tick-e.tick<(previous.offers && e.kind==='blast'?120:e.kind==='shot' && e.weapon==='comet'?72:30))};
   if (s.vulnerable===null && (vehicle.speed || fire)) s.vulnerable=tick+180;
   if (notice==='impact' && car.speed) s.effects.push({kind:'impact',position:car.position,tick});
   stepTraffic(s,world,car.position,fire,aim);
@@ -160,15 +161,17 @@ export class Shift {
   #actions=0;
   #fault=null;
 
+  static afterglow(seed=2096){return new Shift(seed,AFTERGLOW);}
   static night(seed=2096){return new Shift(seed,NIGHT);}
 
   constructor(seed=2096,edition=RULES) {
-    if(edition!==RULES && edition!==NIGHT)throw TypeError('Unknown shift edition');
+    if(edition!==RULES && !metered(edition))throw TypeError('Unknown shift edition');
     this.#world=createCity(seed);
     const vehicle={position:this.#world.spawn,yaw:0,speed:0,hull:100};
     const s={tick:0,phase:'running',rng:seed,serial:0,vehicle,actors:[],effects:[],
       vulnerable:null,nextPulse:0,shots:0,hits:0,kills:0,credits:0,fares:0,carrying:false,target:0};
-    if(edition===NIGHT)Object.assign(s,startNight(this.#world));
+    if(metered(edition))Object.assign(s,startNight(this.#world));
+    if(edition===AFTERGLOW)s.afterglow=true;
     populate(s,this.#world);
     this.#state=commit(s,this.#world);
     this.#start=this.#state;
@@ -220,7 +223,7 @@ export class Shift {
   }
 
   export() {
-    const rules=this.#state.offers?NIGHT:this.#history.includes('~') ? AIM_RULES : RULES;
+    const rules=this.#state.afterglow?AFTERGLOW:this.#state.offers?NIGHT:this.#history.includes('~') ? AIM_RULES : RULES;
     const data={rules,content:CONTENT,engine:ENGINE,seed:this.#world.seed,initial:this.#initial,
       commands:this.#history,result:this.#state};
     return JSON.stringify({...data,checksum:checksum(data)});
@@ -230,13 +233,13 @@ export class Shift {
     if (typeof text!=='string' || text.length>IMPORT_LIMIT) throw RangeError('Shift save size exceeded');
     if (/[^\x20-\x7e]/.test(text)) throw TypeError('Expected an ASCII shift recording');
     const data=JSON.parse(text);
-    if (data?.rules!==NIGHT && text.length>MAX_RECORDING_BYTES)throw RangeError('Shift save size exceeded');
-    if (![RULES,AIM_RULES,NIGHT].includes(data?.rules) || data.content!==CONTENT || data.engine!==ENGINE ||
+    if (!metered(data?.rules) && text.length>MAX_RECORDING_BYTES)throw RangeError('Shift save size exceeded');
+    if (![RULES,AIM_RULES,NIGHT,AFTERGLOW].includes(data?.rules) || data.content!==CONTENT || data.engine!==ENGINE ||
         !Number.isInteger(data.seed) || data.seed<0 || data.seed>0xffffffff ||
         (data.rules===RULES && text.length>MAX_TICKS+RECORD_OVERHEAD))
       throw TypeError('Invalid shift recording');
     const steps=decode(data);
-    const shift=new Shift(data.seed,data.rules===NIGHT?NIGHT:RULES);
+    const shift=new Shift(data.seed,metered(data.rules)?data.rules:RULES);
     if (data.initial!==shift.#initial) throw Error('Shift start mismatch');
     let processed=0;
     for (const step of steps) {

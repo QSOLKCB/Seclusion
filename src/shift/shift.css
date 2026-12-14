@@ -220,3 +220,15 @@ input{accent-color:var(--gold)}
 @media(max-width:695px){
   #notice{max-width:90vw;width:max-content}
 }
+
+#settings{margin:14px 0;padding:12px;border:1px solid #544d6b;font:700 13px monospace}
+#settings legend{color:var(--gold);text-transform:uppercase;letter-spacing:.1em}
+#settings label{align-items:center;margin-bottom:6px;flex-wrap:wrap}
+#settings select{background:#27273d;border:1px solid #514867;padding:6px;color:var(--ice);font:inherit;width:52%;min-width:135px}
+#settings button{width:100%;padding:7px}
+#settings small{color:#ffcf6f}
+dialog :focus-visible,dialog .pad-focus{outline:2px solid var(--ice);outline-offset:1px}
+@media(pointer:coarse){
+  #touch button{width:min(14vw,86px);font-size:13px}
+  #touch [data-key=Space]{color:#ffaba7}
+}

@@ -62,10 +62,10 @@ export class MachineAudio {
   }catch{this.#fail();}
  }
  // Share the same bounded street loop without constructing fake campaign state.
- drive(tick,speed){
+ drive(tick,speed,track='street'){
   if(this.#context?.state!=='running'||this.#muted||this.#status!=='ready'){this.pause();return;}
   try{
-   this.#mix({track:'street',engine:'street',offsetTicks:tick%TRACKS.street.loopTicks,
+   this.#mix({track,engine:'street',offsetTicks:tick%TRACKS[track].loopTicks,
     rate:.75+Math.abs(speed)/46,effects:[]},tick);
   }catch{this.#fail();}
  }
