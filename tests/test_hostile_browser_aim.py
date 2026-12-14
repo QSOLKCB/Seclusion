@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import Mock, call
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from hostile_browser import aim_stick_fraction, observed_aim_pulse, dispatch_combat, walk_route, WalkProgress, clear_target_ray, direction_for, next_shot_ray
+from hostile_browser import aim_stick_fraction, observed_aim_pulse, dispatch_combat, walk_route, fly_horizontal, WalkProgress, clear_target_ray, direction_for, next_shot_ray
 
 
 class HostileBrowserAimTests(unittest.TestCase):
@@ -74,6 +74,32 @@ class HostileBrowserAimTests(unittest.TestCase):
 
 
 class HostileBrowserMovementTests(unittest.TestCase):
+    def test_flight_reacquires_pad_after_braking_overshoot(self):
+        pad = [5, -23.4]
+        driver = Mock()
+        fly_horizontal(pad, until=driver.until)
+        arrived, pilot, timeout, _ = driver.until.call_args.args
+        self.assertEqual(timeout, 180)
+        moving = dict(x='4.9', z='-23.4', airYaw='-1.57', speed='12')
+        self.assertFalse(arrived(moving))
+        self.assertEqual(pilot(moving), ['Space'])
+
+        # Pages job 151278752529 descended here and hit the roof.
+        drift = dict(x='6.123232', z='-22.948214', airYaw='-2.205', speed='0')
+        self.assertFalse(arrived(drift))
+        self.assertIn('d', pilot(drift))
+        aligned = dict(drift, airYaw=str(math.atan2(1.123232, .451786)))
+        self.assertEqual(pilot(aligned), ['w'])
+        self.assertTrue(arrived(dict(moving, speed='0')))
+
+    def test_stopped_shuttle_must_clear_the_garage_wall(self):
+        driver = Mock()
+        fly_horizontal([5, -23.4], until=driver.until)
+        arrived = driver.until.call_args.args[0]
+        # The wall starts at x=7 and contact with the 1.45 m hull is inclusive.
+        self.assertFalse(arrived(dict(x='5.55', z='-23.4', speed='0')))
+        self.assertTrue(arrived(dict(x='5.4', z='-23.4', speed='0')))
+
     def test_intermediate_turns_are_reached_more_precisely_than_destination(self):
         target = [3.2, 24]
         for path in ([target], [[2.6, 21.7], [3.2, 22], target]):

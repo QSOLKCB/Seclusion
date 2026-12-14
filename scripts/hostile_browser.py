@@ -50,6 +50,38 @@ def walk_route(target, *, fight, foot_path, walk_direct, mark, controller_failur
     controller_failure('Walk route exhausted '+str(target))
 
 
+def pos(d):
+    return [float(d['x']), float(d['z'])]
+
+
+def wrap(v):
+    return math.atan2(math.sin(v), math.cos(v))
+
+
+def fly_horizontal(target, *, until):
+    # Garage 09 has 2 m to the wall minus the shuttle's 1.45 m half-width.
+    # Leave 10 cm of clearance and recheck the stopped pose after braking.
+    radius = .45
+
+    def arrived(d):
+        return float(d['speed']) == 0 and math.dist(pos(d), target) < radius
+
+    def pilot(d):
+        x, z = pos(d)
+        distance = math.dist((x, z), target)
+        if distance < radius:
+            return ['Space']
+        delta = wrap(math.atan2(x - target[0], z - target[1]) - float(d['airYaw']))
+        speed = float(d['speed'])
+        braking = distance < speed * speed / 90 + .15 or abs(delta) > .18
+        keys = ['Space'] if braking else ['w'] if speed < min(17, max(1, distance * 2)) else []
+        if abs(delta) > .025:
+            keys.append('a' if delta > 0 else 'd')
+        return keys
+
+    until(arrived, pilot, 180, 'flight ' + str(target))
+
+
 class WalkProgress:
     """Bound active movement by simulated ticks and observable progress."""
     def __init__(self, distance, tick):
@@ -183,8 +215,6 @@ def main():
                         keys(controller(d));wait()
                     controller_failure(label+' timed out')
                 finally:keys()
-            def pos(d):return [float(d['x']),float(d['z'])]
-            def wrap(v):return math.atan2(math.sin(v),math.cos(v))
             def walk_direct(target, arrival_radius):
                 d=state();distance=math.dist(pos(d),target)
                 progress=WalkProgress(distance,int(d['tick']))
@@ -237,11 +267,8 @@ def main():
                 until(lambda d:math.dist(pos(d),target)<1.7,drive,150,'road '+str(target));stop();mark('Road destination',target=target)
             def fly(target,altitude=48):
                 until(lambda d:abs(float(d['altitude'])-altitude)<.5,lambda d:['q' if float(d['altitude'])<altitude else 'z','Space'],45,'altitude')
-                def pilot(d):
-                    delta=wrap(math.atan2(float(d['x'])-target[0],float(d['z'])-target[1])-float(d['airYaw']));distance=math.dist(pos(d),target);speed=float(d['speed'])
-                    braking=distance<speed*speed/90+.15 or abs(delta)>.18
-                    return (['Space'] if braking else ['w'] if speed<min(17,max(1,distance*2)) else [])+(['a' if delta>0 else 'd'] if abs(delta)>.025 else [])
-                until(lambda d:math.dist(pos(d),target)<.65,pilot,180,'flight '+str(target));stop();mark('Air destination',target=target)
+                fly_horizontal(target, until=until)
+                mark('Air destination',target=target)
             def snapshot(name):p.locator('#game').screenshot(path=out/name)
             def contacts():return p.locator('#map').evaluate("e=>JSON.parse(e.dataset.contacts||'[]')")
             def aim_origin(d):
