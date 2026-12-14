@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import * as T from '../../vendor/three/build/three.module.min.js';
+import {pavement,shopfronts,transit} from './afterglow.js';
 import {width, BELT, BELT_WIDTH} from './world.js';
 
 const neon = [0xff694a,0x75dfff,0xfc5682,0xb59aff,0xff9753,0x85ceff,0x56ffe8,0x80ecff,
@@ -63,12 +64,23 @@ function asphalt(road) {
   });
 }
 
-function sky() {
+function sky(detail) {
   return new T.Mesh(new T.SphereGeometry(940,32,20),new T.ShaderMaterial({
-    side:T.BackSide,depthWrite:false,
+    side:T.BackSide,depthWrite:false,uniforms:{detail},
     vertexShader:`varying vec3 dir;
       void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec3 dir;
+      uniform float detail;
+      float hash(vec2 p){
+        vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);
+        return fract((q.x+q.y)*q.z);
+      }
+      float noise(vec2 p){
+        vec2 f=fract(p),i=floor(p);
+        f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
+          mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);
+      }
       void main(){
         vec3 n=normalize(dir);
         float t=max(0.,n.y);
@@ -78,6 +90,16 @@ function sky() {
         float d=length(n-normalize(vec3(-.065,.165,-1.)));
         c+=vec3(.34,.24,.02)*exp(-d*6.);
         if(d<.096 && (t>.15||fract(t*63.)>.23))c=vec3(1.,.68+t, .15+2.*t);
+        if(detail>.5){
+          vec2 p=vec2(atan(n.x,n.z)*3.,t*33.);
+          float cloud=.55*noise(p)+.3*noise(p*2.7)+.15*noise(p*6.);
+          c+=vec3(.28,.11,.055)*exp(-d*4.);
+          c=mix(c,mix(vec3(.91,.32,.32),vec3(.14,.065,.27),smoothstep(.12,.54,t)),
+            .74*smoothstep(.48,.71,cloud)*smoothstep(.03,.21,t));
+          c+=vec3(.24,.13,.05)*smoothstep(.53,.68,cloud)*(1.-smoothstep(.65,.72,cloud));
+          c+=vec3(.09,.08,.015)*(1.-smoothstep(.08,.19,d));
+          c+=.022*(hash(gl_FragCoord.xy)-.5);
+        }
         float stars=fract(sin(dot(floor(n*510.),vec3(56.2,94.4,30.1)))*251.2);
         if(stars>.997)c+=smoothstep(.26,.65,t)*.42;
         gl_FragColor=vec4(c,1.);
@@ -87,15 +109,22 @@ function sky() {
 
 // World-space windows remain the same size on a four-storey depot and a tower.
 // Colours below are authored in display space, like the painted skyline.
-function facades(){
-  return new T.ShaderMaterial({
-    vertexShader:`varying vec3 point,face,tint;
+function facades(detail){
+  const shops=shopfronts(paint);
+  const material=new T.ShaderMaterial({
+    uniforms:{shops:{value:shops},detail},
+    vertexShader:`varying vec3 point,face,tint; varying float frontage;
       void main(){
         point=(instanceMatrix*vec4(position,1.)).xyz;
         face=normal;tint=instanceColor;
+        float span=abs(face.x)>.5?instanceMatrix[2].z:instanceMatrix[0].x;
+        frontage=(uv.x*max(1.,floor(span/10.))+
+          floor(mod(abs(instanceMatrix[3].x+instanceMatrix[3].z),8.)))/8.;
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
-    fragmentShader:`varying vec3 point,face,tint;
+    fragmentShader:`varying vec3 point,face,tint; varying float frontage;
+      uniform sampler2D shops;
+      uniform float detail;
       float hash(vec2 p){
         vec3 q=fract(p.xyx*.1031);
         q+=dot(q,q.yzx+33.33);
@@ -120,11 +149,33 @@ function facades(){
           c=vec3(.08,.08,.145)+accent*(.035+.28*p.y);
           if(p.x<.13)c*=.2;
         }
+        if(detail>.5 && range<380.){
+          float side=point.x+point.z;
+          float rib=fract(side/11.5);
+          vec3 lit=c;
+          if(p.y>.25 && p.y<.81){
+            if(p.x<.22 || abs(p.x-.61)<.018)lit*=.43;
+            lit+=vec3(.18,.08,.04)*smoothstep(.42,.85,p.y);
+            if(fract(point.y*3.)<.19)lit*=.79;
+          }
+          if(p.y<.055)lit+=.09*accent;
+          if(rib<.041)lit=vec3(.07,.06,.14);
+          if(rib<.013 && band>.57)lit=accent*.94;
+          if(point.y<4.5){
+            vec2 shop=vec2(frontage,point.y/4.5);
+            lit=sqrt(texture2D(shops,shop).rgb)+accent*.065;
+          }else if(point.y<8.){
+            lit+=accent*exp(-(point.y-4.5)*1.45)*.72;
+          }
+          c=mix(lit,c,smoothstep(190.,380.,range));
+        }
         if(abs(face.y)>.5)c=vec3(.23,.18,.29);
         c=mix(c,vec3(.78,.395,.48),smoothstep(35.,680.,range));
         gl_FragColor=vec4(c,1.);
       }`
   });
+  material.map=shops;
+  return material;
 }
 
 // Bake fixed transforms by material. Bounding spheres are derived by Three
@@ -166,7 +217,7 @@ function billboard(label) {
 
 export function buildStreets(scene,world) {
   scene.fog=new T.Fog(0xc7657a,38,680);
-  const dome=sky();
+  const detail={value:1},clock={value:0},dome=sky(detail);
   scene.add(dome);
   const floor=asphalt(false);
   floor.wrapS=floor.wrapT=T.RepeatWrapping;floor.repeat.set(128,128);
@@ -174,22 +225,34 @@ export function buildStreets(scene,world) {
   ground.rotation.x=-Math.PI/2;
   scene.add(ground);
   const cube=new T.BoxGeometry(), plane=new T.PlaneGeometry();
-  const wall=batch(scene,cube,facades());
+  const wall=batch(scene,cube,facades(detail));
   const stacks=batch(scene,new T.CylinderGeometry(.38,.5,1,10),new T.MeshBasicMaterial());
   const trim=batch(scene,cube,new T.MeshBasicMaterial());
-  const street=batch(scene,plane,new T.MeshBasicMaterial({map:asphalt(true)}));
-  const junction=batch(scene,plane,new T.MeshBasicMaterial({map:paint(512,512,(g,w,h)=>{
-    g.fillStyle='#27253b';g.fillRect(0,0,w,h);
+  const street=batch(scene,plane,pavement(asphalt(true),detail));
+  const junction=batch(scene,plane,pavement(paint(512,512,(g,w,h)=>{
+    g.fillStyle='#25233b';g.fillRect(0,0,w,h);
     g.strokeStyle='#bc7e56';g.lineWidth=3;g.strokeRect(42,42,428,428);
     g.clip(new Path2D('M42 42 H470 V470 H42 Z'));
     for(let i=-512;i<512;i+=84){
       g.beginPath();g.moveTo(i,0);g.lineTo(i+512,512);
       g.moveTo(i,512);g.lineTo(i+512,0);g.stroke();
     }
-  })}));
+  }),detail));
   const markings=batch(scene,plane,new T.MeshBasicMaterial());
   const signs=['ARCADE','TURBINE','MOTEL','TRANSIT','NOVA','DRIVE','RADIO 09','BAZAAR']
     .map(s=>batch(scene,plane,new T.MeshBasicMaterial({map:billboard(s)}),false));
+  // Backlit blade signs above the pavement, over the cab clearance.
+  const blades=['CLUB','WAVE','BEDS','TAPE'].map(word=>{
+    const art=paint(96,384,(g,w,h)=>{
+      g.fillStyle='#110d25';g.fillRect(0,0,w,h);
+      g.strokeStyle='white';g.lineWidth=4;g.strokeRect(4,4,w-8,h-8);
+      g.fillStyle='white';g.textAlign='center';g.font='900 68px monospace';
+      g.shadowColor='white';g.shadowBlur=9;
+      for(let j=0;j<4;j++)g.fillText(word[j],48,86+68*j);
+      for(let i=0;i<3;i++)g.fillRect(21,318+i*13,54,5);
+    });
+    return batch(scene,plane,new T.MeshBasicMaterial({map:art}),false);
+  });
   const flat=(b,x,z,w,d,yaw=0,tint=0xffffff,y=.025)=>b.add(x,y,z,w,d,1,tint,yaw,-Math.PI/2);
   for (const [i,x] of world.axes.entries()) {
     const w=width(i);
@@ -251,6 +314,12 @@ export function buildStreets(scene,world) {
       trim.add(x,h+29,z,1.5,1,1.5,0xff4252);
       for (const s of [-1,1]) trim.add(x+s*(w/2-.35),y+3,z+side*d/2,.7,h-6,.7,color);
     }
+    if(h>=12 && id%3!==1){
+      const label=blades[id%4],tint=[0xff518c,0xffb144,0x44efff,0xcb89ff][id%4];
+      const px=x-side*(w/2+1.7);
+      trim.add(px,10,z,3.5,10,.44,0x1b142d);
+      for(const s of [-1,1])label.add(px,10,z+s*.24,3.4,9.9,1,tint,s<0?Math.PI:0);
+    }
     const sign=signs[(style+id)%signs.length];
     const level=Math.min(8.4,h-2);
     sign.add(x,level,z+side*(d/2+.12),21,4,1,color,side<0?Math.PI:0);
@@ -262,7 +331,9 @@ export function buildStreets(scene,world) {
     }
   }
   // Elevated light rail over the central junctions. All beams clear the cab.
-  for(const z of [-1690,-840,-134,650,1600]){
+  const lines=[-1690,-840,-134,650,1600];
+  const updateTransit=transit(scene,lines,clock,detail);
+  for(const z of lines){
     trim.add(0,14,z,4096,2,6,0x231831);
     for (const side of [-1,1]) {
       trim.add(0,14.4,z+side*3,4096,.26,.2,0xff6479);
@@ -271,6 +342,12 @@ export function buildStreets(scene,world) {
         signs[3].add(x+100,12,z+side*3.1,20,3.6,1,0x91f6ff,side<0?Math.PI:0);
     }
   }
-  for(const b of [wall,stacks,trim,street,junction,markings,...signs]) b.finish();
-  return dome;
+  for(const b of [wall,stacks,trim,street,junction,markings,...signs,...blades]) b.finish();
+  const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  return (camera,tick,retro)=>{
+    dome.position.copy(camera.position);
+    detail.value=retro?0:1;
+    clock.value=reduced?.matches?0:tick/60;
+    updateTransit();
+  };
 }

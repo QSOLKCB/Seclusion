@@ -7,6 +7,9 @@ const rows=[
  ['street','Neon Arteries',12,[40,43,35,38],[0,12,7,15,12,7,3,10],[0,3,6,8,10,14]],
  ['annex','Containment Breach',10,[38,38,41,37],[0,1,7,6,12,6,1,10],[0,2,4,6,8,10,12,14]],
  ['air','Above the Wall',15,[45,41,48,43],[0,7,12,14,19,14,12,7],[0,4,7,8,12,15]],
+ ['relay','Midnight Relay',9,[38,34,41,36],[0,7,10,14,12,10,7,3],[0,3,4,6,8,11,12,15]],
+ ['glass','Glass Harbour',16,[41,36,38,34],[7,12,14,10,3,7,0,3],[0,5,8,12,14]],
+ ['shift','Double Shift',11,[33,36,40,38],[12,12,3,7,10,15,14,7],[0,2,4,7,8,10,12,14,15]],
  ['deck','Stillwater',20,[33,36,40,35],[0,3,7,12,10,7,3,14],[0,8]]
 ];
 export const TRACKS=Object.freeze(Object.fromEntries(rows.map(([id,title,step,roots,lead,drums])=>[id,Object.freeze({id,title,step,roots:Object.freeze(roots),lead:Object.freeze(lead),drums:Object.freeze(drums),loopTicks:step*16*PHRASES})])));
@@ -25,9 +28,19 @@ export function phrase(id,index){
   events.push({id:events.length+1,channel,start:n*step,duration,gate:Math.max(1,Math.floor(duration*.70)),period:period(note,sample.length),volume,attack,decay,sustain,release,loop:true,sample});
  }
  for(let n=0;n<16;n++){
-  if(n%2===0)add(0,n,2,root+(n===14?7:0),wave.bass,34,1,3,9,3);
-  if(id!=='garage'||n%2===0)add(1,n,1,root+24+t.lead[(n+index*2)%8],wave.lead,19,1,2,8,2);
-  if(n%4===0)add(2,n,4,root+12+(n%8===4?7:3),wave.arp,15,5,4,7,4);
+  if(id==='shift'){
+   if([0,3,6,8,11,14].includes(n))add(0,n,2,root+(n%8===3?12:0),wave.bass,36,1,3,9,3);
+   if(n%4!==2)add(1,n,1,root+24+t.lead[(n+index)%8],wave.arp,18,1,2,6,3);
+   if(n%4===2)add(2,n,2,root+19,wave.lead,14,2,2,5,2);
+  }else if(id==='glass'){
+   if(n%4===0)add(0,n,4,root,wave.bass,35,3,4,10,5);
+   if(n%2===0)add(1,n,2,root+24+t.lead[n/2],wave.bass,29,3,4,8,4);
+   if(n%2)add(2,n,1,root+12+t.lead[(n+index)%8],wave.lead,12,2,3,4,3);
+  }else{
+   if(n%2===0)add(0,n,2,root+(n===14?7:0),wave.bass,34,1,3,9,3);
+   if(id!=='garage'||n%2===0)add(1,n,1,root+24+t.lead[(n+index*2)%8],wave.lead,19,1,2,8,2);
+   if(n%4===0)add(2,n,4,root+12+(n%8===4?7:3),wave.arp,15,5,4,7,4);
+  }
   if(t.drums.includes(n))add(3,n,1,n%4===0?31:47,wave.noise,n%4===0?27:15,0,1,2,1);
  }
  return createChipAudio({frames,clock:'pal',filter:id==='deck'?'led-approx':'off',events});

@@ -1,0 +1,57 @@
+{
+  "bun": "1.4.5",
+  "engine": "JavaScriptCore",
+  "inspectorHash": "38ad1b1673a542dddfe6e574cd76a828dd410f5e33e3b80a0360ff1641165bf2",
+  "profile": "compact",
+  "models": [
+    {
+      "kind": "cab",
+      "variant": 0,
+      "triangles": 1890,
+      "bytes": 205360,
+      "sha256": "4f7a53bb6a7adaed0e78fd3f7d54f0218406829e8e8c7d8c0e347d80d15b7a00"
+    },
+    {
+      "kind": "ram",
+      "variant": 0,
+      "triangles": 1174,
+      "bytes": 128032,
+      "sha256": "dabf16f0389fc6197581e524b3aeb438b9cad191d4f5f407fb004535b9a4bcfc"
+    },
+    {
+      "kind": "gunner",
+      "variant": 0,
+      "triangles": 1126,
+      "bytes": 122844,
+      "sha256": "0dba9791c39f0f1f67a8c1eeac215349f985c83b79a0a92ae0462b87670bd81c"
+    },
+    {
+      "kind": "traffic",
+      "variant": 0,
+      "triangles": 898,
+      "bytes": 98216,
+      "sha256": "af22ab2d42f08150d4b6b39b5c6f1be5f5b4a7704a09516b1213fb8bd9e6d556"
+    },
+    {
+      "kind": "traffic",
+      "variant": 1,
+      "triangles": 898,
+      "bytes": 98216,
+      "sha256": "aae3f5f2a95eb76aa8d9e9b6e3f3f91d590d3452c7da18b8ffa7bb1fa506aa98"
+    },
+    {
+      "kind": "traffic",
+      "variant": 2,
+      "triangles": 982,
+      "bytes": 107288,
+      "sha256": "21b235ec632920ee0349ae89ede0c2cd4d0daf4e9de8fa8ff913188726e4d3bf"
+    },
+    {
+      "kind": "traffic",
+      "variant": 3,
+      "triangles": 934,
+      "bytes": 102104,
+      "sha256": "b29931b33669e28465b0f30d5ec66d560a7dc72fbebdaeebc0a47223ccc9dbb6"
+    }
+  ]
+}

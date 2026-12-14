@@ -8,6 +8,8 @@ The current owner-directed sequence is [Playability → Genesis → Hostile City
 
 ## Open Streets review candidate
 
+Afterglow adds a v4 driving edition, adjustable controls, six visiting riders, three radio tracks, civilian protection, a five-fare garage unlock and [new presentation options](docs/OPEN-STREETS.md#afterglow). The story campaign and its separate Reconstruction proposal retain their existing scope. Physical controller checks, native performance, review and owner acceptance remain open.
+
 [Open Streets](docs/OPEN-STREETS.md) puts a driving-first shift at the main entrance. Night Fares adds a choice of passengers, optional tips, off-duty driving, a garage funded by fares and recovery after a wreck. It preserves the three-domain story and historical driving rules. Native hardware, independent review and owner acceptance are separate gates.
 
 ## Release map

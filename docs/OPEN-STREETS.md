@@ -1,5 +1,43 @@
 # Open Streets
 
+## Afterglow
+
+**Start shift** opens the v4 edition. Vera Lux still makes the first trip to Radio Arcade. One of the three offers now features a visiting worker. Malik Flux, Tess Ion, Jax Okoro, Rei Static, Vik Serrano and Zia Coil rotate with each successful delivery. The 16 locals and six visitors make 11 men and 11 women. A single board has three offers, so individual boards and rides needn't split evenly.
+
+![An elevated train over Neon Mile and wet pavement](images/afterglow.jpg)
+
+### Driver setup
+
+Open **Esc → Controls, sound & backups**. Settings are local to this browser and independent of shift recordings. The speaker always starts muted. Select **Enable sound** or the speaker and use **N** to skip to a fixed tune. Night rotation changes every minute of shift time. It plays Neon Arteries, Midnight Relay, Glass Harbour and Double Shift. Adjust music and effects separately.
+
+Balanced keeps low-speed turns and reduces full-speed steering by 12%. Steady reduces it by 28%. Original uses the previous digital response. The two assisted modes turn fractional stick travel into whole steering steps at 60 Hz, clearing the remainder on release or reversal. Cab acceleration, brakes, pivot, road geometry and fare calculations are unchanged. Touch driving adds a separate **Stop** pedal.
+
+Choose the first available standard controller or an explicit browser slot from 1 to 4. Release all buttons and centre the steering stick. Set a 10%, 16%, 24% or 32% dead zone for the sticks. Original also retains the old 30% steering threshold.
+
+| Layout | Drive / reverse | Fire / brake | Steer / aim |
+| --- | --- | --- | --- |
+| Triggers | RT / LT | A / X | Left / right stick |
+| Arcade | A / B | RT / X | Left / right stick |
+| Southpaw | RT / LT | A / X | Right / left stick |
+
+D-pad left/right also steer. Up cycles equipment, Down changes music. Press the steering stick to switch camera or the aiming stick to reset assist. Y toggles cockpit, Select opens the map, Start pauses, LB opens dispatch and RB opens the garage. In dialogs, use Up/Down to move, Left/Right to adjust, A to confirm and B to return. The browser may require a keyboard or touch gesture for audio, downloads and file selection.
+
+### Traffic and Comet
+
+During an alert, nearby civilian drivers ease toward the shoulder and stop before driving into a stationary cab. A civilian crossing the line of fire screens a target in either direction. A clear alternative hostile can still be selected. A withheld shot spends no charge, adds no heat and keeps a quiet tip intact. Driving into traffic still slows the cab and can cost hull. The game recycles the civilian slot without a blast or kill credit.
+
+After five paid fares, **G → Comet** costs 950 CR between rides. **4** selects it once owned. Each volley resolves up to two unobstructed hostile locks under 210 m. Flash and exhaust are cosmetic, with no splash damage. A volley counts as one shot and one successful hit, even when it removes two hostiles. No lock means no launch. Changing equipment keeps the 72-tick recharge.
+
+To try the unlock immediately, open **Esc → Controls, sound & backups → Import shift** and choose [the five-fare test drive](evidence/open-streets/comet-drive.json) from the offline package. Save your current drive first. Import replaces the active drive without writing to either local slot. The test drive uses seed 2096, tick 10,059, with 260 CR left after fitting Comet. It was recorded using the public controls in the five-fare regression.
+
+### Presentation and verification
+
+Afterglow uses the existing Three.js r180 pin. Shop lights, patrons and signs are drawn into a reusable atlas. A single instanced train batch moves along the five existing elevated routes using shift time. Reduced motion freezes the trains. The wet road shader approximates reflected neon without drawing a second scene. Retro caps the drawing buffer at 960 × 600 and skips trains, shopfronts, streaks and cloud shading. Afterglow caps it at 1920 × 1080. Neither setting adds simulated actors. The extra graphics still require GPU work.
+
+[Updated FOUNDRY vehicle inspection](evidence/open-streets/afterglow-vehicles.json) uses the same compact budget and pinned inspector as the original seven meshes. Free-Vector at `e688138aaec0067c8d4545cde40063645b95e86e` provided visual direction only. All new art and music were authored here. The screenshot is a local Chromium render.
+
+The v4 flag belongs to the verified starting state. The action table preserves indexes 0–13 and appends Comet at 14. **SHIFT-COMET** rejects ownership before five fares or outside v4 at ledger commit. A rejected purchase leaves state and history unchanged. The tests in `shift-afterglow.test.js` cover early and duplicate purchase, tampering, a five-fare drive, civilian occlusion, dual locks, steering and 1,000 dispatch projections. The browser gate drives both v3 and v4, then uses a synthetic standard controller to check neutral entry, menus, Arcade controls, disconnect and settings persistence. Physical hardware and owner playthrough remain separate checks.
+
 ## Night Fares
 
 Select **Start shift** or open [the driving page](../shift/). Hold **W** to drive straight through the gold pickup 65 m ahead. Vera Lux needs a ride to Radio Arcade. Keep going until you reach the teal drop. You can make the trip without firing. It pays 220 CR plus a possible 50 CR tip. At the first drop you can afford either rapid fire or armour.
@@ -20,13 +58,14 @@ Missing a tip still pays the quoted fare. Hits and takedowns pay nothing. Firing
 
 ### Garage
 
-Press **G** or tap **Garage** between rides. Buy in any order. Purchases take effect immediately and last for this shift. **X** or the weapon name cycles through owned weapons, even with a passenger aboard. **1**, **2** and **3** select Pulse, Arc and Nova directly.
+Press **G** or tap **Garage** between rides. Buy in any order. Purchases take effect immediately and last for this shift. **X** or the weapon name cycles through owned weapons, even with a passenger aboard. **1**, **2**, **3** and **4** select Pulse, Arc, Nova and Comet directly.
 
 | Upgrade | CR | Effect |
 | --- | ---: | --- |
 | Pulse | Included | Steady cyan bursts |
 | Arc | 180 | Fast violet discharges |
 | Nova | 450 | Four times the damage per burst with a longer recharge |
+| Comet (v4) | 950 | Twin hostile locks after five fares |
 | Street brakes | 140 | 50% more braking power |
 | Armour | 220 | Halves incoming fire and traffic damage, rounded up. Wall impacts still hurt. |
 | Overdrive | 320 | Stronger acceleration and 180 km/h top speed |
@@ -63,13 +102,13 @@ The sight shows the type, distance and health of the selected car. Gold marks a 
 
 ### Recording compatibility
 
-Night Fares uses **v3** for new shifts. Purchases, rider selection, release, off-duty driving, weapon changes and towing are recorded in order alongside driving inputs. A transaction uses `!` followed by one base-36 index into `ACTIONS` in `src/shift/fares.js`. It consumes no driving tick or cooldown. The limit is 4,096 ordinary transactions plus a separate allowance of 1,080 tows and a total of 475,120 bytes. An invalid or unaffordable transaction rejects the recording. Older builds cannot load v3. Export before switching builds.
+Afterglow uses **v4** for new shifts. [Night Fares](../shift/?night) keeps **v3**. Both use the same recording bounds. Earlier builds cannot read v4. Purchases, rider selection, release, off-duty driving, weapon changes and towing are recorded in order alongside driving inputs. A transaction uses `!` followed by one base-36 index into `ACTIONS` in `src/shift/fares.js`. It consumes no driving tick or cooldown. The limit is 4,096 ordinary transactions plus a separate allowance of 1,080 tows and a total of 475,120 bytes. An invalid or unaffordable transaction rejects the recording. Older builds cannot load v3. Export before switching builds.
 
-Use [classic mode](../shift/?classic) for the original circuit. Loading a v1 or v2 recording also selects those rules. A fare pays 150 CR and restores up to 30 hull, hits score 5 CR and takedowns score 25 CR. A wreck ends a classic shift. Camera selection is local to the view. A v1 drive stays v1 until the first manual firing input, even during cooldown, which creates a v2 recording. All three versions share a save slot and backup. Return to the title screen and select **Start shift** for Night Fares.
+Use [classic mode](../shift/?classic) for the original circuit. Loading a v1 or v2 recording also selects those rules. A fare pays 150 CR and restores up to 30 hull, hits score 5 CR and takedowns score 25 CR. A wreck ends a classic shift. Camera selection is local to the view. A v1 drive stays v1 until the first manual firing input, even during cooldown, which creates a v2 recording. All four versions share a save slot and backup. Return to the title screen and select **Start shift** for Night Fares.
 
-Each firing command can specify a horizontal bearing in quarter degrees from −240 to +240 steps. Positive turns right. The glass limits travel to the visible width or 60 degrees on either side, whichever is smaller. The preview and simulation share the same query. The shot uses the cab pose after that tick's movement. Manual selection favours the most aligned visible hostile within five degrees or 1.1 m of the sight line. Ties prefer nearer targets, then slot order. The range stays under 145 m. Buildings block fire.
+Each firing command can specify a horizontal bearing in quarter degrees from −240 to +240 steps. Positive turns right. The glass limits travel to the visible width or 60 degrees on either side, whichever is smaller. The preview and simulation share the same query. The shot uses the cab pose after that tick's movement. Manual selection favours the most aligned visible hostile within five degrees or 1.1 m of the sight line. Ties prefer nearer targets, then slot order. The range stays under 145 m except for Comet. Buildings block fire.
 
-The v2 and v3 streams retain ordinary one-byte commands and prefix a manual command with `~`, followed by its fire command and two lowercase base-36 digits for the bearing plus 240. The decoder verifies version, command boundaries, fire bit, bearing and tick count before replay. All formats cap the drive at 108,000 ticks. Maximum file sizes are 140,768 bytes for v1 and 464,768 bytes for v2. A failed import leaves the accepted run unchanged. The tests in `shift-aim-replay.test.js` and `shift-aim.test.js` cover the archived Chromium recording, malformed input, all bearings, mixed versions, walls, cooldown, projection and target choice. The packaged browser test adds a cockpit drive and manual export/import after the original checks.
+The v2, v3 and v4 streams retain ordinary one-byte commands and prefix a manual command with `~`, followed by its fire command and two lowercase base-36 digits for the bearing plus 240. The decoder verifies version, command boundaries, fire bit, bearing and tick count before replay. All formats cap the drive at 108,000 ticks. Maximum file sizes are 140,768 bytes for v1 and 464,768 bytes for v2. A failed import leaves the accepted run unchanged. The tests in `shift-aim-replay.test.js` and `shift-aim.test.js` cover the archived Chromium recording, malformed input, all bearings, mixed versions, walls, cooldown, projection and target choice. The packaged browser test adds a cockpit drive and manual export/import after the original checks.
 
 ## Scope and integration
 
@@ -92,7 +131,7 @@ One `Shift` owns the accepted state. Coordinates are X/Z metres, Y up, yaw 0 tow
 | SHIFT-LEDGER | In classic mode the current stop must follow the fare count and occupancy. Credits equal the sum of fares, hits and takedowns. | Two-trip replay, all 16 districts, 17th fare and tampered save fixtures. |
 | SHIFT-OFFERS | At construction and each new dispatch, three distinct riders and six unique stops must agree with district, distance, price, tip and timer. Reject invalid offers before publication. | `shift-fares.test.js` corrupts a price and destination and cycles 1,000 choices. |
 | SHIFT-PAYOUT | A completed ride pays the quoted base and eligible tip once, marks the drop district and restores up to 25 hull before commit. Reject a mismatched receipt. | First drop, tip boundaries, district repeat and eight-fare drive in `shift-fares.test.js`. |
-| SHIFT-METER | Before each v3 tick or transaction commits, check passenger and target, balance against receipts and spending, equipped parts, patrol timer and tow count. Reject discrepancies. | Invalid ledger and gear, unaffordable service, tow, duplicate purchase and replay tampering in `shift-fares.test.js`. |
+| SHIFT-METER | Before each v3 or v4 tick or transaction commits, check passenger and target, balance against receipts and spending, equipped parts, patrol timer and tow count. Reject discrepancies. | Invalid ledger and gear, unaffordable service, tow, duplicate purchase and replay tampering in `shift-fares.test.js`. |
 
 Internal tick or transaction failure latches the error and retains the last frozen state and command history. The browser stops input and sound and offers export, load and restart. A shift stores a maximum of 108,000 driving commands, engine and content identities, seed, initial checksum, full result and recording checksum. FNV-1a detects accidental changes only. Restore requires exact canonical replay. Graphics never authorize rewards. Each view owns its geometry, materials, textures and renderer, disposing shared resources once on replacement or context loss.
 

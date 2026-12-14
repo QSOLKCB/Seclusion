@@ -130,6 +130,29 @@ function taxi(body, lights) {
   body.box(black,0,1.065,1.55,1.8,.065,.21);
   body.box(gold,0,1.102,1.55,1.81,.022,.2);
   lights.box(red,0,1.065,1.659,.66,.028,.012);
+  function decal(rgb,x,y,w,h,z){
+    body.face(rgb,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z]);
+  }
+  // Louver highlights, enamel pinstripes, recessed rear vents and
+  // a checker belt. All stay in the original two draw streams.
+  for(const s of sides){
+    for(let j=0;j<5;j++){
+      decal(steel,s*(.28+j*.086),.867,.042,.054,1.801);
+      for(let k=0;k<2;k++){
+        const x=s*(.295+j*.091+k*.045);
+        decal(black,x,.465+.046*k,.045,.045,1.813);
+      }
+    }
+    lights.box(0xffef89,s*.422,1.119,1.62,.78,.006,.014);
+    body.box(steel,s*.65,.302,1.774,.18,.066,.11);
+    lights.box(0x59e3ff,s*.58,.356,1.853,.18,.018,.01);
+    body.box(black,s*.406,.28,1.77,.055,.20,.12);
+    body.box(steel,s*.702,1.36,.59,.04,.04,.10);
+  }
+  for(let j=1;j<=5;j++){
+    const t=j/6;
+    body.box(0x638197,0,1.452-.48*t,.52+.81*t,1.11+.215*t,.014,.016);
+  }
   body.box(black,0,.415,-1.81,.98,.14,.07);
   for (let i=-3; i<=3; i++) body.box(steel,i*.124,.415,-1.846,.054,.135,.011);
 }
@@ -162,6 +185,8 @@ export function makeCar(kind, variant = 0) {
   }
   for (const s of sides) {
     for (const z of [-1.18,1.16]) wheel(body,s,z,cab ? gold : chrome,ram);
+    body.box(steel,s*.934,.69,.37,.045,.055,.29);
+    lights.box(traffic?0x83dfff:cab?0xffce61:red,s*.99,.39,0,.015,.031,1.31);
     body.box(black,s*.95,.375,0,.07,.14,1.57);
     lights.box(frost,s*.51,.65,-1.838,.39,.08,.024);
     for (let j=0; j<3; j++) {

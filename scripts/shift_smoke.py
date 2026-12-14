@@ -278,8 +278,11 @@ def drive(page, base, out, checks):
     assert page.evaluate(slots, SLOT) == before_failure
 
 
-def night_fares(page, base, out, checks):
-    night = checks['night'] = {}
+def night_fares(page, base, out, checks, legacy=False):
+    if legacy:
+        out = out / 'legacy'
+        out.mkdir()
+    night = checks['night' if legacy else 'afterglow'] = {}
     press = page.keyboard.press
     road = page.locator('#road')
     desk = page.locator('#desk')
@@ -303,9 +306,12 @@ def night_fares(page, base, out, checks):
         localStorage.removeItem(key);
         localStorage.removeItem(key + '.backup');
     }""", SLOT)
-    page.goto(base)
-    page.click('#drive')
-    page.wait_for_url(base + 'shift/')
+    if legacy:
+        page.goto(base + 'shift/?night')
+    else:
+        page.goto(base)
+        page.click('#drive')
+        page.wait_for_url(base + 'shift/')
     page.wait_for_selector('#road[data-active="true"]')
     initial = night['start'] = state()
     assert initial['weapon'] == 'pulse' and initial['selected'] == '0'
@@ -379,7 +385,7 @@ def night_fares(page, base, out, checks):
     recording = out / 'night.json'
     download.value.save_as(recording)
     data = json.loads(recording.read_text())
-    assert data['rules'] == 'seclusion.shift.v3'
+    assert data['rules'] == ('seclusion.shift.v3' if legacy else 'seclusion.shift.v4')
     assert data['result']['tick'] == int(saved['tick'])
 
     # Restart first, so a rejected or ineffective import cannot pass on stale state.
@@ -402,6 +408,86 @@ def night_fares(page, base, out, checks):
     assert digest(replay.value.path()) == night['portableSha256']
 
 
+def driver_setup(page, base, package, checks):
+    """A synthetic standard pad exercises the same polling path as a controller."""
+    page.goto(base + 'shift/')
+    page.wait_for_selector('#road[data-active="true"]')
+    page.evaluate("""() => {
+      const pad = {mapping:'standard', connected:true, index:0, id:'fixture',
+        axes:[0,0,0,0], buttons:Array.from({length:16},()=>({pressed:false}))};
+      pad.buttons[0].pressed=true;
+      window.pad=pad;
+      Object.defineProperty(navigator,'getGamepads',{value:()=>[pad]});
+    }""")
+
+    def frames():
+        page.evaluate("() => new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
+
+    def button(index, down):
+        page.evaluate("([i,v]) => {window.pad.buttons[i].pressed=v}", [index, down])
+        frames()
+
+    def tap(index):
+        button(index, True)
+        button(index, False)
+
+    road = page.locator('#road')
+    frames()
+    assert road.get_attribute('data-shots') == '0'
+    button(0, False)
+    tap(4)
+    assert page.locator('#offers').is_visible()
+    assert 'Malik Flux' in page.locator('#offers').text_content()
+    tap(13)
+    tap(1)
+    assert road.get_attribute('data-active') == 'true'
+    tap(5)
+    assert page.locator('[data-service="comet"]').is_disabled()
+    tap(1)
+    tap(9)
+    page.locator('#menu summary').click()
+    for field, value in [('steering', 'steady'), ('layout', 'arcade'), ('zone', '0.24'),
+                         ('detail', 'retro'), ('station', 'glass')]:
+        page.select_option('#' + field, value)
+    page.click('#listen')
+    page.wait_for_selector('#sound[aria-pressed="true"]')
+    assert road.evaluate('e=>e.width') <= 960
+    tap(9)
+    button(0, True)
+    page.wait_for_function("Number(document.querySelector('#road').dataset.z)<0")
+    assert road.get_attribute('data-shots') == '0'
+    button(0, False)
+    tap(7)
+    assert int(road.get_attribute('data-shots')) > 0
+    tap(13)
+    assert page.locator('#station').input_value() == 'shift'
+    page.evaluate("""() => {
+      const e = new Event('gamepaddisconnected');
+      e.gamepad=window.pad;
+      window.pad.connected=false;
+      window.dispatchEvent(e);
+    }""")
+    assert page.locator('#menu').is_visible()
+    page.reload()
+    page.wait_for_selector('#road[data-active="true"]')
+    assert page.locator('#layout').input_value() == 'arcade'
+    assert page.locator('#station').input_value() == 'shift'
+    assert page.locator('#sound').get_attribute('aria-pressed') == 'false'
+    page.keyboard.press('Escape')
+    sample = package / 'docs/evidence/open-streets/comet-drive.json'
+    page.locator('#file').set_input_files(sample)
+    page.wait_for_selector('#road[data-active="false"][data-weapon="comet"][data-fares="5"]')
+    assert road.get_attribute('data-credits') == '260'
+    page.click('#resume')
+    page.keyboard.down('f')
+    try:
+        page.wait_for_function("Number(document.querySelector('#road').dataset.hits)>0")
+    finally:
+        page.keyboard.up('f')
+    checks['comet'] = digest(sample)
+    checks['syntheticPad'] = {'device': 'standard fixture', 'settingsRestored': True}
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--package', type=Path, required=True)
@@ -421,7 +507,9 @@ def main():
             report['chromium'] = page.context.browser.version
             try:
                 drive(page, base, out, report['checks'])
+                night_fares(page, base, out, report['checks'], legacy=True)
                 night_fares(page, base, out, report['checks'])
+                driver_setup(page, base, package, report['checks'])
             except Exception:
                 try:
                     report['failureState'] = page.evaluate("""() => ({

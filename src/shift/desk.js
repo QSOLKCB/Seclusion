@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import {RIDERS,drawPortrait} from './riders.js';
+import {CAST,drawPassenger,passengerId} from './riders.js';
 import {KITS,actionCost,quote,rejection} from './fares.js';
 import {DISTRICTS,districtAt} from './world.js';
 
@@ -24,12 +24,12 @@ function tipText(s,i,cost){
 export function radio(s,world){
   $('radio').hidden=!s.offers;
   if(!s.offers)return;
-  const offer=s.offers[s.selected], rider=RIDERS[offer.rider], cost=quote(s,world);
+  const id=passengerId(s), rider=CAST[id], cost=quote(s,world);
   const face=$('face');
   face.hidden=s.roaming;
-  if(!s.roaming && face.dataset.rider!==String(offer.rider)){
-    drawPortrait(face,offer.rider);
-    face.dataset.rider=offer.rider;
+  if(!s.roaming && face.dataset.rider!==String(id)){
+    drawPassenger(face,id);
+    face.dataset.rider=id;
   }
   $('ride-type').textContent=s.roaming?'Off duty':(s.carrying?'On board':'B Fares')+' · '+cost.base+' CR';
   $('heat').hidden=s.hotUntil<=s.tick;
@@ -41,10 +41,10 @@ export function radio(s,world){
 }
 
 function rideRow(s,world,i){
-  const offer=s.offers[i],rider=RIDERS[offer.rider],cost=quote(s,world,i);
+  const offer=s.offers[i],id=passengerId(s,i),rider=CAST[id],cost=quote(s,world,i);
   const pick=world.stops[offer.pickup],drop=world.stops[offer.drop];
   const row=button('fare'+i),face=node('canvas'),body=node('div'),pay=node('div');
-  drawPortrait(face,offer.rider);
+  drawPassenger(face,id);
   const distance=Math.round(Math.hypot(...pick.position.map((v,j)=>v-s.vehicle.position[j])));
   const selected=i===s.selected && !s.roaming;
   row.setAttribute('aria-pressed',String(selected));
@@ -81,10 +81,10 @@ export function showDesk(s,world,tab,message=''){
   if(shopping){
     $('brief').textContent=s.carrying?'Switch owned weapons now. Finish the ride before buying.':
       'Spend fare money between rides. Purchases last for this shift.';
-    $('parts').replaceChildren(...Object.keys(KITS).map(id=>kitRow(s,id)));
+    $('parts').replaceChildren(...Object.keys(KITS).filter(id=>s.afterglow || id!=='comet').map(id=>kitRow(s,id)));
   }else{
     const rows=s.carrying?[s.selected]:[0,1,2];
-    $('brief').textContent=s.carrying?'“'+RIDERS[s.offers[s.selected].rider].line+'”':
+    $('brief').textContent=s.carrying?'“'+CAST[passengerId(s)].line+'”':
       'Cross the gold ring to board. Drop off in teal. Fares include 40 CR for a new district. Tips are extra.';
     const opt=button(s.carrying?'release':'roam');
     opt.textContent=s.carrying?'End ride without pay':s.roaming?'Off duty':'Go off duty · free drive';

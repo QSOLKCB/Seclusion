@@ -34,7 +34,7 @@ export function drawSight(canvas,state,world,aim,project){
   g.clearRect(0,0,w,h);
   g.font='bold '+(w<600?10:12)+'px monospace';
   g.textBaseline='middle';g.textAlign='center';
-  const {target,range,dx,dz}=sight(state,world,aim);
+  const {target,range,dx,dz,hold}=sight(state,world,aim);
   const lock=state.actors[target], [x,z]=state.vehicle.position;
   const [u,v]=lock?project(lock.position[0],1.1,lock.position[1]):project(x+dx*100,1.405,z+dz*100);
   const cx=Math.max(22,Math.min(w-22,w*u)),cy=h*v;
@@ -71,6 +71,7 @@ export function drawSight(canvas,state,world,aim,project){
       g.fillStyle=i<lock.hp?rose:'#544860';g.fillRect(start+1,cy-r-12,10,4);
     }
   }
+  if(hold && !text)label(g,labelX,cy+r+17,hold.toUpperCase(),gold);
   if(text)label(g,labelX,cy+r+17,text,hit?gold:ice);
   if(hurt){
     const [a,b]=hurt.from, yaw=state.vehicle.yaw;

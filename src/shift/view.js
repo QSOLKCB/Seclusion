@@ -28,6 +28,7 @@ function vehicle(kind,variant,glow) {
   if(kind==='cab'){
     car.add(light(glow,0x92deff,7,15,0,-4.9,.29));
     for(const x of [-.64,.64]) car.add(light(glow,0xff2348,1.45,5,x,1.93,.65));
+    car.add(light(glow,0x42d8ff,4.6,4.9,0,.2,.22));
   } else if(kind!=='traffic'){
     car.add(light(glow,0xff2444,6,7,0,0,.5));
     const marker=new T.Mesh(new T.ConeGeometry(.7,.9,4),new T.MeshBasicMaterial({color:0xff234e}));
@@ -86,7 +87,7 @@ function bonnet(){
   return {group,light};
 }
 
-export function openView(canvas,world,initial) {
+export function openView(canvas,world,initial,options={}) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.08,1080);
   function dispose(){
@@ -121,7 +122,7 @@ export function openView(canvas,world,initial) {
     function resize(){
       const {clientWidth:w,clientHeight:h}=canvas;
       if(!w||!h)return;
-      const scale=Math.min(devicePixelRatio,1600/w,1000/h);
+      const scale=options.detail==='retro'?Math.min(1,960/w,600/h):Math.min(devicePixelRatio,1920/w,1080/h);
       renderer.setSize(Math.round(w*scale),Math.round(h*scale),false);
       camera.aspect=w/h;camera.updateProjectionMatrix();
     }
@@ -158,7 +159,7 @@ export function openView(canvas,world,initial) {
       else if(hood)camera.position.set(x-.45*Math.sin(yaw),1.54,z-.45*Math.cos(yaw));
       else camera.position.set(rear[0],3.5,rear[1]);
       if(!wreck)camera.rotation.set(inside||hood?-.065:-.17,yaw,0,'YXZ');
-      sky.position.copy(camera.position);
+      sky(camera,state.tick,options.detail==='retro');
       renderer.render(scene,camera);
       return inside?'cockpit':hood?'hood':'chase';
     }

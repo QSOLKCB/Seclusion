@@ -144,6 +144,18 @@ export function effects(scene) {
     const length=Math.hypot(x-a,z-b);
     if (length<.01) return;
     const dx=(x-a)/length,dz=(z-b)/length;
+    if(weapon==='comet'){
+      // A brief head and a fading exhaust ribbon trace each resolved lock.
+      const t=quiet?1:Math.min(1,(age+1)/6), fade=1-age/18;
+      pose.rotation.set(0,0,0);
+      for(let i=0;i<=12;i++){
+        const f=t*(1-i/14), r=(.28-i*.014)*fade;
+        const y=1.2+(quiet?0:2.6*f*(1-f));
+        put(sparks,a+dx*length*f,y,b+dz*length*f,r,r,r,i?0xafff54:0xffffff);
+        if(!quiet && !(i%3))put(bloom,a+dx*length*f,y,b+dz*length*f,r*3,r*3,r*3,0xbcff40);
+      }
+      return;
+    }
     const strength=unit(1-age/(heavy?9:5));
     const radius=(heavy?.116:arc?.041:.054)*strength;
     const start=Math.min(length*.24,1.64),end=hostile?length-start:length;
@@ -235,8 +247,8 @@ export function effects(scene) {
     for(let i=state.effects.length-1;i>=0;i--) {
       const event=state.effects[i],age=state.tick-event.tick;
       if(age<0)continue;
-      if(event.kind==='shot'||event.kind==='incoming') {
-        if(event.from && age<(event.weapon==='nova'?9:5))bolt(event,age,quiet);
+      if(event.kind==='shot'||event.kind==='incoming'||event.kind==='trail') {
+        if(event.from && age<(event.weapon==='comet'?18:event.weapon==='nova'?9:5))bolt(event,age,quiet);
       } else if(event.kind==='blast') {
         if(age<(event.model?120:30) && wrecks++<WRECKS)burst(event,age,quiet,eye);
       } else if(age<30 && (event.kind==='hit'||event.kind==='impact'))burst(event,age,quiet,eye);
