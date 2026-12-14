@@ -1,16 +1,21 @@
-# SECLUSION — THE CITY EXPANDS
-## Post-release development roadmap: v1.0.1 to v2.0.0
+# Seclusion · Campaign expansion archive
 
-The owner's **Playability Revolution** supersedes the earlier proposed expansion sequence below. Merged Long Night main is `f0aebdab95b5c8f64ac6580a8e6fadd090a5ad7c`; technical milestone completion did not satisfy the owner playthrough.
+The [current roadmap](ROADMAP.md) tracks **v2.0.1 · Open Streets · Afterglow**. This file preserves the campaign design work and the original provisional milestone numbers. The published v2.0.0 tag belongs to Afterglow. Neither Reconstruction nor SEC-211 shipped under that tag.
 
-| Dependency order | Candidate | Current boundary |
-| --- | --- | --- |
-| SEC-FIX-001 · PLAYABILITY | v1.7.1 | Owner merged PR #27 at a2b0eb8; packaged acceptance and prior exact-head CI passed; post-merge CI running; owner playthrough outstanding |
-| SEC-WORLD-001 · GENESIS | v1.8.0 | Owner merged PR #28 at 8265e9d after corrected native browser and exact-head CI passed; post-merge CI running |
-| SEC-COMBAT-001 · HOSTILE CITY | v1.9.0 | Varied opponents, weapons, mounted combat, finite supplies and mixed-domain faction operation implemented; final browser/CI qualification in progress |
-| SEC-VISUAL-001 · RECONSTRUCTION | v2.0.0 | Blocked on released qualified Third Dimension/FPSJS presentation capabilities |
+## Campaign history
 
-[Recovery](docs/PLAYABILITY-REVOLUTION-RECOVERY.md) · [Owner acceptance](docs/GAMEPLAY-001.md) · [Engine dependency findings](docs/PLAYABILITY-UPSTREAM.md). No merge, tag or release is implied. The earlier roadmap and evidence below remain historical design context.
+| Milestone | Record |
+| --- | --- |
+| [Playability](docs/SEC-FIX-001.md) | PR #27 merged at `a2b0eb8` |
+| [Genesis](docs/SEC-WORLD-001.md) | PR #28 merged at `8265e9d` |
+| [Hostile City](docs/SEC-COMBAT-001.md) | Tagged [v1.9.0](https://github.com/QSOLKCB/Seclusion/tree/v1.9.0) |
+| [Reconstruction](docs/SEC-VISUAL-001-BLOCKED.md) | Deferred pending engine qualification, with no assigned release |
+
+[Recovery](docs/PLAYABILITY-REVOLUTION-RECOVERY.md) · [Owner acceptance](docs/GAMEPLAY-001.md) · [Engine dependency findings](docs/PLAYABILITY-UPSTREAM.md)
+
+## Historical planning notes
+
+The following proposals and qualification snapshots describe their original development stages. Consult the linked contracts for evidence from each stage.
 
 Released foundation: v1.0.0 at `dd80b7f305f0187c24d6c12cdf81fe9d3ff14c1d`. The four second-generation candidates build on the Pages and animation-clock corrections at `e6e40d8ec492f7958c01e3380bc7c79cd58797e2`. Later milestones remain proposed. The candidate entries link to their executable contracts. The [original roadmap](ROADMAP.md) preserves the first release sequence.
 
@@ -28,7 +33,7 @@ Released foundation: v1.0.0 at `dd80b7f305f0187c24d6c12cdf81fe9d3ff14c1d`. The f
 
 The owner-authorized migration selects Bun **1.4.5** for JavaScript regression and compatible evidence scripts. BUN-001 is **locally and CI verified at `986ec4b`**, with all 81 original tests preserved and 82 migrated tests passing; the exact official action exception SEC-AUTH-001 is resolved. [Evidence](docs/BUN-001.md). Before SEC-205 gameplay work, reconcile the [81-test baseline inventory](docs/BUN-001-inventory.json), preserve every assertion and negative regression, compare deterministic replay/audio/endurance evidence, qualify retained compatibility APIs and commit the tooling migration as an isolated change. Use `bun test ./tests`, `bun run scripts/music_receipt.mjs`, and `bun run scripts/containment_endurance.mjs`. Retain Python standard library/uv and actual Chromium acceptance. No npm dependencies, dependency-install step or required Bun production runtime. Historical Node receipts remain historical Node receipts. The permanent rule is in [AGENTS.md](AGENTS.md#3a-bun-001--permanent-javascript-tooling-contract).
 
-| Milestone | Current status | Outstanding promotion gates |
+| Milestone | Status at the time | Outstanding promotion gates at the time |
 | --- | --- | --- |
 | BUN-001 | Implemented; exact-head local/CI verified; delegated review recorded | External GitHub review and owner acceptance |
 | SEC-205 · v1.4.0 | Implemented and independently reviewed at `956c7a9`; cumulative CI and native/software observations passed | Owner playthrough and release acceptance |
@@ -109,6 +114,8 @@ Proposed implementation: one tiny native helper, typed error or stable diagnosti
 Deliverables: invariant register mapped to actual files/rules; negative fixtures for each new predicate; mutation/fault tests confirming the checker detects deliberately invalid states; independent oracle and deterministic replay comparison; retained failure receipts. Link the named predicates to OPT v1.6.0 only when their actual mathematical/semantic conditions justify the proposed reuse or work elimination. No theorem, speedup, resource-leak freedom or device-wide determinism is claimed by this roadmap.
 
 ## 3. Release map
+
+These were planning targets. See the [actual tags](ROADMAP.md#release-history) for the published sequence.
 
 Names, ordering and content budgets are proposed, not frozen release commitments. Each candidate has its own PR and exact-head gates. Fixes may ship in patch versions without waiting for a feature milestone.
 
