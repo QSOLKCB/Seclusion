@@ -1,18 +1,47 @@
-# SECLUSION — ROADMAP
+# Seclusion roadmap
 
-> Three domains. One world. No escape.
+## v2.0.1 · Open Streets · Afterglow
 
-This roadmap expands [AGENTS.md](AGENTS.md) and [README.md](README.md). All versions are proposed release candidates. SEC-001 is merged with successful post-merge CI; SEC-002 is merged with successful post-merge CI; SEC-003 is merged; SEC-004 is merged; SEC-005 is merged; SEC-006 is merged with successful post-merge CI; SEC-007 is merged; SEC-008 is merged; SEC-009 is merged with successful post-merge CI (run 47055864472); scanner findings and independent/native/owner acceptance remain separate dispositions. No tag or owner playthrough acceptance is implied.
+The current patch covers presentation, documentation and release metadata. [Play Seclusion](https://qsolkcb.github.io/Seclusion/) · [Driver’s guide](docs/OPEN-STREETS.md) · [Offline play](OFFLINE.md)
 
-The current owner-directed sequence is [Playability → Genesis → Hostile City → Reconstruction](ROADMAP-V2.md). The owner merged Playability PR #27 and Genesis PR #28; Hostile City is in final qualification. Reconstruction is blocked on qualified upstream presentation releases. All remain subject to owner review and gameplay acceptance.
+- **Street identity.** [PR #36](https://github.com/QSOLKCB/Seclusion/pull/36) put Cab 09 on the shared SVG banner and updated the image descriptions.
+- **Player guide.** The README opens with the first fare, controller setup, saves and offline instructions. Hostile City and the editors have separate entry points.
+- **Version checks.** The package, title screen tab, driving tab and current documentation identify the same build. The packaged campaign check compares the browser title with the package version.
+- **Compatibility.** Driving, traffic, the dispatch economy and campaign rules carry forward unchanged. No save conversion is needed from v2.0.0.
 
-## Open Streets review candidate
+## Release history
 
-Afterglow adds a v4 driving edition, adjustable controls, six visiting riders, three radio tracks, civilian protection, a five-fare garage unlock and [new presentation options](docs/OPEN-STREETS.md#afterglow). The story campaign and its separate Reconstruction proposal retain their existing scope. Physical controller checks, native performance, review and owner acceptance remain open.
+| Tag | Commit | What it introduced |
+| --- | --- | --- |
+| [v2.0.0](https://github.com/QSOLKCB/Seclusion/releases/tag/v2.0.0) | [708f454](https://github.com/QSOLKCB/Seclusion/commit/708f454348647e413f1c85c9d8a6c2a7b6fef25d) | Open Streets · Afterglow became the main way to play |
+| [v1.9.0](https://github.com/QSOLKCB/Seclusion/tree/v1.9.0) | [9269266](https://github.com/QSOLKCB/Seclusion/commit/9269266c8a1d45c4721149e38a99d54e2ad42b8f) | Hostile City campaign and faction operations |
+| [v1.0.0](https://github.com/QSOLKCB/Seclusion/tree/v1.0.0) | [dd80b7f](https://github.com/QSOLKCB/Seclusion/commit/dd80b7f305f0187c24d6c12cdf81fe9d3ff14c1d) | Original connected campaign and offline distribution |
 
-[Open Streets](docs/OPEN-STREETS.md) puts a driving-first shift at the main entrance. Night Fares adds a choice of passengers, optional tips, off-duty driving, a garage funded by fares and recovery after a wreck. It preserves the three-domain story and historical driving rules. Native hardware, independent review and owner acceptance are separate gates.
+### How Open Streets came together
 
-## Release map
+| Change | Player experience |
+| --- | --- |
+| [#31 · Open Streets](https://github.com/QSOLKCB/Seclusion/pull/31) | Start in Cab 09, drive across 16 districts and choose a route through 32 stops |
+| [#32 · Cockpit](https://github.com/QSOLKCB/Seclusion/pull/32) | Read the instruments and aim independently while steering |
+| [#33 · Night Fares](https://github.com/QSOLKCB/Seclusion/pull/33) | Choose passengers, earn tips, upgrade the taxi, recover from wrecks or drive off duty |
+| [#34 · Browser pilot](https://github.com/QSOLKCB/Seclusion/pull/34) | Corrected the automated campaign landing check without changing flight physics |
+| [#35 · Afterglow](https://github.com/QSOLKCB/Seclusion/pull/35) | Added steering profiles, controller layouts, six visitors, civilian protection, Comet, night radio and neon streets |
+
+The version of a drive is separate from the game release. New shifts use **v4**. The [recording guide](docs/OPEN-STREETS.md#recording-compatibility) covers Classic v1–v2, Night Fares v3 and Afterglow v4. Hostile City keeps its own save vault and progression.
+
+## Open work
+
+| Area | Evidence still needed |
+| --- | --- |
+| Controller feel | Physical gamepad and touch playthroughs covering steering, aiming, menus and reconnection |
+| Rendering | Native GPU measurements for Retro and Afterglow on documented hardware, separate from software-rendered Chromium checks |
+| Campaign presentation | [Reconstruction](docs/SEC-VISUAL-001-BLOCKED.md) remains a separate proposal pending qualified engine support. Three.js is scoped to Open Streets. |
+
+These items have no assigned release. The [campaign expansion plan](ROADMAP-V2.md) preserves earlier proposals, their dependencies and the original reference register. Its provisional version numbers predate the published release history above.
+
+## Historical campaign milestones
+
+The original mission contracts below document the scope and acceptance criteria used during campaign development. The release history above records published tags. Each milestone’s evidence retains its original scope.
 
 | Candidate | Mission | Depends on | Status |
 | --- | --- | --- | --- |
@@ -25,7 +54,7 @@ Afterglow adds a v4 driving edition, adjustable controls, six visiting riders, t
 | v0.7.0 | SEC-007 — MACHINE MUSIC | SEC-006 | Merged |
 | v0.8.0 | SEC-008 — CITY FOUNDRY | SEC-007 | Merged |
 | v0.9.0 | SEC-009 — THE CONTAINMENT LAB | SEC-008 | Merged; post-merge CI passed |
-| v1.0.0 | SEC-010 — SECLUSION | SEC-009 | Candidate; gates pending |
+| v1.0.0 | SEC-010 — SECLUSION | SEC-009 | Tagged v1.0.0 |
 
 ## SEC-001 — FOUNDATION
 
@@ -94,11 +123,11 @@ Afterglow adds a v4 driving edition, adjustable controls, six visiting riders, t
 - Gate: documented clean local run, complete owner playthrough, independently verified replay and save/migration, required CI green and exact-head review, no unresolved release-blocking findings, explicit owner release/tag authorization.
 - [INV-001 — NEGATIVE-SPACE PROGRAMMING](#inv-001--negative-space-programming): mandatory executable-contract work package within SEC-010, with the acceptance gates below.
 - INPUT-001 — UNIVERSAL CONTROL: keyboard/mouse and pointer-lock, standard gamepad profiles (Xbox/PlayStation/generic), configurable local bindings/deadzones/sensitivity, contextual touch controls with multitouch, safe cancellation/hotplug/focus/mode transitions and accessible navigation across campaign, economy, cyberdeck and menus. All devices project to one authoritative command contract; equivalence and cancellation regressions plus owner device tests are release gates. Unsupported hardware/mapping is explicit.
-- No multiplayer, seamless city scale, no cloud services , post-release polish & content expansions only.
+- Keep the campaign single-player and offline-capable.
 
 ## INV-001 — NEGATIVE-SPACE PROGRAMMING
 
-**Status:** Planned for SEC-010 (v1.0.0); permanent development discipline thereafter. This is a cross-cutting work package, not a separate release or dependency.
+INV-001 began as a cross-cutting SEC-010 work package and continues as a development discipline.
 
 Define the admissible state space, reject its complement and expose impossible internal states before committing them. Prefer constructive validity, pure predicates, explicit ownership and transactional boundaries over silent defaults or speculative defensive fallbacks. Use a minimal original native JavaScript invariant helper with stable diagnostic IDs; strict assertions run through Bun's qualified `node:assert/strict` compatibility API under BUN-001. No npm package, transpiler or production build step required.
 
@@ -118,14 +147,10 @@ Define the admissible state space, reject its complement and expose impossible i
 
 **References:** [AGENTS.md — executable contracts](AGENTS.md#5a-inv-001--negative-space-programming-and-executable-contracts), [ROADMAP-V2.md — reference register and extended invariant audit](ROADMAP-V2.md#2b-inv-001--negative-space-programming). The five supplied external references are design inputs only; no third-party assertion library is imported.
 
-## Post-release development — v2.0.0
-
-See [ROADMAP-V2.md](ROADMAP-V2.md) for the proposed v1.0.x–v2.0.0 quality, optimization, content, longer campaign and authoring-tool sequence. Essential SEC-010 requirements remain v1.0.0 gates; reconcile remaining deferred scope against the actual released tree before expanding.
-
 ## Promotion rules
 
 Each mission begins by resolving the exact baseline and reading AGENTS.md. Define scope and acceptance before implementation. Preserve evidence and distinguish executed, inferred, failed and not run. A gate failure blocks promotion, not bounded investigation. Never change gates silently. Update README status and this roadmap only with evidence; do not merge or tag without owner authorization.
 
-## Third-generation tooling prerequisite
+## Test tooling
 
-BUN-001 permanently selects Bun 1.4.5 for JavaScript regression and compatible evidence utilities, with `bun:test`, strict assertions and bounded test discovery. Migration is locally and CI verified at `986ec4b`, preserving all 81 original tests and deterministic evidence before SEC-205 gameplay changes. SEC-AUTH-001 is resolved. SEC-205 is an implementation candidate with cumulative qualification in progress; see [its player and engineering guide](docs/SEC-205.md). The [baseline inventory](docs/BUN-001-inventory.json) contains 81 tests in 15 files. Historical Node results retain their original attribution; Python/uv, actual Chromium, vendor, offline and Pages gates remain. See [ROADMAP-V2.md](ROADMAP-V2.md) for SEC-205–208; implementation, local verification, CI verification, independent review, owner acceptance and release are distinct statuses.
+[BUN-001](docs/BUN-001.md) pins Bun 1.4.5 for JavaScript tests and evidence utilities. The [migration inventory](docs/BUN-001-inventory.json) records the original 81 tests across 15 files. See the [README](README.md#development-and-verification) for current commands and the [development charter](AGENTS.md) for review and release requirements.

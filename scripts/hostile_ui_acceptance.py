@@ -125,7 +125,9 @@ def main():
                         finally:page.keyboard.up(key)
                 raise AssertionError('Keyboard camera budget: '+str(state()))
             fresh=state();assert fresh['edition']=='seclusion.hostile-city.v1' and fresh['mag']=='12' and fresh['reserve']=='48'
-            assert '1.9.0' in page.title()
+            build_version = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
+            expected_title = f'Seclusion v{build_version} · Open Streets · Afterglow'
+            assert page.title() == expected_title, (page.title(), expected_title)
             initial=export_save('initial-current.json')
             check('ordinary root starts current loaded pulse carbine',state=fresh,title=page.title())
             page.locator('#menu-settings').click();page.locator('#audio-enable').click()

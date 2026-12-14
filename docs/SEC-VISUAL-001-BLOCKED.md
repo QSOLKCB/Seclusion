@@ -1,6 +1,6 @@
 # Reconstruction dependency boundary
 
-**SEC-VISUAL-001 / v2.0.0 is blocked. No implementation or release readiness is claimed.**
+**SEC-VISUAL-001 remains deferred.** The original v2.0.0 target referred to a proposed story campaign renderer. The [v2.0.0 release](../ROADMAP.md#release-history) shipped Open Streets · Afterglow with a separate street renderer. The dependency findings below describe the campaign proposal.
 
 The 5 December 2026 read-only recheck found VANILLAJS still released at
 [v3.5.0](https://github.com/QSOLKCB/VANILLAJS/releases/tag/v3.5.0), commit
