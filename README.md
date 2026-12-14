@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/seclusion-banner.svg" alt="SECLUSION — Three domains. One world. No escape." width="100%">
+  <img src="assets/seclusion-banner.svg" alt="Seclusion — Open Streets · Afterglow" width="100%">
 </p>
 
 <h1 align="center">SECLUSION</h1>
@@ -231,4 +231,4 @@ Seclusion is licensed under the [Apache License 2.0](LICENSE). Imported dependen
 
 ---
 
-<p align="center"><strong>SECLUSION</strong><br>Three domains. One world. No escape.<br><sub>QSOL-IMC · Original game project</sub></p>
+<p align="center"><strong>SECLUSION</strong><br>Open Streets · Afterglow<br><sub>QSOL-IMC · Original game project</sub></p>
